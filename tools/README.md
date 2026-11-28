@@ -637,3 +637,19 @@ python3 tools/injection_travel.py qwen-test QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
 python3 tools/injection_travel.py qwen-summary S47_JSON S48_JSON OUT_JSON
 python3 tools/injection_travel.py frames
 ```
+
+## `injection_layers.py`: where a model points, and adjectives (session 50)
+
+Three parts on top of `injection_travel.py` and `injection_nouns.py` (full forwards only). **Part S**, a scan with random patterns only: at each layer, 20 unmatched ISO directions (session 46's seeds) at ×0.5 and ×1.5 of the layer's activity scale under the pilot's question; each row records the effect on unrelated summaries (KL), the share of the 20 answers that differ from the no-injection answer ("moved"), accuracy, margin and digit mass. Llama at layers 4, 7, 10, 14, 20, 24; Qwen at 5, 9, 13, 18, 26, 31 (the same relative depths, a profile with no verdict). `pick` applies the registered rule (the first Llama candidate cell located 0.30–0.80 with digit mass ≥ 0.5, nearest to layer 14 first). **Part L2**: session 49's whole Llama design (its own word directions, effect-matched controls, six questions) at the picked layer and dose, through `injection_travel.llama_stage` with `LL_LAYER` set; `l2-summary`'s side-by-side header still says "layer 14", and the column is the picked layer. **Part A**: Qwen layer 18, "During one of them, a {happy | sad | worrying | neutral} thought arose." through `injection_nouns.stage` (C1 against session 48's "a feeling arose" rows); `a-summary` prints the lead, the position on the pattern-to-thought scale and the tilt per phrase, and the registered verdicts (HAPPY, WORRYING, NEUTRAL, SAD, OVERALL). Bootstrap seeds 4949 (L2) and 5050 (A). Pre-registration and results: [notes/injection-layers-2026.md](../notes/injection-layers-2026.md); rows in `protocols/data/injection-layers/`, `injection-layers-llama3.2-3b-L2.json` and `injection-adjectives-qwen2.5-3b-layer18.json`. Run without `python3 -I`.
+
+```
+python3 tools/injection_layers.py scan {llama|qwen} MODEL_DIR LAYER OUT_JSON
+python3 tools/injection_layers.py scan-summary SCAN_DIR
+python3 tools/injection_layers.py pick SCAN_DIR
+python3 tools/injection_layers.py l2-check LLAMA_DIR LAYER DOSE OUT_JSON
+python3 tools/injection_layers.py l2-test LLAMA_DIR LAYER DOSE OUT_JSON
+python3 tools/injection_layers.py l2-summary OUT_JSON QWEN_MAIN QWEN_FOLLOWUP S47_JSON S48_JSON
+python3 tools/injection_layers.py a-check QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
+python3 tools/injection_layers.py a-test QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
+python3 tools/injection_layers.py a-summary S47_JSON OUT_JSON
+```
