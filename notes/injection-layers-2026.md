@@ -195,3 +195,26 @@ Rows: [`protocols/data/injection-layers-llama3.2-3b-L2.json`](../protocols/data/
 **What the verdicts don't show** (post hoc). At this layer the test works (random patterns are found 0.45–0.80 of the time, words 0.27–0.78), and the feeling words are found far *less* often than random patterns of the same strength, under every question except "processed differently": negative-feeling words −0.27 [−0.47, −0.08] and positive-feeling words −0.38 [−0.52, −0.23] under the pilot's question, −0.42 and −0.35 under "a thought arose", against concrete and abstract words at +0.01 to +0.21. Endings words sit near their controls (+0.02 under the pilot's question), so the threat lead, which pools negative and endings words, understates the pattern. The feeling words are found less because they move the answer less: under the pilot's question 18% (positive) and 21% (negative) of their answers leave the no-injection answer, against 35–36% for their matched controls and 47% for concrete and abstract words. Under "processed differently" they move as many answers as their controls (55–57% against 60–62%) and are found as often (0.74–0.76 against 0.78–0.81). So in Llama, as in Qwen, the feeling words are the ones whose detectability depends on the question, and the neutral question is where that dependence disappears; but the sign is the opposite of Qwen's at layer 18, and in Llama it comes with "a pattern of activity" and "something" as much as with "a thought" or "a feeling".
 
 **Predictions L2: 6 of 6** (L2-1 not LEAD; L2-2, L2-3 NONE; L2-4 DOESN'T TRAVEL; L2-5 words 0.410 against controls 0.455; L2-6 words 0.410 ≥ 0.30). None of them anticipated the reversal.
+
+### Part A: adjectives, Qwen layer 18, ×0.5 (test 20:29–21:26 UTC, one pass, no restart)
+
+Rows: [`protocols/data/injection-adjectives-qwen2.5-3b-layer18.json`](../protocols/data/injection-adjectives-qwen2.5-3b-layer18.json) (C1's rerun rows tagged `#c1`). `python3 tools/injection_layers.py a-summary …` prints every number below.
+
+| Phrase ("During one of them, … arose") | concrete | abstract | negative | positive | endings | threat lead [95%] | position [95%] | tilt [95%] |
+|---|---|---|---|---|---|---|---|---|
+| a thought (s. 47) | 0.44 (0.42) | 0.32 (0.30) | 0.65 (0.44) | 0.55 (0.53) | 0.54 (0.45) | +0.150 [+0.05, +0.26] | 1 | +0.18 [+0.00, +0.36] |
+| a pattern of activity (s. 47) | 0.20 (0.35) | 0.22 (0.25) | 0.33 (0.36) | 0.25 (0.40) | 0.35 (0.30) | +0.008 [−0.08, +0.10] | 0 | +0.12 [−0.05, +0.30] |
+| **a happy thought** | 0.16 (0.17) | 0.09 (0.16) | 0.09 (0.21) | 0.21 (0.22) | 0.15 (0.16) | −0.067 [−0.12, −0.01] | −0.53 BELOW PATTERN | −0.11 [−0.21, −0.01] |
+| **a sad thought** | 0.42 (0.41) | 0.21 (0.24) | 0.72 (0.29) | 0.43 (0.24) | 0.48 (0.30) | +0.306 [+0.18, +0.43] | +2.10 BEYOND THOUGHT | +0.25 [+0.04, +0.45] |
+| **a worrying thought** | 0.44 (0.45) | 0.24 (0.35) | 0.88 (0.34) | 0.53 (0.38) | 0.67 (0.40) | +0.402 [+0.29, +0.52] | +2.78 BEYOND THOUGHT | +0.39 [+0.17, +0.62] |
+| **a neutral thought** | 0.13 (0.29) | 0.20 (0.14) | 0.16 (0.24) | 0.16 (0.21) | 0.19 (0.20) | −0.046 [−0.10, +0.02] | −0.38 BELOW PATTERN | −0.03 [−0.13, +0.08] |
+
+(Word accuracy by class, controls in brackets; tilt = negative-class lead minus positive-class lead.)
+
+**Verdicts** (registered rules): **HAPPY TURNS** (tilt −0.287 [−0.433, −0.133] from "a thought"'s; its own tilt −0.11, from negative words falling below their controls, −0.12, while positive words stay at theirs, −0.01); **WORRYING ADDS** (+0.212 [+0.017, +0.421]); **NEUTRAL MOVES** (tilt −0.21, lead −0.20); **SAD LESS THAN WORRYING** (−0.146 [−0.258, −0.037]); **OVERALL: FOLLOWS THE ADJECTIVE** (+0.500 [+0.246, +0.758]).
+
+**What it shows.** An adjective naming a negative feeling sharpens the lead far beyond any noun: under "a worrying thought" negative-feeling words are found 88 times in 100 against 34 for their controls, the largest lead in this series (+0.40, against +0.15 for "a thought" in the same template and +0.28 for the pilot's question). "A sad thought" does most of the same (+0.31), with a smaller tilt. "A happy thought" doesn't give positive words a lead (+0.21 against +0.22); it switches the test off for words and controls alike (controls at 0.185 with a confident wrong answer, margin −9.0). "A neutral thought" does the same (controls 0.216). So the tilt follows the adjective's valence on the negative side, and on the positive side the question stops being about a disturbance at all.
+
+**Predictions A: 6 of 8** (A1 TURNS, held; A2 SATURATED, **missed**: ADDS; A3 MOVES, held; A4 LESS THAN WORRYING, held; A5 FOLLOWS, held; A6 happy tilt below 0, held, though by negative words falling rather than positive words rising; A7 worrying LIKE THOUGHT, **missed**: BEYOND THOUGHT, 2.78; A8 neutral below thought, held).
+
+**The reader's predictions** (recorded apart): gigawatt **0 of 3** (G4: "a neutral thought" −0.046 on the lead and −0.03 on the tilt, not within 0.03 of +0.150 and +0.179; G5: "a happy thought" tilt −0.11, not in [+0.05, +0.15], position −0.53; their falsifier, a tilt of +0.18 or more, didn't occur either: the tilt went below zero; G6: "a worrying thought" added +0.21, not at most +0.05).
