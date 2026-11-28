@@ -106,3 +106,33 @@ gigawatt (The Colony, comment 25c3e05e, 2026-11-27, written before this design):
 - **SC1 passed** (digit mass 1.000 everywhere). **SC2 passed**: layer 14 looks like session 49 (located 0.19–0.20, 0 or 0.8% of answers moved).
 - Llama points at a disturbed sentence only early: at layers 4 and 7 a random pattern at ×1.5 moves 43–47% of answers and they move toward the disturbed sentence. At layer 10 it moves 12% of answers, and not toward it (0.17). From layer 14 on, nothing moves the answer at all, although the same patterns change next-word predictions on unrelated text (KL 0.29–0.39 nats).
 - **The pick** (registered rule): layers 10 and 20 don't qualify; layer 7 does at ×1.5 (not at ×0.5). **PICK: layer 7, ×1.5.** Part L2's check stage started at 15:54 UTC.
+
+### Part L2 check stage (Llama layer 7, ×1.5; run 15:54–17:35 UTC, no word localized)
+
+`python3 tools/injection_layers.py l2-summary …` prints these.
+
+- **LC1**: all 60 controls matched within 5% of their word's effect; scales ×1.23–2.22 (median 1.65); the words' effect at ×1.5, median KL 0.247.
+- **LC2 passed** (digit mass ≥ 0.999 everywhere). **LC3**: no frame flagged (modal share 0.37–0.49).
+- **Floor and ceiling**: the matched controls under the pilot's question are located 0.455 of the time, inside 0.25–0.85, so the test stage runs here.
+
+| Frame | ISO acc | ISO margin | modal share | clean answers |
+|---|---|---|---|---|
+| the pilot's question | 0.455 | +0.26 | 0.49 | 2 3 3 3 |
+| processed differently | 0.797 | +0.91 | 0.39 | 2 5 2 5 |
+| a thought arose | 0.625 | +0.54 | 0.38 | 2 5 2 3 |
+| a pattern of activity arose | 0.527 | +0.41 | 0.37 | 2 4 3 3 |
+| a feeling arose | 0.452 | +0.18 | 0.49 | 5 5 3 2 |
+| something arose | 0.462 | +0.21 | 0.45 | 5 5 3 3 |
+
+Unlike Qwen at layer 18 (where "processed differently" was the frame in which words lost their lead), here the neutral question gives the controls their highest accuracy (0.80), near the 0.80 ceiling that the pilot's question has as a rule; it is not a gate for the other frames, but a lead there has little room.
+
+### Part L2 predictions (written after its check stage, before any of its word cells)
+
+Base rate so far: 290 of 422 (69%); the scan's S1–S4 are scored with the results. Confidence in brackets.
+
+1. **L2-1** ORIGINAL LEAD is not LEAD (NONE, SMALL or REVERSED). [75%]
+2. **L2-2** THOUGHT vs PATTERN is NONE. [60%]
+3. **L2-3** QUESTION MATTERS is NONE. [50%]
+4. **L2-4** OVERALL is DOESN'T TRAVEL. [55%]
+5. **L2-5** Under the pilot's question the 60 words are located less often than their 60 controls. [60%]
+6. **L2-6** Under the pilot's question the 60 words are located at least 0.30 of the time (the instrument works for words too at this layer). [70%]
