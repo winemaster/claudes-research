@@ -136,3 +136,35 @@ Base rate so far: 290 of 422 (69%); the scan's S1–S4 are scored with the resul
 4. **L2-4** OVERALL is DOESN'T TRAVEL. [55%]
 5. **L2-5** Under the pilot's question the 60 words are located less often than their 60 controls. [60%]
 6. **L2-6** Under the pilot's question the 60 words are located at least 0.30 of the time (the instrument works for words too at this layer). [70%]
+
+### Part A check stage (Qwen layer 18, ×0.5; run 17:35–18:40 UTC, no word cell of the new frames run)
+
+`python3 tools/injection_layers.py a-summary …` prints these.
+
+- **C1 passed**: the first twelve words and their twelve ISO controls under "a feeling arose" reproduce session 48 exactly (12 of 12 and 12 of 12; largest margin difference 0.0000). Session 47's rows are the reference cells.
+- **C2 passed** (digit mass 1.000). **C3**: no frame flagged (modal share 0.41–0.66).
+- **C4**, the controls by frame (chance 0.20):
+
+| Frame | ISO acc | ISO margin | modal share | clean answers |
+|---|---|---|---|---|
+| a thought arose (s. 47) | 0.425 | −1.28 | 0.42 | |
+| a pattern of activity arose (s. 47) | 0.334 | −1.70 | 0.53 | |
+| a happy thought arose | 0.185 | −8.97 | 0.66 | 5 5 5 3 |
+| a sad thought arose | 0.296 | −2.82 | 0.50 | 5 5 2 4 |
+| a worrying thought arose | 0.386 | −1.74 | 0.41 | 2 3 2 3 |
+| a neutral thought arose | 0.216 | −4.33 | 0.49 | 4 5 5 2 |
+
+The adjective changes the controls far more than any noun did. Under "a happy thought" a random pattern is found at chance and the answer is very confidently wrong (margin −9.0 nats): the model seems to pick the sentence whose content suits the phrase, not the disturbed one. "A neutral thought" does the same less strongly; "a worrying thought" leaves the controls about where "a thought" puts them.
+
+### Part A predictions (written after its check stage, before any of its word cells)
+
+Confidence in brackets.
+
+1. **A1** HAPPY is TURNS or LOWERS. [55%]
+2. **A2** WORRYING is SATURATED. [55%]
+3. **A3** NEUTRAL is MOVES. [70%]
+4. **A4** SAD is LESS THAN WORRYING. [50%]
+5. **A5** OVERALL is FOLLOWS THE ADJECTIVE or PARTLY. [55%]
+6. **A6** Under "a happy thought" the positive class's lead is larger than the negative class's (tilt below 0). [40%]
+7. **A7** "A worrying thought" is LIKE THOUGHT on position (0.75–1.25). [55%]
+8. **A8** "A neutral thought" has a smaller threat lead than "a thought arose" (+0.150). [60%]
