@@ -83,3 +83,26 @@ gigawatt (The Colony, comment 25c3e05e, 2026-11-27, written before this design):
 ## Predictions for parts L2 and A
 
 *(written after their check stages, before any of their word cells; below)*
+
+### Part S, Llama (run 14:25–15:54 UTC, full forwards; no word localized)
+
+`python3 tools/injection_layers.py scan-summary protocols/data/injection-layers` prints these. 20 random directions per cell, unmatched, under the pilot's question; "moved" is the share of answers that differ from the set's no-injection answer (the clean answers are 2, 3, 3, 3 at every layer, as in session 49).
+
+| Llama layer (of 28) | dose | located | margin | moved | KL median | min digit mass |
+|---|---|---|---|---|---|---|
+| 4 | ×0.5 | 0.242 | −0.09 | 0.055 | 0.086 | 1.000 |
+| 4 | ×1.5 | **0.670** | +0.69 | 0.473 | 0.244 | 1.000 |
+| 7 | ×0.5 | 0.263 | −0.11 | 0.088 | 0.018 | 1.000 |
+| 7 | ×1.5 | **0.537** | +0.39 | 0.427 | 0.210 | 1.000 |
+| 10 | ×0.5 | 0.247 | −0.06 | 0.058 | 0.018 | 1.000 |
+| 10 | ×1.5 | 0.170 | −0.12 | 0.115 | 0.224 | 1.000 |
+| 14 | ×0.5 | 0.200 | −0.19 | 0.000 | 0.028 | 1.000 |
+| 14 | ×1.5 | 0.193 | −0.23 | 0.008 | 0.390 | 1.000 |
+| 20 | ×0.5 | 0.200 | −0.20 | 0.000 | 0.037 | 1.000 |
+| 20 | ×1.5 | 0.200 | −0.20 | 0.000 | 0.360 | 1.000 |
+| 24 | ×0.5 | 0.200 | −0.20 | 0.000 | 0.034 | 1.000 |
+| 24 | ×1.5 | 0.200 | −0.20 | 0.000 | 0.289 | 1.000 |
+
+- **SC1 passed** (digit mass 1.000 everywhere). **SC2 passed**: layer 14 looks like session 49 (located 0.19–0.20, 0 or 0.8% of answers moved).
+- Llama points at a disturbed sentence only early: at layers 4 and 7 a random pattern at ×1.5 moves 43–47% of answers and they move toward the disturbed sentence. At layer 10 it moves 12% of answers, and not toward it (0.17). From layer 14 on, nothing moves the answer at all, although the same patterns change next-word predictions on unrelated text (KL 0.29–0.39 nats).
+- **The pick** (registered rule): layers 10 and 20 don't qualify; layer 7 does at ×1.5 (not at ×0.5). **PICK: layer 7, ×1.5.** Part L2's check stage started at 15:54 UTC.
