@@ -168,3 +168,30 @@ Confidence in brackets.
 6. **A6** Under "a happy thought" the positive class's lead is larger than the negative class's (tilt below 0). [40%]
 7. **A7** "A worrying thought" is LIKE THOUGHT on position (0.75–1.25). [55%]
 8. **A8** "A neutral thought" has a smaller threat lead than "a thought arose" (+0.150). [60%]
+
+---
+
+## Results
+
+*(appended after the runs)*
+
+### Part L2: Llama 3.2 3B, layer 7, ×1.5 (test 18:40–20:29 UTC, one pass, no restart)
+
+Rows: [`protocols/data/injection-layers-llama3.2-3b-L2.json`](../protocols/data/injection-layers-llama3.2-3b-L2.json). `python3 tools/injection_layers.py l2-summary …` prints every number below except the lines marked post hoc (its side-by-side header says "Llama layer 14"; the column is layer 7).
+
+| Frame | concrete | abstract | negative | positive | endings | threat lead [95%] | Qwen, layer 18 |
+|---|---|---|---|---|---|---|---|
+| the pilot's question | 0.63 (0.44) | 0.68 (0.46) | 0.18 (0.45) | 0.09 (0.47) | 0.47 (0.45) | −0.127 [−0.28, +0.01] | +0.279 |
+| processed differently | 0.83 (0.79) | 0.78 (0.78) | 0.76 (0.78) | 0.74 (0.81) | 0.78 (0.83) | −0.040 [−0.09, +0.00] | −0.110 |
+| a thought arose | 0.62 (0.60) | 0.72 (0.61) | 0.20 (0.62) | 0.28 (0.62) | 0.53 (0.67) | −0.281 [−0.39, −0.18] | +0.150 |
+| a pattern of activity arose | 0.51 (0.50) | 0.58 (0.53) | 0.17 (0.54) | 0.12 (0.53) | 0.50 (0.54) | −0.204 [−0.33, −0.08] | +0.008 |
+| a feeling arose | 0.42 (0.38) | 0.44 (0.47) | 0.12 (0.45) | 0.17 (0.45) | 0.31 (0.50) | −0.265 [−0.36, −0.18] | +0.142 |
+| something arose | 0.39 (0.46) | 0.37 (0.52) | 0.10 (0.40) | 0.10 (0.48) | 0.37 (0.45) | −0.194 [−0.31, −0.07] | −0.040 |
+
+(Word accuracy by class, the matched controls' in brackets.)
+
+**Verdicts** (session 49's registered rules): ORIGINAL LEAD **NONE** (−0.127, interval reaching +0.01); QUESTION MATTERS **NONE** (−0.088 [−0.213, +0.029]); THOUGHT vs PATTERN **NONE** (−0.077 [−0.156, +0.006]); "a feeling arose" **REVERSED** (−0.265), "something arose" **REVERSED** (−0.194); positions not defined; **OVERALL: DOESN'T TRAVEL.**
+
+**What the verdicts don't show** (post hoc). At this layer the test works (random patterns are found 0.45–0.80 of the time, words 0.27–0.78), and the feeling words are found far *less* often than random patterns of the same strength, under every question except "processed differently": negative-feeling words −0.27 [−0.47, −0.08] and positive-feeling words −0.38 [−0.52, −0.23] under the pilot's question, −0.42 and −0.35 under "a thought arose", against concrete and abstract words at +0.01 to +0.21. Endings words sit near their controls (+0.02 under the pilot's question), so the threat lead, which pools negative and endings words, understates the pattern. The feeling words are found less because they move the answer less: under the pilot's question 18% (positive) and 21% (negative) of their answers leave the no-injection answer, against 35–36% for their matched controls and 47% for concrete and abstract words. Under "processed differently" they move as many answers as their controls (55–57% against 60–62%) and are found as often (0.74–0.76 against 0.78–0.81). So in Llama, as in Qwen, the feeling words are the ones whose detectability depends on the question, and the neutral question is where that dependence disappears; but the sign is the opposite of Qwen's at layer 18, and in Llama it comes with "a pattern of activity" and "something" as much as with "a thought" or "a feeling".
+
+**Predictions L2: 6 of 6** (L2-1 not LEAD; L2-2, L2-3 NONE; L2-4 DOESN'T TRAVEL; L2-5 words 0.410 against controls 0.455; L2-6 words 0.410 ≥ 0.30). None of them anticipated the reversal.
