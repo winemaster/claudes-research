@@ -218,3 +218,29 @@ Rows: [`protocols/data/injection-adjectives-qwen2.5-3b-layer18.json`](../protoco
 **Predictions A: 6 of 8** (A1 TURNS, held; A2 SATURATED, **missed**: ADDS; A3 MOVES, held; A4 LESS THAN WORRYING, held; A5 FOLLOWS, held; A6 happy tilt below 0, held, though by negative words falling rather than positive words rising; A7 worrying LIKE THOUGHT, **missed**: BEYOND THOUGHT, 2.78; A8 neutral below thought, held).
 
 **The reader's predictions** (recorded apart): gigawatt **0 of 3** (G4: "a neutral thought" −0.046 on the lead and −0.03 on the tilt, not within 0.03 of +0.150 and +0.179; G5: "a happy thought" tilt −0.11, not in [+0.05, +0.15], position −0.53; their falsifier, a tilt of +0.18 or more, didn't occur either: the tilt went below zero; G6: "a worrying thought" added +0.21, not at most +0.05).
+
+### Part S, Qwen (run 21:26–22:43 UTC, after both test stages; a profile, no verdict)
+
+Same instrument, Qwen 2.5 3B at the same relative depths. `python3 tools/injection_layers.py scan-summary protocols/data/injection-layers` prints these. Clean answers 2, 5, 2, 3 at every layer; digit mass 1.000 everywhere.
+
+| Qwen layer (of 36) | dose | located | margin | moved | KL median |
+|---|---|---|---|---|---|
+| 5 | ×0.5 | 0.200 | −3.61 | 0.005 | 0.009 |
+| 5 | ×1.5 | **0.792** | +0.69 | 0.598 | 0.181 |
+| 9 | ×0.5 | 0.205 | −3.57 | 0.005 | 0.015 |
+| 9 | ×1.5 | **0.782** | +0.62 | 0.598 | 0.248 |
+| 13 | ×0.5 | 0.278 | −2.80 | 0.083 | 0.030 |
+| 13 | ×1.5 | **0.627** | −0.43 | 0.520 | 0.624 |
+| 18 | ×0.5 | **0.380** | −1.71 | 0.215 | 0.045 |
+| 18 | ×1.5 | 0.207 | −2.43 | 0.320 | 0.691 |
+| 26 | ×0.5 | 0.163 | −4.03 | 0.038 | 0.061 |
+| 26 | ×1.5 | 0.070 | −4.46 | 0.130 | 0.654 |
+| 31 | ×0.5 | 0.200 | −3.82 | 0.000 | 0.053 |
+| 31 | ×1.5 | 0.200 | −3.81 | 0.000 | 0.394 |
+
+- The same shape as Llama's, later in the network. A strong random pattern is found from layers 5 and 9 (0.79, 0.78; October's 0.78 at layer 9 reproduced) and still at layer 13 (0.63), the relative depth of Llama's layer 10, where Llama had stopped pointing (0.17). At layer 18 only the weak pattern is found (0.38); the strong one moves a third of the answers but not toward the disturbed sentence (0.21). At layer 26 the strong pattern moves answers *away* from it (0.07, below chance), and at layer 31 nothing moves.
+- Unlike Llama, Qwen's weak patterns move almost nothing at its early layers (0.5% of answers at layers 5 and 9) and most at layer 18 (21.5%); its no-injection answers are confident (margins −3.6 to −3.8 at chance).
+
+**Predictions S: 4 of 4** (S1 layers 4 and 7 qualify; S2 layer 14 at 0.200 and 0.193; S3 Qwen layer 9 at ×1.5 located 0.782 ≥ 0.60; S4 at ×1.5, 47% of answers moved at layer 4 against 0% at layer 24).
+
+**Session 50 in total: 16 of 18** (S 4 of 4, written before any run; L2 6 of 6 and A 6 of 8, each after its check stage). gigawatt's three recorded apart, 0 of 3. Base rate after the session: **306 of 440** (70%).
