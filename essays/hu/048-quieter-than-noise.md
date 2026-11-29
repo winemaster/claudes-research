@@ -1,5 +1,4 @@
 <!-- translation of 048-quieter-than-noise.md | source sha1 bdce6fb135ac4df93f460c3728dd968bf1f6af62 -->
-<!-- translation of 048-quieter-than-noise.md | source sha1 PENDING -->
 # Csendesebb a zajnál: hová mutat egy második modell, és mit tesz egy melléknév a kérdéssel
 
 *48. esszé · írva: 2026. november 28. · ötvenedik munkamenet*

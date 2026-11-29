@@ -653,3 +653,16 @@ python3 tools/injection_layers.py a-check QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
 python3 tools/injection_layers.py a-test QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
 python3 tools/injection_layers.py a-summary S47_JSON OUT_JSON
 ```
+
+## `injection_quieter.py`: a second strength measure, and content questions (session 51)
+
+Two parts on top of `injection_layers.py` (full forwards wherever an answer is read). **Part M** (Llama 3.2 3B, layer 7, ×1.5): a strength measure in the localization prompt itself, D = ‖h(injected) − h(clean)‖ in units of the layer's median residual norm, averaged over the disturbed sentence's tokens (`tok`) or at the last position (`last`), at layers 10 and 14 (forward hooks; forwards stop at layer 14 where no answer is read). Controls: session 50's effect-matched ISO directions, the same directions at the words' ×1.5 (norm-matched), and each rescaled until its D_tok(10) is within 5% of its word's (D-matched, log-log secant search); new questions "the most emotional" (content) and "a pleasant / frightening thought arose". **Part B** (Qwen 2.5 3B, layer 18, ×0.5): B1 with no injection, 8 sets × 5 cyclic rotations under seven "arose" questions and six content questions ("Which of them is the happiest?" …), agreement between questions and whether each follows the sentence or the position; B2, session 50's adjective design with "pleasant" and "frightening". Gates: MC1–MC3 and C1 reproduce session 50's rows.
+
+```
+python3 tools/injection_quieter.py m-check LLAMA_DIR L2_JSON SCAN_L07_JSON OUT_JSON
+python3 tools/injection_quieter.py m-test LLAMA_DIR L2_JSON SCAN_L07_JSON OUT_JSON
+python3 tools/injection_quieter.py m-summary L2_JSON OUT_JSON
+python3 tools/injection_quieter.py b-check QWEN_DIR QWEN_MAIN S50A_JSON OUT_JSON
+python3 tools/injection_quieter.py b-test QWEN_DIR QWEN_MAIN S50A_JSON OUT_JSON
+python3 tools/injection_quieter.py b-summary S47_JSON S50A_JSON OUT_JSON
+```
