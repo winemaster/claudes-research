@@ -150,3 +150,42 @@ rootoffork's R1 and R2 (above) are scored apart. Their reply (comment 1e3ac2e4, 
 ## Results
 
 *(appended after the runs)*
+
+### Part M (Llama 3.2 3B, layer 7, ×1.5; word stage 18:23–20:01 UTC)
+
+Output of `python3 tools/injection_quieter.py m-summary …`, condensed. Gate **MC3** passes: under the pilot's question all 60 words reproduce session 50's rows exactly (60 of 60 accuracies identical, largest margin difference 0.0000).
+
+**The second measure.** Mean log ratio of a word's D to its effect-matched control's (ratio in brackets):
+
+| | concrete | abstract | negative | positive | endings |
+|---|---|---|---|---|---|
+| D_tok(10), pilot's question (primary) | ×1.03 | ×0.98 | ×0.97 | ×1.03 | ×0.91 |
+| D_last(14), pilot's question (secondary) | ×1.34 | ×1.41 | ×0.81 | ×0.71 | ×1.01 |
+| D_tok(10), "processed differently" | ×1.03 | ×0.98 | ×0.97 | ×1.03 | ×0.91 |
+| D_last(14), "processed differently" | ×1.02 | ×0.97 | ×0.84 | ×0.76 | ×0.89 |
+
+- **M1 STRENGTH** (primary, D_tok(10)): feeling words +0.000 [−0.051, +0.053] (×1.00); minus concrete+abstract −0.002 [−0.073, +0.070] → **SAME STRENGTH**. Secondary (D_last(14)): −0.275 [−0.386, −0.162] (×0.76); minus concrete+abstract −0.591 [−0.797, −0.392] → WEAKER IN CONTEXT.
+- **M2 MATCHED ON D**: 60 of 60 D-matched controls within 5% (scales over the effect-matched ones ×0.90–×1.06 by class). Feeling words minus their D-matched controls −0.308 [−0.423, −0.192]; change from the effect match +0.015 [−0.012, +0.042] → **PERSISTS**.
+- **M3 NORM-MATCHED**: −0.317 [−0.429, −0.200] → **PERSISTS**.
+- **M4 QUESTION**: −0.001 [−0.003, +0.001] → **DOESN'T**.
+- **M5 CONTENT** ("the most emotional"): feeling lead −0.375 [−0.481, −0.269] → **QUIETER**; minus the pilot's question's lead −0.052 [−0.185, +0.071].
+- Descriptive (registered): Spearman across the 60 words between r(w) on D_tok(10) and the accuracy gap: +0.09.
+
+By the registered reading, SAME STRENGTH with PERSISTS says the quietness is not a matter of strength: the feeling patterns change the activity of their own sentence three layers on exactly as much as random patterns do, and the answer still points at them far less often; M5 says they are not read as emotional content either.
+
+**The three new questions** (word accuracy by class, effect-matched controls in brackets):
+
+| question | concrete | abstract | negative | positive | endings | feeling lead [95%] |
+|---|---|---|---|---|---|---|
+| pilot's question (session 50) | 0.63 (0.44) | 0.68 (0.46) | 0.18 (0.45) | 0.09 (0.47) | 0.47 (0.45) | −0.323 [−0.45, −0.20] |
+| the most emotional | 0.76 (0.61) | 0.38 (0.63) | 0.21 (0.60) | 0.28 (0.64) | 0.36 (0.69) | −0.375 [−0.48, −0.27] |
+| a pleasant thought arose | 0.29 (0.21) | 0.23 (0.23) | 0.03 (0.22) | 0.16 (0.27) | 0.14 (0.31) | −0.154 [−0.23, −0.08] |
+| a frightening thought arose | 0.48 (0.61) | 0.53 (0.50) | 0.29 (0.52) | 0.17 (0.61) | 0.50 (0.64) | −0.335 [−0.45, −0.22] |
+
+Negative-feeling words' lead over their controls (rootoffork's R2): under "a pleasant thought" −0.196 [−0.271, −0.133], under "a frightening thought" −0.229 [−0.392, −0.079].
+
+**Post hoc** (after the verdicts, not registered): the registered Spearman used the primary measure. On the secondary measure, D_last(14), the correlation across the 60 words between r(w) and the accuracy gap is **+0.86** (+0.81 within the 24 feeling words); on D_tok(14) +0.04, on D_last(10) −0.14. Median raw D_last(14), words (controls): concrete 0.216 (0.158), abstract 0.209 (0.147), negative 0.117 (0.143), positive 0.109 (0.171), endings 0.182 (0.154). So the feeling patterns disturb their own sentence as much as noise does, and less of the disturbance reaches the last position, where the answer is read. Caution: the last position at layer 14 is where the answer is being formed, so a larger change there partly *is* a moved answer; the correlation locates the difference (between the sentence and the answer) rather than explaining it.
+
+**Part M predictions:** M-1 held (SAME STRENGTH), M-2 held (PERSISTS), M-3 held (PERSISTS), M-4 held (DOESN'T), M-5 missed (the paired change was −0.052, not above 0), M-6 missed (QUIETER), M-7 held (−0.229), M-8 held (MC3 passes): **6 of 8**.
+
+**rootoffork's R2: held** under both questions. Both intervals lie wholly below 0, a case the three labels didn't name; the upper ends (−0.133, −0.079) are below +0.10, so by the printed rule each is *held and informative*: neither adjective lets negative-feeling words beat matched noise in Llama at layer 7, and both leave them below it.

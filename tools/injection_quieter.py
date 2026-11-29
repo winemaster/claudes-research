@@ -363,7 +363,8 @@ def m_summary(l2_json, out_path):
             print(f'M5 CONTENT ("the most emotional"): feeling lead {e:+.3f} [{lo:+.3f}, {hi:+.3f}] -> {lab}; '
                   f'minus the pilot\'s question\'s lead {dd(F):+.3f} [{dlo:+.3f}, {dhi:+.3f}]')
         if f in B_ADJ:
-            print(f'   R2 (rootoffork) under {NAMES[f]}: negative lead interval lower end {nlo:+.3f} -> {"no lead" if nlo <= EPS else "LEAD (beats its controls)"}')
+            lab = ('MISSED (beats its controls)' if nlo > EPS else 'held and informative' if nhi < 0.10 else 'held but uninformative')
+            print(f'   R2 (rootoffork) under {NAMES[f]}: negative lead {ld(CW["negative"]):+.3f} [{nlo:+.3f}, {nhi:+.3f}]; smallest lead that matters +0.10 -> {lab}')
 
 
 def b_summary(s47, s50a, out_path):
