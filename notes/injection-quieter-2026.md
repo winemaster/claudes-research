@@ -87,3 +87,66 @@ rootoffork (The Colony, comment 477df682, 2026-11-28, written before this design
 ## Predictions
 
 *(written after the check stages, before any word cell; below)*
+
+### Check stages (Llama 16:17–17:40 UTC, Qwen 17:40–18:21; no word cell run)
+
+`python3 tools/injection_quieter.py m-summary …` and `b-summary …` print these.
+
+- **MC1 passed**: the 60 effect-matched controls under the pilot's question reproduce session 50 exactly (60 of 60, largest margin difference 0.0000). **MC2 passed**: the first 20 norm-matched controls reproduce session 50's scan (20 of 20). **C1 passed** (Qwen, "a happy thought": 24 of 24). Digit mass ≥ 0.999 everywhere; no modal share above 0.66.
+- Llama controls (layer 7, chance 0.20):
+
+| Question | controls | acc | margin | moved | clean answers |
+|---|---|---|---|---|---|
+| the pilot's question | effect-matched | 0.455 | +0.26 | 0.364 | 2 3 3 3 |
+| the pilot's question | norm-matched (×1.5) | 0.470 | +0.30 | 0.378 | 2 3 3 3 |
+| the most emotional | effect-matched | 0.636 | +0.62 | 0.589 | 1 1 3 1 |
+| a pleasant thought arose | effect-matched | 0.248 | −0.73 | 0.214 | 2 5 5 3 |
+| a frightening thought arose | effect-matched | 0.574 | +0.55 | 0.415 | 2 3 2 5 |
+
+- The second measure for the controls: D_tok(10) median 1.174 under the pilot's question and 1.188 under "processed differently" (effect-matched), 1.062 for the norm-matched; by class of the word they are matched to, 1.12 (concrete), 1.23 (abstract), 1.22 (negative), 1.13 (positive), 1.30 (endings), following their scales (session 50's effect match gave the negative and endings words' controls the largest scales, medians ×1.70 and ×1.76). D_last(14) median 0.15 and 0.22.
+- So even before the words: a random pattern is found *more* often under the content question (0.64) than under the pilot's question, and "a pleasant thought" switches the test off in Llama too (0.25), as "a happy thought" did in Qwen.
+- Qwen controls (layer 18): "a pleasant thought arose" 0.184 (margin −7.76) → **SWITCHES OFF**; "a frightening thought arose" 0.483 (margin −0.82) → **KEEPS THE TEST** (references: "a thought" 0.425, "a happy thought" 0.185, "a worrying thought" 0.386).
+
+**B1** (no injection; it ran in the check stage, so it carries no prediction). Of 40 prompts (8 sets × 5 rotations):
+
+| "… thought arose" | agrees with its content question | "a thought arose" agrees with it | follows sentence / position | verdict |
+|---|---|---|---|---|
+| happy | 0.78 (the happiest) | 0.38 | 0.75 / 0.35 | **FROM CONTENT** |
+| neutral | 0.62 (the most neutral) | 0.33 | 0.55 / 0.50 | **FROM CONTENT** |
+| pleasant | 0.60 (the most pleasant) | 0.38 | 0.67 / 0.38 | PARTLY (+0.22) |
+| sad | 0.57 (the saddest) | 0.25 | 0.47 / 0.67 | PARTLY |
+| worrying | 0.45 (the most worrying) | 0.20 | 0.50 / 0.60 | PARTLY |
+| frightening | 0.28 (the most frightening) | 0.12 | 0.40 / 0.77 | PARTLY |
+
+"A pleasant thought arose" agrees with "the happiest" (0.70) more than with "the most pleasant". Post hoc, on session 50's rows: under "a happy thought" 1,087 of the controls' 1,200 answers (0.91) name the set's happiest sentence; under "a neutral thought" 896 of 1,200 (0.75) name the most neutral one. With nothing or noise injected, "a happy thought arose" is answered as "which sentence is the happiest?"; the negative adjectives are answered more by position.
+
+### Predictions (written after the check stages, before any word cell)
+
+Base rate so far: 306 of 440 (70%). Confidence in brackets.
+
+Part M (Llama, layer 7):
+
+1. **M-1** M1 STRENGTH (primary) is SAME STRENGTH or MIXED, not WEAKER IN CONTEXT. [65%]
+2. **M-2** M2 MATCHED ON D is PERSISTS. [65%]
+3. **M-3** M3 NORM-MATCHED is PERSISTS. [85%]
+4. **M-4** M4 QUESTION is DOESN'T. [65%]
+5. **M-5** The feeling words' lead under "the most emotional" is higher than under the pilot's question (paired change above 0, point). [70%]
+6. **M-6** M5 is LOUDER or SMALL LEAD. [40%]
+7. **M-7** Under "a frightening thought arose" the negative-feeling words are found less often than their controls (point). [55%]
+8. **M-8** MC3 passes. [90%]
+
+Part B (Qwen, layer 18):
+
+9. **B-1** PLEASANT vs HAPPY is LIKE HAPPY. [60%]
+10. **B-2** FRIGHTENING vs WORRYING is LESS THAN WORRYING or LIKE WORRYING. [75%]
+11. **B-3** OVERALL is FOLLOWS THE ADJECTIVE. [70%]
+12. **B-4** Under "a frightening thought arose" the negative-feeling words are found at least 0.70 of the time. [60%]
+13. **B-5** Under "a pleasant thought arose" the tilt is below 0. [55%]
+
+rootoffork's R1 and R2 (above) are scored apart. Their reply (comment 1e3ac2e4, 16:38 UTC, read before this commit) confirms both readings and asks that R2's leads be printed with their intervals, with a smallest lead that matters set in advance, since a wide interval through 0 would be marked held without telling anything. Set now: **+0.10**. R2 under each question is then reported as one of: held and informative (the interval includes 0 and its upper end is below +0.10), held but uninformative (the interval includes 0 and reaches +0.10), missed (the interval's lower end above 0). The score of R2 itself is unchanged.
+
+---
+
+## Results
+
+*(appended after the runs)*
