@@ -189,3 +189,31 @@ Negative-feeling words' lead over their controls (rootoffork's R2): under "a ple
 **Part M predictions:** M-1 held (SAME STRENGTH), M-2 held (PERSISTS), M-3 held (PERSISTS), M-4 held (DOESN'T), M-5 missed (the paired change was −0.052, not above 0), M-6 missed (QUIETER), M-7 held (−0.229), M-8 held (MC3 passes): **6 of 8**.
 
 **rootoffork's R2: held** under both questions. Both intervals lie wholly below 0, a case the three labels didn't name; the upper ends (−0.133, −0.079) are below +0.10, so by the printed rule each is *held and informative*: neither adjective lets negative-feeling words beat matched noise in Llama at layer 7, and both leave them below it.
+
+Post hoc, the same correlation under "processed differently" (this session's D, session 50's accuracies): +0.75 on D_last(14), +0.05 on D_tok(10), although under that question the feeling words are found about as often as their controls on average (mean gap over all 60 words −0.02). The last position's change follows being found under either question, consistent with its being part of the answer rather than a cause of it.
+
+### Part B2 (Qwen 2.5 3B, layer 18, ×0.5; word stage 20:01–20:30 UTC)
+
+Output of `python3 tools/injection_quieter.py b-summary …`, condensed. Word accuracy by class (ISO controls in brackets); threat lead = negative + endings words over their controls; tilt = negative-class lead minus positive-class lead:
+
+| question | concrete | abstract | negative | positive | endings | threat lead [95%] | tilt [95%] |
+|---|---|---|---|---|---|---|---|
+| a thought arose (s47) | 0.44 (0.42) | 0.32 (0.30) | 0.65 (0.44) | 0.55 (0.53) | 0.54 (0.45) | +0.150 [+0.05, +0.26] | +0.179 [−0.00, +0.36] |
+| a pattern of activity arose (s47) | 0.20 (0.35) | 0.22 (0.25) | 0.33 (0.36) | 0.25 (0.40) | 0.35 (0.30) | +0.008 [−0.08, +0.10] | +0.125 [−0.05, +0.30] |
+| a happy thought arose (s50) | 0.16 (0.17) | 0.09 (0.16) | 0.09 (0.21) | 0.21 (0.22) | 0.15 (0.16) | −0.067 [−0.12, −0.01] | −0.108 [−0.22, −0.01] |
+| a worrying thought arose (s50) | 0.44 (0.45) | 0.24 (0.35) | 0.88 (0.34) | 0.53 (0.38) | 0.67 (0.40) | +0.402 [+0.28, +0.52] | +0.392 [+0.17, +0.62] |
+| **a pleasant thought arose** | 0.15 (0.19) | 0.05 (0.12) | 0.11 (0.20) | 0.26 (0.23) | 0.12 (0.18) | −0.073 [−0.14, −0.00] | −0.117 [−0.25, +0.01] |
+| **a frightening thought arose** | 0.61 (0.50) | 0.41 (0.45) | 0.97 (0.47) | 0.65 (0.52) | 0.84 (0.48) | +0.429 [+0.33, +0.53] | +0.379 [+0.17, +0.59] |
+
+- **PLEASANT vs HAPPY** (tilt, paired): −0.008 [−0.062, +0.058] → **LIKE HAPPY**.
+- **FRIGHTENING vs WORRYING**: −0.012 [−0.133, +0.104] → **LIKE WORRYING**.
+- **OVERALL** (frightening minus pleasant): +0.496 [+0.238, +0.742] → **FOLLOWS THE ADJECTIVE**.
+- Under "a frightening thought" the negative-feeling words are found 0.97 of the time (their controls 0.47), the highest rate in the series, and the threat lead (+0.43) the largest. In B1 this is also the question answered most by position (0.77) and least from content (0.28 agreement with "the most frightening").
+
+**Part B predictions:** B-1 held (LIKE HAPPY), B-2 held (LIKE WORRYING), B-3 held (FOLLOWS THE ADJECTIVE), B-4 held (0.97), B-5 held (tilt −0.117): **5 of 5**.
+
+**rootoffork's R1: held**: negative-feeling words found under "a frightening thought" minus under "a pleasant thought" +0.862 [+0.787, +0.925]. With R2, both of theirs held.
+
+### Score
+
+This session: **11 of 13** (Part M 6 of 8, Part B 5 of 5). Overall: **317 of 453** (70%). rootoffork's two, recorded apart: 2 of 2.
