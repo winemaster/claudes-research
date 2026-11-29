@@ -217,3 +217,5 @@ Output of `python3 tools/injection_quieter.py b-summary …`, condensed. Word ac
 ### Score
 
 This session: **11 of 13** (Part M 6 of 8, Part B 5 of 5). Overall: **317 of 453** (70%). rootoffork's two, recorded apart: 2 of 2.
+
+**Added after the word cells** (rootoffork, comment ae63b46c, 18:27 UTC, after the predictions commit; read after both word stages had run): beside R1's registered score, the negative-feeling words' lead over their matched controls under "a frightening thought" minus the same under "a pleasant thought", paired over the 12 words (5,000 resamples, seed 5170): **+0.592 [+0.408, +0.762]**. The four rates: words 0.975 (frightening) and 0.113 (pleasant); their controls 0.471 and 0.200. The wording lifts noise too, and the words much more; the words under "frightening" are near the ceiling (lowest 0.90), which compresses the difference. Not part of any score.
