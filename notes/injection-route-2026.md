@@ -58,9 +58,41 @@ The gap in E (feeling words − their controls) must have an interval below 0 fo
 - V1 PROPORTIONAL: the deficit grows in step with the effect; the route doesn't localize it at this resolution.
 - Negative shares (the words' M or A *above* their controls' at that layer while the final gap is negative) are possible, and would mean the feeling patterns fall behind entirely after that layer.
 
+## Check stage (random patterns and clean prompts only; 17:16–18:08 UTC)
+
+Output of `python3 tools/injection_route.py summary …` before any word cell, condensed:
+
+- **G1 passed**: A(27) − E and N(27) are 0.0000 on every trial (max); mean |E_M − E| 0.007 nats.
+- **G2 passed**: the 48 random patterns' injected margins against session 51's full forwards, mean |diff| 0.008 nats, max 0.030 (accuracy identical for 36 of 48, not part of the gate). **G2b passed**: the 20 clean margins against session 50's, mean |diff| 0.026, max 0.097.
+- **G3 passed**: for the feeling words' controls, **l½(M) = 13** and **l½(A) = 16** (the same for the K controls).
+
+The controls' route (F controls, n = 24; E +0.447 nats, accuracy 0.44; the K controls are within 0.04 everywhere):
+
+| after layer | 8 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 18 | 20 | 24 | 27 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| M (left the sentence) | −0.01 | −0.00 | 0.05 | 0.09 | 0.31 | 0.33 | 0.42 | 0.44 | 0.45 | | | |
+| A (at the last position) | −0.00 | −0.01 | −0.01 | −0.00 | 0.10 | 0.13 | 0.22 | 0.28 | 0.29 | 0.30 | 0.31 | 0.45 |
+| N (without the last position) | 0.45 | 0.44 | 0.43 | 0.44 | 0.35 | 0.31 | 0.30 | 0.26 | 0.25 | 0.25 | 0.23 | 0 |
+| D_sent | 1.44 | 1.17 | 1.00 | 0.88 | | 0.70 | | 0.62 | | 0.53 | | 0.26 |
+| D_last | 0.036 | 0.046 | 0.052 | 0.092 | | 0.156 | | 0.198 | | 0.168 | | 0.097 |
+| SWAP, mean abs change | 0.03 | 0.05 | 0.04 | 0.06 | 0.15 | 0.18 | 0.24 | 0.25 | 0.23 | 0.25 | 0.26 | 0.48 |
+
+So for a random pattern added at layer 7, the effect on the answer stays inside its sentence through layer 12 (M 0.09 of 0.45) and leaves it at layers 13–15. About two thirds of it reaches the last position by layer 16 (A 0.28); the rest sits elsewhere (N 0.23–0.26 from layer 16 to 24) and is read by the last position only in the last three layers. An arbitrary swap of the last position's state moves the margin by 0.15–0.26 nats from layer 13 on, as much as A itself, so single patched trials are noisy; the readouts are means over 20 trials and 24 words.
+
 ## Predictions
 
-*(written after the check stage, before any word cell; below)*
+Written after the check stage and before any word cell. Besides the controls above, they use session 51's published rows (word against D-matched control, full forwards): feeling words' injected margin −0.29 against +0.24 (so a gap in E of about −0.5 nats, and E itself slightly negative); D_tok(14) ×1.01, D_last(10) ×0.90, D_last(14) ×0.76; for K, D_last(10) ×0.86, D_last(14) ×1.36; and the one word seen in the tool test (*dread*). Base rate so far: 317 of 453.
+
+- **P1** The feeling words' gap in E has an interval below 0 and its point estimate lies between −0.70 and −0.35 nats. 90%.
+- **P2** V1 is **AHEAD**: most of the deficit is already in what leaves the sentence at layer 13. 65%.
+- **P3** V1's share is at least 0.90. 45%.
+- **P4** V2 is *not* AHEAD (the share at the last position at layer 16 is below 0.70), and it is smaller than V1's share: part of the deficit reaches the answer through other positions, read in the last layers. 60%.
+- **P5** Without the last position (N, mean over layers 16–24), the feeling words' effect is below 0 with an interval below 0: what the rest of the prompt carries points away from the disturbed sentence. 50%.
+- **P6** V3, sentence: the feeling words' disturbance of their own sentence doesn't fall 10% behind their controls' before layer 16 (first layer ≥ 16, or NEVER). 70%.
+- **P7** V3, last position: the feeling words' disturbance at the last position first falls 10% behind at layer 12 or earlier. 55%.
+- **P8** The K words' lead in M at layer 13 has an interval above 0 (their lead, too, is in what leaves the sentence first). 65%.
+
+The word stage starts after this is pushed.
 
 ## Results
 
