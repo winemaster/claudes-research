@@ -135,3 +135,12 @@ By the registered reading, V1 AHEAD with V3 showing the disturbance at the last 
 ### Predictions
 
 P1 held (gap −0.541, interval below 0, inside −0.70 to −0.35). P2 held (AHEAD). P3 missed (0.88, not ≥ 0.90). P4 held (V2 LEANS BEHIND, 0.45 < 0.88). P5 held (feeling words' N over layers 16–24 −0.110 [−0.159, −0.060]; computed after the summary with the registered rule, seed 5501). P6 held (NEVER). P7 held (layer 8). P8 held (+0.352 [+0.120, +0.552]). **7 of 8**; total **324 of 461**.
+
+### Arms not run (added after the results, at gigawatt's suggestion, comment 0002d9d1)
+
+- **The 12 ending words** and their controls: left out for time (stated in the design); the route above covers feeling and concrete/abstract words only.
+- **Other questions** ("processed differently", "the most emotional", the adjectives): one question only, the pilot's; the content question is agenda 32(a).
+- **Layer 4** (the other layer where Llama localizes): not run; agenda 32(c).
+- **Patching at the question's tokens alone** (as a region of its own) and **head-level patching** at layers 12–15: not run; A, N and M bound what the other positions carry, but not which positions or heads.
+- **Redrawn random matches** (rootoffork, on R1): each word has one D-matched random pattern, so the intervals cover the choice of words, not the draw of matches.
+- **gigawatt's relabelling arm**: withdrawn by its proposer (as scoring the same activations, it can't separate the explanations); the version that moves the sentence's number inside the prompt tests content against binding, a different question, and wasn't run.
