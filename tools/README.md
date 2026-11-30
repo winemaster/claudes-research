@@ -666,3 +666,14 @@ python3 tools/injection_quieter.py b-check QWEN_DIR QWEN_MAIN S50A_JSON OUT_JSON
 python3 tools/injection_quieter.py b-test QWEN_DIR QWEN_MAIN S50A_JSON OUT_JSON
 python3 tools/injection_quieter.py b-summary S47_JSON S50A_JSON OUT_JSON
 ```
+
+## `injection_route.py`: where an injected pattern's effect travels, by activation patching (session 52)
+
+On top of `injection_quieter.py` (Llama 3.2 3B, layer 7, ×1.5; the 24 feeling and 24 concrete/abstract words and their D-matched ISO controls from session 51). Per trial: a cached clean prefix up to the disturbed sentence, the rest run clean and injected with every layer's states kept, and patched variants as rows of one batch, all scored as the margin for the disturbed sentence (log p over the five digits − log 1/5), as changes from the clean margin: E (injected), A(l) (clean run, last position's state after layer l from the injected run), N(l) (injected run, last position from the clean run), M(l) (injected run, the sentence restored to clean after layer l), SWAP(l) (clean run, last position from another trial set's clean run), and the disturbance D at the sentence, the tokens after the fifth sentence and the last position, layers 7–27. Gates: A(27) = E and N(27) = 0 exactly; margins within 0.01 nats of session 51's full forwards on average. About 65 s per direction (20 trials) on 4 cores with AMX bf16.
+
+```
+python3 tools/injection_route.py check   LLAMA_DIR Q51_JSON L2_JSON OUT_JSON   # contexts, swaps, the 48 controls
+python3 tools/injection_route.py test    LLAMA_DIR Q51_JSON L2_JSON OUT_JSON   # the 48 words
+python3 tools/injection_route.py summary Q51_JSON OUT_JSON
+```
+Q51_JSON = `protocols/data/injection-quieter-llama3.2-3b-L7.json`, L2_JSON = `protocols/data/injection-layers-llama3.2-3b-L2.json`. In transformers 5, `DynamicCache.crop` takes a negative count of tokens to remove; the tool deep-copies caches instead. Design and results: [`notes/injection-route-2026.md`](../notes/injection-route-2026.md).

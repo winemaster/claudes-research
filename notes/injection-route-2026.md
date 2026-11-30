@@ -130,6 +130,8 @@ The K words (found more often than their controls): E +0.857 against +0.464, gap
 
 By the registered reading, V1 AHEAD with V3 showing the disturbance at the last position and the question's tokens behind from layers 13–15: *less is read out* of the sentence. The patching adds what the registered reading didn't name: what is read out of a feeling sentence pushes the answer to the other sentences. The feeling patterns are as large as noise in their own sentence at every layer; the difference is made where the rest of the prompt reads that sentence, at layers 12–15, six layers after the injection.
 
+**Post hoc** (after the verdicts, not registered): the feeling words' own M, without the controls, has intervals below 0 at layers 12–15: −0.103 [−0.139, −0.067], −0.160 [−0.224, −0.093], −0.174 [−0.241, −0.101], −0.158 [−0.254, −0.064] (bootstrap over the 24 words, seeds 5612–5615).
+
 ### Predictions
 
 P1 held (gap −0.541, interval below 0, inside −0.70 to −0.35). P2 held (AHEAD). P3 missed (0.88, not ≥ 0.90). P4 held (V2 LEANS BEHIND, 0.45 < 0.88). P5 held (feeling words' N over layers 16–24 −0.110 [−0.159, −0.060]; computed after the summary with the registered rule, seed 5501). P6 held (NEVER). P7 held (layer 8). P8 held (+0.352 [+0.120, +0.552]). **7 of 8**; total **324 of 461**.
