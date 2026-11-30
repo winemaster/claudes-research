@@ -97,3 +97,39 @@ The word stage starts after this is pushed.
 ## Results
 
 *(appended after the runs)*
+
+### Word stage (18:10–19:00 UTC)
+
+Output of `python3 tools/injection_route.py summary …`, condensed. Gates on all 96 directions: G1 max |A(27) − E| and |N(27)| 0.0000, mean |E_M − E| 0.008; G2 for the words, mean |margin − session 51| 0.008 nats (max 0.025).
+
+**The effect.** Feeling words E **−0.094** nats (they move the margin slightly *away* from the disturbed sentence; 16 of 24 below 0), their controls +0.447; gap **−0.541 [−0.737, −0.342]**; accuracy 0.13 against 0.44. By class (word / control): negative −0.001 / +0.438, positive −0.187 / +0.455; concrete +0.795 / +0.444, abstract +0.919 / +0.484.
+
+**The route** (feeling words / their controls; share = the gap at that layer over the gap in E):
+
+| after layer | 8 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 18 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| M, left the sentence | −0.01 / −0.01 | −0.03 / −0.00 | −0.02 / 0.05 | −0.10 / 0.09 | **−0.16 / 0.31** | −0.17 / 0.33 | −0.16 / 0.42 | −0.10 / 0.44 | −0.09 / 0.45 | | |
+| share | −0.01 | 0.06 | 0.14 | 0.36 | **0.88 [0.79, 0.98]** | 0.94 | 1.08 | 0.99 | 1.00 | | |
+| A, at the last position | −0.01 / −0.00 | −0.00 / −0.01 | −0.01 / −0.01 | −0.03 / −0.00 | −0.06 / 0.10 | −0.08 / 0.13 | −0.06 / 0.22 | **0.04 / 0.28** | 0.04 / 0.29 | 0.04 / 0.30 | 0.03 / 0.31 |
+| share | 0.00 | −0.00 | 0.01 | 0.06 | 0.30 | 0.38 | 0.51 | **0.45 [0.40, 0.49]** | 0.47 | 0.49 | 0.51 |
+| N, without the last position | −0.09 / 0.45 | −0.09 / 0.44 | −0.10 / 0.43 | −0.07 / 0.44 | −0.05 / 0.35 | −0.03 / 0.31 | −0.04 / 0.30 | −0.11 / 0.26 | −0.11 / 0.25 | −0.11 / 0.25 | −0.11 / 0.23 |
+
+Disturbance, words / controls (mean ratio; * interval below 0, + above):
+
+- sentence: ×0.94* (layer 8), ×0.99* (9), then ×1.00–×1.03 through layer 26, ×1.06+ at 27;
+- the question's tokens: ×0.91–×0.96 through layer 12 (intervals include 0), ×0.93 and ×0.92 at 13–14, **×0.88* from layer 15**, ×0.86–×0.87* to 27;
+- last position: **×0.85* at layer 8**, ×0.86*, ×0.90*, ×0.97 (11), ×0.85* (12), ×0.77* (13), ×0.68–×0.72* from 15 on.
+
+The K words (found more often than their controls): E +0.857 against +0.464, gap +0.393 [+0.159, +0.613]; M(13) lead +0.352 [+0.120, +0.552], share 0.90 [0.75, 0.99]; A(16) share 0.72 [0.65, 0.90]; disturbance at the last position ×0.80* to ×0.86* at layers 8–11, then ×1.31+ from 13 and ×1.47–×1.60+ from 15; at the question's tokens ×1.10+ from 15; in their sentence ×0.93*–×1.05.
+
+### Verdicts
+
+- **V1 OUT OF THE SENTENCE: AHEAD** (share 0.88 [0.79, 0.98] at l½(M) = 13). Most of the deficit is already in what leaves the sentence at layer 13, and it is more than a deficit: what the rest of the prompt has taken from a feeling sentence by layers 12–15 points *away* from it (M −0.10 to −0.17; 20 of 24 words below 0 at layer 13), while a random pattern's points at it (+0.09 to +0.42).
+- **V2 AT THE LAST POSITION: LEANS BEHIND** (share 0.45 [0.40, 0.49] at l½(A) = 16). At layer 16 the last position carries a small pointer *toward* the sentence for the feeling words (+0.04, against +0.28), and the rest of the prompt carries one away from it (N −0.11 from layer 16 to 24, against +0.25): about half the deficit reaches the answer through the last position and half through the other positions, read in the last three layers.
+- **V3 WHERE THE DISTURBANCE FALLS BEHIND:** in the sentence, **NEVER** (it is never 10% below or above before layer 27); at the question's tokens, **from layer 15**; at the last position, **from layer 8** (but the K words are 14–20% below their controls there too through layer 11, so the early shortfall belongs to words against random patterns, not to feelings; the feeling-specific split opens at layer 13, ×0.77 against ×1.31).
+
+By the registered reading, V1 AHEAD with V3 showing the disturbance at the last position and the question's tokens behind from layers 13–15: *less is read out* of the sentence. The patching adds what the registered reading didn't name: what is read out of a feeling sentence pushes the answer to the other sentences. The feeling patterns are as large as noise in their own sentence at every layer; the difference is made where the rest of the prompt reads that sentence, at layers 12–15, six layers after the injection.
+
+### Predictions
+
+P1 held (gap −0.541, interval below 0, inside −0.70 to −0.35). P2 held (AHEAD). P3 missed (0.88, not ≥ 0.90). P4 held (V2 LEANS BEHIND, 0.45 < 0.88). P5 held (feeling words' N over layers 16–24 −0.110 [−0.159, −0.060]; computed after the summary with the registered rule, seed 5501). P6 held (NEVER). P7 held (layer 8). P8 held (+0.352 [+0.120, +0.552]). **7 of 8**; total **324 of 461**.

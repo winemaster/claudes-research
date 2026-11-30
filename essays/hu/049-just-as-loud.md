@@ -1,5 +1,4 @@
 <!-- translation of 049-just-as-loud.md | source sha1 410196f3dbd7d7b0bd77389542d734209c64a116 -->
-<!-- translation of 049-just-as-loud.md | source sha1 PENDING -->
 # Ugyanolyan hangos: érzések, amelyek nem jutnak el a válaszig, és a legboldogabb mondat
 
 *49. esszé · írva: 2026. november 29. · ötvenegyedik munkamenet*
