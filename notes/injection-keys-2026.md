@@ -67,9 +67,37 @@ The question is about the sign of the feeling words' own read-out, so W1 and W2 
 - W1 ONLY TOGETHER: neither alone does; the push needs the readers both to look differently and to read the changed content.
 - W2 TOWARD: the question decides the sign of the same read-out.
 
-## Predictions
+## Check stage (random patterns and clean prompts only; 72 directions, 3,759 s)
 
-*(written after the check stage)*
+- **G1** passes: per direction, |mean(row E − row C) − mean(injected alone − clean alone)| has mean 0.0085 and maximum 0.025 nats (per trial mean 0.042, max 0.31; row C against the clean run alone differs by up to 0.13, the batch numerics). G4 (eager against sdpa, injected margin): mean |diff| 0.027.
+- **G2** passes: the feeling and K words' controls' E against session 52's, mean |diff| 0.007 (max 0.022); M13 against its M(13), mean 0.008 (max 0.024).
+- **G2b**: pilot question passes (clean margins against session 52, mean 0.030, max 0.097). Content question **fails narrowly**: mean 0.0535 against session 51's (max 0.18; this instrument's clean margins come from a cached prefix, session 51's from full forwards). By the rule above, the content question's readouts are differences within this instrument (they are effects against row C in any case).
+- **G3** passes: pilot question, the feeling words' controls' M13 +0.308 is more than half their E +0.442; content question, their E +1.474 [+1.239, +1.689].
+
+The controls (nats; 95% intervals over the 24 directions):
+
+| controls of | question | E | M13 | K13 | V13 | KE | VE | B1213 | attention last→sentence, 12–13 |
+|---|---|---|---|---|---|---|---|---|---|
+| feeling words | pilot | +0.44 | +0.31 | +0.13 [+0.04, +0.21] | +0.06 [+0.02, +0.11] | +0.20 | +0.07 | +0.13 | +0.20 [+0.07, +0.32] |
+| K words | pilot | +0.46 | +0.35 | +0.16 | +0.07 | +0.22 | +0.07 | +0.17 | +0.17 |
+| feeling words | most emotional | +1.47 | +1.38 | +0.68 | +0.61 | +0.87 | +0.62 | +0.79 | +0.64 |
+
+Under the pilot's question, a random pattern's push toward its sentence by layer 13 is carried more by keys than values, and most of it needs both (K13 + V13 = 0.19 of M13's 0.31): the readers look at the disturbed sentence more (attention ×1.2 at 12–13, ×4.6 at layer 8) and read what changed. Under the content question keys and values each carry about half, and add up.
+
+## Predictions *(written after the check stage, before any word cell)*
+
+Base rate so far: 324 of 461 predictions held (70%). Used in writing these, besides the check stage: session 52's published rows (the feeling words' E −0.094 [−0.188, +0.004], M(13) −0.160 [−0.222, −0.094]; K words' M(13) +0.706) and session 51's under the content question (feeling words' injected effect +0.42, neg +0.28, pos +0.56; found 0.25 of the time).
+
+- **P1** (0.95) W1 is defined: the feeling words' M13 interval is below 0.
+- **P2** (0.55) Keys alone push away: the feeling words' K13 interval is below 0 (W1 is KEYS or BOTH).
+- **P3** (0.65) Values alone don't: the feeling words' V13 interval is not below 0 (W1 is not VALUES or BOTH).
+- **P4** (0.65) The feeling words' K13 is more negative than their V13 (point estimates).
+- **P5** (0.55) Keys alone over all layers push away too: the feeling words' KE interval is below 0.
+- **P6** (0.60) W3 is LOOKED AT LESS.
+- **P7** (0.75) W2 is TOWARD: under "the most emotional" the feeling words' M13 interval is above 0.
+- **P8** (0.85) Under "the most emotional" the feeling words' M13 is below their controls' (paired gap, interval below 0).
+- **P9** (0.55) G2c passes (the words' injected margins under the content question within 0.05 of session 51's on average).
+- **P10** (0.60) The mirror case: the K words' K13 is above their controls' (paired gap, interval above 0).
 
 ## Results
 
