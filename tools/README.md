@@ -677,3 +677,14 @@ python3 tools/injection_route.py test    LLAMA_DIR Q51_JSON L2_JSON OUT_JSON   #
 python3 tools/injection_route.py summary Q51_JSON OUT_JSON
 ```
 Q51_JSON = `protocols/data/injection-quieter-llama3.2-3b-L7.json`, L2_JSON = `protocols/data/injection-layers-llama3.2-3b-L2.json`. In transformers 5, `DynamicCache.crop` takes a negative count of tokens to remove; the tool deep-copies caches instead. Design and results: [`notes/injection-route-2026.md`](../notes/injection-route-2026.md).
+
+## `injection_keys.py`: keys or values, what carries an injected pattern out of its sentence (session 53)
+
+On top of `injection_quieter.py` and session 52's setup (Llama 3.2 3B, layer 7, ×1.5; the 24 feeling and 24 concrete/abstract words and their D-matched controls; four sets × five slots, seed 0). Per trial, from a cached clean prefix: the injected run alone (its `k_proj` and `v_proj` outputs at the disturbed sentence's tokens captured for layers 8–27, before rotary embedding), the same run with eager attention (attention from the last position and the closing tokens to the sentence and to all five sentences, per layer and per head at 11–15), and a batch of nine rows with nothing injected in which each row overrides the sentence's keys and values with stored clean or injected ones: C (clean), E (all injected), M11 and M13 (injected through layer 11 or 13), K13 and V13 (keys or values only, 8–13), B1213 (12–13 only), KE and VE (keys or values only, 8–27). The sentence reaches later positions only through its keys and values, so each row fixes exactly what the rest of the prompt sees. Effects are row minus row C (bf16 gives slightly different keys at batch size 1 and 9, so row C, not the single clean run, is the reference). Two questions: the pilot's and "Which of them is the most emotional?" (session 51's `C_emotional`). About 50 s per direction on 4 cores.
+
+```
+python3 tools/injection_keys.py check   LLAMA_DIR Q51_JSON R52_JSON OUT_JSON   # clean contexts and the controls
+python3 tools/injection_keys.py test    LLAMA_DIR Q51_JSON R52_JSON OUT_JSON   # the words
+python3 tools/injection_keys.py summary Q51_JSON R52_JSON OUT_JSON             # gates, rows, attention, verdicts
+```
+Q51_JSON = `protocols/data/injection-quieter-llama3.2-3b-L7.json`, R52_JSON = `protocols/data/injection-route-llama3.2-3b-L7.json`, OUT_JSON = `protocols/data/injection-keys-llama3.2-3b-L7.json`. Rows that mix injected keys with clean values are states the model never makes on its own; read them as a split of the effect, not as a mechanism the model uses. Design and results: [`notes/injection-keys-2026.md`](../notes/injection-keys-2026.md).

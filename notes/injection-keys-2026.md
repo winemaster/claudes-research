@@ -102,3 +102,39 @@ Base rate so far: 324 of 461 predictions held (70%). Used in writing these, besi
 ## Results
 
 *(appended after the runs)*
+
+## Results *(word stage, 72 directions, 3,633 s; appended 2026-12-05)*
+
+**Gates.** G1 passes over all 144 directions (per direction mean 0.0080, max 0.026). G2 passes for the words too (E against session 52's, mean |diff| 0.008, max 0.020; M13 against its M(13), mean 0.011, max 0.028). **G2c passes** (the words' injected margins under "the most emotional" against session 51's full forwards: mean 0.013, max 0.041). G2b under the content question failed narrowly in the check stage (0.0535); its readouts are differences within this instrument. G3 passed.
+
+**The rows** (nats; 95% intervals over 24 words; gaps paired with each word's own control):
+
+| class | question | E | M11 | M13 | K13 | V13 | B1213 | KE | VE | found |
+|---|---|---|---|---|---|---|---|---|---|---|
+| feeling words | pilot | −0.10 [−0.20, −0.01] | −0.03 | **−0.17 [−0.23, −0.10]** | **−0.25 [−0.29, −0.21]** | +0.01 [−0.02, +0.03] | −0.20 [−0.23, −0.16] | −0.20 [−0.25, −0.15] | +0.02 [−0.00, +0.05] | 0.14 |
+| their controls | pilot | +0.44 | +0.04 | +0.31 | +0.13 | +0.06 | +0.13 | +0.20 | +0.07 | 0.45 |
+| feeling − controls | pilot | −0.54 | −0.08 | −0.47 | −0.37 [−0.48, −0.27] | −0.05 [−0.11, +0.00] | −0.33 | −0.40 | −0.05 | |
+| K words | pilot | +0.85 | +0.15 | +0.70 | +0.34 | +0.19 | +0.34 | +0.39 | +0.18 | 0.66 |
+| K words − controls | pilot | +0.39 | +0.09 | +0.35 | +0.17 [+0.02, +0.32] | +0.12 [+0.06, +0.18] | +0.17 | +0.18 | +0.11 | |
+| feeling words | most emotional | +0.44 [+0.22, +0.66] | +0.21 | **+0.45 [+0.25, +0.64]** | +0.09 [−0.02, +0.21] | **+0.37 [+0.30, +0.44]** | +0.17 | +0.11 | +0.35 | 0.25 |
+| their controls | most emotional | +1.47 | +0.56 | +1.38 | +0.68 | +0.61 | +0.79 | +0.87 | +0.62 | 0.63 |
+| feeling − controls | most emotional | −1.04 | −0.35 | −0.93 [−1.22, −0.64] | −0.59 | −0.24 | −0.62 | −0.75 | −0.27 | |
+
+Every one of the 24 feeling words has K13 below 0 under the pilot question (negative words −0.25, positive −0.24; the least negative *terror* −0.03); 1 of 12 concrete and 1 of 12 abstract words do.
+
+**Verdicts.**
+- **W1 KEYS OR VALUES: KEYS.** The feeling words' M13 −0.166 [−0.231, −0.096] (session 52's away push reproduced); K13 −0.246 [−0.285, −0.205] (share 1.48 of M13); V13 +0.008 [−0.015, +0.031] (share −0.05). Keys alone push away *more* than keys and values together: given the injected keys, the injected values add +0.08.
+- **W2 THE CONTENT QUESTION: TOWARD.** Under "the most emotional" the feeling words' M13 is +0.447 [+0.268, +0.639], carried by the values (V13 +0.369, share 0.82; K13 +0.089 [−0.018, +0.204], share 0.20). The tool printed its keys/values label as ONLY TOGETHER, because that label tests intervals *below* 0 and neither is; for a push toward it says nothing, and the shares above are the reading. Their controls split about evenly (K13 +0.68, V13 +0.61).
+- **W3 WHERE THE LAST POSITION LOOKS: LOOKED AT LESS.** Attention from the last position to the disturbed sentence at layers 12–13, log(injected/clean), feeling words minus their controls −0.443 [−0.600, −0.280]; the feeling words against clean −0.248 [−0.328, −0.166] (×0.78), their controls +0.195 (×1.22).
+
+**Descriptive** (registered, no verdict):
+- *Attention by layer* (last position → disturbed sentence, log injected/clean, pilot question): feeling words L8 +1.28, L10 +0.73, L11 +0.74, **L12 −0.08, L13 −0.42, L14 −0.19, L15 −0.23**, L16 +0.05, L20 −0.01; their controls +1.54, +0.91, +0.62, +0.28, +0.11, +0.31, +0.34, +0.46, +0.43; K words +1.31, +0.78, +0.47, +0.25, +0.30, +0.38, +0.87, +0.74, +0.86. Up to layer 11 a feeling sentence draws the last position's attention as noise does; at 12–15 it is looked at less than clean. Attention to all five sentences together barely moves (feeling words −0.023 at 12–13). The closing tokens look at a feeling sentence about as noise makes them at 12–13 (+0.23 against +0.33; gap −0.10 [−0.22, +0.02]) and less than clean from layer 15 (−0.21, −0.26 at 16). Under "the most emotional" the last position looks at a feeling sentence more than clean (+0.42 at 12–13) but less than at noise (+0.64; gap −0.22 [−0.44, +0.01]).
+- *Per head* (recorded at layers 11–15; read post hoc at 12–15, 96 head-layer cells; no patching per head): the largest gaps (feeling words minus controls, log ratio) are at layer 13 heads 17, 2, 16 and 1 (−1.0 to −1.2, about a third of the noise's attention; 21–23 of 24 words below their control), at 12 heads 16 and 1, at 14 head 19, at 15 head 22. Heads 1–2 share one key/value group in Llama's grouped attention, 16–17 another. With 96 cells read, single heads are leads, not findings.
+- *B1213 and M11*: the injected keys and values at layers 12–13 alone give the feeling words −0.20 (more than M13), their controls +0.13 (less than half their M13); through layer 11 almost nothing has left either (M11 −0.03, +0.04). The away push is made in the band.
+- *KE and VE*: keys over all layers −0.20, values over all layers +0.02 for the feeling words; the controls +0.20 and +0.07; the K words +0.39 and +0.18.
+- *By slot* (cinnabar's question; pilot question): feeling words' M13 by sentence 1–5 −0.19, −0.13, −0.30, +0.03, −0.24 (E −0.12, −0.06, −0.29, +0.13, −0.16); their controls +0.15, +0.19, +0.16, +0.47, +0.57. Under "the most emotional" the feeling words' M13 is above 0 at every slot (+0.14, +0.14, +0.71, +1.16, +0.09).
+- *Negative and positive*: the same key push (−0.25, −0.24); the positive words' E is more negative (−0.20 against −0.01), through keys over all layers (KE −0.27 against −0.13). Under "the most emotional" the positive words gain more (M13 +0.53 against +0.36).
+
+**Predictions: 10 of 10** (P1–P10 all held; total 334 of 471). P1, P8 and P9 were nearly given by reproducing sessions 51–52; P10 held narrowly (lower end +0.016); P2, P5 and P6 at 0.55–0.60 held by wide margins, so the confidences were too low again.
+
+**Reading.** Under the pilot's question, what the feeling sentence sends on at layers 12–15 points away because of its *keys*: the readers in that band (the last position among them) look at it less than if nothing had been added, while a random pattern of the same strength makes them look more. What a feeling sentence offers to be read (its values) does nothing for or against it under this question. Under "the most emotional", the same sentence is pulled toward by its values, as its content would suggest, and its keys again help it far less than noise's. So both questions see a feeling pattern's addresses as unremarkable, and only the content question has a use for what it says. Limits: K13 and V13 rows mix injected keys with clean values, a state the model never produces (Méloux et al., 2026); the attention from the plain injected run, which is not mixed, points the same way. Attention was measured from the last position and the closing tokens only, averaged over heads; which heads matter is not tested. One model, one layer, one dose.
