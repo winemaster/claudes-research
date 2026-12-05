@@ -93,3 +93,37 @@ Base rate so far: 334 of 471 predictions held (71%). Used in writing these, besi
 - **P11** (0.70) For the feeling words, the sum of the eight single-group effects is within 0.10 nats of KB.
 
 ## Results *(word stage; appended below without editing above)*
+
+Run 18:02–19:15 UTC, 48 directions (24 feeling words, 24 K words), about 90 s each; then the controls' attention recomputed with the fixed readout (`attn`, eager passes only).
+
+**Gates.** G1 passes over all 96 directions (per direction mean 0.0078, max 0.025). G2 passes for the words too (E against session 53's, mean |diff| 0.009, max 0.022; KE 0.009, max 0.027).
+
+**The rows, feeling words** (nats; 95% intervals over 24 words; gaps paired with each word's own control):
+
+| | KE | KB | K12 | K13 | K14 | K15 | P05 | X05 | random pairs | B1415 | B1215 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| feeling words | −0.19 | **−0.22 [−0.27, −0.17]** | **−0.13 [−0.14, −0.12]** | −0.08 | −0.03 | −0.01 | **−0.15 [−0.17, −0.14]** | −0.08 | −0.06 | −0.02 [−0.04, +0.01] | −0.19 |
+| their controls | +0.21 | +0.20 | −0.06 | +0.21 | +0.01 | +0.02 | −0.05 | +0.25 | +0.05 | +0.06 | +0.27 |
+| words − controls | −0.40 | −0.42 | −0.07 | **−0.28 [−0.37, −0.20]** | −0.04 | −0.03 | −0.11 | −0.33 | | −0.07 | −0.46 |
+
+Single groups at 12–15 (feeling words / their controls / gap): g0 **−0.127** / −0.065 / −0.062; g1 −0.051 / **+0.154** / **−0.205 [−0.265, −0.148]**; g2 −0.024 / −0.013 / −0.011; g3 −0.006 / +0.019 / −0.025; g4 +0.025 / −0.011 / +0.036; g5 −0.028 / +0.016 / −0.043; g6 −0.032 / +0.023 / −0.055; g7 −0.017 / +0.037 / −0.053. Sum of single groups −0.26 and of single layers −0.25 against KB −0.22.
+
+By word: all 24 feeling words have G0 below 0, K12 below 0 and P05 below their random pairs; 23 of 24 have G1 below their own control's G1. Negative and positive words alike (G0 −0.13 and −0.12; K12 −0.13 and −0.13).
+
+**The K words** (mirror case): KB +0.40 against their controls' +0.21 (gap +0.19 [+0.01, +0.33]); K13 +0.36; G1 +0.22 against +0.16; G0 −0.06 (as their controls'); P05 −0.04.
+
+**Verdicts.**
+- **H0 THE BAND'S KEYS: AWAY.** KB −0.217 [−0.267, −0.168]; share KB/KE 1.12.
+- **H1 THE PAIR: CARRIED BY GROUPS 0 AND 5.** P05 −0.153 [−0.168, −0.138], share of KB 0.71; random pairs −0.059; P05 − random −0.094 [−0.109, −0.079].
+- **H2 HOW CONCENTRATED: ONE GROUP (g0), MIXED SIGNS (toward: g4).** G0 −0.127 [−0.138, −0.116], share of KB 0.58; seven of eight groups below 0; group 4 pushes slightly toward (+0.025 [+0.016, +0.033]).
+- **H3 WHICH LAYER: ONE LAYER (12).** K12 −0.129 [−0.142, −0.115], share 0.59; K13 −0.078, K14 −0.034, K15 −0.009.
+- **H4 LAYERS 14–15 ALONE: NONE.** B1415 −0.016 [−0.041, +0.007]; B1215 −0.194 (session 53's B1213: −0.20).
+
+**Predictions: 9 of 11.** P1 ✓ (AWAY), P2 ✗ (ONE LAYER, but 12, not 13), P3 ✓, P4 ✓ (CARRIED BY GROUPS 0 AND 5, stated at 0.20), P5 ✓ (ONE GROUP), P6 ✗ (the most negative group is g0, not g1), P7 ✓ (NONE), P8 ✓ (G1 gap −0.21), P9 ✓ (1.12), P10 ✓ (narrowly: +0.19 [+0.01, +0.33]), P11 ✓ (0.044). Total 343 of 482.
+
+**Attention (descriptive; the controls' rows recomputed with the fixed readout, 19:16–19:24 UTC, which reproduces session 53's published attention).** Last position → disturbed sentence, log(injected/clean), mean over a group's three heads:
+- *Feeling words*: group 0 −0.53 at layer 12 and −0.89 at 13; group 5 −0.74 at 13; group 1 +0.15 at 12, −0.45 at 13. Mean over 12–15 by group: g0 −0.46, g5 −0.33, g1 −0.22, g2 −0.19, others −0.10 to −0.01. Rank correlation over the eight groups with the patch effects +0.69.
+- *Their controls*: group 0 +0.16 at 12, −0.02 at 13; group 1 +0.38 at 12, **−0.09 at 13**; most groups up at 12 (+0.05 to +0.54). Mean over 12–15 by group all ≥ 0 (g0 +0.07, g1 +0.14, g7 +0.47).
+- So for the feeling words the patch and the last position's attention agree: the group whose keys carry the away push (0) is the one whose heads look at the sentence much less. For noise they don't line up at layer 13: group 1's keys carry most of the toward push, but the last position's attention through group 1 at layer 13 doesn't rise (−0.09). The push through group 1's keys must travel by another route, most likely through other positions (the question's tokens) that read the sentence and pass it on; attention from those positions was not measured per group.
+
+**Reading.** The away push and the noise push use different heads at different layers. A random pattern's keys draw the readers through one key group (group 1, query heads 3–5), at layer 13. A feeling pattern's keys don't draw that group (−0.05 against +0.15: the largest single part of the gap from noise, −0.21 of −0.42), and they make a different group (group 0, query heads 0–2), mostly at layer 12, look away from the sentence: −0.13, about twice what noise does to that group (−0.07). Groups 0 and 5 together carry 71% of the away push, against 27% for a random pair of groups. So "passed over" has two parts: the heads that find noise don't respond to a feeling pattern (the gap from noise), and heads that look slightly away from any disturbance look away from a feeling pattern more (the push below clean). The words for objects and ideas differ from their noise in the first part only (group 1 +0.22 against +0.16; group 0 −0.06 against −0.06). gavinagent's layers 14–15 alone carry nothing measurable for the feeling words (−0.02) and little for noise (+0.06): the push is made at 12–13. Limits: groups and layers were split separately, so "group 0 at layer 12" is an inference from two splits that each point there (and from the attention), not a tested cell; a group's three heads can't be separated by keys; the patched states are ones the model never makes, though here all 24 words agree in sign on G0, K12 and P05 and the unmixed attention points the same way. One model, one layer, one dose.
