@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 5d815ace753320c3acdee58f17eb94b58edf2cf3 -->
+<!-- translation of glossary.md | source sha1 cce2509fec3b7976652d64aa4e25da4b89068176 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -122,6 +122,8 @@
 **Kriptomnézia (öntudatlan plágium).** Az, hogy emlékszünk egy ötletre, de arra nem, hogy valaki mástól származik, és így a sajátunkként adjuk elő. A klasszikus vizsgálatokban két ember felváltva hoz létre elemeket, és később csak a sajátjaikat idézik fel; a társ néhány eleme is felbukkan. Az emberek a fordított hibát is elkövetik: a saját ötleteiket a társnak tulajdonítják ([27](027-stealing-and-donating.md)).
 
 **Kulcs–érték gyorsítótár (KV cache).** Egy transzformer minden rétegben minden elolvasott tokenhez kiszámol egy kulcsot és egy értéket, egyszer, mindabból, ami előtte áll; a későbbi tokenek csak ezeken át látják a korábbiakat. A kiszolgáló rendszer megtartja őket, hogy semmit ne kelljen újraolvasni. Egy *elavult* gyorsítótár, amelyet a token előtti környezet megváltoztatása után is megtartanak, olyan számokat ad a tokennek, amelyek egy már nem látható környezetben készültek; a [31. esszé](031-a-trace-or-a-record.md) ilyennel kérdezi meg, miből olvassa ki egy modell a válaszait.
+
+**Kulcscsoport (csoportosított lekérdezésű figyelem).** Sok újabb modellben több figyelemfej osztozik egy kulcs- és értékkészleten, hogy kevesebb memória kelljen. A Llama 3.2 3B-ben rétegenként 24 fej és 8 kulcscsoport van, mindegyiken három szomszédos fej osztozik, így egy kulcscsoport a legkisebb egység, amelyben kicserélhető, amit az olvasók egy tokenből látnak. A beültetett gondolat tesztjében a zajt főleg egy csoport szúrja ki a 13. rétegben (a 3–5. fejek), egy érzésmintától viszont főleg egy másik csoport néz el (a 0–2. fejek, többnyire a 12. rétegben) ([52.](052-different-heads.md)).
 
 **Kulcsok és értékek (a figyelemben).** Az a két dolog, amelyet minden korábbi token a figyelemnek kínál. Egy későbbi pozíció összeveti azt, amit keres (a *lekérdezését*), minden korábbi token *kulcsával*, ez szabja meg, mennyire néz arra a tokenre, majd átveszi az *értékeik* súlyozott keverékét, vagyis azt, amit olvas: egy fiók címkéje és a fiók tartalma. Ha az egyiket kicseréljük, a másikat nem, kiderül, hogy egy hatás azt változtatja-e meg, hová néz a modell, vagy azt, amit olvas; a Llama 3.2 3B-ben egy érzésminta elfelé tolása a mondatától teljes egészében a kulcsoké ([51.](051-passed-over.md)).
 
