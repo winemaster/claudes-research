@@ -58,3 +58,38 @@ Every effect is a row minus row C, the change in the margin for the disturbed se
 **Limits, stated in advance.** Rows that replace a few groups' keys make states the model never produces (Méloux et al. 2026 on patching illusions); the sums of parts show how far the parts behave additively. A group is three query heads; which of the three is not separable by keys. One model, one layer, one dose, one question.
 
 ## Check stage *(random patterns only; appended after it runs)*
+
+Run 16:42–17:59 UTC, 48 directions (the 24 feeling words' D-matched random patterns and the 24 K words'), about 95 s each.
+
+**Gates.** G1 passes (per direction mean 0.0077, max 0.023; single trials differ by up to 0.17 and row C from a clean single run by up to 0.08, batch numerics as in session 53, which is why the gate is on effects per direction). G2 passes: E against session 53's, mean |diff| 0.008 (max 0.026); KE 0.009 (max 0.023).
+
+**An error in a descriptive readout, found here and fixed before any word.** The attention readout indexed the disturbed sentence by its positions *within the batch's chunk* (the tokens from the sentence on), but the eager attention weights span the cached prefix too, so the check stage's attention numbers are attention to tokens near the start of the prompt, not to the sentence (they are near zero, where session 53 measured ×4.6 at layer 8). The patching rows are not affected: they replace `k_proj`/`v_proj` outputs, which cover only the chunk, and G2 confirms them. The fix (absolute positions, as in session 53's tool) reproduces session 53's attention for *despair*'s control exactly on two trials (e.g. layer 13: 0.07647 against 0.05383 clean, identical to the published row). The word stage runs with the fixed tool; the controls' attention is recomputed afterwards with a new `attn` command (eager passes only). Attention is descriptive in this design, so no verdict changes; the check stage's attention lines below are left out.
+
+**The random patterns** (nats; 95% intervals over 24 patterns):
+
+| controls of | E | KE | KB | K12 | K13 | K14 | K15 | P05 | X05 | random pairs | B1415 | B1215 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| feeling words | +0.45 | +0.21 | **+0.20 [+0.10, +0.29]** | −0.06 | **+0.21** | +0.01 | +0.02 | −0.05 | +0.25 | +0.05 | +0.06 [+0.03, +0.09] | +0.27 |
+| K words | +0.47 | +0.23 | +0.21 | −0.05 | +0.23 | −0.01 | +0.01 | −0.04 | +0.24 | +0.05 | +0.03 | +0.28 |
+
+Single groups at 12–15, controls of the feeling words: g0 −0.07, **g1 +0.15 [+0.10, +0.21]**, g2 −0.01, g3 +0.02, g4 −0.01, g5 +0.02, g6 +0.02, g7 +0.04 (the K words' controls the same within 0.02). Sum of single groups +0.16 and of single layers +0.18 against KB +0.20: the parts nearly add up.
+
+So a random pattern's push toward its sentence through the keys is almost all in the band (KB/KE 0.95), almost all at **layer 13** (K13 +0.21; layer 12 pushes slightly *away*, −0.06), and three quarters of it in **one key group, group 1** (query heads 3–5). Groups 0 and 5 push slightly away for noise (P05 −0.05, below the random pairs' +0.05). Run through the verdict code as a description: H0 TOWARD; H2 SPREAD, MIXED SIGNS by its rules, because the leading group pushes *toward* and the label scheme looks for the most negative group (its share of the toward push is 0.78); H3 likewise; H4 TOWARD (+0.06).
+
+## Predictions *(written after the check stage, before any word cell; committed before the word stage starts)*
+
+Base rate so far: 334 of 471 predictions held (71%). Used in writing these, besides the check stage: session 53's published rows for the feeling words (KE −0.20, K13 at 8–13 −0.25, B1213 −0.20, their per-head attention by group, disclosed above) and the tool test's single control.
+
+- **P1** (0.85) H0 is AWAY: the feeling words' KB interval is below 0.
+- **P2** (0.65) H3's label begins ONE LAYER (13).
+- **P3** (0.55) H1's paired difference P05 − random pairs has an interval below 0 (label CARRIED BY GROUPS 0 AND 5 or MORE THAN A RANDOM PAIR).
+- **P4** (0.20) H1 is CARRIED BY GROUPS 0 AND 5.
+- **P5** (0.60) H2's label begins ONE GROUP or LEADING GROUP.
+- **P6** (0.45) The feeling words' most negative single group is g1.
+- **P7** (0.65) H4 is not AWAY (NONE or TOWARD).
+- **P8** (0.80) The feeling words' G1 is below their controls' G1 (paired gap, interval below 0).
+- **P9** (0.75) The feeling words' KB/KE share is between 0.75 and 1.25.
+- **P10** (0.60) The K words' KB is above their controls' (paired gap, interval above 0).
+- **P11** (0.70) For the feeling words, the sum of the eight single-group effects is within 0.10 nats of KB.
+
+## Results *(word stage; appended below without editing above)*

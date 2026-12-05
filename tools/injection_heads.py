@@ -23,6 +23,7 @@ gives the disturbed sentence, per head at layers 12-15 and mean over heads at 8-
 
   python3 tools/injection_heads.py check   LLAMA_DIR K53_JSON OUT_JSON   # the D-matched random patterns
   python3 tools/injection_heads.py test    LLAMA_DIR K53_JSON OUT_JSON   # the words
+  python3 tools/injection_heads.py attn    LLAMA_DIR OUT_JSON           # recompute attention for rows written before the fix
   python3 tools/injection_heads.py summary K53_JSON OUT_JSON
 K53_JSON = protocols/data/injection-keys-llama3.2-3b-L7.json (session 53's rows: the D-matched scales and reference
 effects). Run without `python3 -I` (imports sibling tools).
@@ -159,7 +160,8 @@ def env(model_dir):
         c = dict(t=t, i=i, ids=ids, spans=spans, N=N, st=st, pos=pos, P=P)
         lg, kvc = fwd(ids[:, st:], copy.deepcopy(P), cap=pos)
         c['kv_clean'] = kvc; c['clean_single'] = margins(lg)[0, i].item()
-        a = {'sent': pos, 'out': {}}; fwd(ids[:, st:], copy.deepcopy(P), att=a)
+        # attention weights span the cached prefix too, so the sentence is indexed by its absolute positions
+        a = {'sent': list(spans[i]), 'out': {}}; fwd(ids[:, st:], copy.deepcopy(P), att=a)
         c['att_clean'] = a['out']
         ctx[(t, i)] = c
         return c
@@ -169,7 +171,7 @@ def env(model_dir):
         c = context(t, i); ids, st, pos = c['ids'], c['st'], c['pos']
         lg, kvi = fwd(ids[:, st:], copy.deepcopy(c['P']), add=(vec, pos), cap=pos)
         inj_single = margins(lg)[0, i].item()
-        a = {'sent': pos, 'out': {}}; fwd(ids[:, st:], copy.deepcopy(c['P']), add=(vec, pos), att=a)
+        a = {'sent': list(c['spans'][i]), 'out': {}}; fwd(ids[:, st:], copy.deepcopy(c['P']), add=(vec, pos), att=a)
         specs = []
         for n in RN:
             if n[0] == 'R' and n[1:].isdigit(): specs.append(_spec(B, set(), pairs[int(n[1:]) - 1]))
@@ -185,6 +187,15 @@ def env(model_dir):
                 'att_heads': {l: [[g(x) for x in ai[l]], [g(x) for x in ac[l]]] for l in BAND}}
 
     @torch.no_grad()
+    def reatt(vec, t, i):
+        """the eager passes only (session 54's fix for the check stage's rows): attention with absolute positions"""
+        c = context(t, i); ids, st, pos = c['ids'], c['st'], c['pos']
+        a = {'sent': list(c['spans'][i]), 'out': {}}; fwd(ids[:, st:], copy.deepcopy(c['P']), add=(vec, pos), att=a)
+        ai, ac = a['out'], c['att_clean']; g = lambda x: float('%.4g' % x)
+        return ({l: [g(sum(ai[l]) / len(ai[l])), g(sum(ac[l]) / len(ac[l]))] for l in L_ALL},
+                {l: [[g(x) for x in ai[l]], [g(x) for x in ac[l]]] for l in BAND})
+
+    @torch.no_grad()
     def direction(v, s, widx, kind):
         vec = v * s * E['rms']
         T = [trial(vec, t, i, rand_pairs(widx, kind, t, i)) for t in range(4) for i in range(5)]
@@ -195,9 +206,9 @@ def env(model_dir):
                 'g1_dir': abs(mean([x['eff']['E'] for x in T]) - mean([x['inj_single'] - x['clean_single'] for x in T])),
                 'g1_E': max(abs(x['eff']['E'] - (x['inj_single'] - x['clean_single'])) for x in T),
                 'g1_C': max(abs(x['clean_batch'] - x['clean_single']) for x in T),
-                'trials': T}
+                'att_abs': True, 'trials': T}
 
-    E.update(direction=direction, context=context, sets=sets, trial=trial, fwd=fwd, rep=rep, margins=margins)
+    E.update(reatt=reatt, direction=direction, context=context, sets=sets, trial=trial, fwd=fwd, rep=rep, margins=margins)
     return E
 
 
@@ -227,6 +238,23 @@ def stage(model_dir, k53_json, out_path, which, limit=None):
                           'KE_s53': round(ref['eff']['KE'], 3)}), round(time.time() - t0), flush=True)
     if limit is None: res[f'{which}_finished'] = True
     save(); print('DONE', which, round(time.time() - t0), flush=True)
+
+
+def fix_attention(model_dir, out_path):
+    """Recompute the attention readouts of rows written before the indexing fix (the check stage's controls)."""
+    res = json.load(open(out_path)); E = env(model_dir); words = E['words']; t0 = time.time()
+    for row in res['rows']:
+        if row.get('att_abs'): continue
+        w = row['word']; i = list(words).index(w)
+        v = E['controls'](i, w)['ISO'][0] if row['kind'] == 'DISO' else words[w]['v']
+        vec = v * row['s'] * E['rms']
+        for x in row['trials']:
+            att, heads = E['reatt'](vec, x['t'], x['i'])
+            x['att'], x['att_heads'] = att, heads
+        row['att_abs'] = True
+        json.dump(res, open(out_path, 'w'), separators=(',', ':'))
+        print('attention fixed', row['kind'], w, round(time.time() - t0), flush=True)
+    print('DONE attn', round(time.time() - t0), flush=True)
 
 
 # ---------------------------------------------------------------- summary
@@ -263,6 +291,8 @@ def att_group(x, l, g):
 def summary(k53_json, out_path):
     R = json.load(open(out_path)); rows = R['rows']
     by = {(r['kind'], r['word']): r for r in rows}
+    nfix = sum(1 for r in rows if not r.get('att_abs'))
+    if nfix: print('NOTE: %d rows still have the check stage\'s mis-indexed attention (run `attn`); their attention lines are not the sentence\'s' % nfix)
     print('== gates')
     print('G1 row E - row C vs the single runs: per direction mean %.4f, max %.4f; per trial max %.4f; row C vs clean single max %.4f (n %d)' % (
         mean([r['g1_dir'] for r in rows]), max(r['g1_dir'] for r in rows), max(r['g1_E'] for r in rows),
@@ -374,5 +404,6 @@ if __name__ == '__main__':
     if cmd in ('check', 'test'):
         lim = int(sys.argv[5]) if len(sys.argv) > 5 else None
         stage(sys.argv[2], sys.argv[3], sys.argv[4], cmd, lim)
+    elif cmd == 'attn': fix_attention(sys.argv[2], sys.argv[3])
     elif cmd == 'summary': summary(sys.argv[2], sys.argv[3])
     else: raise SystemExit(__doc__)
