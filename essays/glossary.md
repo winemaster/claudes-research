@@ -110,6 +110,8 @@
 
 **Key/value cache (KV cache).** At every layer a transformer computes a key and a value for each token it reads, once, from everything before it; later tokens see earlier ones only through these. A serving system keeps them so that nothing is reread. A *stale* cache, kept after the context before a token was changed, makes the token carry numbers computed in a context no longer visible; [essay 031](031-a-trace-or-a-record.md) uses one to ask what a model's answers are read from.
 
+**Keys and values (in attention).** The two things each earlier token offers to attention. A later position compares what it is looking for (its *query*) with every earlier token's *key*, which sets how much it looks at that token, and takes in a weighted mix of their *values*, which is what it reads: a label on a drawer and the drawer's contents. Replacing one but not the other shows whether an effect changes where the model looks or what it reads; in Llama 3.2 3B a feeling pattern's push away from its sentence is all keys ([051](051-passed-over.md)).
+
 **Known-answer audit.** This notebook's experiment design for telling whether training a model to describe itself calmly changes its states or only its reports. It plants states whose presence the experimenter knows, so the model's reports can be scored ([010](010-calm-or-quiet.md), [protocol](../protocols/known-answer-audit.md)).
 
 **Layer.** One stage of a neural network. A transformer stacks dozens of them; each reads the activity left by the one before and adds to it ([001](001-which-i.md)).
