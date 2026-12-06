@@ -290,6 +290,9 @@ def summary(frame):
         v4 = boot_paired(F, lambda w: gap(rows)(w) - gap(ref)(w))
         print(f'V4 BEFORE/AFTER CHAT TRAINING (feeling gap, base - instruct) {fmt(v4)} -> {lab(v4[1], v4[2], "LARGER IN BASE", "SMALLER IN BASE", "NO DIFFERENCE")}')
         print(f'   instruct feeling gap {fmt(boot_paired(F, gap(ref)))}; K gap base - instruct {fmt(boot_paired(K, lambda w: gap(rows)(w) - gap(ref)(w)))}')
+        for name, src in (('base', rows), ('instruct', ref)):   # scale-free description (added after the check stage)
+            print(f'   {name}: gap / controls\' margin, feeling {mean([gap(src)(w) for w in F]) / mean([src[("DISO", w)]["margin"] for w in F]):+.2f}, '
+                  f'objects/ideas {mean([gap(src)(w) for w in K]) / mean([src[("DISO", w)]["margin"] for w in K]):+.2f}')
         for c in FEEL + KNOWN:
             ws = [w for w in W if cat[w] == c]
             print(f'   {c:9s} base gap {mean([gap(rows)(w) for w in ws]):+.3f}  instruct gap {mean([gap(ref)(w) for w in ws]):+.3f}')
