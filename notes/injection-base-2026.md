@@ -76,3 +76,36 @@ Accuracy is printed beside every margin.
 - The two frames' prompt texts were printed for the base model's tokenizer (no model run). No base-model number of any kind had been seen when this design was written.
 
 ## Check stage *(appended after it runs)*
+
+### The chat frame (base model), run 14:27–15:12 UTC
+
+Gate: **PASS** (P1 and P2).
+
+- Clean prompts: the answer is sentence 3 in all four sets, with nearly flat probabilities over the five digits (e.g. 0.14, 0.18, 0.23, 0.23, 0.23); digit mass 0.999–1.000.
+- Dose unit (median residual norm at layer 7): 7.283 (instruct 7.129). The words' strength D_tok(10) at ×1.5: feeling 1.02, objects and ideas 1.05 (instruct 1.17 and 1.17). All 48 controls matched within 5% (scales ×1.30–1.64).
+- **P1** digit mass 0.999 (bar 0.5): PASS. **P2** the 48 controls: accuracy 0.333 (bar 0.30), margin +0.042 [+0.016, +0.068]: PASS, narrowly on accuracy. By class: the feeling words' controls 0.31 and +0.027, the K words' controls 0.356 and +0.057.
+- **A strong position bias.** Over all 960 control trials the answers were sentences 1–5: 3, 48, 793, 64, 52 times. Accuracy by target slot: 0.02, 0.22, 0.98, 0.29, 0.17. So most of the accuracy comes from the slot the model names anyway, and the evidence that noise is found is the margin (a constant lean toward one slot lowers the mean margin over the five targets, it cannot raise it) and the correct answers at slots 2, 4 and 5, where the clean answer is wrong. The instruct model's controls in the same prompt had margin +0.25 and accuracy 0.45: the base model's test is about a sixth as sensitive.
+
+### The text frame (base model) *(appended when it finishes)*
+
+## Predictions *(written after the chat frame's check stage and before the text frame's had finished; committed before the second stage starts)*
+
+**Added after the check stage, before these predictions (descriptive only, no verdict).** The base model's test is much weaker than the instruct model's (controls' margin +0.04 against +0.25), so V4, which compares raw gaps between the models, will come out SMALLER IN BASE for a reason that has nothing to do with feelings. A scale-free description is printed beside it: each class's gap divided by its own controls' mean margin, for both models. V3, which compares classes within the base model, is the informative verdict.
+
+Base rate so far: 343 of 482 (71%); recent confidences have been too low.
+
+1. **Text frame gate**: PASS. 55%.
+2. **V1 FEELINGS** (base, chat frame): LIKE NOISE. 50%. (FOUND LESS THAN NOISE 30%, MORE 20%.)
+3. **V2 OBJECTS AND IDEAS**: FOUND MORE THAN NOISE. 55%.
+4. **V3**: FEELINGS SINGLED OUT (the feeling gap below the K gap). 55%.
+5. **V4**: SMALLER IN BASE. 85%, mostly for the scale reason above.
+6. **HN THE NOISE GROUP** (base controls): GROUP 1 FINDS NOISE. 45%. (NO KEY PUSH 30%, another group or spread 25%.)
+7. **H0** (base, feeling words' band keys): NONE. 55%. (TOWARD 25%, AWAY 20%.)
+8. **HA GROUP 0** (base): NO DIFFERENCE. 55%.
+9. **F1** (instruct, group 0 and the feeling words, −0.13 against clean swaps): BEYOND THE FLOOR. 60%.
+10. **F2** (instruct, group 1 and noise, +0.15): BEYOND THE FLOOR. 65%.
+11. **F3** (instruct, the pair and the feeling words, −0.15): BEYOND THE FLOOR. 60%.
+12. Descriptive, scored: a clean swap of group 0's keys moves single trials more than an injected feeling pattern does (mean |per-trial effect| at G0, swap larger). 60%.
+13. Descriptive, scored: in the base model, group 1's heads at layer 13 give a noise-disturbed sentence more attention than the clean one (mean log ratio of the group's summed attention above 0 over the 48 controls). 70%.
+
+Not predicted: H1 (defined only if H0 is AWAY, which prediction 7 expects it not to be), F4–F5 (they depend on what HN and HA find).

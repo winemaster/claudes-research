@@ -126,12 +126,18 @@ def gate_verdict(out_path, quiet=False):
     return p1 and p2
 
 
+def scales(G, frame):
+    """D-matched control scales: from a gate JSON (kind 'match'), or from session 51's rows for the instruct model"""
+    if 'frame' in G:
+        assert G['frame'] == frame; return {r['word']: r['s'] for r in G['rows'] if r['kind'] == 'match'}
+    assert frame == 'CHAT'; return {r['word']: r['s'] for r in G['rows'] if r['frame'] == 'match' and r['kind'] == 'DISO'}
+
+
 # ---------------------------------------------------------------- key swaps (session 54's batch) and the floor
 def heads(model_dir, frame, gate_json, out_path, which):
     frame_patch(frame)
     import injection_heads as ih
-    G = json.load(open(gate_json)); assert G['frame'] == frame
-    S = {r['word']: r['s'] for r in G['rows'] if r['kind'] == 'match'}
+    G = json.load(open(gate_json)); S = scales(G, frame)
     E = ih.env(model_dir); words, cats = E['words'], E['cats']
     res, _ = _io(out_path, {'model': model_dir, 'frame': frame, 'layer': LAYER, 'dose': DOSE, 'band': ih.BAND, 'pair': ih.PAIR, 'rows': []})
     def save(): json.dump(res, open(out_path, 'w'), separators=(',', ':'))
@@ -194,7 +200,7 @@ def keynorms(model_dir, frame, gate_json, out_path, kind):
     """the size of the injected change to each key group's keys at the band, per direction (for the floor's comparison)"""
     frame_patch(frame)
     import injection_heads as ih
-    G = json.load(open(gate_json)); S = {r['word']: r['s'] for r in G['rows'] if r['kind'] == 'match'}
+    G = json.load(open(gate_json)); S = scales(G, frame)
     E = ih.env(model_dir); words, cats = E['words'], E['cats']
     res, save = _io(out_path, {'model': model_dir, 'frame': frame, 'rows': []})
     done = {(r['kind'], r['word']) for r in res['rows']}; t0 = time.time()
@@ -227,6 +233,142 @@ def repro(instruct_dir, heads54_json):
     print({k: round(v, 4) for k, v in d.items()})
 
 
+# ---------------------------------------------------------------- summary
+DATA = 'protocols/data'
+EPS = 1e-9
+
+
+def mean(xs): return sum(xs) / len(xs)
+
+
+def boot_paired(keys, f, seed=5656, B=5000):
+    """mean of f(k) over keys, with a 95% bootstrap over keys"""
+    xs = [f(k) for k in keys]; return boot_mean(xs, seed, B)
+
+
+def boot_diff(xa, xb, seed=5656, B=5000):
+    rng = random.Random(seed); d = []
+    for _ in range(B):
+        d.append(mean([rng.choice(xa) for _ in xa]) - mean([rng.choice(xb) for _ in xb]))
+    d.sort(); return mean(xa) - mean(xb), d[int(0.025 * B)], d[int(0.975 * B) - 1]
+
+
+def lab(lo, hi, below, above, neither):
+    return below if hi < -EPS else (above if lo > EPS else neither)
+
+
+def fmt(t): return f'{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]'
+
+
+def summary(frame):
+    P = json.load(open(f'{DATA}/injection-base-llama3.2-3b-{frame}.json'))
+    rows = {(r['kind'], r['word']): r for r in P['rows']}
+    W = sorted({w for k, w in rows if k == 'DISO'}, key=lambda w: [r['word'] for r in P['rows']].index(w))
+    cat = {w: rows[('DISO', w)]['cat'] for w in W}
+    F = [w for w in W if cat[w] in FEEL]; K = [w for w in W if cat[w] in KNOWN]
+    print(f'=== base model, frame {frame}'); gate_verdict(f'{DATA}/injection-base-llama3.2-3b-{frame}.json')
+    if frame == 'CHAT':
+        Q = json.load(open(f'{DATA}/injection-quieter-llama3.2-3b-L7.json'))
+        ref = {(r['kind'], r['word']): r for r in Q['rows'] if r['frame'] == 'injected' and r['kind'] in ('word', 'DISO')}
+    else:
+        ref = {(r['kind'], r['word']): r for r in json.load(open(f'{DATA}/injection-base-llama3.2-3b-instruct-TEXT.json'))['rows']}
+    have_words = all(('word', w) in rows for w in W)
+    print('\n-- localization (margin in nats; accuracy)')
+    for name, src in (('base', rows), ('instruct', ref)):
+        for cls, ws in (('feeling', F), ('objects/ideas', K)):
+            for kind in ('word', 'DISO'):
+                if not all((kind, w) in src for w in ws): continue
+                print(f'  {name:8s} {cls:13s} {kind:5s} margin {mean([src[(kind, w)]["margin"] for w in ws]):+.3f}  acc {mean([src[(kind, w)]["acc"] for w in ws]):.3f}'
+                      f'  digit mass {mean([src[(kind, w)]["digit_mass"] for w in ws]):.3f}')
+    if have_words:
+        gap = lambda src: (lambda w: src[('word', w)]['margin'] - src[('DISO', w)]['margin'])
+        v1 = boot_paired(F, gap(rows)); v2 = boot_paired(K, gap(rows))
+        print(f'V1 FEELINGS gap {fmt(v1)} -> {lab(v1[1], v1[2], "FOUND LESS THAN NOISE", "FOUND MORE THAN NOISE", "LIKE NOISE")}')
+        print(f'V2 OBJECTS AND IDEAS gap {fmt(v2)} -> {lab(v2[1], v2[2], "FOUND LESS THAN NOISE", "FOUND MORE THAN NOISE", "LIKE NOISE")}')
+        v3 = boot_diff([gap(rows)(w) for w in F], [gap(rows)(w) for w in K])
+        print(f'V3 SINGLED OUT (feeling gap - K gap) {fmt(v3)} -> {lab(v3[1], v3[2], "FEELINGS SINGLED OUT", "FEELINGS FAVOURED", "NOT SINGLED OUT")}')
+        v4 = boot_paired(F, lambda w: gap(rows)(w) - gap(ref)(w))
+        print(f'V4 BEFORE/AFTER CHAT TRAINING (feeling gap, base - instruct) {fmt(v4)} -> {lab(v4[1], v4[2], "LARGER IN BASE", "SMALLER IN BASE", "NO DIFFERENCE")}')
+        print(f'   instruct feeling gap {fmt(boot_paired(F, gap(ref)))}; K gap base - instruct {fmt(boot_paired(K, lambda w: gap(rows)(w) - gap(ref)(w)))}')
+        for c in FEEL + KNOWN:
+            ws = [w for w in W if cat[w] == c]
+            print(f'   {c:9s} base gap {mean([gap(rows)(w) for w in ws]):+.3f}  instruct gap {mean([gap(ref)(w) for w in ws]):+.3f}')
+    hp = f'{DATA}/injection-base-heads-llama3.2-3b-{frame}.json'
+    if os.path.exists(hp): heads_summary(hp, F, K)
+    floor_summary(frame, F, K, hp)
+
+
+def heads_summary(hp, F, K):
+    H = json.load(open(hp)); hr = {(r['kind'], r['word']): r for r in H['rows']}
+    print('\n-- key swaps, base model (nats, row minus C)')
+    g1 = [r['g1_dir'] for r in H['rows']]
+    print(f'G1 instrument: per-direction mean |batch E - single| {mean(g1):.4f} (max {max(g1):.4f}) -> {"PASS" if mean(g1) <= 0.05 else "FAIL"}')
+    names = ['E', 'KE', 'KB', 'K12', 'K13', 'K14', 'K15'] + ['G%d' % g for g in range(8)] + ['P05', 'X05', 'R', 'B1415', 'B1215']
+    def val(r, n): return mean([r['eff']['R1'], r['eff']['R2'], r['eff']['R3']]) if n == 'R' else r['eff'][n]
+    for kind, cls, ws in (('DISO', 'controls (all)', F + K), ('word', 'feeling words', F), ('word', 'objects/ideas', K), ('DISO', 'feeling controls', F)):
+        if not all((kind, w) in hr for w in ws): continue
+        print(f'  {cls:16s} ' + ' '.join(f'{n} {mean([val(hr[(kind, w)], n) for w in ws]):+.3f}' for n in names))
+    C = F + K
+    if all(('DISO', w) in hr for w in C):
+        kb = boot_paired(C, lambda w: hr[('DISO', w)]['eff']['KB'])
+        gs = {g: boot_paired(C, lambda w, g=g: hr[('DISO', w)]['eff']['G%d' % g]) for g in range(8)}
+        if kb[1] <= EPS: v = 'NO KEY PUSH'
+        elif gs[1][1] > EPS and gs[1][0] >= 0.5 * kb[0]: v = 'GROUP 1 FINDS NOISE'
+        else:
+            o = [g for g in range(8) if g != 1 and gs[g][1] > EPS and gs[g][0] >= 0.5 * kb[0]]
+            v = f'ANOTHER GROUP ({o[0]})' if o else 'SPREAD'
+        print(f'HN THE NOISE GROUP: KB {fmt(kb)}; ' + ', '.join(f'G{g} {gs[g][0]:+.3f}' for g in range(8)) + f'; G1 {fmt(gs[1])} -> {v}')
+    if all(('word', w) in hr for w in F):
+        kb = boot_paired(F, lambda w: hr[('word', w)]['eff']['KB'])
+        h0 = lab(kb[1], kb[2], 'AWAY', 'TOWARD', 'NONE')
+        print(f'H0 THE BAND\'S KEYS (feeling words) KB {fmt(kb)} -> {h0}')
+        ha = boot_paired(F, lambda w: hr[('word', w)]['eff']['G0'] - hr[('DISO', w)]['eff']['G0'])
+        print(f'HA GROUP 0 (feeling word - its control) {fmt(ha)} -> {lab(ha[1], ha[2], "LOOKS AWAY FROM FEELINGS", "LOOKS TOWARD FEELINGS", "NO DIFFERENCE")}')
+        h1 = boot_paired(F, lambda w: hr[('word', w)]['eff']['P05'] - val(hr[('word', w)], 'R'))
+        p05 = mean([hr[('word', w)]['eff']['P05'] for w in F])
+        l1 = ('CARRIED BY GROUPS 0 AND 5' if p05 <= 0.5 * kb[0] else 'MORE THAN A RANDOM PAIR') if h1[2] < -EPS else \
+             ('LESS THAN A RANDOM PAIR' if h1[1] > EPS else 'LIKE A RANDOM PAIR')
+        print(f'H1 THE PAIR P05 - random pairs {fmt(h1)} (P05 {p05:+.3f}) -> {l1}{"" if h0 == "AWAY" else " (descriptive: H0 is not AWAY)"}')
+        gm = min(range(8), key=lambda g: mean([hr[('word', w)]['eff']['G%d' % g] for w in F]))
+        lm = min((12, 13, 14, 15), key=lambda l: mean([hr[('word', w)]['eff']['K%d' % l] for w in F]))
+        print(f'   descriptive: most negative group G{gm} {fmt(boot_paired(F, lambda w: hr[("word", w)]["eff"]["G%d" % gm]))}; '
+              f'most negative layer K{lm} {fmt(boot_paired(F, lambda w: hr[("word", w)]["eff"]["K%d" % lm]))}')
+        print(f'   accuracy of row E: feeling {mean([hr[("word", w)]["acc_E"] for w in F]):.3f}, their controls {mean([hr[("DISO", w)]["acc_E"] for w in F]):.3f}')
+
+
+def floor_summary(frame, F, K, hp):
+    print('\n-- the floor: clean-to-clean key swaps (per trial, mean over donors; interval over trials)')
+    H54 = json.load(open(f'{DATA}/injection-heads-llama3.2-3b-L7.json')); h54 = {(r['kind'], r['word']): r for r in H54['rows']}
+    sets = [('instruct', f'{DATA}/injection-base-floor-llama3.2-3b-instruct-CHAT.json', h54)]
+    if os.path.exists(hp):
+        sets.append(('base', f'{DATA}/injection-base-floor-llama3.2-3b-{frame}.json', {(r['kind'], r['word']): r for r in json.load(open(hp))['rows']}))
+    for name, fp, hr in sets:
+        if not os.path.exists(fp): print(f'  {name}: no floor file'); continue
+        Fl = json.load(open(fp)); T = [t for t in Fl['trials'] if t['donors']]
+        nd = [len(t['donors']) for t in Fl['trials']]
+        print(f'  {name}: {len(Fl["trials"])} trials, donors per trial {nd}; G-floor {"PASS" if sum(n >= 3 for n in nd) >= 15 else "FAIL (descriptive)"}')
+        def mu(n): return boot_mean([mean([d['eff'][n] for d in t['donors']]) for t in T], 5656)
+        def mabs(n): return mean([mean([abs(d['eff'][n]) for d in t['donors']]) for t in T])
+        for n in FROWS[1:]:
+            print(f'    {n:6s} swap {fmt(mu(n))}  mean |per-trial| {mabs(n):.3f}', end='')
+            for kind, cls, ws in (('word', 'feeling', F), ('DISO', 'controls', F + K)):
+                if all((kind, w) in hr for w in ws):
+                    print(f'   {cls} {mean([hr[(kind, w)]["eff"][n] for w in ws]):+.3f} (|trial| {mean([mean([abs(x["eff"][n]) for x in hr[(kind, w)]["trials"]]) for w in ws]):.3f})', end='')
+            print()
+        def verdict(label, kind, ws, n, sign):
+            if not all((kind, w) in hr for w in ws): return
+            m = mean([hr[(kind, w)]['eff'][n] for w in ws]); f = mu(n)
+            beyond = m < f[1] - EPS if sign < 0 else m > f[2] + EPS
+            smaller = m > f[2] + EPS if sign < 0 else m < f[1] - EPS
+            print(f'  {label}: {m:+.3f} against the swap {fmt(f)} -> {"BEYOND THE FLOOR" if beyond else ("SMALLER THAN A CLEAN SWAP" if smaller else "INSIDE THE FLOOR")}')
+        tag = 'F1-F3' if name == 'instruct' else 'F4-F5'
+        verdict(f'{tag} group 0, feeling words', 'word', F, 'G0', -1)
+        verdict(f'{tag} group 1, controls', 'DISO', F + K, 'G1', +1)
+        verdict(f'{tag} the pair P05, feeling words', 'word', F, 'P05', -1)
+        kn = [d['knorm'] for t in T for d in t['donors']]
+        print('    swap key change per group at 12-15 (mean over band): ' + ' '.join(f'G{g} {mean([mean([k[str(l)][g] if str(l) in k else k[l][g] for l in (12, 13, 14, 15)]) for k in kn]):.2f}' for g in range(8)))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]; a = sys.argv[2:]
     if cmd == 'gate': gate(a[0], a[1], a[2])
@@ -236,4 +378,5 @@ if __name__ == '__main__':
     elif cmd == 'floor': floor(a[0], a[1], a[2], int(a[3]) if len(a) > 3 else None)
     elif cmd == 'keynorms': keynorms(a[0], a[1], a[2], a[3], a[4])
     elif cmd == 'repro': repro(a[0], a[1])
+    elif cmd == 'summary': summary(a[0])
     else: raise SystemExit(__doc__)

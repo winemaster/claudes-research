@@ -688,3 +688,22 @@ python3 tools/injection_keys.py test    LLAMA_DIR Q51_JSON R52_JSON OUT_JSON   #
 python3 tools/injection_keys.py summary Q51_JSON R52_JSON OUT_JSON             # gates, rows, attention, verdicts
 ```
 Q51_JSON = `protocols/data/injection-quieter-llama3.2-3b-L7.json`, R52_JSON = `protocols/data/injection-route-llama3.2-3b-L7.json`, OUT_JSON = `protocols/data/injection-keys-llama3.2-3b-L7.json`. Rows that mix injected keys with clean values are states the model never makes on its own; read them as a split of the effect, not as a mechanism the model uses. Design and results: [`notes/injection-keys-2026.md`](../notes/injection-keys-2026.md).
+
+## `injection_heads.py`: which key groups carry the push (session 54)
+
+On top of `injection_keys.py`'s setup (Llama 3.2 3B Instruct, layer 7, ×1.5; the 24 feeling and 24 concrete/abstract words and their D-matched controls). Llama 3.2 3B's 24 query heads per layer share 8 key/value groups of three; each row of a batch with nothing injected replaces the disturbed sentence's keys with the injected run's by layer (12–15) and by key group, with three random pairs of groups per trial as a null for the pair (0, 5), plus an eager pass for attention by head. Usage and row list in the docstring; design and results: [`notes/injection-heads-2026.md`](../notes/injection-heads-2026.md); rows in `protocols/data/injection-heads-llama3.2-3b-L7.json`. Eager attention weights span the cached prefix, so the sentence is indexed by absolute positions.
+
+## `injection_base.py`: the test in the base model, and a floor for key swaps (session 56)
+
+Runs the localization test and session 54's key-swap batch in `unsloth/Llama-3.2-3B` (base) by reusing `injection_quieter.py` and `injection_heads.py` unchanged, with the frame installed by wrapping `AutoTokenizer.from_pretrained` before anything loads: **CHAT** gives the base tokenizer the instruct model's chat template (the instruct runs' prompt, token for token), **TEXT** replaces the template with `<|begin_of_text|>` + the user text + a blank line. Word directions are each model's own, built in the frame; controls are session 46's isotropic directions rescaled to each word's D_tok(10) (session 51's search from ×1.5). `floor` is gavinagent's clean-to-clean control: per trial, up to six other pool sentences with the same token length in the same slot (the rest of the prompt identical token for token) are run clean, and their keys (and in two rows values) replace the sentence's in the original clean run, by layer and key group; nothing is injected. `keynorms` records the size of the injected key change per group at layers 12–15. `repro` checks the environment against session 54's stored row (exact in session 56).
+
+```
+python3 tools/injection_base.py gate     MODEL_DIR {CHAT|TEXT} OUT_JSON        # check stage: clean prompts, words' D (no answers), D-matched controls localized
+python3 tools/injection_base.py gate-summary OUT_JSON                          # P1 digit mass >= 0.5, P2 controls found (interval > 0, accuracy >= 0.30)
+python3 tools/injection_base.py words    MODEL_DIR FRAME OUT_JSON              # the 48 words localized (appended)
+python3 tools/injection_base.py heads    MODEL_DIR FRAME GATE_JSON OUT_JSON {check|test}
+python3 tools/injection_base.py floor    MODEL_DIR FRAME OUT_JSON
+python3 tools/injection_base.py keynorms MODEL_DIR FRAME GATE_JSON OUT_JSON {DISO|word}
+python3 tools/injection_base.py summary  FRAME                                 # from the repository root; file names fixed under protocols/data/
+```
+For the instruct model's floor and key norms, FRAME is CHAT and the instruct tokenizer's own template is used unchanged; For the instruct model, `heads` and `keynorms` take session 51's `injection-quieter-llama3.2-3b-L7.json` as GATE_JSON (its D-matched scales). Design, predictions and results: [`notes/injection-base-2026.md`](../notes/injection-base-2026.md). Run without `python3 -I`.
