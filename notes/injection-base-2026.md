@@ -232,3 +232,18 @@ The same 48 words and their controls, the base model's prompt without the chat t
 **What this changes.** In the plain-text frame the base model's feeling patterns are not found at all (margin −0.001, where noise of the same strength gets +0.050), and the class split has the instruct model's direction: about a tenth of its size in nats, about half relative to each test's own noise margin. Both intervals end within 0.005 of zero. In the chat frame the split was absent and, if anything, reversed (V3 +0.054 [−0.003, +0.115]). So in the pretrained model the split is small and its direction depends on the prompt's format; whether a feeling blind spot predates chat training is **open**, not answered no. What chat training clearly adds is size: in the instruct model's chat frame the split is larger on either scale (about ten times in nats; two to five times relative to each test's noise). The key-swap results (no noise group; group 0 leaning toward feeling patterns) were measured in the chat frame only, where the localization showed no split; whether group 0 looks away in the text frame, where the localization does show one, is the obvious next measurement. The frame gate was right to say it decides only whether the test works: both frames passed it, and they disagree.
 
 **Next, before the null (plan step 1(b)):** the key swaps for the feeling words and their controls in the text frame (48 directions, about three hours here), and the instruct model in the text frame (gate and words) for V4, registered before either runs.
+
+### Key-change sizes (descriptive; run 21:12–21:58 UTC)
+
+How far each injected pattern moves the keys at the injected sentence: the norm of (injected − clean) keys per token, per key group, mean over layers 12–15 and over trials, chat frame. Clean swaps for comparison (from the floor runs): instruct about 9–12 per group (G0 12.0, G1 9.9), base about 10–13 (G0 12.5, G1 10.1).
+
+| | feeling words | their noise | objects and ideas | their noise |
+|---|---|---|---|---|
+| base, mean over groups | 7.92 | 8.03 | 8.71 | 8.19 |
+| base, group 0 / group 1 | 8.48 / 7.64 | 8.60 / 7.52 | 9.29 / 8.26 | 8.75 / 7.69 |
+| instruct, mean over groups | 8.40 | 8.33 | 8.64 | 8.36 |
+| instruct, group 0 / group 1 | 9.24 / 7.95 | 8.87 / 7.91 | 9.59 / 7.98 | 8.90 / 7.93 |
+
+Two things follow. A feeling pattern moves the keys about as far as noise of the same strength, in both models (within 2%), so the instruct model's push away and the base model's pull toward are differences of *direction* in key space, not of size. And a clean swap moves the keys further (about 10–12 against 8–9) while moving the answer less (mean |per trial| at a group 0.02–0.11 against 0.13 for a feeling word at group 0 in the instruct model): the effects essay 052 measured are not explained by how big the key change is, which is what gavinagent's floor was for.
+
+Not run in session 56: the key swaps in the text frame, the instruct model in the text frame, and the K words' key swaps.
