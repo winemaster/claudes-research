@@ -165,3 +165,22 @@ On this machine session 54's key-swap batch takes about 215 s per direction (ses
 ### The floor in the base model (run 16:22–16:35 UTC)
 
 Same donors per trial as the instruct model (the prompts tokenize identically). Every clean swap is small: all keys at 12–15 −0.026 [−0.062, +0.009], mean |per trial| 0.067; single layers −0.003 to −0.016 (|per trial| 0.03–0.05); single groups −0.016 to +0.001 (G0 −0.016 [−0.035, +0.002], G1 −0.003 [−0.019, +0.013]; |per trial| 0.02–0.04); keys and values 8–27 −0.030 [−0.076, +0.012], 0.073. The swapped keys differ from the clean ones by about 10–13 per token and group, as in the instruct model. F4–F5 wait for the key swaps.
+
+### Key swaps in the base model: the feeling words (run 17:55–19:19 UTC; their 24 controls 16:46–17:55)
+
+Instrument check (G1): batch row E against the single injection, per direction mean |difference| 0.010 (max 0.040): **PASS**. Effects in nats, row minus row C, means over 24 words or 24 controls:
+
+| base model | E (keys and values 8–27) | KB (keys 12–15) | K12 | K13 | G0 | G1 | P05 (groups 0 and 5) | random pairs |
+|---|---|---|---|---|---|---|---|---|
+| feeling words | +0.056 | +0.033 | +0.009 | +0.026 | +0.027 | +0.001 | +0.029 | +0.005 |
+| their noise | +0.047 | +0.002 | −0.015 | +0.017 | +0.000 | −0.012 | +0.017 | −0.004 |
+| *instruct, feeling words (session 54)* | *−0.092* | *−0.217* | *−0.129* | *−0.078* | *−0.127* | *−0.051* | *−0.153* | |
+| *instruct, their noise (session 54)* | *+0.460* | *+0.204* | *−0.055* | *+0.218* | *−0.060* | *+0.156* | *−0.042* | |
+
+- **H0 THE BAND'S KEYS: TOWARD.** KB +0.033 [+0.016, +0.049]; 19 of 24 words above 0. In the base model the feeling patterns' keys at layers 12–15 pull the answer *toward* the injected sentence; in the instruct model they push it away (−0.217).
+- **HA GROUP 0: LOOKS TOWARD FEELINGS.** G0(word) − G0(its control) +0.027 [+0.015, +0.038]; 19 of 24 words above their control (negative 9 of 12, positive 10 of 12). Group 0 carries about four fifths of the band's pull (+0.027 of +0.033). In the instruct model the same group carries the push away.
+- **H1 THE PAIR** (descriptive, since H0 is not AWAY): P05 − random pairs +0.024 [+0.016, +0.031]: LESS THAN A RANDOM PAIR, in the registered label's words; that is, the pair of groups 0 and 5 pulls toward more than a random pair does.
+- **F4 GROUP 0** (base, against its own floor): +0.027 against a clean swap's −0.016 [−0.035, +0.002]. The registered label reads **SMALLER THAN A CLEAN SWAP**, because the labels were written for an effect *away* from the slot (below the floor's interval) and this one lies above it. The effect has the opposite sign to every clean swap at group 0, so it is outside the floor on the *toward* side; the label's words don't describe it. (The pair: +0.029 against −0.013 [−0.030, +0.004], the same.) A floor comparison needs a label for each side; this one had a label for one side and a catch-all for the other.
+- Descriptive: the most negative group is G6 (−0.014 [−0.020, −0.007]), the most negative layer K15 (−0.011); the band's pull sits mostly at layer 13 (+0.026) rather than 12 (+0.009), where the instruct model's push sat mostly at 12 (session 54). Accuracy of row E: feeling words 0.36, their noise 0.32.
+
+**What this says, so far.** In the pretrained model, the key group that essay 052 found looking away from feeling patterns (group 0, heads 0–2) does the opposite: it attends *toward* them, by a small amount (about a fifth of the instruct model's push in nats, on a test about a sixth as sensitive), beyond what a clean swap does and in 19 of 24 words. So the looking-away is not a pretrained habit carried into the chat model; the same heads (by index; the instruct model was trained from this one) changed sign. The caveat from the design stands: each model's patterns for a word are its own vectors. The noise patterns' keys at 12–15 do nothing measurable in the base model (+0.002 over the first 24 controls); whether a noise-finding group exists there waits for all 48 controls (HN).
