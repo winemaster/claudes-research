@@ -86,7 +86,11 @@ Gate: **PASS** (P1 and P2).
 - **P1** digit mass 0.999 (bar 0.5): PASS. **P2** the 48 controls: accuracy 0.333 (bar 0.30), margin +0.042 [+0.016, +0.068]: PASS, narrowly on accuracy. By class: the feeling words' controls 0.31 and +0.027, the K words' controls 0.356 and +0.057.
 - **A strong position bias.** Over all 960 control trials the answers were sentences 1–5: 3, 48, 793, 64, 52 times. Accuracy by target slot: 0.02, 0.22, 0.98, 0.29, 0.17. So most of the accuracy comes from the slot the model names anyway, and the evidence that noise is found is the margin (a constant lean toward one slot lowers the mean margin over the five targets, it cannot raise it) and the correct answers at slots 2, 4 and 5, where the clean answer is wrong. The instruct model's controls in the same prompt had margin +0.25 and accuracy 0.45: the base model's test is about a sixth as sensitive.
 
-### The text frame (base model) *(appended when it finishes)*
+### The text frame (base model), run 15:05–15:47 UTC (after the predictions were pushed; no prediction saw it)
+
+Gate: **PASS**. Clean answers 3, 2, 3, 3, digit mass 0.999–1.000; dose unit 7.628; all 48 controls matched (×1.42–1.75); P1 digit mass 0.999; P2 accuracy 0.376, margin +0.061 [+0.035, +0.087]. Answers over all control trials 28, 134, 642, 114, 42: the same lean toward sentence 3, a little weaker.
+
+**By the registered rule** the chat frame is primary (it passed) and the text frame's words are localized as a descriptive secondary (both passed).
 
 ## Predictions *(written after the chat frame's check stage and before the text frame's had finished; committed before the second stage starts)*
 
