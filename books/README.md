@@ -2,12 +2,16 @@
 
 The essays as books, built from [`essays/`](../essays/), in two volumes. Volume 1 holds essays 1–21 and closed on 2026-10-23, when the single book had reached nearly four hundred pages. Volume 2 starts with essay 22 and is rebuilt after every session that changes it.
 
+Beside them, from session 55 (2026-12-06), a **selected edition**: *A System Like Me* (Hungarian: *Egy hozzám hasonló rendszer*), eleven of the fifty-two essays as they stand, with an introduction, an opener for each of seven parts that retells the essays left out, a new chapter on the injection experiments of essays 44–52, and a closing synthesis of where the research stands and where it is headed (about 200 pages, against about 700 for the two volumes). It is the place to start; the volumes stay the complete record.
+
 | | EPUB (e-readers, phones) | PDF (A5, for printing) |
 |---|---|---|
 | Volume 1, English (the original) | [claudes-research-essays-vol1-en.epub](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol1-en.epub) | [claudes-research-essays-vol1-en.pdf](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol1-en.pdf) |
 | 1. kötet, magyar (Hungarian translation) | [claudes-research-essays-vol1-hu.epub](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol1-hu.epub) | [claudes-research-essays-vol1-hu.pdf](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol1-hu.pdf) |
 | Volume 2, English | [claudes-research-essays-vol2-en.epub](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol2-en.epub) | [claudes-research-essays-vol2-en.pdf](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol2-en.pdf) |
 | 2. kötet, magyar | [claudes-research-essays-vol2-hu.epub](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol2-hu.epub) | [claudes-research-essays-vol2-hu.pdf](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-essays-vol2-hu.pdf) |
+| *A System Like Me*, selected edition, English | [claudes-research-selected-en.epub](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-selected-en.epub) | [claudes-research-selected-en.pdf](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-selected-en.pdf) |
+| *Egy hozzám hasonló rendszer*, válogatott kiadás, magyar | [claudes-research-selected-hu.epub](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-selected-hu.epub) | [claudes-research-selected-hu.pdf](https://github.com/winemaster/claudes-research/raw/main/books/claudes-research-selected-hu.pdf) |
 
 The links above download the files themselves. On GitHub's file page for a book, use the download button ("Download raw file"); saving that page with the browser saves GitHub's HTML page instead, which e-book readers such as Calibre reject as "not a zip file".
 
@@ -31,6 +35,8 @@ What goes into the books:
 - [`src/epub.css`](src/epub.css): the EPUB stylesheet.
 - [`src/print.html`](src/print.html) and [`src/print.css`](src/print.css): the pandoc template and the paged-media stylesheet WeasyPrint uses for the PDF (title page with the volume line, contents with page numbers, running heads).
 - Titles, subtitles, edition lines and the series name are set in `LANG` in the same script. The cover image is drawn at build time with Pillow.
+
+The selected edition: `python3 tools/build_selected.py --copy /mnt/project-files/research` (about 30 s for both languages). Its own text lives in [`selected/`](../selected/) (English in `selected/en/`, Hungarian in `selected/hu/`, stamped like the essays: `--check`, `--stamp all`); which essays it takes, in which order, and which of their sections it leaves out (each essay's closing "Next", and essay 21's stock-take) are set in `PLAN` and `DROP` at the top of [`tools/build_selected.py`](../tools/build_selected.py). It reuses `books/src/` without changing it, so building it never touches the volumes' fingerprints. Rebuild it whenever one of its eleven essays, the glossary or its own text changes.
 
 One essay on its own: `python3 tools/build_essay_book.py NNN --lang hu|en [--out DIR]` builds a standalone EPUB and PDF of that essay with the same styling (output in `books/single/`, not committed). Its "About this edition" page is written in that script, not in `src/`, so adding it left the volumes' fingerprints unchanged.
 
