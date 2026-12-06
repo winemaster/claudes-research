@@ -134,3 +134,26 @@ Not predicted: H1 (defined only if H0 is AWAY, which prediction 7 expects it not
 - Position bias as in the check stage: in every class about 80% of answers are sentence 3; correct answers elsewhere are the evidence (feeling words at sentences 2, 4, 5: 0.27, 0.43, 0.23; their noise 0.16, 0.25, 0.17; K words 0.07, 0.38, 0.04; their noise 0.28, 0.32, 0.17).
 
 **What this says.** In the pretrained model the test finds noise weakly, and the model's own patterns are not treated differently by kind: feelings like noise, objects and ideas a little less. The instruct model's split, feelings far below noise and objects and ideas far above, is not there before chat training, in either direction. The base model's test is about a sixth as sensitive, so small class differences could hide under it; but the instruct model's split is ten times the base model's interval in both classes, and the K words even change sign.
+
+### The floor in the instruct model (run 16:09–16:22 UTC)
+
+Donors per trial: 5, 0, 2, 6, 2, 6, 6, 6, 6, 6, 4, 4, 3, 6, 4, 6, 6, 6, 6, 0 (two trials had no pool sentence of the same token length that left the rest of the prompt identical); 16 of 20 trials have three or more: **G-floor PASS**. Effects with nothing injected, another clean sentence's keys in place of the sentence's own (mean over the 18 trials with donors; 95% interval over trials), beside session 54's injected classes:
+
+| row | clean swap | mean \|per trial\| | feeling words (s54) | \|per trial\| | noise (s54) | \|per trial\| |
+|---|---|---|---|---|---|---|
+| E′ keys and values 8–27 | −0.058 [−0.169, +0.042] | 0.288 | −0.092 | 0.294 | +0.460 | 0.587 |
+| KB keys 12–15 | −0.063 [−0.136, +0.010] | 0.186 | −0.217 | 0.268 | +0.204 | 0.318 |
+| K12 | −0.026 [−0.068, +0.012] | 0.083 | −0.129 | 0.135 | −0.055 | 0.101 |
+| K13 | −0.031 [−0.058, −0.006] | 0.085 | −0.078 | 0.136 | +0.218 | 0.253 |
+| G0 | −0.025 [−0.062, +0.009] | 0.075 | −0.127 | 0.132 | −0.060 | 0.094 |
+| G1 | −0.033 [−0.059, −0.008] | 0.084 | −0.051 | 0.105 | +0.156 | 0.181 |
+| P05 | −0.031 [−0.073, +0.006] | 0.087 | −0.153 | 0.156 | −0.042 | 0.096 |
+
+(Other groups' swaps: G2–G5 and G7 within ±0.02, mean |per trial| 0.02–0.04; G6 −0.021, 0.107.)
+
+- **F1 GROUP 0: BEYOND THE FLOOR** (−0.127 against −0.025 [−0.062, +0.009]).
+- **F2 GROUP 1: BEYOND THE FLOOR** (+0.156 against −0.033 [−0.059, −0.008]).
+- **F3 THE PAIR: BEYOND THE FLOOR** (−0.153 against −0.031 [−0.073, +0.006]).
+- Swapping in another clean sentence's keys pushes the answer slightly *away* from the slot on average (all keys at 12–15: −0.06; every single layer and most groups slightly negative), and moves a single trial by about 0.08 at a key group, less than an injected pattern moves it there (feeling words at group 0: 0.13). The swapped keys differ from the clean ones by about 9–12 (norm per token, per group, mean over the band); the injected changes' sizes are measured in the last part of this run.
+
+**What this says about essay 052.** gavinagent's floor holds for all three claims: the key groups' effects for injected patterns are four to six times the mean effect of putting a different clean sentence's keys in the same place, and outside its interval. A clean swap is not a null for every reading (a donor sentence changes content as well as keys), but it answers the question asked: an arbitrary key change of a whole sentence's size does not by itself produce essay 052's numbers.
