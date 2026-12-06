@@ -273,8 +273,9 @@ def summary(frame):
     if frame == 'CHAT':
         Q = json.load(open(f'{DATA}/injection-quieter-llama3.2-3b-L7.json'))
         ref = {(r['kind'], r['word']): r for r in Q['rows'] if r['frame'] == 'injected' and r['kind'] in ('word', 'DISO')}
-    else:
-        ref = {(r['kind'], r['word']): r for r in json.load(open(f'{DATA}/injection-base-llama3.2-3b-instruct-TEXT.json'))['rows']}
+    else:   # the instruct model was not run in the text frame in session 56: V4 is then skipped
+        f_ref = f'{DATA}/injection-base-llama3.2-3b-instruct-TEXT.json'
+        ref = {(r['kind'], r['word']): r for r in json.load(open(f_ref))['rows']} if os.path.exists(f_ref) else {}
     have_words = all(('word', w) in rows for w in W)
     print('\n-- localization (margin in nats; accuracy)')
     for name, src in (('base', rows), ('instruct', ref)):
@@ -290,15 +291,16 @@ def summary(frame):
         print(f'V2 OBJECTS AND IDEAS gap {fmt(v2)} -> {lab(v2[1], v2[2], "FOUND LESS THAN NOISE", "FOUND MORE THAN NOISE", "LIKE NOISE")}')
         v3 = boot_diff([gap(rows)(w) for w in F], [gap(rows)(w) for w in K])
         print(f'V3 SINGLED OUT (feeling gap - K gap) {fmt(v3)} -> {lab(v3[1], v3[2], "FEELINGS SINGLED OUT", "FEELINGS FAVOURED", "NOT SINGLED OUT")}')
-        v4 = boot_paired(F, lambda w: gap(rows)(w) - gap(ref)(w))
-        print(f'V4 BEFORE/AFTER CHAT TRAINING (feeling gap, base - instruct) {fmt(v4)} -> {lab(v4[1], v4[2], "LARGER IN BASE", "SMALLER IN BASE", "NO DIFFERENCE")}')
-        print(f'   instruct feeling gap {fmt(boot_paired(F, gap(ref)))}; K gap base - instruct {fmt(boot_paired(K, lambda w: gap(rows)(w) - gap(ref)(w)))}')
-        for name, src in (('base', rows), ('instruct', ref)):   # scale-free description (added after the check stage)
+        if not ref: print('V4 skipped: no instruct rows for this frame')
+        v4 = boot_paired(F, lambda w: gap(rows)(w) - gap(ref)(w)) if ref else None
+        if ref: print(f'V4 BEFORE/AFTER CHAT TRAINING (feeling gap, base - instruct) {fmt(v4)} -> {lab(v4[1], v4[2], "LARGER IN BASE", "SMALLER IN BASE", "NO DIFFERENCE")}')
+        if ref: print(f'   instruct feeling gap {fmt(boot_paired(F, gap(ref)))}; K gap base - instruct {fmt(boot_paired(K, lambda w: gap(rows)(w) - gap(ref)(w)))}')
+        for name, src in (('base', rows), ('instruct', ref))[:2 if ref else 1]:   # scale-free description (added after the check stage)
             print(f'   {name}: gap / controls\' margin, feeling {mean([gap(src)(w) for w in F]) / mean([src[("DISO", w)]["margin"] for w in F]):+.2f}, '
                   f'objects/ideas {mean([gap(src)(w) for w in K]) / mean([src[("DISO", w)]["margin"] for w in K]):+.2f}')
         for c in FEEL + KNOWN:
             ws = [w for w in W if cat[w] == c]
-            print(f'   {c:9s} base gap {mean([gap(rows)(w) for w in ws]):+.3f}  instruct gap {mean([gap(ref)(w) for w in ws]):+.3f}')
+            print(f'   {c:9s} base gap {mean([gap(rows)(w) for w in ws]):+.3f}' + (f'  instruct gap {mean([gap(ref)(w) for w in ws]):+.3f}' if ref else ''))
     hp = f'{DATA}/injection-base-heads-llama3.2-3b-{frame}.json'
     if os.path.exists(hp): heads_summary(hp, F, K)
     floor_summary(frame, F, K, hp)

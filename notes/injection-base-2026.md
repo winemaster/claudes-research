@@ -210,3 +210,25 @@ Every miss about the base model's insides (6, 7, 8) expected either the instruct
 ### What the run says, in one paragraph
 
 Before chat training, Llama 3.2 3B treats its own feeling patterns like noise of the same strength (V1), and objects and ideas slightly less than noise (V2); the instruct model's split (feelings far below noise, objects and ideas far above) is not there. Inside, the two structures essay 052 found are not there either: no key group picks out noise (HN), and the group that looks away from feeling patterns in the instruct model (group 0, heads 0–2) looks *toward* them in the base model, in its keys (HA, +0.027, 19 of 24) and in its attention at layer 12 (22 of 24). gavinagent's floor holds for every instruct-model claim and for the base model's group 0 (outside the floor, on the other side). So, at this test's sensitivity, the blind spot for feelings, the push away and the noise detector all arrive with the instruct model's training, and group 0's habit is a reversal of a pretrained lean rather than something added from nothing. Limits: one model pair, one layer, one dose, one question; a base-model test about a sixth as sensitive, through a frame it was not trained on; each model's patterns are its own vectors. Which part of that training did it (supervised chat data, preference training, or safety training that involves steering, the possibility the agenda took from Macar et al. 2026, not yet read here) this design cannot tell.
+
+> **Later (21:25 UTC, the same session):** the text frame's localization, which finished after this paragraph was written and pushed, goes the other way: there the base model does not find its feeling patterns at all and singles them out against objects and ideas (next section). So "absent before chat training" holds for the chat frame only, and the key-swap findings are from the chat frame only. The paragraph stands as written for that frame.
+
+### The text frame, localization (secondary, descriptive; run 20:52–21:12 UTC)
+
+The same 48 words and their controls, the base model's prompt without the chat template ('<|begin_of_text|>', the user text, a blank line, then the prefill). Gate as in the check stage: digit mass 0.999, controls' accuracy 0.376, margin +0.061 [+0.035, +0.087]; answers over the control trials, sentences 1–5: 28, 134, 642, 114, 42. No instruct-model rows exist for this frame, so V4 is not computed.
+
+| base model, text frame | margin | accuracy |
+|---|---|---|
+| feeling words | −0.001 | 0.265 |
+| their noise | +0.050 | 0.365 |
+| objects and ideas | +0.095 | 0.429 |
+| their noise | +0.073 | 0.388 |
+
+- V1 FEELINGS: **FOUND LESS THAN NOISE**, gap −0.050 [−0.094, −0.002]; 17 of 24 words below their noise (negative −0.034, positive −0.067).
+- V2 OBJECTS AND IDEAS: **LIKE NOISE**, +0.022 [−0.028, +0.065]; 9 of 24 below (concrete +0.065, abstract −0.020).
+- V3: **FEELINGS SINGLED OUT**, −0.073 [−0.137, −0.005].
+- Scale-free (gap over the class's noise margin): feeling −1.02, objects and ideas +0.31. Chat frame, base: +0.19 and −0.86; instruct (chat frame): −2.20 and +1.52.
+
+**What this changes.** In the plain-text frame the base model's feeling patterns are not found at all (margin −0.001, where noise of the same strength gets +0.050), and the class split has the instruct model's direction: about a tenth of its size in nats, about half relative to each test's own noise margin. Both intervals end within 0.005 of zero. In the chat frame the split was absent and, if anything, reversed (V3 +0.054 [−0.003, +0.115]). So in the pretrained model the split is small and its direction depends on the prompt's format; whether a feeling blind spot predates chat training is **open**, not answered no. What chat training clearly adds is size: in the instruct model's chat frame the split is several times larger on either scale. The key-swap results (no noise group; group 0 leaning toward feeling patterns) were measured in the chat frame only, where the localization showed no split; whether group 0 looks away in the text frame, where the localization does show one, is the obvious next measurement. The frame gate was right to say it decides only whether the test works: both frames passed it, and they disagree.
+
+**Next, before the null (plan step 1(b)):** the key swaps for the feeling words and their controls in the text frame (48 directions, about three hours here), and the instruct model in the text frame (gate and words) for V4, registered before either runs.
