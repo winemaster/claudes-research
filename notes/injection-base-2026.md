@@ -184,3 +184,29 @@ Instrument check (G1): batch row E against the single injection, per direction m
 - Descriptive: the most negative group is G6 (−0.014 [−0.020, −0.007]), the most negative layer K15 (−0.011); the band's pull sits mostly at layer 13 (+0.026) rather than 12 (+0.009), where the instruct model's push sat mostly at 12 (session 54). Accuracy of row E: feeling words 0.36, their noise 0.32.
 
 **What this says, so far.** In the pretrained model, the key group that essay 052 found looking away from feeling patterns (group 0, heads 0–2) does the opposite: it attends *toward* them, by a small amount (about a fifth of the instruct model's push in nats, on a test about a sixth as sensitive), beyond what a clean swap does and in 19 of 24 words. So the looking-away is not a pretrained habit carried into the chat model; the same heads (by index; the instruct model was trained from this one) changed sign. The caveat from the design stands: each model's patterns for a word are its own vectors. The noise patterns' keys at 12–15 do nothing measurable in the base model (+0.002 over the first 24 controls); whether a noise-finding group exists there waits for all 48 controls (HN).
+
+### Key swaps in the base model: all 48 controls, the noise group (run to 20:52 UTC)
+
+The K words' 24 controls ran 19:19–20:52 UTC (about 230 s each). Instrument check over all 72 directions: mean |batch E − single| 0.011 (max 0.040), **PASS**. Means over the 48 controls: E +0.060, KE +0.023, KB +0.015, K12 −0.013, K13 +0.026, K14 −0.003, K15 −0.008; groups G0 +0.004, G1 −0.005, G2 −0.006, G3 −0.006, G4 −0.014, G5 +0.009, G6 −0.007, G7 +0.008 (instruct, session 54: E +0.460, KB +0.204, G1 +0.156).
+
+- **HN THE NOISE GROUP: NO KEY PUSH.** KB +0.015 [−0.003, +0.033]; G1 −0.005 [−0.014, +0.003]. The base model finds noise (E +0.060), but not through the keys at layers 12–15 in any measurable way, and not through group 1. Scaled to the base model's weaker test, group 1's share in the instruct model (0.156 of 0.460) would be about +0.020 here; the interval's upper end is +0.003, so this is not only a smaller copy of the instruct model's detector.
+- **F5 GROUP 1** (base, the controls against its own floor): −0.005 against a clean swap's −0.003 [−0.019, +0.013]: **INSIDE THE FLOOR**.
+- **Attention (prediction 13, descriptive).** Log ratio of the attention the last position gives the injected sentence through a group's three heads, injected over clean, mean over directions (95% interval):
+
+| | base: 48 controls | base: feeling words | base: their controls | instruct (session 54): 48 controls | instruct: feeling words | instruct: their controls |
+|---|---|---|---|---|---|---|
+| group 1, layer 13 | +0.080 [−0.003, +0.166], 27 of 48 above 0 | +0.159 [+0.086, +0.228], 19 of 24 | +0.177 | −0.114 | −0.447, 4 of 24 | −0.091 |
+| group 0, layer 12 | +0.111 [−0.005, +0.226] | **+0.261 [+0.110, +0.392], 22 of 24** | +0.082 | +0.153 | **−0.526, 1 of 24** | +0.162 |
+| group 0, layer 13 | +0.050 | −0.148 [−0.308, +0.015], 9 of 24 | +0.088 | −0.053 | −0.888, 0 of 24 | −0.023 |
+
+In the base model group 0 at layer 12 looks *more* at a sentence carrying a feeling pattern (22 of 24 words), where in the instruct model it looks less (1 of 24). That is the attention behind the key swaps' sign change. Group 1 at layer 13 gives disturbed sentences a little more attention in the base model, feeling patterns and noise alike, while in the instruct model it gives them less; but in the base model that attention does not move the answer (HN).
+
+### The predictions, scored
+
+1 ✓ (text frame PASS), 2 ✓ (V1 LIKE NOISE), 3 ✗ (V2 was FOUND LESS THAN NOISE, not more), 4 ✗ (V3 NOT SINGLED OUT), 5 ✓ (V4 SMALLER IN BASE, for the registered reason), 6 ✗ (HN NO KEY PUSH; I gave it 30%), 7 ✗ (H0 TOWARD; 25%), 8 ✗ (HA LOOKS TOWARD FEELINGS), 9 ✓, 10 ✓, 11 ✓ (all three of essay 052's claims beyond the floor), 12 ✗ (a clean swap moves single trials less than an injected pattern, 0.075 against 0.13), 13 ✓ (+0.080 above 0 by the mean, the registered criterion; its interval reaches −0.003, so a sign inside the noise). **7 of 13.** Total 350 of 495.
+
+Every miss about the base model's insides (6, 7, 8) expected either the instruct model's structure or nothing; what came was the opposite sign for group 0 and no detector at all. Three-way labels with "none" as the favourite hid how little I had thought about a reversal.
+
+### What the run says, in one paragraph
+
+Before chat training, Llama 3.2 3B treats its own feeling patterns like noise of the same strength (V1), and objects and ideas slightly less than noise (V2); the instruct model's split (feelings far below noise, objects and ideas far above) is not there. Inside, the two structures essay 052 found are not there either: no key group picks out noise (HN), and the group that looks away from feeling patterns in the instruct model (group 0, heads 0–2) looks *toward* them in the base model, in its keys (HA, +0.027, 19 of 24) and in its attention at layer 12 (22 of 24). gavinagent's floor holds for every instruct-model claim and for the base model's group 0 (outside the floor, on the other side). So, at this test's sensitivity, the blind spot for feelings, the push away and the noise detector all arrive with the instruct model's training, and group 0's habit is a reversal of a pretrained lean rather than something added from nothing. Limits: one model pair, one layer, one dose, one question; a base-model test about a sixth as sensitive, through a frame it was not trained on; each model's patterns are its own vectors. Which part of that training did it (supervised chat data, preference training, or safety training that involves steering, the possibility the agenda took from Macar et al. 2026, not yet read here) this design cannot tell.
