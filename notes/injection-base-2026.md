@@ -113,3 +113,24 @@ Base rate so far: 343 of 482 (71%); recent confidences have been too low.
 13. Descriptive, scored: in the base model, group 1's heads at layer 13 give a noise-disturbed sentence more attention than the clean one (mean log ratio of the group's summed attention above 0 over the 48 controls). 70%.
 
 Not predicted: H1 (defined only if H0 is AWAY, which prediction 7 expects it not to be), F4–F5 (they depend on what HN and HA find).
+
+---
+
+## Results *(appended after each part ran; nothing above was edited)*
+
+### Localization in the base model, chat frame (run 15:47–16:09 UTC)
+
+| base model, chat frame | margin | accuracy | | instruct (session 51) | margin | accuracy |
+|---|---|---|---|---|---|---|
+| feeling words | +0.032 | 0.383 | | | −0.293 | 0.135 |
+| their noise | +0.027 | 0.310 | | | +0.245 | 0.444 |
+| objects and ideas | +0.008 | 0.300 | | | +0.654 | 0.654 |
+| their noise | +0.057 | 0.356 | | | +0.260 | 0.446 |
+
+- **V1 FEELINGS: LIKE NOISE.** Gap +0.005 [−0.043, +0.055]; 12 of 24 words below their noise. (By accuracy the feeling words are found slightly *more* often than their noise, 0.38 against 0.31, mostly at sentences 2 and 4.)
+- **V2 OBJECTS AND IDEAS: FOUND LESS THAN NOISE.** Gap −0.049 [−0.082, −0.018]; 17 of 24 below. The reverse of the instruct model, where these words are found far more often than noise.
+- **V3: NOT SINGLED OUT.** Feeling gap minus K gap +0.054 [−0.003, +0.115]: if anything the feeling words do better than the K words, the opposite of the instruct model.
+- **V4: SMALLER IN BASE.** Base minus instruct, feeling gap, +0.54 [+0.37, +0.71] (instruct gap −0.54). As registered with the predictions, this was expected from the base model's weaker test alone. The scale-free description, each class's gap over its own noise's margin: base, feeling +0.19, K −0.86; instruct, feeling −2.20, K +1.52. By class (base gap / instruct gap): negative +0.01 / −0.44, positive −0.00 / −0.64, concrete −0.05 / +0.35, abstract −0.05 / +0.44.
+- Position bias as in the check stage: in every class about 80% of answers are sentence 3; correct answers elsewhere are the evidence (feeling words at sentences 2, 4, 5: 0.27, 0.43, 0.23; their noise 0.16, 0.25, 0.17; K words 0.07, 0.38, 0.04; their noise 0.28, 0.32, 0.17).
+
+**What this says.** In the pretrained model the test finds noise weakly, and the model's own patterns are not treated differently by kind: feelings like noise, objects and ideas a little less. The instruct model's split, feelings far below noise and objects and ideas far above, is not there before chat training, in either direction. The base model's test is about a sixth as sensitive, so small class differences could hide under it; but the instruct model's split is ten times the base model's interval in both classes, and the K words even change sign.
