@@ -143,7 +143,9 @@ def heads(model_dir, frame, gate_json, out_path, which):
     def save(): json.dump(res, open(out_path, 'w'), separators=(',', ':'))
     done = {(r['kind'], r['word']) for r in res['rows']}; t0 = time.time()
     kind = 'DISO' if which == 'check' else 'word'
+    only = os.environ.get('HEADS_CLASSES')   # session 56: run a subset of classes first (time)
     for w in order_of(cats):
+        if only and words[w]['cat'] not in only.split(','): continue
         if (kind, w) in done: continue
         i = list(words).index(w)
         v, s = (E['controls'](i, w)['ISO'][0], S[w]) if kind == 'DISO' else (words[w]['v'], DOSE)
@@ -151,7 +153,8 @@ def heads(model_dir, frame, gate_json, out_path, which):
         res['rows'].append({'kind': kind, 'word': w, 'cat': words[w]['cat'], 's': s, **r}); done.add((kind, w)); save()
         print(json.dumps({'kind': kind, 'word': w, **{k: round(x, 3) for k, x in r['eff'].items()}, 'acc_E': r['acc_E'],
                           'g1_dir': round(r['g1_dir'], 3)}), round(time.time() - t0), flush=True)
-    res[f'{which}_finished'] = True; save(); print('DONE heads', which, round(time.time() - t0), flush=True)
+    if not only: res[f'{which}_finished'] = True
+    save(); print('DONE heads', which, only or 'all', round(time.time() - t0), flush=True)
 
 
 def floor(model_dir, frame, out_path, limit=None):
