@@ -707,3 +707,13 @@ python3 tools/injection_base.py keynorms MODEL_DIR FRAME GATE_JSON OUT_JSON {DIS
 python3 tools/injection_base.py summary  FRAME                                 # from the repository root; file names fixed under protocols/data/
 ```
 For the instruct model's floor and key norms, FRAME is CHAT and the instruct tokenizer's own template is used unchanged; For the instruct model, `heads` and `keynorms` take session 51's `injection-quieter-llama3.2-3b-L7.json` as GATE_JSON (its D-matched scales). Design, predictions and results: [`notes/injection-base-2026.md`](../notes/injection-base-2026.md). Run without `python3 -I`.
+
+## `injection_text.py`: the plain-text frame, summary only (session 59)
+
+Plan step 1(a′). The runs use `injection_base.py` unchanged: the instruct model's text-frame gate and words (`gate`/`words` with the instruct model and `TEXT`, written to `protocols/data/injection-base-llama3.2-3b-instruct-TEXT.json`), the base model's text-frame floor (`floor`), and the key swaps for the feeling words and their controls only (`HEADS_CLASSES=negative,positive ... heads ... TEXT ... {check|test}`, written to `protocols/data/injection-base-heads-llama3.2-3b-TEXT.json`). This file reads those JSON files and prints the registered gates and verdicts.
+
+```
+python3 tools/injection_text.py check     # R1 (single-run margins against session 56's), G1, G-floor, the instruct gate, HN-T
+python3 tools/injection_text.py summary   # the above, then HA-T, H0-T, HK-T, H1-T, F4-T, FRAME-0, V1-I..V4-T, FRAME-I
+```
+Run from the repository root without `python3 -I`. Design, predictions and results: [notes/injection-text-2026.md](../notes/injection-text-2026.md). The session's chain (R0 repro, C2, C3, C4, then a wait for the pushed predictions, S1, S2) took about five hours on four cores.

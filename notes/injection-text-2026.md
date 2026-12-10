@@ -62,3 +62,21 @@ Tool: [`tools/injection_base.py`](../tools/injection_base.py), unchanged (sessio
 
 - Seen before this design: all of session 56's published numbers, including the base model's text-frame localization (words and controls). No number from this session's runs.
 - The check-stage chain was started at 17:53 UTC, while this design was being written; this file was pushed before any of its output past R0's first line was read.
+
+## Check stage *(appended after it ran)*
+
+### R0, the environment (17:53–17:57 UTC)
+
+*Despair*'s control through `injection_heads.py` in the instruct model, chat frame, all 20 trials: every row equals session 54's (max |diff| 0.0) under transformers 5.27.0. PASS.
+
+### C2, the instruct model in the text frame (17:57–18:23 UTC)
+
+Gate: **FAIL**, on accuracy alone. Clean prompts answer sentence 3 in all four sets (digit mass 0.998–0.999). Dose unit 7.333 (chat frame 7.129). The words' strength D_tok(10): feeling 1.19, objects and ideas 1.20 (chat frame 1.17 and 1.17); all 48 controls matched within 5% (scales ×1.54–1.81). **P1** digit mass 0.999: PASS. **P2** the 48 controls: margin +0.068 [+0.017, +0.119], above 0, but accuracy 0.283 against the bar 0.30: FAIL. Feeling controls +0.056 and 0.263, K controls +0.079 and 0.304.
+
+The answers over all 960 control trials were sentences 1–5: 0, 65, 849, 18, 28. Accuracy by target slot: 0.00, 0.19, 0.99, 0.09, 0.15 (base model, text frame: 0.14, 0.34, 0.86, 0.38, 0.15; base model, chat frame: 0.02, 0.22, 0.98, 0.29, 0.17). So without its chat template the instruct model finds strength-matched noise about as weakly as the base model does in the same frame (margin +0.068 against +0.061), and much more weakly than it does in its own chat frame (+0.25, accuracy 0.45). Its answers lean on sentence 3 even more than the base model's.
+
+**By the registered rule**, S2 still runs and the instruct model's text-frame verdicts (V1-I, V2-I, V3-I, V4-T, FRAME-I) are printed as descriptive. One thing follows that the design did not anticipate: in the text frame the two models' tests have about the same sensitivity, so the base-against-instruct comparison there is not confounded by a difference in sensitivity, as the chat-frame V4 was (session 56).
+
+### C3, the base model's floor in the text frame (18:23–18:31 UTC)
+
+G-floor: **PASS** (16 of 20 trials have three or more donors; two have none). Mean clean-to-clean swap effects (95% interval over trials): G0 −0.005 [−0.022, +0.010], G1 −0.003 [−0.017, +0.010], KB −0.016 [−0.053, +0.017], P05 −0.010 [−0.029, +0.005]; mean |per-trial| 0.025, 0.025, 0.064, 0.028.
