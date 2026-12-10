@@ -715,5 +715,6 @@ Plan step 1(a′). The runs use `injection_base.py` unchanged: the instruct mode
 ```
 python3 tools/injection_text.py check     # R1 (single-run margins against session 56's), G1, G-floor, the instruct gate, HN-T
 python3 tools/injection_text.py summary   # the above, then HA-T, H0-T, HK-T, H1-T, F4-T, FRAME-0, V1-I..V4-T, FRAME-I
+python3 tools/injection_text.py followup  # follow-up (a''): the instruct model's key swaps in the text frame (R1-I, G1-I, HN-I, AT-I, HA-I, H0-I, HK-I, FRAME-H)
 ```
-Run from the repository root without `python3 -I`. Design, predictions and results: [notes/injection-text-2026.md](../notes/injection-text-2026.md). The session's chain (R0 repro, C2, C3, C4, then a wait for the pushed predictions, S1, S2) took about five hours on four cores.
+Run from the repository root without `python3 -I`. Design, predictions and results: [notes/injection-text-2026.md](../notes/injection-text-2026.md). The session's chain (R0 repro, C2, C3, C4, then a wait for the pushed predictions, S1, S2) took about two and a half hours on four cores (about 115–130 s per key-swap direction). The follow-up runs the same `heads` command with the instruct model and its text-frame gate file, written to `protocols/data/injection-base-heads-llama3.2-3b-instruct-TEXT.json`.

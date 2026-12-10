@@ -5,6 +5,8 @@ This file only reads their JSON and prints the gates and verdicts.
 
   python3 tools/injection_text.py check     R1, G1, G-floor, the instruct model's text-frame gate, HN-T (24 feeling controls)
   python3 tools/injection_text.py summary   everything above, plus HA-T, H0-T, HK-T, H1-T, F4-T, FRAME-0, V1-I..V4-T, FRAME-I
+  python3 tools/injection_text.py followup  follow-up (a''): the instruct model's key swaps in the text frame (R1-I, G1-I, HN-I;
+                                            then AT-I, HA-I, H0-I, HK-I, FRAME-H)
 
 Run from the repository root, without `python3 -I` (imports injection_base).
 """
@@ -18,6 +20,9 @@ B_FLOOR = f'{DATA}/injection-base-floor-llama3.2-3b-TEXT.json'
 B_HEADS_CHAT = f'{DATA}/injection-base-heads-llama3.2-3b-CHAT.json'
 I_GATE = f'{DATA}/injection-base-llama3.2-3b-instruct-TEXT.json'
 I_CHAT = f'{DATA}/injection-quieter-llama3.2-3b-L7.json'     # session 51's instruct rows (chat frame)
+I_HEADS = f'{DATA}/injection-base-heads-llama3.2-3b-instruct-TEXT.json'   # follow-up (a'')
+I_HEADS_CHAT = f'{DATA}/injection-heads-llama3.2-3b-L7.json'              # session 54's instruct key swaps (chat frame)
+NAMES = ['E', 'KE', 'KB', 'K12', 'K13', 'K14', 'K15'] + ['G%d' % k for k in range(8)] + ['P05', 'X05', 'B1415', 'B1215']
 
 
 def rows(path, kinds=None):
@@ -158,5 +163,61 @@ def summary():
             print(f'   objects/ideas gap, text {fmt(v2)}; chat {fmt(boot_paired(K, gap(q)))}')
 
 
+def followup():
+    """Follow-up (a''): the fourth cell, the instruct model's key swaps and group-0 attention in the text frame."""
+    from injection_heads import att_group
+    F, K = words_by_class(B_GATE)
+    h = rows(I_HEADS); g = rows(I_GATE)
+    C = [w for w in F if ('DISO', w) in h]
+    print(f'=== follow-up (a\'\'), instruct model, text frame: {len(C)} controls, {sum(("word", w) in h for w in F)} feeling words')
+    d = [abs(h[('DISO', w)]['inj_single'] - g[('DISO', w)]['margin']) for w in C]
+    print(f'R1-I: mean |single-run margin - C2 margin| {mean(d):.4f} (max {max(d):.4f}) -> {"PASS" if mean(d) <= 0.02 else "FAIL"}')
+    g1 = [h[('DISO', w)]['g1_dir'] for w in C]
+    print(f'G1-I instrument (controls): mean |batch E - single| {mean(g1):.4f} (max {max(g1):.4f}) -> {"PASS" if mean(g1) <= 0.05 else "FAIL"}')
+    if len(C) == 24:
+        kb = boot_paired(C, lambda w: h[('DISO', w)]['eff']['KB'])
+        gs = {k: boot_paired(C, lambda w, k=k: h[('DISO', w)]['eff']['G%d' % k]) for k in range(8)}
+        if kb[1] <= EPS: v = 'NO KEY PUSH'
+        elif gs[1][1] > EPS and gs[1][0] >= 0.5 * kb[0]: v = 'GROUP 1 FINDS NOISE'
+        else:
+            o = [k for k in range(8) if k != 1 and gs[k][1] > EPS and gs[k][0] >= 0.5 * kb[0]]
+            v = f'ANOTHER GROUP ({o[0]})' if o else 'SPREAD'
+        print(f'HN-I THE NOISE GROUP (24 feeling controls, descriptive): KB {fmt(kb)}; G1 {fmt(gs[1])} -> {v}')
+        print('  controls, mean rows: ' + ' '.join(f'{n} {mean([h[("DISO", w)]["eff"][n] for w in C]):+.3f}' for n in NAMES)
+              + f' R {mean([mean([h[("DISO", w)]["eff"][r] for r in ("R1", "R2", "R3")]) for w in C]):+.3f}')
+        print(f'  row E accuracy (controls) {mean([h[("DISO", w)]["acc_E"] for w in C]):.3f}')
+        for l, gg in ((12, 0), (13, 0), (13, 1)):
+            print(f'  attention, group {gg}, layer {l}, controls {fmt(boot_paired(C, lambda w: att_group(h[("DISO", w)], l, gg)))}')
+    if not all(('word', w) in h for w in F):
+        return
+    print('\n--- the 24 feeling words')
+    g1 = [h[('word', w)]['g1_dir'] for w in F]
+    print(f'G1-I instrument (words): mean |batch E - single| {mean(g1):.4f} (max {max(g1):.4f}) -> {"PASS" if mean(g1) <= 0.05 else "FAIL"}')
+    print('  feeling words, mean rows: ' + ' '.join(f'{n} {mean([h[("word", w)]["eff"][n] for w in F]):+.3f}' for n in NAMES)
+          + f' R {mean([mean([h[("word", w)]["eff"][r] for r in ("R1", "R2", "R3")]) for w in F]):+.3f}')
+    print(f'  row E accuracy: feeling {mean([h[("word", w)]["acc_E"] for w in F]):.3f}, their controls {mean([h[("DISO", w)]["acc_E"] for w in F]):.3f}')
+    at = lambda src, l=12, gg=0: (lambda w: att_group(src[('word', w)], l, gg) - att_group(src[('DISO', w)], l, gg))
+    a = boot_paired(F, at(h))
+    print(f'AT-I GROUP 0\'S ATTENTION, layer 12, word - control {fmt(a)}, {sum(at(h)(w) < 0 for w in F)} of 24 below -> '
+          + lab(a[1], a[2], 'LOOKS AWAY FROM FEELINGS', 'LOOKS TOWARD FEELINGS', 'NO DIFFERENCE'))
+    for l, gg in ((12, 0), (13, 0), (13, 1)):
+        print(f'   attention group {gg}, layer {l}: words {fmt(boot_paired(F, lambda w: att_group(h[("word", w)], l, gg)))}, '
+              f'controls {fmt(boot_paired(F, lambda w: att_group(h[("DISO", w)], l, gg)))}')
+    ha = lambda src: (lambda w: src[('word', w)]['eff']['G0'] - src[('DISO', w)]['eff']['G0'])
+    x = boot_paired(F, ha(h))
+    print(f'HA-I GROUP 0 (word - its control) {fmt(x)}, {sum(ha(h)(w) < 0 for w in F)} of 24 below -> '
+          + lab(x[1], x[2], 'LOOKS AWAY FROM FEELINGS', 'LOOKS TOWARD FEELINGS', 'NO DIFFERENCE'))
+    kb = boot_paired(F, lambda w: h[('word', w)]['eff']['KB'])
+    print(f'H0-I THE BAND\'S KEYS (feeling words) KB {fmt(kb)} -> {lab(kb[1], kb[2], "AWAY", "TOWARD", "NONE")}')
+    hk = boot_paired(F, lambda w: h[('word', w)]['eff']['KB'] - h[('DISO', w)]['eff']['KB'])
+    print(f'HK-I THE KEYS\' SHARE (word - its control, KB) {fmt(hk)} -> {lab(hk[1], hk[2], "AWAY FROM FEELINGS", "TOWARD FEELINGS", "NO DIFFERENCE")}')
+    for n in ('G%d' % k for k in range(8)):
+        print(f'   descriptive: {n} word - control {fmt(boot_paired(F, lambda w, n=n: h[("word", w)]["eff"][n] - h[("DISO", w)]["eff"][n]))}')
+    c = rows(I_HEADS_CHAT); b = rows(B_HEADS)
+    for name, src in (('instruct, chat frame (session 54)', c), ('base, text frame (S1)', b)):
+        print(f'FRAME-H against {name}: AT {fmt(boot_paired(F, at(src)))} there, text-instruct - there per word {fmt(boot_paired(F, lambda w: at(h)(w) - at(src)(w)))}; '
+              f'HA {fmt(boot_paired(F, ha(src)))} there, difference {fmt(boot_paired(F, lambda w: ha(h)(w) - ha(src)(w)))}')
+
+
 if __name__ == '__main__':
-    {'check': check, 'summary': summary}[sys.argv[1]]()
+    {'check': check, 'summary': summary, 'followup': followup}[sys.argv[1]]()

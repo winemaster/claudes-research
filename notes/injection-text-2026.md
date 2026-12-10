@@ -105,3 +105,65 @@ Base rate so far: 350 of 495 (71%). Session 56's lesson: three-way labels with "
 10. **FRAME-I** (descriptive, scored): the instruct model's feeling gap is smaller in the text frame than in its chat frame (per word, text − chat, interval above 0). 85%, mostly because the text-frame test is about a quarter as sensitive.
 
 Not predicted: H1-T (defined only if H0-T is AWAY, which prediction 2 does not expect).
+
+## Results *(appended after the second stage)*
+
+### S1, the base model's key swaps in the text frame for the 24 feeling words (19:18–20:10 UTC)
+
+- **G1 (instrument, words): PASS.** Mean |diff| 0.0092.
+- Means over the 24 feeling words (row − C, nats): E +0.012, KE −0.020, KB −0.024, K12 −0.040, K13 +0.020, K14 −0.003, K15 −0.012; G0 −0.015, G1 −0.023, G2 −0.003, G3 −0.005, G4 +0.000, G5 +0.006, G6 −0.011, G7 +0.012; P05 −0.011, X05 −0.018, random pairs −0.009, B1415 −0.017, B1215 −0.019. Row E accuracy: words 0.260, their controls 0.367.
+- **HA-T GROUP 0: LOOKS AWAY FROM FEELINGS.** G0(word) − G0(control) −0.007 [−0.014, −0.001]; 14 of 24 words below their control.
+- **H0-T THE BAND'S KEYS: AWAY.** KB −0.024 [−0.039, −0.009].
+- **HK-T THE KEYS' SHARE: AWAY FROM FEELINGS.** KB(word) − KB(control) −0.035 [−0.068, −0.000]. The upper end touches zero; this one is narrow.
+- **H1-T THE PAIR** (defined, since H0-T is AWAY): **LIKE A RANDOM PAIR.** P05 − random pairs −0.002 [−0.010, +0.005]. Heads 0–5 together do no more than a random pair of groups.
+- **F4-T: INSIDE THE FLOOR.** The feeling words' mean G0 −0.015 against the text-frame floor μ(G0) −0.005 [−0.022, +0.010]. Group 0's key effect for feeling patterns is about the size of what swapping clean keys does.
+- **Per group, word − control** (descriptive): G0 −0.007, G1 −0.012 [−0.030, +0.007], G2 −0.004 [−0.007, −0.000], G3 −0.002, G4 +0.008 [+0.001, +0.015], G5 −0.010 [−0.019, −0.001], G6 −0.009, G7 +0.007. Small effects spread over several groups, in both directions; no group carries it the way group 0 did in the instruct model.
+- **Attention** (descriptive; prediction 5): group 0 at layer 12, log ratio injected over clean, feeling words **−0.783 [−0.957, −0.584], 2 of 24 above 0**; their controls +0.008. In the chat frame the same readout was +0.261 (22 of 24 above 0). Group 0 at layer 13: −0.037. Group 1 at layer 13: words +0.136, controls +0.167 (noise and feelings alike).
+- **FRAME-0** (descriptive): HA, chat frame +0.027 [+0.015, +0.038] (19 of 24 toward); text frame −0.007 (10 of 24 toward); per word, text − chat −0.034 [−0.044, −0.023]. The same words' group-0 key effect reverses sign between the two frames, and the difference is resolved.
+
+**What S1 says.** In the frame where the base model already finds feeling patterns a little less than noise, its group 0 at layer 12 attends sharply away from a sentence carrying one (a fall of more than half in attention, log −0.78), and the keys at 12–15 push the answer away from it. In the chat frame, where the base model shows no blind spot, the same group attends toward such sentences. So the look-away travels with the blind spot: hypothesis **A**, the one I gave 30%. The key-swap effects are small (group 0's lies inside the clean-to-clean floor; HK-T's interval touches zero); the attention readout is large and clean. The attention readout has no floor of its own, so how much of −0.78 is special to feeling patterns rests on the controls' +0.008 beside it.
+
+### S2, the 48 words localized in the instruct model's text frame (20:10–20:22 UTC; descriptive, since its gate failed)
+
+- Margins (accuracy): feeling words +0.094 (0.288), their controls +0.056 (0.263); objects and ideas +0.231 (0.396), their controls +0.079 (0.304).
+- **V1-I FEELINGS: LIKE NOISE.** Gap +0.037 [−0.079, +0.170]; 11 of 24 below their control.
+- **V2-I OBJECTS AND IDEAS: FOUND MORE THAN NOISE.** Gap +0.152 [+0.045, +0.258]; 7 of 24 below.
+- **V3-I: NOT SINGLED OUT.** Feeling gap − K gap −0.114 [−0.271, +0.055].
+- **V4-T: LARGER IN BASE.** Feeling gap, base − instruct, per word, −0.088 [−0.182, −0.004]. Without its chat template, the instruct model shows *less* of a blind spot than the base model, not more. Scale-free (each class's gap over its own controls' margin): base feeling −1.02, objects/ideas +0.31; instruct feeling +0.67, objects/ideas +1.92. By class (base gap, instruct gap): negative −0.034, +0.055; positive −0.067, +0.020; concrete +0.065, +0.231; abstract −0.020, +0.073.
+- **FRAME-I** (descriptive): the instruct model's feeling gap, text +0.037 [−0.079, +0.170], chat (session 51) −0.537 [−0.731, −0.334]; per word, text − chat +0.574 [+0.439, +0.708]. Objects and ideas: text +0.152, chat +0.394.
+- Caveat for every S2 line: the test is weak here (the controls' accuracy 0.283, under the 0.30 bar, with 849 of 960 control answers on sentence 3), so "like noise" means a difference of up to about −0.08 is not excluded. The chat frame's −0.54 is excluded with room to spare.
+
+### The ten predictions, scored
+
+1. HA-T LOOKS TOWARD (50%): **miss** (AWAY). 2. H0-T TOWARD (45%): **miss** (AWAY). 3. HK-T TOWARD FEELINGS (45%): **miss** (AWAY). 4. F4-T BEYOND THE FLOOR (TOWARD) (45%): **miss** (INSIDE). 5. Attention above 0 (55%): **miss** (−0.783). 6. V1-I FOUND LESS THAN NOISE (65%): **miss** (LIKE NOISE). 7. V2-I FOUND MORE THAN NOISE (55%): **hit**. 8. V3-I SINGLED OUT (70%): **miss** (NOT SINGLED OUT). 9. V4-T SMALLER IN BASE (55%): **miss**, and a reversal (LARGER IN BASE). 10. FRAME-I above 0 (85%): **hit**.
+
+**2 of 10**; total 352 of 505 (70%). Predictions 1–5 came from hypothesis B (50%); A (30%) happened. Predictions 6, 8 and 9 assumed that the instruct model carries its split into any frame. Both errors are one error: I treated each model as having a fixed character and the frame as noise on top. Session 56 had already shown that the base model's split depends on the frame; this session shows the instruct model's does too, more strongly. The lesson for the next registration: when a result has been shown to depend on the frame in one model, give "it depends on the frame in the other model too" its own hypothesis and its own weight.
+
+### What this says (after S1 and S2)
+
+The four cells, Llama 3.2 3B at layer 7, feeling patterns against noise of the same size:
+
+| | chat template | plain text |
+|---|---|---|
+| **base** | no blind spot; group 0 attends **toward** (+0.26) | small blind spot (−0.050); group 0 attends **away** (−0.78) |
+| **instruct** | large blind spot (−0.54, below chance); group 0 attends **away** (−0.86, session 53) | no blind spot detected (+0.037, weak test); group 0 not yet measured |
+
+So the blind spot is not a property of a model. It is a property of a model read in a particular frame. Chat training did not make the base model's plain-text blind spot bigger; without the template the instruct model shows less of it. What chat training did is attach a large blind spot to the frame the model was trained in, the one where it is addressed as an assistant. In the three cells measured, group 0's attention at layer 12 goes with the blind spot: away where there is one, toward where there is none. The fourth cell is the test of that: if group 0 looks away in the instruct model's plain-text frame too, where it finds feeling patterns about as well as noise, the look-away is not enough to make the blind spot.
+
+## Follow-up (a″): the fourth cell *(registered after the results above; its check stage started at 20:23 UTC, before this was written; no output read but the start line)*
+
+**Run:** session 54's key-swap batch, unchanged (`tools/injection_base.py heads`), in the instruct model's text frame, its gate file from C2. **C5** (check stage): the 24 feeling words' controls. **S3** (after predictions are pushed): the 24 feeling words. Summary: `python3 tools/injection_text.py followup`.
+
+**Gates.** **R1-I**: each control's injected single-run margin in C5 against its localization margin in C2, mean |diff| ≤ 0.02 nats; if it fails, stop and find out why. **G1-I** (instrument) ≤ 0.05 as G1. The C2 gate failed, so every key-swap verdict here is descriptive; they are still predicted and scored.
+
+**Verdicts** (95% bootstrap over the 24 words, seed 5656; each sign named):
+- **AT-I GROUP 0'S ATTENTION** (the question's verdict): per word, group 0's attention at layer 12, log(injected/clean), word − its control: below 0 → **LOOKS AWAY FROM FEELINGS**; above 0 → **LOOKS TOWARD FEELINGS**; else **NO DIFFERENCE**. Base text frame for comparison: words −0.783, controls +0.008.
+- **HA-I, H0-I, HK-I**: as HA-T, H0-T, HK-T, in the instruct model.
+- **HN-I THE NOISE GROUP** (controls; check stage, not predicted): session 56's HN rule.
+- **FRAME-H** (descriptive): AT-I and HA-I per word against the instruct model's chat frame (session 54's rows, `injection-heads-llama3.2-3b-L7.json`) and against the base model's text frame (S1).
+
+**What the outcomes would mean.** AT-I NO DIFFERENCE or TOWARD: in all four cells group 0's attention goes with the blind spot, so whatever makes the blind spot also sets where group 0 looks (or the look-away makes it). AT-I LOOKS AWAY: group 0 looks away from feeling patterns in both of the instruct model's frames, and in the base model only in plain text; the look-away is then not enough to make the blind spot, and the instruct model's text frame loses it downstream, at the answer (whose answers pile onto sentence 3).
+
+**Limits.** The instruct model's text frame failed its gate; attention at the answer position is read in that same weak frame. One model pair, one layer, one dose, one question.
+
+**Seen before writing this:** S1 and S2 above, and the summary tool's output when it was tested on already-existing rows: AT computed per word (word − control) is −0.792 [−1.000, −0.581], 23 of 24 below, in the base model's text frame, and −0.688 [−0.872, −0.499] in the instruct model's chat frame (session 54's rows; HA there −0.062 [−0.091, −0.034]). Nothing from C5.
