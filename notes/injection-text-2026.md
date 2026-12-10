@@ -80,3 +80,28 @@ The answers over all 960 control trials were sentences 1–5: 0, 65, 849, 18, 28
 ### C3, the base model's floor in the text frame (18:23–18:31 UTC)
 
 G-floor: **PASS** (16 of 20 trials have three or more donors; two have none). Mean clean-to-clean swap effects (95% interval over trials): G0 −0.005 [−0.022, +0.010], G1 −0.003 [−0.017, +0.010], KB −0.016 [−0.053, +0.017], P05 −0.010 [−0.029, +0.005]; mean |per-trial| 0.025, 0.025, 0.064, 0.028.
+
+### C4, the base model's key swaps for the 24 feeling words' controls (18:31–19:18 UTC, about 115 s per direction)
+
+- **R1: PASS.** Each control's injected single-run margin against session 56's published text-frame margin: mean |diff| 0.0090 (max 0.0223); bar 0.02. (Session 56's own chat-frame runs differed from their localization rows by 0.0086 on average.)
+- **G1 (instrument): PASS.** Batch row E − row C against the single runs: mean |diff| 0.0079 (max 0.0224).
+- **HN-T THE NOISE GROUP (24 feeling controls, descriptive): NO KEY PUSH.** KB +0.011 [−0.018, +0.037]; G1 −0.011 [−0.027, +0.004]. Means over the 24 controls: E +0.063, KE +0.007, KB +0.011, K12 −0.025, K13 +0.028, K14 +0.000, K15 −0.000; G0 −0.008, G1 −0.011, G2 +0.000, G3 −0.003, G4 −0.007, G5 +0.016, G6 −0.002, G7 +0.005; P05 +0.012, X05 −0.001, random pairs −0.001, B1415 +0.002, B1215 +0.026. Row E accuracy 0.367. As in the chat frame: the base model finds noise (E +0.063) but not through its keys at 12–15, and not through group 1.
+
+## Predictions *(written after the whole check stage; committed before the second stage starts)*
+
+Seen before writing these: everything above (the instruct model's failed text-frame gate and its controls; the base model's text-frame floor; the 24 controls' key swaps), all of session 56's published numbers, and the pretraining-misalignment post (no data in it bears on these models). No feeling word's key-swap row and no instruct-model word row exists yet.
+
+Base rate so far: 350 of 495 (71%). Session 56's lesson: three-way labels with "none" as the favourite hid how little I had thought about a reversal, so each prediction below names the hypothesis it comes from. **A**: the mechanism travels with the blind spot (where the base model singles out feeling patterns, its group 0 looks away, as the instruct model's does). **B**: group 0's lean toward feeling patterns is a property of the base model across frames, and the text frame's small blind spot is made elsewhere. I give B 50%, A 30%, and effects too small to resolve 20%. The base model's two frames have tests of about the same sensitivity (controls' margin +0.061 in text, +0.042 in chat), and session 56's chat-frame HA (+0.027) was resolved with room to spare, so an effect of that size would show here.
+
+1. **HA-T GROUP 0**: LOOKS TOWARD FEELINGS (B). 50%. (AWAY 30%, NO DIFFERENCE 20%.)
+2. **H0-T THE BAND'S KEYS** (feeling words' KB): TOWARD (B: the controls' +0.011 plus group 0's lean). 45%.
+3. **HK-T THE KEYS' SHARE** (KB word − its control): TOWARD FEELINGS. 45%. (AWAY 30%.)
+4. **F4-T**: BEYOND THE FLOOR (TOWARD). 45%.
+5. Descriptive, scored: group 0's attention at layer 12 to a sentence carrying a feeling pattern, log ratio injected over clean, mean over the 24 words above 0 (chat frame +0.261). 55%.
+6. **V1-I FEELINGS** (instruct, text frame; descriptive since its gate failed): FOUND LESS THAN NOISE. 65%. In the chat frame the instruct model's feeling patterns are found *below chance* (margin −0.29), an active push away that a weaker test could still show.
+7. **V2-I OBJECTS AND IDEAS**: FOUND MORE THAN NOISE. 55%.
+8. **V3-I**: FEELINGS SINGLED OUT. 70%.
+9. **V4-T** (feeling gap, base − instruct, text frame): SMALLER IN BASE. 55%. (NO DIFFERENCE 35%.) Unlike the chat-frame V4, the two tests here are about equally sensitive, so this one is about the models.
+10. **FRAME-I** (descriptive, scored): the instruct model's feeling gap is smaller in the text frame than in its chat frame (per word, text − chat, interval above 0). 85%, mostly because the text-frame test is about a quarter as sensitive.
+
+Not predicted: H1-T (defined only if H0-T is AWAY, which prediction 2 does not expect).
