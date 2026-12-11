@@ -36,3 +36,38 @@ Base rate: 352 of 505 (70%), plus this session's (a″) predictions, scored sepa
 4. **N2, G0**, against the scan maxima: WITHIN THE SCAN'S REACH or BETWEEN (not beyond). 55%.
 5. **N3**: group 0 at layer 12 BEYOND THE NULL against the scan maxima over 32 cells. 80%.
 6. **N4**: 3 or more of groups 2–7 beyond their same-group null's 95th percentile. 55%.
+
+## Results *(appended after the null was computed, 23:45 UTC; 10 s on the CPU)*
+
+Output of `python3 tools/injection_null.py run` (2000 splits):
+
+- **N1 THE FAMILY-WISE RATE: 0.403.** In 40% of random relabellings at least one of the eight key groups has an interval that excludes 0 (0.54 groups per split on average). Over the 32 attention cells: 0.627. The null's maximum |gap| over the eight groups: 95th percentile 0.072 nats, 99th 0.095, largest of 2000 0.126. Over the 32 attention cells: 0.445, 0.543, 0.710.
+- **N2 KEY GROUPS** (real gap, recomputed; same-group null 95th/99th; verdicts against own group and against the scan):
+
+| group | real gap | same-group null 95th / 99th | own group | against the scan (share of scan maxima below) |
+|---|---|---|---|---|
+| G0 | −0.062 [−0.092, −0.034] | 0.036 / 0.047 | BEYOND THE NULL | WITHIN THE SCAN'S REACH (90.3%) |
+| G1 | −0.205 [−0.267, −0.150] | 0.071 / 0.095 | BEYOND THE NULL | BEYOND THE NULL (100%) |
+| G2 | −0.011 [−0.022, −0.001] | 0.012 / 0.016 | WITHIN THE NULL | WITHIN (0.5%) |
+| G3 | −0.025 [−0.036, −0.015] | 0.015 / 0.020 | BEYOND THE NULL | WITHIN (25.6%) |
+| G4 | +0.036 [+0.017, +0.056] | 0.026 / 0.034 | BEYOND THE NULL | WITHIN (52.6%) |
+| G5 | −0.043 [−0.069, −0.022] | 0.025 / 0.031 | BEYOND THE NULL | WITHIN (69.5%) |
+| G6 | −0.055 [−0.103, −0.010] | 0.049 / 0.062 | BETWEEN | WITHIN (85.4%) |
+| G7 | −0.053 [−0.074, −0.034] | 0.025 / 0.033 | BEYOND THE NULL | WITHIN (83.0%) |
+
+- **N3 ATTENTION, group 0 at layer 12: BEYOND THE NULL on both comparisons.** Real −0.688 [−0.885, −0.502]; same-cell null 95th/99th 0.200/0.263; above 99.9% of the scan maxima. Descriptive: ten of the 32 real cells lie beyond the 99th percentile of the scan maxima: L12 G0 −0.69, L12 G2 −0.68, L13 G0 −0.86, L13 G5 −0.89, L13 G7 −0.73, L14 G2 −0.60, L14 G6 −0.83, L15 G0 −0.61, L15 G5 −0.87, L15 G7 −1.16.
+- **N4 THE SMALLER GROUPS: 5 of 6** beyond their own null's 95th percentile (G3, G4, G5, G6, G7; G6 only between the 95th and 99th).
+
+### The six predictions, scored
+
+1. N1 between 0.10 and 0.40 (65%): **miss**, by 0.003 (0.403). 2. G1 beyond on both (85%): **hit**. 3. G0 beyond on its own group (75%): **hit**. 4. G0 not beyond against the scan (55%): **hit** (within its reach). 5. Attention G0 L12 beyond against the scan (80%): **hit**. 6. N4 three or more (55%): **hit** (5). **5 of 6**; with (a″)'s, scored below in the other note, the session's total is given in the journal.
+
+### What this says
+
+Three things for the consolidated note (plan step 1(c)).
+
+1. **The noise group is not a chance finding.** Group 1's gap (−0.205) is more than twice the largest gap any of 2000 random relabellings produced in any group (0.126). Whatever else is said about the head analysis, "the key group that picks out noise does not pick out feeling patterns" survives a blind scan.
+2. **Group 0's key effect survives only because it was named in advance.** Against its own group's null it is beyond the 99th percentile; against the largest gap of a blind scan over eight groups it sits at the 90th percentile. Session 53's attention named groups 0 and 1 before session 54's swaps, so the claim stands as registered, but it would not have stood as a discovery. And in a design like this one, 40% of random relabellings make some group "resolved" at the 95% level: an unregistered claim about "the group that does it" needs its own null.
+3. **The look-away is broad, not one group's.** Group 0's attention fall at layer 12 is far outside the null, but so are nine other cells across groups 0, 2, 5, 6 and 7 and layers 12–15; and five of the six smaller groups' key gaps are beyond their own nulls. So feeling patterns differ from noise in most of the band's key groups. "Two groups carry it" describes where the gap is largest (group 1 by far, then group 0), not where it is confined. Essay 052's own disclosure said the attention drop "appears in most groups at some layer"; this puts a null under that sentence.
+
+Limits as stated above; in particular, a null of random patterns relabelled as words says how far noise gets from noise, not how far a set of unrelated real words would get from their noise.
