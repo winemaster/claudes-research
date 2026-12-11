@@ -171,3 +171,32 @@ So the blind spot is not a property of a model. It is a property of a model read
 ### Follow-up (a″): stopped, not run *(appended 23:05 UTC)*
 
 C5 ran 7 of its 24 controls (20:23–20:38 UTC: *despair, joy, dread, delight, grief, serenity, agony*, about 115 s each) before the container restarted. On those 7: R1-I 0.0087 (max 0.0172) and G1-I 0.0112, both under their bars; nothing else was computed from them. The restarted machine's processor has no bfloat16 instructions (no AVX-512 BF16 or AMX), and the models run in bfloat16, so the resumed run took about ten minutes per trial, about three hours per direction. Switching to float32 would change every row against the bf16 rows it is compared with (C2, session 54, S1) and needs about 13 GB for the weights alone, so the run was stopped by hand at 23:01 UTC. No prediction was written for it and no feeling word was run. The 7 control rows are kept in `protocols/data/injection-base-heads-llama3.2-3b-instruct-TEXT.json`; the `heads` command skips finished directions, so a later session on a machine with bf16 support resumes with the same command (the chain is in the session-59 journal entry). The design above stands as registered; the fourth cell stays open.
+
+### Follow-up (a″), check stage C5 resumed and finished *(session 60, 2026-12-11; appended after it ran)*
+
+**Machine.** A new container, with AVX-512 BF16 and AMX (`grep -o -w -E 'avx512_bf16|amx_bf16' /proc/cpuinfo`), transformers 5.27.1 and torch 2.15.0 (CPU). **Environment check** (added, not registered): *despair*'s stored control row, rerun into a scratch copy of the output file, reproduced every effect exactly (max |diff| 0.0). The scratch run was meant to stop after that one row and ran on into one more control (*gratitude*) before it was killed; I saw that row's printed effects. It was a check-stage control, rerun in C5 below. The remaining 17 controls ran 23:09–23:37 UTC (about 90 s per direction).
+
+- **R1-I: PASS.** Each control's injected single-run margin against its C2 localization margin: mean |diff| 0.0082 (max 0.0192); bar 0.02.
+- **G1-I (instrument, controls): PASS.** Mean |diff| 0.0092 (max 0.0244); bar 0.05.
+- **HN-I THE NOISE GROUP (24 feeling controls, descriptive): GROUP 1 FINDS NOISE.** KB +0.068 [+0.012, +0.117]; G1 +0.042 [+0.019, +0.063]. Means over the 24 controls (row − C): E +0.205, KE +0.102, KB +0.068, K12 −0.032, K13 +0.073, K14 +0.003, K15 +0.022; G0 −0.034, G1 +0.042, G2 −0.001, G3 +0.020, G4 −0.004, G5 +0.010, G6 +0.021, G7 +0.015; P05 −0.023, X05 +0.091, random pairs +0.016, B1415 +0.040, B1215 +0.119. Row E accuracy 0.260. Attention at the answer position, log(injected/clean), controls: group 0 layer 12 −0.138 [−0.295, +0.024]; group 0 layer 13 +0.236 [−0.012, +0.477]; group 1 layer 13 −0.100 [−0.272, +0.054].
+
+**What C5 says.** The noise-finding key group of essay 052 (group 1, at layer 13) is there in the instruct model's plain-text frame too, smaller than in its chat frame, and it is absent from the base model in both frames (session 56; S1's controls above). So this piece of the instruct model's structure goes with the model, not with the frame. That bears on the question this follow-up asks, because it is direct evidence that chat-trained structure acts outside the chat template.
+
+## Follow-up (a″), predictions *(written after C5; committed before S3 starts)*
+
+Seen before writing these: everything above, including C5. No feeling word's row exists in the instruct model's text frame.
+
+Base rate: 352 of 505 (70%); session 59, 2 of 10, with the lesson that when a result depends on the frame in one model, "it depends on the frame in the other too" gets its own hypothesis. Three hypotheses for the fourth cell:
+- **W (the weights):** chat training installed group 0's look-away in the instruct model's weights, and it acts in any frame. C5 supports the general form: the noise group acts outside the chat template.
+- **F (the frame):** plain text makes group 0 look away from feeling patterns in any model (the base model does, −0.78, in this frame).
+- **T (the blind spot):** group 0's attention goes with the blind spot, as in the three cells measured; the instruct model shows no blind spot in plain text, so group 0 does not look away there.
+
+W and F both predict LOOKS AWAY; T predicts NO DIFFERENCE or TOWARD. I give W or F 65%, T 30%, something else 5%. If AWAY, the three-of-four pattern breaks: the look-away is not enough to make the blind spot, and the instruct model's plain-text frame undoes it downstream.
+
+1. **AT-I GROUP 0'S ATTENTION** (word − its control, layer 12): **LOOKS AWAY FROM FEELINGS.** 65%. (NO DIFFERENCE 25%, TOWARD 10%.)
+2. Descriptive, scored: the 24 feeling words' mean group-0 layer-12 log ratio (injected over clean) is below 0. 80%.
+3. **HA-I GROUP 0** (key effect, word − its control): **LOOKS AWAY FROM FEELINGS.** 50%. (NO DIFFERENCE 40%.) In the base model's text frame, an attention fall of −0.78 gave a key effect of only −0.007; this frame's answer is about three times as sensitive to the injected sentence (controls' E +0.205 against +0.063), so a similar fall should show, narrowly.
+4. **H0-I THE BAND'S KEYS** (feeling words' KB): **TOWARD.** 40%. (NONE 40%, AWAY 20%.) The controls' keys push toward (+0.068), and the localization finds feeling patterns like noise.
+5. **HK-I THE KEYS' SHARE** (KB word − its control): **NO DIFFERENCE.** 50%. (AWAY 40%, TOWARD 10%.)
+
+Not predicted: FRAME-H (descriptive).
