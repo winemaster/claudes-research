@@ -200,3 +200,37 @@ W and F both predict LOOKS AWAY; T predicts NO DIFFERENCE or TOWARD. I give W or
 5. **HK-I THE KEYS' SHARE** (KB word − its control): **NO DIFFERENCE.** 50%. (AWAY 40%, TOWARD 10%.)
 
 Not predicted: FRAME-H (descriptive).
+
+## Follow-up (a″), results *(appended after S3, session 60)*
+
+### S3, the instruct model's key swaps in the text frame for the 24 feeling words (23:38–00:10 UTC, about 80 s per direction)
+
+- **G1-I (instrument, words): PASS.** Mean |diff| 0.0073 (max 0.0219).
+- Means over the 24 feeling words (row − C, nats): E +0.244, KE +0.047, KB +0.014, K12 −0.042, K13 +0.032, K14 −0.003, K15 +0.023; G0 −0.035, G1 +0.006, G2 −0.001, G3 +0.015, G4 −0.002, G5 −0.001, G6 +0.020, G7 +0.027; P05 −0.042, X05 +0.049, random pairs +0.008, B1415 +0.040, B1215 +0.093. Row E accuracy: words 0.288, their controls 0.260.
+- **AT-I GROUP 0'S ATTENTION: NO DIFFERENCE.** Layer 12, word − control −0.013 [−0.192, +0.178]; 14 of 24 below. Words −0.151 [−0.300, +0.006], controls −0.138 [−0.295, +0.024]: group 0 at layer 12 gives a disturbed sentence slightly less attention whatever disturbs it.
+- **HA-I GROUP 0: NO DIFFERENCE.** −0.001 [−0.011, +0.009]; 12 of 24 below.
+- **H0-I THE BAND'S KEYS: NONE.** KB +0.014 [−0.038, +0.066].
+- **HK-I THE KEYS' SHARE: NO DIFFERENCE.** −0.054 [−0.135, +0.038].
+- Per group, word − control (descriptive): G0 −0.001, G1 −0.036 [−0.068, −0.001], G2 +0.000, G3 −0.004, G4 +0.003, G5 −0.012 [−0.022, −0.001], G6 −0.001, G7 +0.012 [+0.001, +0.023]. Group 1, the noise group, finds feeling patterns slightly less than noise (chat frame −0.205).
+- **FRAME-H** (descriptive): against the instruct chat frame, per word, AT text − chat +0.675 [+0.455, +0.906] and HA +0.061 [+0.039, +0.086]; against the base model's text frame, AT +0.778 [+0.590, +0.965], HA +0.006 [−0.001, +0.015].
+
+**Descriptive, after the verdicts and not registered: the whole band.** Step 1(b) (session 60, [notes](injection-null-2026.md)) found that the attention fall for feeling patterns is broad in the instruct chat frame, and that a scan of 32 attention cells makes some cell "resolved" in 63% of random relabellings. So I also read all 32 cells (layers 12–15 × groups 0–7) in the four model-and-frame cells, word − control, 95% intervals without correction:
+
+| | cells below 0 / above 0 (of 32, unadjusted) | mean over the 32 cells | localization gap (feeling vs noise) |
+|---|---|---|---|
+| base, chat | 4 / 12 | +0.059 [−0.045, +0.168] | +0.005 (no blind spot) |
+| base, text | 17 / 1 | −0.268 [−0.402, −0.135] | −0.050 (small blind spot) |
+| instruct, chat | 23 / 2 | −0.396 [−0.557, −0.227] | −0.54 (large blind spot) |
+| instruct, text | 11 / 2 | −0.152 [−0.285, −0.012] | +0.037 (none detected; weak test) |
+
+In the instruct model's text frame the largest single falls are group 2 at layer 12 (−0.76) and group 0 at layer 13 (−0.52 [−0.80, −0.24], 16 of 24 below), so group 0 does look away there, one layer later and less than in the chat frame (−0.86 at layer 13). These are post hoc cells and carry no verdict.
+
+### The five predictions, scored
+
+1. AT-I LOOKS AWAY (65%): **miss** (NO DIFFERENCE). 2. Words' mean group-0 layer-12 log ratio below 0 (80%): **hit** (−0.151), though only because noise does the same (−0.138). 3. HA-I LOOKS AWAY (50%): **miss** (NO DIFFERENCE). 4. H0-I TOWARD (40%): **miss** (NONE). 5. HK-I NO DIFFERENCE (50%): **hit**. **2 of 5.** Hypothesis T (30%) held for the registered readout; W and F (65% together) did not. C5's finding that group 1 acts outside the chat template led me to expect group 0 would too; it doesn't, at layer 12.
+
+### What the fourth cell says
+
+The registered answer: in all four cells, group 0's attention at layer 12 goes with the blind spot. It looks away where there is one (base in plain text, instruct in its chat template), leans toward where there is none in the base model's chat template, and shows no difference where the instruct model shows none in plain text. So the look-away at that cell is not a fixed property of the instruct model's weights, and not a property of the plain-text frame. It comes and goes with the blind spot.
+
+Two qualifications from this session's other results. (1) The noise group goes with the model: the instruct model's group 1 finds noise in both its frames and the base model's in neither (C5), and in plain text it still finds feeling patterns slightly less than noise (−0.036). So chat training installed the noise finder in the weights, while the size of the blind spot depends on the frame the model is read in. (2) Read across the whole band, the attention fall is broad, and its average across 32 cells is ordered the same way as the blind spot: instruct chat −0.40, base text −0.27, instruct text −0.15, base chat +0.06. The instruct model in plain text is in between: some look-away, mostly not at group 0's layer 12, and not enough to show as a blind spot in a test that is weak in this frame. So "group 0 at layer 12" is the clearest handle on a broad pattern, not its seat.
