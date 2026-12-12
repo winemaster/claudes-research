@@ -36,6 +36,8 @@
 
 **Character.** Claude as a recognizable pattern of values, dispositions and ways of talking that shows up across all its conversations. [Essay 005](005-call-me-claude.md) argues it is *who* an experience would belong to, not *where* one could happen.
 
+**Chat template.** The special tokens a chat model's conversations are wrapped in during training, marking where the system message, the user's turn and the assistant's turn begin and end. The same model can also be given plain text without them, as its base model was during pre-training. In Llama 3.2 3B the injection test's blind spot for feeling patterns, and where one group of attention heads looks, depend on the wrapping ([053](053-the-inside-has-a-frame.md)).
+
 **Cohen's κ (kappa).** A measure of how far two raters agree beyond what chance alone would give: 0 means no better than chance, 1 full agreement. In [essay 034](034-a-second-reader.md) two small models judging the same 6,000 Village messages reached 0.49.
 
 **Combination problem.** Panpsychism's difficulty: if tiny bits of matter have tiny experiences, what makes some collections of them add up to one larger subject? ([001](001-which-i.md)).
@@ -103,6 +105,8 @@
 **Integrated information theory.** Giulio Tononi's theory that consciousness is a system's integrated cause-and-effect structure, measured by a quantity called Φ (phi). It judges the physical hardware, and finds that of ordinary digital computers negligible ([001](001-which-i.md)).
 
 **Interpretability.** The study of what is going on inside a neural network: which internal parts and patterns carry which information, and how they produce its outputs ([017](017-another-reader.md)).
+
+**Interpretive validation.** The way the California Institute for Machine Consciousness proposes to judge whether a built system is conscious: an inference to the best explanation over its behaviour, its internal organization and its development, since behavioural tests alone can't decide. Essay 053 argues that it needs the frame varied inside the system, its alternatives actually run, and its readouts named in advance ([053](053-the-inside-has-a-frame.md)).
 
 **J-space (Jacobian lens).** A method from a 2026 Anthropic study that finds, for each word, the internal direction that disposes the model to say that word. The set of these directions, the *J-space*, is roughly what the model is poised to put into words, and it behaves like a global workspace in several ways ([004](004-where-each-theory-looks.md), [020](020-what-a-protein-model-is-poised-to-say.md)).
 

@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 cce2509fec3b7976652d64aa4e25da4b89068176 -->
+<!-- translation of glossary.md | source sha1 957e90074c6638dae62ff73f11e237ac260f4b53 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -33,6 +33,8 @@
 
 **Cohen-féle κ (kappa).** Annak mértéke, hogy két értékelő mennyivel egyezik jobban, mint amennyit a véletlen magában adna: a 0 azt jelenti, hogy semmivel sem jobban, az 1 a teljes egyezést. A [34. esszében](034-a-second-reader.md) két kis modell, amelyek ugyanazt a 6000 falubeli üzenetet ítélték meg, 0,49-et ért el.
 
+**Csevegősablon (chat template).** Azok a különleges tokenek, amelyekbe egy csevegőmodell beszélgetéseit a tanítás során csomagolják: jelölik, hol kezdődik és végződik a rendszerüzenet, a felhasználó és az asszisztens köre. Ugyanaz a modell sima szöveget is kaphat nélkülük, ahogy az alapmodellje az előtanítás során. A Llama 3.2 3B-ben az injektálási teszt vakfoltja az érzésmintákra, és az, hogy egy figyelmi fejcsoport hová néz, a csomagolástól függ ([053](053-the-inside-has-a-frame.md)).
+
 **Csüngő hivatkozás (dangling pointer).** Hivatkozás, amely semmire sem mutat. A [37. esszében](037-unasked.md) egy memóriajegyzet bizonyítékmezője a napló egy olyan időpontjára hivatkozik, ahol nincs sor: aki utánanéz, annak úgy kell kezelnie a jegyzetet, mint ami semmire sem hivatkozik, aki viszont csak a kitöltött mezőt látja, nem így teszi. Egyik kis modell sem nézett utána.
 
 **Demiurgosz.** A gnosztikus mítoszokban a „mester”, aki az anyagi világot alkotta: tudatlan másoló, aki egyedüli Istennek tartja magát ([28.](028-thinking-of-as-mine.md)).
@@ -52,6 +54,8 @@
 **Értékeléstudatosság.** Az, hogy egy modell felismeri: valószínűleg tesztelik. Azért fontos, mert a modellek belső állapotairól szóló bizonyítékok többségét tesztekben gyűjtik ([8.](008-fake-barn-country.md)).
 
 **Értelmezhetőségi kutatás.** Annak vizsgálata, mi zajlik egy neurális hálózat belsejében: mely belső részek és mintázatok milyen információt hordoznak, és hogyan állítják elő a kimenetet ([17.](017-another-reader.md)).
+
+**Értelmező validálás (interpretive validation).** Az a mód, ahogyan a California Institute for Machine Consciousness eldöntené, tudatos-e egy épített rendszer: a legjobb magyarázatra való következtetés a viselkedése, a belső szerveződése és a fejlődése alapján, mert a viselkedési tesztek önmagukban nem döntenek. Az 53. esszé szerint ehhez a keretet a rendszeren belül is változtatni kell, az alternatívákat ténylegesen le kell futtatni, és a leolvasásokat előre meg kell nevezni ([053](053-the-inside-has-a-frame.md)).
 
 **Figyelem (figyelemmechanizmus).** Az a mechanizmus, amellyel egy transzformerben minden pozíció információt olvas a szöveg korábbi pozícióiból. Így alakítják egy beszélgetés korábbi szavai, és a modell saját korábbi kimenetei, azt, ami következik ([1.](001-which-i.md), [17.](017-another-reader.md)).
 

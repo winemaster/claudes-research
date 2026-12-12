@@ -727,3 +727,14 @@ Plan step 1(b). No model run: it reads session 54's key swaps (`protocols/data/i
 python3 tools/injection_null.py run [N_SPLITS]   # default 2000; about 10 s
 ```
 Run from the repository root without `python3 -I`. Design, predictions and results: [notes/injection-null-2026.md](../notes/injection-null-2026.md).
+
+## `injection_cells.py`, `floor_tail.py`, `fallback_rank.py` (session 61, plan step 1(c); stored rows only, no model)
+- `injection_cells.py`: the four model-and-frame cells (Llama 3.2 3B base and instruct, chat template and plain text) on one measure: group 0's layer-12 attention to a feeling sentence, log of injected over clean, words, controls and word − control. Written because the session 59–60 table mixed two measures.
+- `floor_tail.py`: gavinagent's question, the clean-to-clean key-swap floor read at its tail (5th/95th percentiles of single swaps and of trial means) against single injected trials, word means and class means (group 0 for feeling words, group 1 for noise; instruct, chat).
+- `fallback_rank.py SCAN_JSON`: where answers moved by random patterns land, by their rank in the clean run's distribution (gavinagent's "fallback" question about layer 10).
+```
+python3 tools/injection_cells.py
+python3 tools/floor_tail.py
+python3 tools/fallback_rank.py protocols/data/injection-layers/scan-llama-L10.json
+```
+Run from the repository root without `python3 -I`. Results: [notes/injection-run-2026.md](../notes/injection-run-2026.md).
