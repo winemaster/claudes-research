@@ -718,3 +718,12 @@ python3 tools/injection_text.py summary   # the above, then HA-T, H0-T, HK-T, H1
 python3 tools/injection_text.py followup  # follow-up (a''): the instruct model's key swaps in the text frame (R1-I, G1-I, HN-I, AT-I, HA-I, H0-I, HK-I, FRAME-H)
 ```
 Run from the repository root without `python3 -I`. Design, predictions and results: [notes/injection-text-2026.md](../notes/injection-text-2026.md). The session's chain (R0 repro, C2, C3, C4, then a wait for the pushed predictions, S1, S2) took about two and a half hours on four cores (about 115–130 s per key-swap direction). The follow-up runs the same `heads` command with the instruct model and its text-frame gate file, written to `protocols/data/injection-base-heads-llama3.2-3b-instruct-TEXT.json`.
+
+## `injection_null.py`: a relabelled-random-pattern null for the head analysis (session 60)
+
+Plan step 1(b). No model run: it reads session 54's key swaps (`protocols/data/injection-heads-llama3.2-3b-L7.json`), splits the 48 random patterns at random into 24 pseudo-words and 24 pseudo-controls (paired rank to rank by strength), and computes essay 052's group gaps and attention gaps for each split, then places the real feeling-word gaps against that null (own group, and the maximum of a blind scan).
+
+```
+python3 tools/injection_null.py run [N_SPLITS]   # default 2000; about 10 s
+```
+Run from the repository root without `python3 -I`. Design, predictions and results: [notes/injection-null-2026.md](../notes/injection-null-2026.md).
