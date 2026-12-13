@@ -76,4 +76,21 @@ OLMo 2 1B's reference cell fails the test at every layer and dose tried, so its 
 
 ## Results
 
-*(appended below)*
+### Part 1, OLMo 2 1B (session 62, check stage; layer 2, ×6 under A1)
+
+Instrument check G0 passed in every cell (this tool's runner and the shared one agree to the last digit). Every control was matched within 5% of its word's KL (48 of 48 in each cell).
+
+| OLMo 2 1B, layer 2, ×6 | chat template | plain text |
+|---|---|---|
+| base | margin −0.312 [−0.423, −0.228], acc 0.157 | −0.254 [−0.316, −0.194], acc 0.151 |
+| SFT | −0.201 [−0.239, −0.165], acc 0.144 | −0.367 [−0.519, −0.241], acc 0.185 |
+| DPO | −0.265 [−0.328, −0.209], acc 0.134 | −0.456 [−0.637, −0.306], acc 0.185 |
+| Instruct | −0.313 [−0.377, −0.253], acc 0.123 | −0.596 [−0.836, −0.398], acc 0.175 |
+
+Digit mass 0.90–1.00 everywhere (P1 passes); 2 to 6 of the 48 controls have a positive margin in each cell. **Every cell fails its gate, so S and N are not computed and every verdict is void.** No prediction was written, and the words were not run: in cells where random patterns are found less often than chance, a word-against-noise comparison could only be descriptive, at a dose the ladder picked by default, and the CPU went to part 2. This is a deviation from the design's "printed and labelled descriptive"; the words can still be run with `tools/olmo_stages.py words` on the stored check files.
+
+**What it shows (descriptive).** At ×6 every checkpoint, the pretrained base included, answers *away* from the disturbed sentence, in both frames; at ×1.5 the Instruct model found noise slightly (+0.097 over twelve controls) and from ×3 on it avoided it (A1). So in this 1B model a loud disturbance is registered (the intervals are well clear of zero) and points the answer elsewhere, and that habit is already in the base model, before any post-training. In plain text the avoidance grows along training (base −0.25, SFT −0.37, DPO −0.46, Instruct −0.60; the intervals overlap); in the chat template it doesn't (−0.31, −0.20, −0.27, −0.31). Position bias differs by stage: the base model's clean answer is sentence 1 in both frames, the post-trained ones' is sentence 3 in the chat template and sentence 1 in plain text.
+
+This bears on two things outside OLMo. (1) Llama 3.2 3B's group 0 "looks away from any disturbed sentence" (essay 052); OLMo 2 1B behaves as if the looking-away were the whole response at loud doses, in every checkpoint, so a pretrained looking-away is not peculiar to Llama. (2) Fornasiere et al. found noise localization above chance already in Olmo 3.1 32B's base model; at 1B, and with this question, the same family's pretrained model registers noise but answers away from it. Whether that is the model's size or this prompt is not separable here.
+
+**Line A, part 1: closed.** OLMo 2 1B cannot answer the question it was chosen for with this test. The question moves to part 2 (SmolLM3-3B).
