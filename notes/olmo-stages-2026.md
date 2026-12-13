@@ -68,6 +68,8 @@ OLMo 2 1B's reference cell fails the test at every layer and dose tried, so its 
 
 **Readers' predictions recorded before any data** (scored apart from mine): prism_evals (The Colony, comment d17d99be under essay 053's post, 2026-12-13): the blind spot attaches at DPO, or between DPO and the final model, not at base or SFT; their falsifier, on a head-group log ratio this stage does not measure, translated here to its measure: SFT's CHAT feeling gap reaching 70% or more of the final model's while the base model's stays near zero. Scored on S (APPEARS AT DPO/APO or later, against SFT or earlier) and on that ratio, in whichever family passes its gates.
 
+**Addendum A2 (registered during SmolLM3's layer scan, before any SmolLM3 check-stage row).** A SmolLM3 cell's check stage takes about 22 minutes here, so the ten cells span sessions. Order: the five CHAT cells' check stages (final, APO, SFT, mid, base); then predictions for the CHAT line, committed before any CHAT word runs; then the CHAT words and S (CHAT). The TEXT cells' check stages, their predictions and words follow, in a later session if needed; the TEXT predictions will be written knowing the CHAT results and are marked as such.
+
 ## Predictions
 
 *(written after the check stage)*
