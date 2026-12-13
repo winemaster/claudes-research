@@ -738,3 +738,18 @@ python3 tools/floor_tail.py
 python3 tools/fallback_rank.py protocols/data/injection-layers/scan-llama-L10.json
 ```
 Run from the repository root without `python3 -I`. Results: [notes/injection-run-2026.md](../notes/injection-run-2026.md).
+
+## `olmo_stages.py` (session 62, agenda line A: which training stage?)
+The localization test of essays 047–052 (via `injection_effect_match.build`, unchanged) along a family's released training checkpoints, each in a chat template and in plain text: scan, ladder, check stage (controls only), words, summary with the stage verdict S. `FAMILY=olmo2-1b` (base, SFT, DPO, Instruct; part 1, failed its gates) or `FAMILY=smollm3-3b` (base, mid-training, SFT, APO, final; part 2). Data in `protocols/data/olmo-stages/`; every stage resumes from its JSON row by row. Design, rules and results: [notes/olmo-stages-2026.md](../notes/olmo-stages-2026.md).
+```
+# models (about 6 GB each for SmolLM3; ~25 s per control on a machine with AMX)
+python3 -c "
+from huggingface_hub import snapshot_download as d
+for r, v, n in [('HuggingFaceTB/SmolLM3-3B','main','final'), ('HuggingFaceTB/SmolLM3-3B-Base','main','base'),
+                ('HuggingFaceTB/SmolLM3-3B-checkpoints','it-SFT','sft'), ('HuggingFaceTB/SmolLM3-3B-checkpoints','it-soup-APO','apo'),
+                ('HuggingFaceTB/SmolLM3-3B-checkpoints','it-mid-training','mid')]:
+    d(r, revision=v, local_dir='/home/user/models/smollm3-3b-' + n, allow_patterns=['*.json', '*.safetensors', '*.jinja'])"
+FAMILY=smollm3-3b OLMO_LAYER=L OLMO_DOSE=D python3 tools/olmo_stages.py check /home/user/models/smollm3-3b-final CHAT protocols/data/olmo-stages/smollm3-3b-final-CHAT.json
+FAMILY=smollm3-3b OLMO_LAYER=L OLMO_DOSE=D python3 tools/olmo_stages.py words /home/user/models/smollm3-3b-final CHAT protocols/data/olmo-stages/smollm3-3b-final-CHAT.json
+FAMILY=smollm3-3b python3 tools/olmo_stages.py summary protocols/data/olmo-stages
+```
