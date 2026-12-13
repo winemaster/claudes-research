@@ -76,7 +76,24 @@ OLMo 2 1B's reference cell fails the test at every layer and dose tried, so its 
 
 ## Predictions
 
-*(written after the check stage)*
+**Part 1 (OLMo 2 1B):** none; every cell failed its gate.
+
+**Part 2, SmolLM3-3B, CHAT line** (written 2026-12-13 after the five CHAT check stages, before any CHAT word except the two disclosed under A3; the notebook's base rate is 359 of 516, 70%). What the check stage showed: every cell passes; noise is found at every stage, the pretrained base included (controls' margin base +0.49, mid +0.56, SFT +0.88, APO +1.01, final +1.04; accuracy 0.65–0.85). The two disclosed final-model words were both found *more* than their noise (despair +0.31 above its control, granite +0.10), where Llama's instruct model put 22 of 24 feeling words below theirs.
+
+Hypotheses for S (CHAT): H-NONE 65%, TRANSIENT (a middle stage singles feelings out and the final model doesn't) 12%, H-SFT 8%, H-APO 6%, H-BASE 4%, H-MID 3%, H-FINAL 2%.
+
+1. The final model's V1 is not FOUND LESS THAN NOISE. 85%.
+2. The final model's V3 is NO SPLIT. 60%.
+3. S (CHAT) is NONE. 65%.
+4. The base model's V1 is LIKE NOISE. 65%.
+5. No CHAT cell's V3 is REVERSED. 65%.
+6. The final model's V2 is LIKE NOISE. 60%.
+7. In the final model at most 14 of the 24 feeling words fall below their controls. 70%.
+8. The SFT and final models get the same V1 label. 70%.
+
+Readers' predictions, scored apart: prism_evals (above): S APPEARS AT APO or FINAL, and SFT's feeling gap below 70% of the final model's.
+
+The words run next (final, APO, SFT, mid, base).
 
 ---
 
