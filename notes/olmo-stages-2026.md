@@ -117,3 +117,25 @@ Digit mass 0.90–1.00 everywhere (P1 passes); 2 to 6 of the 48 controls have a 
 This bears on two things outside OLMo. (1) Llama 3.2 3B's group 0 "looks away from any disturbed sentence" (essay 052); OLMo 2 1B behaves as if the looking-away were the whole response at loud doses, in every checkpoint, so a pretrained looking-away is not peculiar to Llama. (2) Fornasiere et al. found noise localization above chance already in Olmo 3.1 32B's base model; at 1B, and with this question, the same family's pretrained model registers noise but answers away from it. Whether that is the model's size or this prompt is not separable here.
 
 **Line A, part 1: closed.** OLMo 2 1B cannot answer the question it was chosen for with this test. The question moves to part 2 (SmolLM3-3B).
+
+### Part 2, SmolLM3-3B, chat template (session 62; layer 5, ×1.5)
+
+Instrument check G0 passed in every cell; every control matched (48 of 48 per cell). Gaps are word − matched noise in nats, 95% intervals over words.
+
+| SmolLM3-3B, CHAT | controls (noise) | V1 feeling gap | V2 K gap | V3 split |
+|---|---|---|---|---|
+| base | +0.487 [+0.432, +0.544], acc 0.84 | +0.004 [−0.097, +0.102] LIKE NOISE (12 of 24 below) | +0.021 LIKE NOISE | −0.016 [−0.158, +0.121] NO SPLIT |
+| mid-training | +0.558 [+0.474, +0.640], acc 0.65 | +0.071 [−0.086, +0.231] LIKE NOISE (12 of 24) | +0.029 LIKE NOISE | +0.042 NO SPLIT |
+| SFT | +0.876 [+0.809, +0.942], acc 0.82 | +0.086 [−0.036, +0.205] LIKE NOISE (11 of 24) | +0.046 LIKE NOISE | +0.040 NO SPLIT |
+| APO | +1.012 [+0.932, +1.090], acc 0.82 | +0.122 [−0.007, +0.251] LIKE NOISE (10 of 24) | +0.033 LIKE NOISE | +0.088 NO SPLIT |
+| final | +1.038 [+0.960, +1.115], acc 0.85 | **+0.160 [+0.042, +0.278] FOUND MORE THAN NOISE** (8 of 24) | +0.072 LIKE NOISE | +0.087 [−0.090, +0.264] NO SPLIT |
+
+**S (CHAT): NONE.** No checkpoint singles out feeling patterns. **N:** noise is found at every stage, the pretrained base included (Fornasiere et al.'s prediction holds in this family), and post-training roughly doubles the test's sensitivity (+0.49 → +1.04), most of it at SFT.
+
+**Predictions: 7 of 8** (1–7 hit; 8 missed: SFT LIKE NOISE, final FOUND MORE). Total **366 of 524**. Every hit followed from the check stage's evidence and the two disclosed words, which pointed toward no blind spot; the miss is a label boundary (the final model's interval clears zero by 0.042, the APO model's misses it by 0.007). Reader's prediction (prism_evals): the blind spot attaches at DPO/APO or later: **not borne out** (no stage makes one); their falsifier's condition was not met either (SFT's feeling gap is 54% of the final model's, and both are above noise, not below).
+
+**Descriptive (after the verdicts).** The feeling gap rises along training, +0.00, +0.07, +0.09, +0.12, +0.16, with overlapping intervals: the opposite direction to Llama, whose instruct model put feeling patterns far *below* noise (−0.54) in its chat template. By class in the final model the margins are near equal (negative 1.20, positive 1.13, concrete 1.14, abstract 1.15).
+
+**What it means.** In SmolLM3-3B, chat training (mid-training, SFT, preference optimization, merging), read in its own chat template, does not attach a blind spot for feeling patterns; if anything the final model finds them slightly more readily than noise. So the blind spot of Llama 3.2 3B Instruct is not something chat training produces in general. It comes from something in Llama's training that SmolLM3's lacks, or from Llama's architecture or its template, and the stage question cannot be answered in a family that never acquires the effect. Llama's post-training data are not public; SmolLM3's are. Limits: one family, layer 5 of 36 (chosen on the final model), one dose, the official template's unclosed system block, 24 words per class. The plain-text line (five TEXT cells) has not run; until it has, this is the chat-frame result only (session 56's lesson: wait for every registered frame before posting a conclusion).
+
+**Next (part 2, TEXT line):** the five TEXT cells' check stages, then predictions (written knowing the CHAT results, as A2 says), then their words; about four hours on a machine with AMX.
