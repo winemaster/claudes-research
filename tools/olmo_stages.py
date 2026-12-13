@@ -133,6 +133,9 @@ def stage(model_dir, frame, out_path, which):
     res = json.load(open(out_path)) if os.path.exists(out_path) else {
         'model': model_dir, 'frame': frame, 'layer': LAYER, 'dose': DOSE, 'rows': []}
     assert res['layer'] == LAYER and res['frame'] == frame and res['dose'] == DOSE
+    rn = 'batched' if os.environ.get('BATCHED') == '1' else 'single'     # addendum A3
+    assert res.setdefault('runner', rn) == rn, (res['runner'], rn)
+    run = loc_batched if rn == 'batched' else loc
     res['rms'] = E['rms']
     done = {(r['kind'], r['word']) for r in res['rows']}; t0 = time.time()
     def save(): json.dump(res, open(out_path, 'w'), indent=1)
@@ -146,11 +149,11 @@ def stage(model_dir, frame, out_path, which):
         res['prompt_example'] = E['tok'].decode(ids[0]); print(res['prompt_example'], flush=True)
         if 'instrument' not in res and which == 'check':   # G0: this runner against the shared one, on the first control at x1.5
             w = order[0]; u = E['controls'](list(words).index(w), w)['ISO'][0]
-            a = loc(E, u, DOSE); b = E['run_loc'](u, DOSE)
+            a = run(E, u, DOSE); b = E['run_loc'](u, DOSE)
             res['instrument'] = {'mine': [a['acc'], a['margin'], a['digit_mass']], 'shared': list(b)}; save()
             print('instrument', res['instrument'], flush=True)
         if 'clean' not in res:
-            c = loc(E, None, 0.0); res['clean'] = {'answers': c['answers'][::5], 'digit_mass': c['digit_mass']}; save()
+            c = run(E, None, 0.0); res['clean'] = {'answers': c['answers'][::5], 'digit_mass': c['digit_mass']}; save()
             print('clean', res['clean'], flush=True)
         for w in order:
             i = list(words).index(w)
@@ -159,13 +162,13 @@ def stage(model_dir, frame, out_path, which):
             kl = next(r['kl'] for r in res['rows'] if r['kind'] == 'kl' and r['word'] == w)
             if ('ISO', w) not in done:
                 u = E['controls'](i, w)['ISO'][0]; m = E['match'](u, kl)
-                add({'kind': 'ISO', 'word': w, 'cat': words[w]['cat'], 'target_kl': kl, 'match': m, 's': m['s'], **loc(E, u, m['s'])})
+                add({'kind': 'ISO', 'word': w, 'cat': words[w]['cat'], 'target_kl': kl, 'match': m, 's': m['s'], **run(E, u, m['s'])})
         res['check_finished' if which == 'check' else 'scan_finished'] = True
     else:
         assert res.get('check_finished')
         for w in order:
             if ('word', w) not in done:
-                add({'kind': 'word', 'word': w, 'cat': words[w]['cat'], 's': DOSE, **loc(E, words[w]['v'], DOSE)})
+                add({'kind': 'word', 'word': w, 'cat': words[w]['cat'], 's': DOSE, **run(E, words[w]['v'], DOSE)})
         res['words_finished'] = True
     save(); print('DONE', which, round(time.time() - t0), flush=True)
 
