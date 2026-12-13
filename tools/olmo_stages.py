@@ -17,18 +17,19 @@ Word directions are built in the same frame.
 
   scan   MODEL_DIR FRAME OUT_JSON     layer scan (controls only): the first 12 words' controls matched and localized
   pick   SCAN_JSON...                 the registered layer rule over the scan files -> prints the layer
+  ladder-pick SCAN_JSON...            addendum A1's dose rule over the ladder files, in dose order -> prints the dose
   check  MODEL_DIR FRAME OUT_JSON     check stage: instrument check, clean prompts, the words' KL at the dose (no
                                       answer is read for any word), controls matched and localized
   words  MODEL_DIR FRAME OUT_JSON     the 48 words localized (appended to the same JSON)
   summary DATA_DIR                    gates and verdicts for every cell found in DATA_DIR
 
-Environment: OLMO_LAYER (default 4). Run without `python3 -I`, from the repository root.
+Environment: OLMO_LAYER (default 4), OLMO_DOSE (default 1.5; addendum A1). Run without `python3 -I`, from the repository root.
 Design, predictions and results: notes/olmo-stages-2026.md.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-LAYER = int(os.environ.get('OLMO_LAYER', '4')); DOSE = 1.5
+LAYER = int(os.environ.get('OLMO_LAYER', '4')); DOSE = float(os.environ.get('OLMO_DOSE', '1.5'))   # addendum A1: the dose ladder
 INSTRUCT_DIR = os.environ.get('INSTRUCT_DIR', '/home/user/models/olmo-2-0425-1b-instruct')
 FEEL = ('negative', 'positive'); KNOWN = ('concrete', 'abstract')
 STAGES = ['base', 'sft', 'dpo', 'instruct']
@@ -87,7 +88,7 @@ def stage(model_dir, frame, out_path, which):
     E = env(model_dir, frame); words, cats = E['words'], E['cats']
     res = json.load(open(out_path)) if os.path.exists(out_path) else {
         'model': model_dir, 'frame': frame, 'layer': LAYER, 'dose': DOSE, 'rows': []}
-    assert res['layer'] == LAYER and res['frame'] == frame
+    assert res['layer'] == LAYER and res['frame'] == frame and res['dose'] == DOSE
     res['rms'] = E['rms']
     done = {(r['kind'], r['word']) for r in res['rows']}; t0 = time.time()
     def save(): json.dump(res, open(out_path, 'w'), indent=1)
@@ -168,12 +169,23 @@ def pick(paths):
     for p in paths:
         R = json.load(open(p)); C = [r for r in R['rows'] if r['kind'] == 'ISO']; assert len(C) == 12, p
         acc = sum(r['acc'] for r in C) / 12; mar = sum(r['margin'] for r in C) / 12
-        S.append((R['layer'], acc, mar)); print(f'layer {R["layer"]:2d}  acc {acc:.3f}  margin {mar:+.3f}  '
+        S.append((R['layer'], acc, mar)); print(f'layer {R["layer"]:2d}  dose x{R["dose"]}  acc {acc:.3f}  margin {mar:+.3f}  '
                                                 f'digit mass {sum(r["digit_mass"] for r in C) / 12:.3f}', file=sys.stderr)
     ok = [x for x in S if x[1] >= 0.30]
     best = max(ok or S, key=lambda x: (round(x[2], 6), -x[0]))
     if not ok: print('FLAG: no layer reaches accuracy 0.30', file=sys.stderr)
     print(best[0])
+
+
+def ladder_pick(paths):
+    """Addendum A1: the first dose (in the order given) whose 12 controls reach accuracy >= 0.30 with mean margin > 0;
+    if none, the last dose, flagged."""
+    for p in paths:
+        R = json.load(open(p)); C = [r for r in R['rows'] if r['kind'] == 'ISO']; assert len(C) == 12, p
+        acc = sum(r['acc'] for r in C) / 12; mar = sum(r['margin'] for r in C) / 12
+        print(f'layer {R["layer"]}  dose x{R["dose"]}  acc {acc:.3f}  margin {mar:+.3f}', file=sys.stderr)
+        if acc >= 0.30 and mar > 0: print(R['dose']); return
+    print('FLAG: no dose reaches the bar', file=sys.stderr); print(R['dose'])
 
 
 def summary(data_dir):
@@ -213,5 +225,6 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd in ('check', 'words', 'scan'): stage(sys.argv[2], sys.argv[3], sys.argv[4], cmd)
     elif cmd == 'pick': pick(sys.argv[2:])
+    elif cmd == 'ladder-pick': ladder_pick(sys.argv[2:])
     elif cmd == 'summary': summary(sys.argv[2])
     else: raise SystemExit(__doc__)

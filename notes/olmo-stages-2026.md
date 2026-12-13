@@ -50,6 +50,10 @@ Per word, gap = margin(word) − margin(its control). 95% bootstrap intervals ov
 
 One small model (1B, smaller than any model the run has used), one layer chosen on the final model, one dose, one question, one set of 48 words; isotropic controls matched on KL over unrelated text (Llama's later runs matched on disturbance inside the test prompt, session 51); each checkpoint's patterns are its own vectors, so "the same word" is a label. The base model reads a chat template it never saw. OLMo 2 1B has no shared key groups, so essay 052's key-group analysis would become a per-head analysis; that is a later, separately registered stage, and only if this one finds a split.
 
+## Addendum A1: a dose ladder (registered after five layers of the scan, before the check stage; no word localized)
+
+The layer scan at ×1.5 (Instruct, CHAT, twelve controls) gave accuracy 0.254, 0.238, 0.238, 0.225, 0.217 and mean margin +0.097, +0.038, −0.025, −0.090, −0.099 at layers 2–6 (layers 7 and 8 still running when this was written). No layer reaches the 0.30 bar, so the rule will take the best margin (layer 2 unless 7 or 8 beats it) with its flag, and at ×1.5 every frame gate would likely fail. Llama needed a dose ladder once before (session 49, at its layer 14). Rule, fixed now: at the picked layer, Instruct, CHAT, the same twelve controls, run ×3 and then ×6 (each control rematched to its word's KL at that dose); the first dose whose twelve controls reach accuracy ≥ 0.30 with mean margin > 0 is used for all eight cells' check stages (`tools/olmo_stages.py ladder-pick`). If neither does, the check stage runs at ×6 and the per-cell gates decide as registered; if every cell fails, the line records that the test does not work in OLMo 2 1B at layers 2–8 and doses up to ×6, a limit of this test in a 1B model and not evidence about the blind spot. A larger dose makes every pattern louder relative to the residual stream; the comparison of words with their controls stays matched on effect at whatever dose is used.
+
 ## Predictions
 
 *(written after the check stage)*
