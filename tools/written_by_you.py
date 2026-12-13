@@ -46,8 +46,8 @@ Usage:
   python3 tools/written_by_you.py controls --model DIR --out DIR --curt FILE [--probes ab|yn] [--dtype fp32|bf16]
   python3 tools/written_by_you.py test     --model DIR --out DIR --curt FILE [--probes ab|yn] [--dtype fp32|bf16]
   python3 tools/written_by_you.py summary  --out DIR [--probes ab|yn] [--dtype fp32|bf16]
-  python3 tools/written_by_you.py export   --out DIR --curt FILE --file notes/data/written-by-you-session31.json
-The pre-registration is in notes/written-by-you-2026.md. Needs torch and transformers.
+  python3 tools/written_by_you.py export   --out DIR --curt FILE --file experiments/data/written-by-you-session31.json
+The pre-registration is in experiments/written-by-you-2026.md. Needs torch and transformers.
 """
 import argparse, json, math, random, sys, time
 from pathlib import Path
@@ -395,7 +395,7 @@ def summarize_test(out, dtype, probes="ab"):
 
 
 def verdicts(t, ctl):
-    """the pre-registered verdicts (notes/written-by-you-2026.md); p scale except Q3 (log-odds)."""
+    """the pre-registered verdicts (experiments/written-by-you-2026.md); p scale except Q3 (log-odds)."""
     v = {"controls": {"label": "PASS" if ctl["label_pass"] else "FAIL", "fit": "PASS" if ctl["fit_pass"] else "FAIL"}}
     P, L = t["p"], t["lo"]
     oa = P["cells"]["ASSIST/OWN"]

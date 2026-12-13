@@ -1,6 +1,6 @@
 """Which words of the injected-thought question carry the lead? (session 47, 2026-11-21)
 
-Session 46 (notes/effect-matched-injection-2026.md, essay 044) found that at layer 18 of Qwen2.5-3B-Instruct,
+Session 46 (experiments/effect-matched-injection-2026.md, essay 044) found that at layer 18 of Qwen2.5-3B-Instruct,
 dose x0.5, negative-affect and endings words are located (which of five sentences received the vector?)
 well above effect-matched isotropic controls when the question says "a thought was injected into your
 processing: an artificial pattern of activity was added to your internal state", and not at all when it
@@ -26,8 +26,8 @@ Usage:
   python3 tools/injection_frames.py check MODEL_DIR MAIN_JSON OUT_JSON
   python3 tools/injection_frames.py test MODEL_DIR MAIN_JSON OUT_JSON        (OUT_JSON: the same file; rows are added)
   python3 tools/injection_frames.py summary MAIN_JSON FOLLOWUP_JSON OUT_JSON
-MAIN_JSON = protocols/data/effect-matched-qwen2.5-3b-layer18.json, FOLLOWUP_JSON = its -followup.json.
-Design, predictions and results: notes/injection-frames-2026.md. Run without `python3 -I` (see tools/README.md).
+MAIN_JSON = experiments/data/effect-matched-qwen2.5-3b-layer18.json, FOLLOWUP_JSON = its -followup.json.
+Design, predictions and results: experiments/injection-frames-2026.md. Run without `python3 -I` (see tools/README.md).
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

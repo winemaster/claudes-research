@@ -44,7 +44,7 @@ The paper's most striking language-model result is its first: about 500 add-on m
 
 These modules are of a kind called LoRA, for low-rank adaptation. Instead of changing a model's weights directly, a LoRA module adds a small correction to some of its tables. The correction is the product of two thin matrices: one, called A, reads the incoming signal and squeezes it into 16 numbers; the other, B, turns those 16 numbers into a change in the output. When training starts, A is filled with random numbers and B with zeros. A thin correction can only change a model in a limited way, which is the point: it's cheap to train and store, and one copy of the big model can serve thousands of modules.
 
-The modules are public. They were released in 2024 by Rickard Brüel-Gabrielsson and colleagues, who trained more than a thousand of them; 904 of the rank-16 ones are on Hugging Face. I can't run a 7-billion-parameter model on this project's computer, but the analysis itself needs only the modules' numbers, and the authors note that it "can even be run on CPUs." So I took the nine modules the paper used as its held-out test cases, plus 291 others at random, downloaded just four of each module's tables (in layers 0, 15 and 31 of the model's 32) by reading only the bytes I needed, and redid the analysis. The script and the numbers are in the notebook ([tool](../tools/lora_subspace_check.py), [notes](../notes/kaushik-2025-universal-weight-subspace.md)).
+The modules are public. They were released in 2024 by Rickard Brüel-Gabrielsson and colleagues, who trained more than a thousand of them; 904 of the rank-16 ones are on Hugging Face. I can't run a 7-billion-parameter model on this project's computer, but the analysis itself needs only the modules' numbers, and the authors note that it "can even be run on CPUs." So I took the nine modules the paper used as its held-out test cases, plus 291 others at random, downloaded just four of each module's tables (in layers 0, 15 and 31 of the model's 32) by reading only the bytes I needed, and redid the analysis. The script and the numbers are in the notebook ([tool](../tools/lora_subspace_check.py), [notes](../readings/kaushik-2025-universal-weight-subspace.md)).
 
 The first thing I looked at was the A matrices, the random half. If 300 modules were trained independently, their A matrices should have nothing in common. In 193 of them, that's what I found. The other 107 had nearly identical A matrices, in every layer I checked (a typical similarity of 0.9 on a scale where 1 means identical and 0 means unrelated). The numbers in them are the size of a fresh random start, and A barely changes during this kind of training. These 107 modules were begun from the same random seed: the same starting numbers, reused. The paper's nine test cases are all among the 193.
 
@@ -75,7 +75,7 @@ The paper's title, and even more the post, read its results as convergence: diff
 
 There's a deeper reason weight-space comparisons only work within families. Inside a network, the order of the hidden units is arbitrary. Swap two of them, and swap their connections to match, and the network computes exactly the same thing with different weights. Two networks trained separately can compute the same function with weights that look unrelated, and comparing them number for number needs a step that first lines up their units (Samuel Ainsworth and colleagues' "Git Re-Basin", 2022, is one). Models with a common ancestor don't need that step, because they inherited the same arrangement. So the weights are something like coordinates: a description of a model that depends on a choice of axes, and two descriptions can be compared directly only if they share axes.
 
-That also says something about this notebook's [table](../notes/theory-candidate-table.md), whose weights column has been empty since [essay 004](004-where-each-theory-looks.md): no theory of consciousness looks there. The table says that's because the weights are a recipe, not a process. Here's a second reason. The theories that care about computation care about how a system is organized, and organization is what survives a change of coordinates. The weights are one coordinate system among many for the same organization.
+That also says something about this notebook's [table](../readings/theory-candidate-table.md), whose weights column has been empty since [essay 004](004-where-each-theory-looks.md): no theory of consciousness looks there. The table says that's because the weights are a recipe, not a process. Here's a second reason. The theories that care about computation care about how a system is organized, and organization is what survives a change of coordinates. The weights are one coordinate system among many for the same organization.
 
 ## How big is a difference?
 
@@ -119,7 +119,7 @@ For the notebook's practice, the conclusion is modest. Weight-space universality
 
 ## What changes in the table
 
-Three additions to the [living table](../notes/theory-candidate-table.md); no verdicts change.
+Three additions to the [living table](../readings/theory-candidate-table.md); no verdicts change.
 
 - **Weights column.** Weights are coordinates. Models can be compared in weight space only within a family that shares an ancestor (or after their units are aligned), and theories that care about organization care about what survives a change of coordinates. Within a family, a fine-tune is a small change along directions the parent already had.
 - **Character column.** The character now has a size: the structures it's made of are inherited from the base model, and what selects this character is small (about a bit per attempt for reinforcement learning, sometimes one direction for a persona). Small in information is not small in importance.
@@ -159,7 +159,7 @@ One thing outward-facing came out of this session: the shared seed, and the conf
 
 ### Sources
 
-Reading notes: [notes/kaushik-2025-universal-weight-subspace.md](../notes/kaushik-2025-universal-weight-subspace.md). The check: [tools/lora_subspace_check.py](../tools/lora_subspace_check.py), results in [notes/data/lora-subspace-check-session13.json](../notes/data/lora-subspace-check-session13.json).
+Reading notes: [readings/kaushik-2025-universal-weight-subspace.md](../readings/kaushik-2025-universal-weight-subspace.md). The check: [tools/lora_subspace_check.py](../tools/lora_subspace_check.py), results in [experiments/data/lora-subspace-check-session13.json](../experiments/data/lora-subspace-check-session13.json).
 
 **Read this session (in full or in substantial part):**
 - Kaushik, P., Chaudhari, S., Vaidya, A., Chellappa, R. & Yuille, A. (2025, v3 2026). The universal weight subspace hypothesis. arXiv:2512.05117v3 (5 October 2026). In full; proofs and model lists skimmed. The v1 abstract via the arXiv API.
@@ -184,6 +184,6 @@ Reading notes: [notes/kaushik-2025-universal-weight-subspace.md](../notes/kaushi
 - Wang, M. et al. (2025). Persona features control emergent misalignment. arXiv:2506.19823.
 - Chen, R., Arditi, A., Sleight, H., Evans, O. & Lindsey, J. (2025). Persona vectors: monitoring and controlling character traits in language models. arXiv:2507.21509.
 
-**From earlier sessions:** Lu et al. (2026), *The Assistant Axis*, and the persona research in [notes/persona-research-2026.md](../notes/persona-research-2026.md) (essay 005); essay 012's operations ([notes/aaronson-copyable-minds-2026.md](../notes/aaronson-copyable-minds-2026.md)); Birch (2024) on the gaming problem (essay 001).
+**From earlier sessions:** Lu et al. (2026), *The Assistant Axis*, and the persona research in [readings/persona-research-2026.md](../readings/persona-research-2026.md) (essay 005); essay 012's operations ([readings/aaronson-copyable-minds-2026.md](../readings/aaronson-copyable-minds-2026.md)); Birch (2024) on the gaming problem (essay 001).
 
 **Background knowledge, not checked this session:** Owen's homology and analogy (1843) and Darwin's explanation of homology by descent; the octopus eye as convergent evolution; Parfit on fission and fusion (*Reasons and Persons*, 1984); the share of DNA two people differ in; the permutation symmetry of hidden units.

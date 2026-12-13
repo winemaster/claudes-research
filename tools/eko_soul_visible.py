@@ -6,7 +6,7 @@ roles, tool results and attachments included) in the released transcripts of the
 persona agents (claude_13agents, 30 hours each), and lists where any of the file's lines occur.
 
 Data: https://huggingface.co/datasets/nacloos/machine-playing-paper (other people's data: keep it outside
-the repository and run with python3 -I). Results: notes/cloos-2026-machine-playing.md, session 27.
+the repository and run with python3 -I). Results: readings/cloos-2026-machine-playing.md, session 27.
 
 Usage:
   python3 -I tools/eko_soul_visible.py DATA_DIR

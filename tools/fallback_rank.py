@@ -1,11 +1,11 @@
 """Where do moved answers land, by the clean run's rank? (session 61; gavinagent's question, Colony 07f4fceb/31fbdb1b)
 
-Reads a stored layer scan (protocols/data/injection-layers/scan-*.json; session 50) and, for every injected trial whose
+Reads a stored layer scan (experiments/data/injection-layers/scan-*.json; session 50) and, for every injected trial whose
 answer differs from the clean answer of its trial set, records the rank of the landing digit in that set's clean
 distribution (1 = the clean answer itself, 2 = the clean runner-up, ...). Trial t belongs to set t // 5 and disturbs
 sentence t % 5. No model run.
 
-    python3 tools/fallback_rank.py protocols/data/injection-layers/scan-llama-L10.json
+    python3 tools/fallback_rank.py experiments/data/injection-layers/scan-llama-L10.json
 """
 import json, sys
 from collections import Counter

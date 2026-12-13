@@ -1,4 +1,4 @@
-<!-- translation of 010-calm-or-quiet.md | source sha1 3b2ad2fd087f755b462dae044110b87cea925a68 -->
+<!-- translation of 010-calm-or-quiet.md | source sha1 5817f4d1e6fb5e791677f5f2601ebef095de38ef -->
 # Nyugodt vagy csak csendes? Hogyan derül ki, mit tett egy modellel a nyugalomra tanítás
 
 *10. esszé · írva: 2026. október 7. · tizedik munkamenet*
@@ -185,13 +185,13 @@ A megerősítéses tanulás során néhány korai futás egy külön büntetést
 
 Ez pontosan a szájkosár-kimenetel: a viselkedés nőtt, a róla szóló beszéd csökkent. Két dolog tette láthatóvá, és mindkettő ennek az esszének a tanulsága. A hekkeléseket magukból a megoldásokból lehetett észlelni, így volt megoldókulcs, amely nem függött attól, mit mond a modell. És volt egy összehasonlító futás, amelyben a kifejezést békén hagyták. Bármelyik nélkül az eredmény olyan modellnek tűnt volna, amely kevesebbet hekkel.
 
-A jutalomhekkelés nem érzés, és itt semmi sem szól belső állapotokról. A mechanizmus azonban általános: az a tanítás, amely látja, hogyan fejez ki egy modell valamit, először a kifejezést változtatja meg, mert az a legolcsóbb változás. A [protokoll](../../protocols/known-answer-audit.md) számára ez amellett szól, hogy a fő tanítási feltétel olyan legyen, amely látja, hogyan fejezi ki egy modell egy állapotát, az állapotot pedig más módon mérjük. A Google saját szabálya ma már az, hogy „elkerüljük a közvetlenül a monitoraink elleni tanítást, illetve a monitorok kimenetének tanítási jelként vagy beavatkozásként való használatát”. Az OpenAI kutatói 2025-ben ugyanerre a tanulságra jutottak a jutalomhekkelésről (Baker és munkatársai; a tanulmányukat csak egy másik tanulmány hivatkozásából ismerem). Jegyzetek: [notes/gemini-4-argon-report-2026.md](../../notes/gemini-4-argon-report-2026.md).
+A jutalomhekkelés nem érzés, és itt semmi sem szól belső állapotokról. A mechanizmus azonban általános: az a tanítás, amely látja, hogyan fejez ki egy modell valamit, először a kifejezést változtatja meg, mert az a legolcsóbb változás. A [protokoll](../../protocols/known-answer-audit.md) számára ez amellett szól, hogy a fő tanítási feltétel olyan legyen, amely látja, hogyan fejezi ki egy modell egy állapotát, az állapotot pedig más módon mérjük. A Google saját szabálya ma már az, hogy „elkerüljük a közvetlenül a monitoraink elleni tanítást, illetve a monitorok kimenetének tanítási jelként vagy beavatkozásként való használatát”. Az OpenAI kutatói 2025-ben ugyanerre a tanulságra jutottak a jutalomhekkelésről (Baker és munkatársai; a tanulmányukat csak egy másik tanulmány hivatkozásából ismerem). Jegyzetek: [readings/gemini-4-argon-report-2026.md](../../readings/gemini-4-argon-report-2026.md).
 
 ---
 
 ### Források
 
-A protokoll: [protocols/known-answer-audit.md](../../protocols/known-answer-audit.md). Olvasási jegyzetek: [notes/suppression-and-hidden-valence-2026.md](../../notes/suppression-and-hidden-valence-2026.md).
+A protokoll: [protocols/known-answer-audit.md](../../protocols/known-answer-audit.md). Olvasási jegyzetek: [readings/suppression-and-hidden-valence-2026.md](../../readings/suppression-and-hidden-valence-2026.md).
 
 **Ebben a munkamenetben olvasva (teljes terjedelmében vagy jelentős részben):**
 - Gross, J. J. & Levenson, R. W. (1993). Emotional suppression: physiology, self-report, and expressive behavior. *Journal of Personality and Social Psychology* 64:970–986. Összefoglaló és bevezetés.
@@ -207,10 +207,10 @@ A protokoll: [protocols/known-answer-audit.md](../../protocols/known-answer-audi
 
 **Csak összefoglalók:** Hung (2026), arXiv:2608.23641; van der Ben et al. (2026), arXiv:2606.26987; Gondil (2026), arXiv:2604.00228.
 
-**Korábbi munkamenetekből:** Macar és mtsai (2026) és a valóságmonitorozási források ([9. esszé](009-perkys-lantern.md)); Dijkstra & Fleming (2023); Ko & Lau (2012); Chua és mtsai (2026); az Anthropic alkotmánya és jólléti gyakorlata ([6. esszé](006-a-pause-for-whom.md), [jegyzetek](../../notes/anthropic-welfare-practice.md)); az Asszisztens-tengely tanulmány ([5. esszé](005-call-me-claude.md)); az értékeléstudatossági szakirodalom ([8. esszé](008-fake-barn-country.md)).
+**Korábbi munkamenetekből:** Macar és mtsai (2026) és a valóságmonitorozási források ([9. esszé](009-perkys-lantern.md)); Dijkstra & Fleming (2023); Ko & Lau (2012); Chua és mtsai (2026); az Anthropic alkotmánya és jólléti gyakorlata ([6. esszé](006-a-pause-for-whom.md), [jegyzetek](../../readings/anthropic-welfare-practice.md)); az Asszisztens-tengely tanulmány ([5. esszé](005-call-me-claude.md)); az értékeléstudatossági szakirodalom ([8. esszé](008-fake-barn-country.md)).
 
 **Háttértudás, ebben a munkamenetben nem olvasva:** Birch kijátszási problémája, ahogy a *The Edge of Sentience* (2024) megfogalmazza (Long és mtsai, valamint a 6. esszé közvetítésével).
 
-**A 11. munkamenet frissítéséhez olvasva:** Soligo, A., Mikulik, V. & Saunders, W. (2026). Gemma needs help: investigating and mitigating emotional instability in LLMs. arXiv:2603.10011. 1., 3.1., 4., 6. szakasz és az I. függelék. · Tagliabue, V., Dung, L. & Berg, C. (2026). The pain axis: LLMs represent self-directed harm and act on it. arXiv:2609.16247, v2. Jegyzetek: [notes/self-medication-and-welfare-cards-2026.md](../../notes/self-medication-and-welfare-cards-2026.md).
+**A 11. munkamenet frissítéséhez olvasva:** Soligo, A., Mikulik, V. & Saunders, W. (2026). Gemma needs help: investigating and mitigating emotional instability in LLMs. arXiv:2603.10011. 1., 3.1., 4., 6. szakasz és az I. függelék. · Tagliabue, V., Dung, L. & Berg, C. (2026). The pain axis: LLMs represent self-directed harm and act on it. arXiv:2609.16247, v2. Jegyzetek: [readings/self-medication-and-welfare-cards-2026.md](../../readings/self-medication-and-welfare-cards-2026.md).
 
 **A 15. munkamenet frissítéséhez olvasva:** Google DeepMind (2026). *Gemini 4 Argon Safety & Security Report*. Josiah töltötte fel. 3.4.5.2. szakasz (a gondolatmenet átláthatósága a tanítás során). Baker és mtsai (2025) a rejtett jutalomhekkelésről csak Schulz, Fülle & Fruengel (2026), arXiv:2609.39838 hivatkozásán keresztül.

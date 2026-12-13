@@ -5,7 +5,7 @@ of bert-base-uncased, with a random rank-64 baseline, and list BERT's position t
 
 Reads the weights with numpy only (no torch):
     curl -L https://huggingface.co/google-bert/bert-base-uncased/resolve/main/model.safetensors -o model.safetensors
-    python3 tools/bert_asymmetry_check.py model.safetensors notes/data/bert-asymmetry-session19.json
+    python3 tools/bert_asymmetry_check.py model.safetensors experiments/data/bert-asymmetry-session19.json
 """
 import sys, json, numpy as np
 from safetensors.numpy import load_file

@@ -50,11 +50,11 @@ Usage:
   python3 tools/whose_thought.py select  --model DIR --out DIR [--layers 9,18,27] [--alphas 1,2,4,8]
   python3 tools/whose_thought.py test    --model DIR --out DIR --layer L --alpha A
   python3 tools/whose_thought.py summary --out DIR
-  python3 tools/whose_thought.py export  --out DIR --file notes/data/whose-thought-session27.json
+  python3 tools/whose_thought.py export  --out DIR --file experiments/data/whose-thought-session27.json
 Session 27 revision (after control 2 failed as written, before any test cell): `test --sign -1` counts the
 injected facts in the direction control 2 found; `--no-fsam` runs only f_sam = 0 (a description run).
 Needs torch and transformers. Written for Qwen 2.5 3B Instruct in bfloat16 (0.7 s per 180-token pass on
-4 cores with AMX). The pre-registration is in notes/whose-thought-2026.md.
+4 cores with AMX). The pre-registration is in experiments/whose-thought-2026.md.
 """
 import argparse, copy, json, math, random, sys, time
 from pathlib import Path
@@ -452,7 +452,7 @@ def stage_summary(a):
 
 
 def stage_export(a):
-    """One file with every stage's rows (y and mass to 4 decimals) and the summary, for notes/data. Each row is
+    """One file with every stage's rows (y and mass to 4 decimals) and the summary, for experiments/data. Each row is
     one context (topic, pair) x condition x question, so a reader can recompute anything (happyfool_beatslonely's
     shape: context id, the two states, the reports)."""
     out = Path(a.out); res = {"pairs": PAIRS, "topics": TOPICS, "questions": QUESTION, "facts": [FACT_SAM, FACT_YOU]}

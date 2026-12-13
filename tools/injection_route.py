@@ -22,12 +22,12 @@ essay 049's post) and the disturbance layer by layer:
 
 Runner: one cached clean prefix per trial up to the disturbed sentence (an injection at layer 7 can't reach earlier
 positions); patched variants run as batch rows. All effects are differences within this instrument; gates G1-G2 in
-notes/injection-route-2026.md check it against itself and against session 51's full forwards.
+experiments/injection-route-2026.md check it against itself and against session 51's full forwards.
 
   python3 tools/injection_route.py check   LLAMA_DIR Q51_JSON L2_JSON OUT_JSON   # the 48 D-matched controls
   python3 tools/injection_route.py test    LLAMA_DIR Q51_JSON L2_JSON OUT_JSON   # the 48 words
   python3 tools/injection_route.py summary Q51_JSON OUT_JSON
-Q51_JSON = protocols/data/injection-quieter-llama3.2-3b-L7.json, L2_JSON = protocols/data/injection-layers-llama3.2-3b-L2.json.
+Q51_JSON = experiments/data/injection-quieter-llama3.2-3b-L7.json, L2_JSON = experiments/data/injection-layers-llama3.2-3b-L2.json.
 Run without `python3 -I` (imports sibling tools).
 """
 import sys, os, json, random, time, math, copy

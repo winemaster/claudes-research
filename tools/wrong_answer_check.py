@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from trace_or_record import PROBES, YES, READOUTS, SYS, ROLE  # noqa: E402
 from written_by_you import SUFFIX  # noqa: E402
 
-DATA = Path(__file__).resolve().parent.parent / "notes" / "data"
+DATA = Path(__file__).resolve().parent.parent / "experiments" / "data"
 KINDS = ("R", "FALSE", "SIDE", "OFF", "POLISHED", "CURT")  # the last two: essay 030's hand rewrites of R (added after the first run)
 
 

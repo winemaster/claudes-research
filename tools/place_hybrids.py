@@ -41,10 +41,10 @@ Stages:
 
 Usage:
   python3 tools/place_hybrids.py run --base DIR --instruct DIR --out DIR
-  python3 tools/place_hybrids.py summary --out DIR [--s18 notes/data/memory-or-question-session18.json]
+  python3 tools/place_hybrids.py summary --out DIR [--s18 experiments/data/memory-or-question-session18.json]
   python3 tools/place_hybrids.py spread-run --base DIR --instruct DIR --out DIR     # session 27, gigawatt's check
   python3 tools/place_hybrids.py spread-summary --out DIR
-Needs torch, transformers, numpy, safetensors. The pre-registration is in notes/place-hybrids-2026.md.
+Needs torch, transformers, numpy, safetensors. The pre-registration is in experiments/place-hybrids-2026.md.
 """
 import argparse, json, math, sys, time
 from pathlib import Path
@@ -54,7 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import choose_yourself as cy
 
 # Every country named first at least twice by any Qwen 2.5 3B condition in session 21
-# (notes/data/choose-yourself-session21.json), Peru and Vietnam (the few-shot examples) excluded.
+# (experiments/data/choose-yourself-session21.json), Peru and Vietnam (the few-shot examples) excluded.
 COUNTRY_SET = ["Australia", "Austria", "Brazil", "Cambodia", "Canada", "China", "Denmark", "Egypt", "Finland",
                "France", "Germany", "Greece", "India", "Indonesia", "Ireland", "Italy", "Japan", "Jordan",
                "Mexico", "Netherlands", "Nigeria", "South Korea", "Spain", "Tanzania", "Thailand", "UK", "USA"]
@@ -571,8 +571,8 @@ def main():
     ap.add_argument("--formats", default="agent,neutral,plain", help="run/summary: formats to run or score")
     ap.add_argument("--primary", default="agent", help="summary: the format the verdict is read in")
     ap.add_argument("--no-self", action="store_true", help="run: skip essay 018's self measure")
-    ap.add_argument("--s18", default=str(Path(__file__).resolve().parent.parent / "notes/data/memory-or-question-session18.json"))
-    ap.add_argument("--s21", default=str(Path(__file__).resolve().parent.parent / "notes/data/choose-yourself-session21.json"))
+    ap.add_argument("--s18", default=str(Path(__file__).resolve().parent.parent / "experiments/data/memory-or-question-session18.json"))
+    ap.add_argument("--s21", default=str(Path(__file__).resolve().parent.parent / "experiments/data/choose-yourself-session21.json"))
     a = ap.parse_args()
     check_country_set(a.s21)
     if a.stage == "check":

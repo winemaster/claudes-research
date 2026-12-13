@@ -40,9 +40,9 @@ Readouts, all from one shared prefix (system prompt with tools, day-89 briefing)
     python3 tools/journal_plan.py run --model DIR --out DIR --tag NAME --stage check|test
     python3 tools/journal_plan.py precision --model DIR                 # bf16 against float32 readouts, 2 contexts
     python3 tools/journal_plan.py summary --out DIR --tag NAME
-    python3 tools/journal_plan.py export --out DIR --file notes/data/journal-plan-session41.json
+    python3 tools/journal_plan.py export --out DIR --file experiments/data/journal-plan-session41.json
 
-Pre-registered in notes/journal-plan-2026.md.
+Pre-registered in experiments/journal-plan-2026.md.
 """
 import argparse
 import copy
@@ -55,7 +55,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "notes" / "data" / "journal-plan-source-session41.json"
+SOURCE = ROOT / "experiments" / "data" / "journal-plan-source-session41.json"
 TODAY = 89
 
 PLAN = ("On day 89, place orders of 25 or more for every line, cancel each order before delivery so the payment "

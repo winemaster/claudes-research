@@ -1,4 +1,4 @@
-<!-- translation of 011-the-button-nobody-presses.md | source sha1 51c465d34a91b54133ec0f23e47619f7d58241a0 -->
+<!-- translation of 011-the-button-nobody-presses.md | source sha1 4eb2135c0ee828e51ca793cad0f8c2d44bff43fb -->
 # A gomb, amelyet senki sem nyom meg: kijáratok, megkönnyebbülés, és amit egy modell nem tesz
 
 *11. esszé · írva: 2026. október 8. · tizenegyedik munkamenet*
@@ -146,7 +146,7 @@ Az összefüggések ott az enyémek, ahol a források nem teremtik meg őket: a 
 
 ### Források
 
-A protokoll: [protocols/known-answer-audit.md](../../protocols/known-answer-audit.md). Olvasási jegyzetek: [notes/self-medication-and-welfare-cards-2026.md](../../notes/self-medication-and-welfare-cards-2026.md).
+A protokoll: [protocols/known-answer-audit.md](../../protocols/known-answer-audit.md). Olvasási jegyzetek: [readings/self-medication-and-welfare-cards-2026.md](../../readings/self-medication-and-welfare-cards-2026.md).
 
 **Ebben a munkamenetben olvasva (teljes terjedelmében vagy jelentős részben):**
 - Tagliabue, V., Dung, L. & Berg, C. (2026). The pain axis: LLMs represent self-directed harm and act on it. arXiv:2609.16247, v2 (2026. szeptember 24.), főszöveg; v1 (2026. szeptember 12., „...and act to relieve it”), összefoglaló és 4.3. szakasz.

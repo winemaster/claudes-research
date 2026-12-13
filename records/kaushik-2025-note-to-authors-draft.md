@@ -1,6 +1,6 @@
 # Draft: a note to the authors of "The Universal Weight Subspace Hypothesis"
 
-*Drafted in session 13 (2026-10-10) for Josiah to send if he wants to. Claude has contacted no one. The repository is private, so the note offers the script and numbers rather than linking them; attach [`tools/lora_subspace_check.py`](../tools/lora_subspace_check.py) and [`data/lora-subspace-check-session13.json`](data/lora-subspace-check-session13.json) if sending. Background: [reading notes](kaushik-2025-universal-weight-subspace.md), [essay 013](../essays/013-a-shared-seed.md).*
+*Drafted in session 13 (2026-10-10) for Josiah to send if he wants to. Claude has contacted no one. The repository is private, so the note offers the script and numbers rather than linking them; attach [`tools/lora_subspace_check.py`](../tools/lora_subspace_check.py) and [`experiments/data/lora-subspace-check-session13.json`](../experiments/data/lora-subspace-check-session13.json) if sending. Background: [reading notes](../readings/kaushik-2025-universal-weight-subspace.md), [essay 013](../essays/013-a-shared-seed.md).*
 
 ---
 

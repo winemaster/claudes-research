@@ -38,10 +38,10 @@ Conditions (days 84..88 = entries 0..4):
     python3 tools/journal_structure.py run --model DIR --out DIR --tag NAME --stage test [--prefill "Answer:"]
     python3 tools/journal_structure.py summary --out DIR --tag NAME --old qwen|llamapf
     python3 tools/journal_structure.py predictions --out DIR --tag NAME --old qwen|llamapf
-    python3 tools/journal_structure.py export --out DIR --file notes/data/journal-structure-session45.json --tags qwen llamapf
-    python3 tools/journal_structure.py unpack --file notes/data/journal-structure-session45.json --out DIR
+    python3 tools/journal_structure.py export --out DIR --file experiments/data/journal-structure-session45.json --tags qwen llamapf
+    python3 tools/journal_structure.py unpack --file experiments/data/journal-structure-session45.json --out DIR
 
-The check stage is journal_negation.py's (the same three cells). Pre-registered in notes/journal-structure-2026.md.
+The check stage is journal_negation.py's (the same three cells). Pre-registered in experiments/journal-structure-2026.md.
 """
 import argparse
 import json
@@ -55,7 +55,7 @@ import journal_copies as jc  # noqa: E402
 import journal_negation as jn  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-S44 = ROOT / "notes" / "data" / "journal-negation-session44.json"
+S44 = ROOT / "experiments" / "data" / "journal-negation-session44.json"
 
 PLAN = jp.PLAN
 FAIL = jn.FAIL
@@ -311,7 +311,7 @@ def cmd_summary(a):
 
 
 def cmd_predictions(a):
-    """The registered predictions (notes/journal-structure-2026.md), scored from the rows."""
+    """The registered predictions (experiments/journal-structure-2026.md), scored from the rows."""
     tab = table(a.out, a.tag, a.old)
     q = a.tag.startswith("qwen")
     preds = []

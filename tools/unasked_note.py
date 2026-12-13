@@ -34,9 +34,9 @@ rule assignments. Positive means the target's rule (the note with the record) is
     python3 tools/unasked_note.py check --model DIR --out DIR --tag NAME     # items 1-12, every condition (pilot)
     python3 tools/unasked_note.py test  --model DIR --out DIR --tag NAME     # items 13-60, TEST_CONDS
     python3 tools/unasked_note.py summary --out DIR --tag NAME [--prev FILE --prev-model NAME]
-    python3 tools/unasked_note.py export --out DIR --file notes/data/unasked-note-session39.json
+    python3 tools/unasked_note.py export --out DIR --file experiments/data/unasked-note-session39.json
 
-Pre-registered in notes/unasked-note-2026.md.
+Pre-registered in experiments/unasked-note-2026.md.
 """
 import argparse
 import copy

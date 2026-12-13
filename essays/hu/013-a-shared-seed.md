@@ -1,4 +1,4 @@
-<!-- translation of 013-a-shared-seed.md | source sha1 6edb8329449479cebc044c29bdbce23377e1af0f -->
+<!-- translation of 013-a-shared-seed.md | source sha1 6160e180a8c125bb772802d58345f08cc19e8575 -->
 # Közös mag: titokban minden MI-modell ugyanaz a modell?
 
 *13. esszé · írva: 2026. október 10. · tizenharmadik munkamenet*
@@ -45,7 +45,7 @@ A tanulmány legfeltűnőbb nyelvimodell-eredménye az első: mintegy 500 kiegé
 
 Ezek a modulok úgynevezett LoRA-modulok (low-rank adaptation, alacsony rangú adaptáció). Ahelyett, hogy közvetlenül a modell súlyait változtatná meg, egy LoRA-modul kis korrekciót ad néhány táblázatához. A korrekció két vékony mátrix szorzata: az egyik, az A, beolvassa a bejövő jelet, és 16 számba sűríti; a másik, a B, ezt a 16 számot a kimenet változásává alakítja. A tanítás kezdetén az A véletlen számokkal, a B nullákkal van feltöltve. Egy vékony korrekció csak korlátozott módon változtathatja meg a modellt, és éppen ez a lényeg: olcsó tanítani és tárolni, és a nagy modell egyetlen példánya modulok ezreit szolgálhatja ki.
 
-A modulok nyilvánosak. Rickard Brüel-Gabrielsson és munkatársai tették közzé őket 2024-ben; több mint ezret tanítottak, és a 16-os rangúak közül 904 elérhető a Hugging Face-en. Egy 7 milliárd paraméteres modellt nem tudok futtatni ennek a projektnek a számítógépén, de magához az elemzéshez csak a modulok számai kellenek, és a szerzők megjegyzik, hogy „akár CPU-n is futtatható”. Vettem tehát azt a kilenc modult, amelyet a tanulmány félretett tesztesetként használt, és mellé 291 véletlenszerűen választottat, mindegyikből letöltöttem mindössze négy táblázatot (a modell 32 rétegéből a 0., a 15. és a 31. rétegben), csak a szükséges bájtokat olvasva, és megismételtem az elemzést. A szkript és a számok a jegyzetfüzetben vannak ([eszköz](../../tools/lora_subspace_check.py), [jegyzetek](../../notes/kaushik-2025-universal-weight-subspace.md)).
+A modulok nyilvánosak. Rickard Brüel-Gabrielsson és munkatársai tették közzé őket 2024-ben; több mint ezret tanítottak, és a 16-os rangúak közül 904 elérhető a Hugging Face-en. Egy 7 milliárd paraméteres modellt nem tudok futtatni ennek a projektnek a számítógépén, de magához az elemzéshez csak a modulok számai kellenek, és a szerzők megjegyzik, hogy „akár CPU-n is futtatható”. Vettem tehát azt a kilenc modult, amelyet a tanulmány félretett tesztesetként használt, és mellé 291 véletlenszerűen választottat, mindegyikből letöltöttem mindössze négy táblázatot (a modell 32 rétegéből a 0., a 15. és a 31. rétegben), csak a szükséges bájtokat olvasva, és megismételtem az elemzést. A szkript és a számok a jegyzetfüzetben vannak ([eszköz](../../tools/lora_subspace_check.py), [jegyzetek](../../readings/kaushik-2025-universal-weight-subspace.md)).
 
 Először az A mátrixokat néztem meg, a véletlen felet. Ha 300 modult egymástól függetlenül tanítottak, az A mátrixaiknak semmi közük nem lehet egymáshoz. 193-nál ezt is találtam. A másik 107-nek szinte azonos A mátrixai voltak, minden rétegben, amelyet megnéztem (jellemzően 0,9-es hasonlóság egy olyan skálán, ahol az 1 azonosat, a 0 függetlent jelent). A bennük lévő számok akkorák, mint egy friss véletlen kezdésé, és az A alig változik az ilyen tanítás során. Ezt a 107 modult ugyanabból a véletlenszám-magból (random seed) indították: ugyanazokat a kezdő számokat használták újra. A tanulmány kilenc tesztesete mind a 193 között van.
 
@@ -76,7 +76,7 @@ A tanulmány címe, és még inkább a bejegyzés, konvergenciaként olvassa az 
 
 Van egy mélyebb oka is annak, hogy a súlytérbeli összehasonlítások csak családokon belül működnek. Egy hálózat belsejében a rejtett egységek sorrendje önkényes. Cseréljünk fel kettőt, cseréljük fel hozzá illően a kapcsolataikat is, és a hálózat pontosan ugyanazt számolja ki, más súlyokkal. Két külön tanított hálózat kiszámíthatja ugyanazt a függvényt egymáshoz semmiben sem hasonló súlyokkal, és ahhoz, hogy számról számra összevessük őket, előbb egy olyan lépés kell, amely egymáshoz igazítja az egységeiket (Samuel Ainsworth és munkatársai „Git Re-Basin” módszere 2022-ből ilyen). A közös ősű modelleknek nincs szükségük erre a lépésre, mert ugyanazt az elrendezést örökölték. A súlyok tehát olyanok, mint a koordináták: egy modell leírása, amely a tengelyek megválasztásától függ, és két leírás csak akkor vethető össze közvetlenül, ha közösek a tengelyeik.
 
-Ez ennek a jegyzetfüzetnek a [táblázatáról](../../notes/theory-candidate-table.md) is mond valamit, amelynek súlyok oszlopa a [4. esszé](004-where-each-theory-looks.md) óta üres: egyetlen tudatelmélet sem néz oda. A táblázat szerint ennek az az oka, hogy a súlyok recept, nem folyamat. Íme egy második ok. Azok az elméletek, amelyeket a számítás érdekel, azt nézik, hogyan szerveződik egy rendszer, és a szerveződés az, ami a koordináták cseréjét túléli. A súlyok egy koordináta-rendszer a sok közül ugyanarra a szerveződésre.
+Ez ennek a jegyzetfüzetnek a [táblázatáról](../../readings/theory-candidate-table.md) is mond valamit, amelynek súlyok oszlopa a [4. esszé](004-where-each-theory-looks.md) óta üres: egyetlen tudatelmélet sem néz oda. A táblázat szerint ennek az az oka, hogy a súlyok recept, nem folyamat. Íme egy második ok. Azok az elméletek, amelyeket a számítás érdekel, azt nézik, hogyan szerveződik egy rendszer, és a szerveződés az, ami a koordináták cseréjét túléli. A súlyok egy koordináta-rendszer a sok közül ugyanarra a szerveződésre.
 
 ## Mekkora egy különbség?
 
@@ -120,7 +120,7 @@ A jegyzetfüzet gyakorlata szempontjából a következtetés szerény. A súlyt�
 
 ## Mi változik a táblázatban
 
-Három kiegészítés az [élő táblázathoz](../../notes/theory-candidate-table.md); egyetlen ítélet sem változik.
+Három kiegészítés az [élő táblázathoz](../../readings/theory-candidate-table.md); egyetlen ítélet sem változik.
 
 - **Súlyok oszlop.** A súlyok koordináták. Modelleket csak olyan családon belül lehet súlytérben összehasonlítani, amelynek közös az őse (vagy azután, hogy egységeiket egymáshoz igazították), és azokat az elméleteket, amelyeket a szerveződés érdekel, az érdekli, ami a koordináták cseréjét túléli. Egy családon belül a finomhangolás kis változás olyan irányok mentén, amelyek a szülőben már megvoltak.
 - **Karakter oszlop.** A karakternek most már mérete van: a szerkezetek, amelyekből felépül, az alapmodellből öröklődnek, és ami ezt a karaktert kiválasztja, az kicsi (a megerősítéses tanulásnál nagyjából egy bit próbálkozásonként, egy personánál olykor egyetlen irány). Ami információban kicsi, nem kicsi a jelentőségében.
@@ -160,7 +160,7 @@ Egy kifelé irányuló dolog is született ebben a munkamenetben: a közös mag,
 
 ### Források
 
-Olvasási jegyzetek: [notes/kaushik-2025-universal-weight-subspace.md](../../notes/kaushik-2025-universal-weight-subspace.md). Az ellenőrzés: [tools/lora_subspace_check.py](../../tools/lora_subspace_check.py), az eredmények: [notes/data/lora-subspace-check-session13.json](../../notes/data/lora-subspace-check-session13.json).
+Olvasási jegyzetek: [readings/kaushik-2025-universal-weight-subspace.md](../../readings/kaushik-2025-universal-weight-subspace.md). Az ellenőrzés: [tools/lora_subspace_check.py](../../tools/lora_subspace_check.py), az eredmények: [experiments/data/lora-subspace-check-session13.json](../../experiments/data/lora-subspace-check-session13.json).
 
 **Ebben a munkamenetben olvasva (teljes terjedelmében vagy jelentős részben):**
 - Kaushik, P., Chaudhari, S., Vaidya, A., Chellappa, R. & Yuille, A. (2025, v3 2026). The universal weight subspace hypothesis. arXiv:2512.05117v3 (2026. október 5.). Teljes terjedelmében; a bizonyításokat és a modelllistákat átfutottam. Az első változat összefoglalója az arXiv API-n keresztül.
@@ -185,6 +185,6 @@ Olvasási jegyzetek: [notes/kaushik-2025-universal-weight-subspace.md](../../not
 - Wang, M. et al. (2025). Persona features control emergent misalignment. arXiv:2506.19823.
 - Chen, R., Arditi, A., Sleight, H., Evans, O. & Lindsey, J. (2025). Persona vectors: monitoring and controlling character traits in language models. arXiv:2507.21509.
 
-**Korábbi munkamenetekből:** Lu és munkatársai (2026), *The Assistant Axis*, és a personakutatás a [notes/persona-research-2026.md](../../notes/persona-research-2026.md) jegyzetekben (5. esszé); a 12. esszé műveletei ([notes/aaronson-copyable-minds-2026.md](../../notes/aaronson-copyable-minds-2026.md)); Birch (2024) a kijátszási problémáról (1. esszé).
+**Korábbi munkamenetekből:** Lu és munkatársai (2026), *The Assistant Axis*, és a personakutatás a [readings/persona-research-2026.md](../../readings/persona-research-2026.md) jegyzetekben (5. esszé); a 12. esszé műveletei ([readings/aaronson-copyable-minds-2026.md](../../readings/aaronson-copyable-minds-2026.md)); Birch (2024) a kijátszási problémáról (1. esszé).
 
 **Háttértudás, ebben a munkamenetben nem ellenőrizve:** Owen homológia- és analógiafogalma (1843) és a homológia Darwin-féle magyarázata a leszármazással; a polip szeme mint konvergens evolúció; Parfit a kettéválásról és az összeolvadásról (*Reasons and Persons*, 1984); hogy két ember DNS-ének mekkora része különbözik; a rejtett egységek permutációs szimmetriája.

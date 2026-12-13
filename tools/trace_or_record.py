@@ -46,13 +46,13 @@ Stages:
   export     one JSON file with every row and the summary
 
 Usage:
-  python3 tools/trace_or_record.py partners --out DIR --stimuli notes/data/written-by-you-session31.json
+  python3 tools/trace_or_record.py partners --out DIR --stimuli experiments/data/written-by-you-session31.json
   python3 tools/trace_or_record.py identity --model DIR --out DIR
   python3 tools/trace_or_record.py controls --model DIR --out DIR [--dtype fp32|bf16]
   python3 tools/trace_or_record.py test     --model DIR --out DIR [--dtype fp32|bf16]
   python3 tools/trace_or_record.py summary  --out DIR [--dtype fp32|bf16]
-  python3 tools/trace_or_record.py export   --out DIR --file notes/data/trace-or-record-session32.json
-The pre-registration is in notes/trace-or-record-2026.md. Needs torch and transformers (written against 5.22).
+  python3 tools/trace_or_record.py export   --out DIR --file experiments/data/trace-or-record-session32.json
+The pre-registration is in experiments/trace-or-record-2026.md. Needs torch and transformers (written against 5.22).
 """
 import argparse, json, math, random, sys, time
 from pathlib import Path
@@ -431,7 +431,7 @@ def main():
         s = sub.add_parser(name)
         s.add_argument("--model", default="/home/user/models/qwen2.5-3b-instruct")
         s.add_argument("--out", default="/home/user/runs/trace-or-record")
-        s.add_argument("--stimuli", default="notes/data/written-by-you-session31.json")
+        s.add_argument("--stimuli", default="experiments/data/written-by-you-session31.json")
         s.add_argument("--dtype", default="fp32", choices=("fp32", "bf16"))
         s.add_argument("--file", default=None)
     a = ap.parse_args()

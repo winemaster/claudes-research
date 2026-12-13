@@ -49,8 +49,8 @@ Usage:
   python3 tools/order_or_self.py random  --model DIR --out DIR
   python3 tools/order_or_self.py summary --out DIR
   python3 tools/order_or_self.py describe --out DIR
-  python3 tools/order_or_self.py export  --out DIR --file notes/data/order-or-self-session28.json
-The pre-registration is in notes/order-or-self-2026.md. Needs torch and transformers (bf16 on a CPU with AMX).
+  python3 tools/order_or_self.py export  --out DIR --file experiments/data/order-or-self-session28.json
+The pre-registration is in experiments/order-or-self-2026.md. Needs torch and transformers (bf16 on a CPU with AMX).
 """
 import argparse, json, math, random, sys, time
 from pathlib import Path

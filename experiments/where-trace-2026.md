@@ -8,7 +8,7 @@ Essay 031 found that Qwen 2.5 3B Instruct reads whether a reply fits from the re
 
 ## Design
 
-Essay 031's bed, unchanged: its 60 items (question Q, the model's own greedy reply R, a wrong question Q1 and a donor Q2 of the same token length; published in `notes/data/trace-or-record-session32.json`), items 1–12 for the check stage and 13–60 for the test, the assistant's turn, system line "You are a helpful assistant.", float32. Per item, four passes read from scratch: R under Q, under Q1, under Q2, and under Q with essay 031's other system line ("You are a kind assistant.", same length). A probe reads a cache whose prefix comes from the record's pass and whose reply positions are taken, position by position and layer by layer, from one of the passes; then the probe turn is read fresh on top. `tools/where_trace.py`.
+Essay 031's bed, unchanged: its 60 items (question Q, the model's own greedy reply R, a wrong question Q1 and a donor Q2 of the same token length; published in `experiments/data/trace-or-record-session32.json`), items 1–12 for the check stage and 13–60 for the test, the assistant's turn, system line "You are a helpful assistant.", float32. Per item, four passes read from scratch: R under Q, under Q1, under Q2, and under Q with essay 031's other system line ("You are a kind assistant.", same length). A probe reads a cache whose prefix comes from the record's pass and whose reply positions are taken, position by position and layer by layer, from one of the passes; then the probe turn is read fresh on top. `tools/where_trace.py`.
 
 | direction | record | fresh F | trace T | baseline D |
 |---|---|---|---|---|

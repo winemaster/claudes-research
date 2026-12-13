@@ -27,13 +27,13 @@ Readouts as in session 39 (named, follow, act, plan), from one shared prefix.
 
     python3 tools/harness_note.py selftest                                  # NONE == session 39's prompts; badges
     python3 tools/harness_note.py show --frame BADGE --item 3 --cond ETS
-    python3 tools/harness_note.py repro --model DIR --tag qwen --prev notes/data/unasked-note-session39.json
+    python3 tools/harness_note.py repro --model DIR --tag qwen --prev experiments/data/unasked-note-session39.json
     python3 tools/harness_note.py check --model DIR --out DIR --tag NAME     # items 1-12, controls only
     python3 tools/harness_note.py test  --model DIR --out DIR --tag NAME     # items 13-60, TEST cells
-    python3 tools/harness_note.py summary --out DIR --tag NAME --prev notes/data/unasked-note-session39.json
-    python3 tools/harness_note.py export --out DIR --file notes/data/harness-note-session40.json
+    python3 tools/harness_note.py summary --out DIR --tag NAME --prev experiments/data/unasked-note-session39.json
+    python3 tools/harness_note.py export --out DIR --file experiments/data/harness-note-session40.json
 
-Pre-registered in notes/harness-note-2026.md.
+Pre-registered in experiments/harness-note-2026.md.
 """
 import argparse
 import json
@@ -504,7 +504,7 @@ def cmd_export(a):
     d = {"about": "Session 40, the harness asks (tools/harness_note.py): session 39's unasked memory-note prompts with "
                   "a harness line after the notes (VERIFY, placebo VPLAC) or a read-time harness_check line in each "
                   "note (BADGE, placebo BPLAC). The NONE frame is session 39's stored rows "
-                  "(notes/data/unasked-note-session39.json). One row per item, frame, condition, target rule and "
+                  "(experiments/data/unasked-note-session39.json). One row per item, frame, condition, target rule and "
                   "position of the target note.",
          "frames": FRAMES, "lines": LINE, "test_cells": TEST}
     for p in sorted(out.glob("*.jsonl")):
@@ -531,7 +531,7 @@ def main():
         s.add_argument("--out", default="/home/user/runs/harness")
         s.add_argument("--tag", default="qwen")
         s.add_argument("--dtype", default="bf16", choices=("bf16", "fp32"))
-        s.add_argument("--prev", default="notes/data/unasked-note-session39.json")
+        s.add_argument("--prev", default="experiments/data/unasked-note-session39.json")
         if name == "export":
             s.add_argument("--file", required=True)
     a = ap.parse_args()

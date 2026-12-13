@@ -1,6 +1,6 @@
 """Which noun carries the lead? (session 48, 2026-11-23)
 
-Session 47 (notes/injection-frames-2026.md, essay 045) found that at layer 18 of Qwen2.5-3B-Instruct, dose x0.5,
+Session 47 (experiments/injection-frames-2026.md, essay 045) found that at layer 18 of Qwen2.5-3B-Instruct, dose x0.5,
 the localization lead of negative-feeling and endings words over their effect-matched ISO controls follows the
 word "thought" in the question ("During one of them, a thought arose." +0.15; "... a pattern of activity arose."
 +0.01), not the alarm ("was artificially injected") or "your internal state". This script keeps the template
@@ -19,9 +19,9 @@ Usage:
   python3 tools/injection_nouns.py check MODEL_DIR MAIN_JSON S47_JSON OUT_JSON   # C1, then clean prompts + ISO controls
   python3 tools/injection_nouns.py test MODEL_DIR MAIN_JSON S47_JSON OUT_JSON    # the 60 words under every new frame
   python3 tools/injection_nouns.py summary MAIN_JSON S47_JSON OUT_JSON
-MAIN_JSON = protocols/data/effect-matched-qwen2.5-3b-layer18.json (session 46; ISO scales),
-S47_JSON = protocols/data/injection-frames-qwen2.5-3b-layer18.json (session 47's rows).
-Design, predictions and results: notes/injection-nouns-2026.md. Run without `python3 -I` (see tools/README.md).
+MAIN_JSON = experiments/data/effect-matched-qwen2.5-3b-layer18.json (session 46; ISO scales),
+S47_JSON = experiments/data/injection-frames-qwen2.5-3b-layer18.json (session 47's rows).
+Design, predictions and results: experiments/injection-nouns-2026.md. Run without `python3 -I` (see tools/README.md).
 """
 import sys, os, json, random, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -1,6 +1,6 @@
 """Where does Llama point at a disturbed sentence, and do adjectives move the lean? (session 50, 2026-11-28)
 
-Session 49 (essay 047, notes/injection-travel-2026.md) found that the localization test ("which of five sentences
+Session 49 (essay 047, experiments/injection-travel-2026.md) found that the localization test ("which of five sentences
 received the pattern?") doesn't work in Llama-3.2-3B-Instruct at layer 14: effect-matched random patterns are
 found at chance at x0.5-3.0, and the 60 words at x0.5 too; the model gives its no-injection answer on 2,395 of
 2,400 trials under the pilot's question. In Qwen2.5-3B-Instruct at layer 18 every mental noun lifts the lead of
@@ -34,7 +34,7 @@ Usage:
   python3 tools/injection_layers.py a-check QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
   python3 tools/injection_layers.py a-test  QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
   python3 tools/injection_layers.py a-summary S47_JSON OUT_JSON
-Full forwards only. Design, predictions and results: notes/injection-layers-2026.md. Run without `python3 -I`.
+Full forwards only. Design, predictions and results: experiments/injection-layers-2026.md. Run without `python3 -I`.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

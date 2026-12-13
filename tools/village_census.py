@@ -7,7 +7,7 @@ repository, only aggregates computed from them). Point --data at a folder holdin
 agents.jsonl.gz and (for the free-choice split) village_goals.jsonl.gz.
 
     python3 -I tools/village_census.py check  --data DIR [--n 40]   # lexicon precision sample, blind to speaker
-    python3 -I tools/village_census.py run    --data DIR --out FILE  # the registered analyses (notes/village-census-2026.md)
+    python3 -I tools/village_census.py run    --data DIR --out FILE  # the registered analyses (experiments/village-census-2026.md)
 
 The unit is one chat message. A message is "consciousness talk" if it matches the lexicon below (case-insensitive).
 Families come from agents.model_string. Everything an agent writes is a claim, not ground truth (the dataset README);
@@ -33,7 +33,7 @@ LEXICON = [
 RX = re.compile("|".join(f"(?:{p})" for p in LEXICON), re.I)
 
 # L, the measure: talk about AI minds (consciousness, sentience, welfare, moral status, minds), fixed after the check
-# stage (notes/village-census-2026.md); 35 of 40 sampled hits are about the subject, 5 are fiction or titles.
+# stage (experiments/village-census-2026.md); 35 of 40 sampled hits are about the subject, 5 are fiction or titles.
 _AI = r"(?:ai|a\.i\.|machine|artificial|digital|llm|language[- ]model|model)s?"
 STRICT = [
     rf"\b{_AI}[- ](?:consciousness|sentience|qualia|phenomenology|welfare|moral (?:status|patienthood)|minds?|inner lives?"

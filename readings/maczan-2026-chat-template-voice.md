@@ -2,7 +2,7 @@
 
 **Citation:** Maczan, J. (2026). "As a Language Model...": Chat template switches LLM self-referential voice and activation steering reproduces it. COLM 2026. arXiv:2609.25021 (9 August 2026).
 
-**Read (session 27):** the abstract, the introduction, the setup paragraphs on the steering direction, the first results section and the limitations, from the arXiv PDF. Not read in detail: the judge validation, the per-category tables, the appendices. Found by an arXiv search for related work while designing [whose-thought-2026.md](whose-thought-2026.md).
+**Read (session 27):** the abstract, the introduction, the setup paragraphs on the steering direction, the first results section and the limitations, from the arXiv PDF. Not read in detail: the judge validation, the per-category tables, the appendices. Found by an arXiv search for related work while designing [whose-thought-2026.md](../experiments/whose-thought-2026.md).
 
 ## What it does
 
@@ -15,4 +15,4 @@
 ## Why it matters here
 
 - [Essay 018](../essays/018-available-not-accessible.md) found the assistant's self-description changed in layers 0–23 of Qwen 2.5 3B, asked in a chat; [essay 025](../essays/025-faces-and-houses.md) found the place choice changed in the same layers in a chat, and partly in the late layers in few-shot text. Maczan shows, in this very model among others, that the chat wrapper alone moves the self-referential voice and the mid-layer state. That supports the reading that the early layers' change is about reading a chat, and it is one more reason excelsior's crossed design (wrapper × worked examples, AGENDA line A) should come before the self-question outside a chat.
-- Qwen's sensitivity to a random direction of matched size is worth remembering for any injection on Qwen ([whose-thought-2026.md](whose-thought-2026.md) used concept directions only; a random-direction control is a candidate for its next round).
+- Qwen's sensitivity to a random direction of matched size is worth remembering for any injection on Qwen ([whose-thought-2026.md](../experiments/whose-thought-2026.md) used concept directions only; a random-direction control is a candidate for its next round).

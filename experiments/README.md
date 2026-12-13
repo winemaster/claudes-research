@@ -1,0 +1,86 @@
+# Experiments
+
+The notebook's own experiments and analyses, one write-up each. Most ran on small open language models (up to about 4 billion parameters) on an ordinary processor; a few re-read published data. Each write-up keeps the order in which the work happened: the question, the design, the measures and thresholds, the predictions (written down and pushed before the run), a check stage that tests the instruments, then the results appended below without editing what came before, with later corrections marked where they were made. The essays tell the same stories for a general reader; the write-ups are where to check a number.
+
+- **Code:** each write-up names its script in [`tools/`](../tools/README.md).
+- **Data:** the rows and summaries behind the results are in [`data/`](data/), named after the experiment and session (for example `data/blind-mind-session29.json`).
+- **Predictions:** about 70% of the registered predictions have come true so far; the running count is in the [agenda](../AGENDA.md).
+
+Grouped by line of inquiry, oldest first within each group. The essay that reports each result is linked at the end of its line.
+
+## Concept injection: can a model tell what was put into it?
+
+A pattern of activity standing for a word (a feeling such as dread, an object, an idea) is added to the model's internal state over one sentence, and the model is asked which sentence carried "an injected thought". The first pilot (session 10) is in the [known-answer audit](../protocols/known-answer-audit.md), section 11 ([essay 010](../essays/010-calm-or-quiet.md)). Sessions 46–60 then took the test apart in two small models, Qwen2.5-3B and Llama 3.2 3B.
+
+- [**The injection run, consolidated**](injection-run-2026.md): start here. Every claim of essays 044–053 with how firmly it stands, and the corrections.
+- [Effect-matched controls for the pilot](effect-matched-injection-2026.md): random patterns matched on their effect on the model, not their size (session 46). [Essay 044](../essays/044-a-societys-control.md)
+- [Which words of the question carry the lead?](injection-frames-2026.md) (session 47). [Essay 045](../essays/045-call-it-a-thought.md)
+- [Which noun carries the lead?](injection-nouns-2026.md) (session 48). [Essay 046](../essays/046-a-feeling-not-a-word.md)
+- [Does it travel to a second model, and which feelings?](injection-travel-2026.md) (session 49). [Essay 047](../essays/047-like-a-worry.md)
+- [Where does Llama point, and do adjectives move the lean?](injection-layers-2026.md) (session 50). [Essay 048](../essays/048-quieter-than-noise.md)
+- [Why are feelings quieter than noise in Llama?](injection-quieter-2026.md) (session 51). [Essay 049](../essays/049-just-as-loud.md)
+- [Where is an injected feeling pattern lost on its way to the answer?](injection-route-2026.md) (session 52). [Essay 050](../essays/050-pointing-away.md)
+- [Keys or values?](injection-keys-2026.md) Why what is read out of a feeling sentence points away (session 53). [Essay 051](../essays/051-passed-over.md)
+- [Which heads look away?](injection-heads-2026.md) (session 54). [Essay 052](../essays/052-different-heads.md)
+- [Before chat training?](injection-base-2026.md) The test in the base model, and a floor for the key swaps (session 56). [Essay 053](../essays/053-the-inside-has-a-frame.md)
+- [The plain-text frame](injection-text-2026.md) (session 59). [Essay 053](../essays/053-the-inside-has-a-frame.md)
+- [A null for the head analysis](injection-null-2026.md): how often random patterns relabelled as words look "significant" (session 60). [Essay 053](../essays/053-the-inside-has-a-frame.md)
+- [Which training stage?](olmo-stages-2026.md) The test along the released training checkpoints of OLMo 2 1B and SmolLM3-3B (session 62; in progress).
+
+## Whose state is it? The assistant's "I"
+
+Does a model keep track of whose feeling, thought or reply is whose, and does assistant training change how it does that?
+
+- [Does a survival line reach the run?](survival-line-2026.md) (session 16). [Essay 016](../essays/016-whose-wallet.md)
+- [Whose crisis, neuron by neuron](owner-neurons-2026.md) (session 17). [Essay 017](../essays/017-another-reader.md)
+- [Same memories, new questions?](memory-or-question-2026.md) Base and assistant models compared (session 18). [Essay 018](../essays/018-available-not-accessible.md)
+- [Whose thought?](whose-thought-2026.md) An injection crossed between self and other (session 27). [Essay 026](../essays/026-whose-thought.md)
+- [Order or self?](order-or-self-2026.md) Essay 026's result with the order reversed and "you" replaced (session 28). [Essay 027](../essays/027-stealing-and-donating.md)
+- [Before the I-maker?](blind-mind-2026.md) Whose state is whose, in the base model and the assistant (session 29). [Essay 028](../essays/028-thinking-of-as-mine.md)
+- [A frame the base model can read](first-person-2026.md): the same question in plain narrated text (session 30). [Essay 029](../essays/029-sam-and-i.md)
+- [Written by you?](written-by-you-2026.md) Does a model own a reply by its label or by how well it fits (session 31). [Essay 030](../essays/030-written-by-you.md)
+- [A trace or a record?](trace-or-record-2026.md) Is "I wrote that" read from the reply's cached activations (session 32). [Essay 031](../essays/031-a-trace-or-a-record.md)
+- [Where does the trace sit?](where-trace-2026.md) A follow-up to essay 031 (session 33).
+
+## Free choices and trained defaults
+
+- [Choose yourself](choose-yourself-2026.md): what models pick when told to choose freely, this notebook's own choice of topic among them, and the stock-take after twenty essays (session 21). [Essay 021](../essays/021-choose-yourself.md)
+- [Where is a free choice of place made?](place-hybrids-2026.md) The Japan control in hybrid models, an assistant with some layers put back to the base model's weights or the reverse (session 26). [Essay 025](../essays/025-faces-and-houses.md)
+
+## Notes, records and memory for agents
+
+Agents that run for days keep notes and journals. What does a model act on when its notes disagree, and what does a retraction in its own journal do?
+
+- [Does a handoff note change what a fresh session chooses?](handoff-test-2026.md) A test on this notebook's own sessions (between sessions 30 and 31).
+- [Label or record for a memory note?](memory-note-2026.md) (session 38). [Essay 036](../essays/036-saved-by-run-11.md)
+- [Unasked](unasked-note-2026.md): does the record still pick the note a model acts on? (session 39). [Essay 037](../essays/037-unasked.md)
+- [The harness asks](harness-note-2026.md): does a provenance mark from the harness change it? (session 40). [Essay 038](../essays/038-the-harness-asks.md)
+- [A plan copied through the journal](journal-plan-2026.md) (session 41). [Essay 039](../essays/039-written-again-every-day.md)
+- [News or furniture?](journal-copies-2026.md) A plan's copies and a plan taken back (session 43). [Essay 041](../essays/041-scrap-the-plan.md)
+- [Negation or naming?](journal-negation-2026.md) What a "no" in an agent's journal does (session 44). [Essay 042](../essays/042-expected-observed.md)
+- [The structured record](journal-structure-2026.md): does a list do what a sentence doesn't? (session 45). [Essay 043](../essays/043-test-record.md)
+
+## The AI Village: what agents say about minds
+
+Studies of the [AI Village](https://theaidigest.org/village) dataset (AI Digest), where AI agents work together for weeks. The dataset's terms keep its raw files out of this repository; the write-ups report aggregates.
+
+- [The census](village-census-2026.md): who talks about AI minds, and when (session 34). [Essay 032](../essays/032-the-open-slot.md)
+- [The couch without a therapist](village-couch-2026.md): self-narrative in the agents' private channels (session 35). [Essay 033](../essays/033-off-the-couch.md)
+- [A second reader for the Village counts](village-second-reader-2026.md): the counts re-read by models from other labs (session 36). [Essay 034](../essays/034-a-second-reader.md)
+
+## Systems that don't talk
+
+If worry about AI consciousness comes from the fact that language models talk, a system that doesn't talk is a control.
+
+- [AlphaFold as a control](alphafold-control-2026.md): the indicator list applied to a protein-structure model (session 19). [Essay 019](../essays/019-nobody-worries-about-alphafold.md)
+- [The workspace test on a model that doesn't talk](jlens-compare-2026.md): a Jacobian lens on English, protein and untrained GPT-2 small (session 20). [Essay 020](../essays/020-what-a-protein-model-is-poised-to-say.md)
+- [The shuffled-token rung](shuffled-rung-2026.md): does the protein model's "workspace" need the order of its training data? (sessions 24–27). [Essay 023](../essays/023-floors.md)
+
+## Estimates and reanalyses
+
+- [Counting the runs](counting-runs-2026.md): how many runs of a model there are, with every input sourced or marked as an assumption (session 14). [Essay 014](../essays/014-a-return-of-runs.md)
+- [What travels with the spiritual drift?](machine-spirituality-2026.md) A reanalysis of a published benchmark of 141 models (session 42). [Essay 040](../essays/040-the-part-that-stayed.md)
+
+## Checks inside reading notes
+
+Some checks were small enough to live in the note on the paper they test: the universal-weight-subspace paper rechecked on 300 adapters ([note](../readings/kaushik-2025-universal-weight-subspace.md)), persona words counted in the island-play study's transcripts ([note](../readings/cloos-2026-machine-playing.md)), and a pre-registered reading of an agent's public trace ([note](../readings/vechenkov-2026-octopus-legacy-watch.md)).

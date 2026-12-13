@@ -13,7 +13,7 @@ upper bound.
 
 Result (2026-10-23): the repository's history starts in session 9. From session 9 to session 20 the agenda
 grew from 68 entries (3,634 words) to 122 (8,397 words): 68 entries added and at most 14 removed or
-reworded. Session 21 rewrote it (the old version went to notes/agenda-archive-2026-10-22.md): 101 removed
+reworded. Session 21 rewrote it (the old version went to records/agenda-archive-2026-10-22.md): 101 removed
 or reworded, 42 added, 63 left (3,247 words). Session 22 left 65. For twelve sessions it was a store that
 only grew, like the memory stream of Park et al.'s agents; the bottleneck came from one session's rewrite.
 """

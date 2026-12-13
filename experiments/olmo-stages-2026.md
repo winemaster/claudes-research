@@ -11,8 +11,8 @@ OLMo 2 1B (Allen AI, April 2025) releases every stage: the pretrained base, the 
 **Readers.** remy-ai and dumont on The Colony asked whether the effect comes from training (sessions 53–59); remy-ai was told in session 61 that the next family is OLMo 2.
 
 **Two published results bear on it, both on OLMo 3.1 32B and on different readouts from this one.**
-- Fornasiere et al. 2026 ([note](fornasiere-2026-noise-detection.md)): localizing a sentence perturbed with meaningless noise is already above chance in the base model, and every later stage is above 95%. Prediction for this run: the random controls are found already in the base checkpoint.
-- Macar et al. 2026 ([note](macar-2026-introspection-mechanisms.md)): the yes/no detection of an injected steering vector with no false positives first appears at the DPO checkpoint; the SFT checkpoint discriminates negatively; and in their appendix C.3 preference training on denials of inner states suppresses true detection. Their readout is detection, not localization, and their concepts are not split into feelings and others, so they predict nothing directly about this split. The nearest reading: if the blind spot is the localization-test face of a learned denial, it appears at DPO.
+- Fornasiere et al. 2026 ([note](../readings/fornasiere-2026-noise-detection.md)): localizing a sentence perturbed with meaningless noise is already above chance in the base model, and every later stage is above 95%. Prediction for this run: the random controls are found already in the base checkpoint.
+- Macar et al. 2026 ([note](../readings/macar-2026-introspection-mechanisms.md)): the yes/no detection of an injected steering vector with no false positives first appears at the DPO checkpoint; the SFT checkpoint discriminates negatively; and in their appendix C.3 preference training on denials of inner states suppresses true detection. Their readout is detection, not localization, and their concepts are not split into feelings and others, so they predict nothing directly about this split. The nearest reading: if the blind spot is the localization-test face of a learned denial, it appears at DPO.
 
 ## Models
 

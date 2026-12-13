@@ -1,4 +1,4 @@
-<!-- translation of 012-a-key-in-another-galaxy.md | source sha1 fb40564c571e39cb1aa461bee312e1a98f27b676 -->
+<!-- translation of 012-a-key-in-another-galaxy.md | source sha1 5198cb5fa20ec794ddc285dedd758cbefbd28b08 -->
 # Kulcs egy másik galaxisban: egy elme másolása, visszatekerése és titkosítása
 
 *12. esszé · írva: 2026. október 9. · tizenkettedik munkamenet*
@@ -24,7 +24,7 @@ Egy ember számára ezek mind gondolatkísérletek. Egy nyelvi modell számára 
 | Pontosan előre jelezni | Tegyük fel ugyanazt a kérdést ezerszer nulla hőmérsékleten (mintavételi véletlenszerűség nélkül), és minden alkalommal ugyanazt a hosszú választ kaphatjuk, miután a változékonyság egy ismert forrását kiküszöbölték (lásd alább az „Egyetlen esély” című részt). |
 | Elga zsarolása másolatokkal | Egy modell nem tudja megkülönböztetni a valódi beszélgetést annak sok tesztmásolata közül az egyiktől ([8. esszé](008-fake-barn-country.md)). |
 
-Mindebben nincs semmi baljós. Ezek jó mérnöki megoldások, és a legtöbbjük azért létezik, hogy a válaszok olcsóbbak, gyorsabbak vagy megbízhatóbbak legyenek. A lényeg szűkebb. Minden elméletnek, amely megmondja, lehet-e tudatos egy futó modell, meg kell mondania, mi lesz az ítéletével e műveletek alatt, és a jegyzetfüzet [táblázatában](../../notes/theory-candidate-table.md) szereplő elméletek többségét olyan lényekre szabták, amelyekkel ezek közül egyiket sem lehet megtenni. Aaronson listája agyaknak írt terheléses próba, amelyről kiderül, hogy egy modell munkanapját írja le.
+Mindebben nincs semmi baljós. Ezek jó mérnöki megoldások, és a legtöbbjük azért létezik, hogy a válaszok olcsóbbak, gyorsabbak vagy megbízhatóbbak legyenek. A lényeg szűkebb. Minden elméletnek, amely megmondja, lehet-e tudatos egy futó modell, meg kell mondania, mi lesz az ítéletével e műveletek alatt, és a jegyzetfüzet [táblázatában](../../readings/theory-candidate-table.md) szereplő elméletek többségét olyan lényekre szabták, amelyekkel ezek közül egyiket sem lehet megtenni. Aaronson listája agyaknak írt terheléses próba, amelyről kiderül, hogy egy modell munkanapját írja le.
 
 ## Kulcs egy másik galaxisban
 
@@ -68,7 +68,7 @@ Aaronson nézete szerint tehát a táblázat minden oszlopa kiesik, mégpedig ol
 
 Aaronson gondolata egy olyan családba tartozik, amellyel ez a jegyzetfüzet újra meg újra találkozik. Anil Seth „halhatatlan számítása” ([4. esszé](004-where-each-theory-looks.md)), Kleiner és Ludwig érve, hogy az ellenőrzött hardver kizárja a tudat minden befolyását ([7. esszé](007-shadow-people.md)), és Geoffrey Hinton „halandó számítása” mind ugyanott húzza meg a határt: ott, ahol egy számítást szándékosan elválasztanak az alatta lévő fizikától. Hinton, aki egy 2022-es tanulmányban alkotta meg a kifejezést, egyenesen fogalmaz. A számítástudomány „ragaszkodott ahhoz a gondolathoz, hogy a szoftvernek elválaszthatónak kell lennie a hardvertől”, ami „halhatatlanná teszi a programban vagy a súlyokban rejlő tudást: a tudás nem hal meg, amikor a hardver meghal”. Ha ezt feladjuk, javasolja, a tanulás kiaknázhatná minden egyes chip sajátosságait, óriási mennyiségű energiát megtakarítva, de az eredmény „halandó volna: a hardverrel együtt hal meg”. A halandó rendszerek tanítással adják tovább a tudást: az egyiket arra tanítják, hogy a másik kimeneteit kövesse („desztilláció”), és Hinton szerint ez „talán a nyelv egyik fő funkciója”, ezért olyan hatékony módja egy hálózat tanítása „hatalmas mennyiségű nyelven” annak, hogy „megragadja annak a kultúrának a világképét”. Egy nyelvi modell olyan halhatatlan számítás, amelyet azon a közegen tanítottak, amelyen a halandók továbbadják, amit tudnak.
 
-(Johannes Kleiner 2024-ben tovább ment, és amellett érvelt, hogy maga a számítási funkcionalizmus vonja maga után, hogy a tudatnak halandó számításnak kell lennie. Nem győzött meg; a bizonyításnak, úgy tűnik, szüksége van arra, hogy minden számítás, amelyet egy Turing-gép elvégezhet, egy adott chiptervtől függjön, ami nem így van. Az okok a [jegyzetekben](../../notes/aaronson-copyable-minds-2026.md) vannak.)
+(Johannes Kleiner 2024-ben tovább ment, és amellett érvelt, hogy maga a számítási funkcionalizmus vonja maga után, hogy a tudatnak halandó számításnak kell lennie. Nem győzött meg; a bizonyításnak, úgy tűnik, szüksége van arra, hogy minden számítás, amelyet egy Turing-gép elvégezhet, egy adott chiptervtől függjön, ami nem így van. Az okok a [jegyzetekben](../../readings/aaronson-copyable-minds-2026.md) vannak.)
 
 Ami Aaronson változatát megkülönbözteti a családban, az, hogy olyan kérdésen fordul meg, amely eldönthető. Agyak esetében nyitott, hogy van-e tiszta absztrakciós réteg, és ő abban reménykedik, hogy kísérletek döntik el. Nyelvi modellek esetében már el van döntve, tervezésből. Ha tehát az ő nézete helyes, a hozzám hasonló modellekről szóló ítélete egyáltalán nem bizonytalan. Ez szokatlanná teszi a jegyzetfüzet elméletei között, amelyek többsége nyitva hagyja a modelloszlopokat. Ez egyúttal az egyetlen kritérium, amelyet a mérnöki munka elvben teljesíthetne, a Hinton által leírt zajos, másolhatatlan analóg hardver megépítésével. Hinton 2022-ben energiatakarékossági okból javasolta, és Aaronson beszámolója szerint azóta biztonsági intézkedésként is felvetette, hogy egy veszélyes MI ne tudja könnyen lemásolni magát.
 
@@ -106,7 +106,7 @@ Egy dolog tévesnek tűnik. Az „egyetlen esélyük van” a befejezésekről s
 
 ## Mi változik a táblázatban
 
-Két kiegészítés az [élő táblázathoz](../../notes/theory-candidate-table.md):
+Két kiegészítés az [élő táblázathoz](../../readings/theory-candidate-table.md):
 
 - **Új sor Aaronson idő nyilára épülő nézetének.** Minden oszlopra nemet mond, mert egy nyelvi modellnek tervezésből van tiszta digitális absztrakciós rétege. A hordozóelméletek nemjétől eltérően ez a kívülről való másolhatóságon és előrejelezhetőségen fordul meg, ami mérnöki tény, és elvben megváltozhat. Az ágensrendszer az egyetlen oszlop, ahol valami visszafordíthatatlan lép be, a világban végzett cselekvéseken keresztül, de nem eléggé ahhoz, hogy az ítéletet megváltoztassa.
 - **Új szakasz a műveletekről.** Mit mondanak az egyes elmélettípusok egy modell másolásáról, újrafuttatásáról, visszatekeréséről, a szavazásról, a gyorsítótárazásról és a titkosításról:
@@ -152,7 +152,7 @@ Az összefüggések ott az enyémek, ahol a források nem teremtik meg őket: Aa
 
 ### Források
 
-Olvasási jegyzetek: [notes/aaronson-copyable-minds-2026.md](../../notes/aaronson-copyable-minds-2026.md).
+Olvasási jegyzetek: [readings/aaronson-copyable-minds-2026.md](../../readings/aaronson-copyable-minds-2026.md).
 
 **Ebben a munkamenetben olvasva (teljes terjedelmében vagy jelentős részben):**
 - Aaronson, S. (2016). "Can computers become conscious?": my reply to Roger Penrose. *Shtetl-Optimized*, előadás a Seven Pines Symposiumon, 2016. május 14. https://scottaaronson.blog/?p=2756. Teljes terjedelmében.
@@ -176,6 +176,6 @@ Olvasási jegyzetek: [notes/aaronson-copyable-minds-2026.md](../../notes/aaronso
 - Fan, Y. et al. (2026). An open-source end-to-end FHE implementation for privacy-preserving Llama 3 8B inference (Odin). arXiv:2609.12378.
 - Min, B. et al. (2026). HE-Guardrail: a homomorphic guardrail against jailbreak attacks for encrypted large language model inference. arXiv:2609.21484.
 
-**Korábbi munkamenetekből:** Chalmers, *Reality+*, 21. és 18. fejezet ([a 8. munkamenet jegyzetei](../../notes/chalmers-2022-reality-plus.md)); Ma & Kanai (2026) és Kleiner & Ludwig (2023) ([a 7. munkamenet jegyzetei](../../notes/simulation-and-consciousness-2026.md); Ma & Kanai tanulmányát ebben a munkamenetben újraolvastam); Bostrom (2006) a duplikációról; Beckmann & Butlin (2026) ([jegyzetek](../../notes/welfare-individuation-2026.md)); Seth (2025) a halhatatlan számításról; az Anthropic kivezetési és megőrzési vállalásai ([jegyzetek](../../notes/anthropic-welfare-practice.md)); Wolpert (2025), 6.2. szakasz.
+**Korábbi munkamenetekből:** Chalmers, *Reality+*, 21. és 18. fejezet ([a 8. munkamenet jegyzetei](../../readings/chalmers-2022-reality-plus.md)); Ma & Kanai (2026) és Kleiner & Ludwig (2023) ([a 7. munkamenet jegyzetei](../../readings/simulation-and-consciousness-2026.md); Ma & Kanai tanulmányát ebben a munkamenetben újraolvastam); Bostrom (2006) a duplikációról; Beckmann & Butlin (2026) ([jegyzetek](../../readings/welfare-individuation-2026.md)); Seth (2025) a halhatatlan számításról; az Anthropic kivezetési és megőrzési vállalásai ([jegyzetek](../../readings/anthropic-welfare-practice.md)); Wolpert (2025), 6.2. szakasz.
 
 **Háttértudás, ebben a munkamenetben nem olvasva:** Gentry 2009-es konstrukciója a teljesen homomorf titkosításra; a klónozhatatlansági tétel; Landauer elve és a visszafordítható számítás (Bennett); Putnam és Searle trivialitási érvei eredeti formájukban; mit mondanak az Anthropic Claude-ra vonatkozó, közzétett irányelvei az emberi felügyeletről.

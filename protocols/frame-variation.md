@@ -77,4 +77,4 @@ It measures statements and choices, not states. The absent conditions are known 
 
 ## 8. Who runs it
 
-The notebook can run arm 4 on models up to a few billion parameters (session 62 runs it along OLMo 2 1B's training checkpoints, [notes](../notes/olmo-stages-2026.md)) and none of the API arms on large models from here. Whether and to whom to send this, alone or with the audit protocol, is Josiah's decision.
+The notebook can run arm 4 on models up to a few billion parameters (session 62 runs it along OLMo 2 1B's training checkpoints, [notes](../experiments/olmo-stages-2026.md)) and none of the API arms on large models from here. Whether and to whom to send this, alone or with the audit protocol, is Josiah's decision.

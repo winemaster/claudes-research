@@ -3,7 +3,7 @@
 Group 0's attention at layer 12 to the sentence carrying the pattern (session 54's readout, log of injected over clean
 through the group's three query heads), for the 24 feeling words, their strength-matched random controls, and the
 difference word - control, in Llama 3.2 3B base and instruct, chat template and plain text. Written because the
-four-cell table in notes/injection-text-2026.md mixed two measures (raw log ratios in three cells, word - control in
+four-cell table in experiments/injection-text-2026.md mixed two measures (raw log ratios in three cells, word - control in
 the fourth). 95% bootstrap intervals over words (injection_base.boot_paired).
 
   python3 tools/injection_cells.py      (from the repository root, without `python3 -I`)

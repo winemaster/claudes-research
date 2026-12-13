@@ -7,7 +7,7 @@ of activities, judged from the memory files; it didn't look at how the agents ta
 counts, in the released transcripts, the words the persona plants and words it doesn't, per agent,
 in four conditions: Claude Opus 4.7 with SOUL.md (13 agents), without it (5), GPT-5.5 in Codex with
 it (5), Kimi K2.6 in Kimi Code with it (5). The measures, thresholds and predictions were pushed
-before it was written: notes/cloos-2026-machine-playing.md.
+before it was written: readings/cloos-2026-machine-playing.md.
 
 Data: https://huggingface.co/datasets/nacloos/machine-playing-paper (session.jsonl of every hour,
 the hour-30 workspace). The transcripts are other people's data: run with python3 -I and keep them

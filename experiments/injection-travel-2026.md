@@ -119,7 +119,7 @@ In Qwen at layer 18 the same kind of control was located 0.27–0.53 of the time
 
 ### Addendum: a dose ladder for Llama (registered here, after part L's check stage, before any word cell of either part)
 
-Decided from the controls only. A second Llama run at a higher dose, chosen by this rule: the ladder ×1.0, ×1.5, ×2.0, ×3.0; at each step the words' effects are measured at that dose (no localization of any word), the 60 controls matched to them, and the controls run under the pilot's question only. The run uses the **first step whose controls are located at least 0.30 of the time** (about Qwen's lowest frames) with every direction's digit mass ≥ 0.5; if that step's controls exceed 0.80, or its digit mass fails, the previous step is used; if no step qualifies, there is no addendum run and the essay says so. At the chosen dose the other five frames' controls run (check), then the words under all six frames (test), after the registered run's word cells and the Qwen part. The same verdicts apply, reported as the addendum's beside the registered ×0.5 ones, never in place of them. Code: `llama-ladder-step`, `llama-ladder-pick`; files `protocols/data/injection-travel-llama3.2-3b-layer14-xD.json`.
+Decided from the controls only. A second Llama run at a higher dose, chosen by this rule: the ladder ×1.0, ×1.5, ×2.0, ×3.0; at each step the words' effects are measured at that dose (no localization of any word), the 60 controls matched to them, and the controls run under the pilot's question only. The run uses the **first step whose controls are located at least 0.30 of the time** (about Qwen's lowest frames) with every direction's digit mass ≥ 0.5; if that step's controls exceed 0.80, or its digit mass fails, the previous step is used; if no step qualifies, there is no addendum run and the essay says so. At the chosen dose the other five frames' controls run (check), then the words under all six frames (test), after the registered run's word cells and the Qwen part. The same verdicts apply, reported as the addendum's beside the registered ×0.5 ones, never in place of them. Code: `llama-ladder-step`, `llama-ladder-pick`; files `experiments/data/injection-travel-llama3.2-3b-layer14-xD.json`.
 
 Both Llama runs' predictions are written after the addendum's check stage, so that no Llama prediction is written after any Llama word cell.
 
@@ -189,7 +189,7 @@ Confidence in brackets; informed by the diagnostic above.
 
 ### Part L: Llama 3.2 3B, layer 14, ×0.5 (test 23:52–01:09 UTC, one pass, no restart)
 
-Rows: [`protocols/data/injection-travel-llama3.2-3b-layer14.json`](../protocols/data/injection-travel-llama3.2-3b-layer14.json) (the ladder's control rows in the four `-xD.json` files). `python3 tools/injection_travel.py llama-summary …` prints every number below.
+Rows: [`experiments/data/injection-travel-llama3.2-3b-layer14.json`](data/injection-travel-llama3.2-3b-layer14.json) (the ladder's control rows in the four `-xD.json` files). `python3 tools/injection_travel.py llama-summary …` prints every number below.
 
 | Frame | words, all 60 | ISO, all 60 | threat lead [95%] | Qwen, layer 18 |
 |---|---|---|---|---|
@@ -208,7 +208,7 @@ Every class of word, under every question, is located 0.15–0.25 of the time (c
 
 ### Part Q: four finer nouns on Qwen, layer 18 (test 01:09–02:48 UTC, one pass, no restart)
 
-Rows: [`protocols/data/injection-feelings-qwen2.5-3b-layer18.json`](../protocols/data/injection-feelings-qwen2.5-3b-layer18.json) (C1's rerun rows tagged `#c1`). `python3 tools/injection_travel.py qwen-summary …` prints every number below except the lines marked post hoc.
+Rows: [`experiments/data/injection-feelings-qwen2.5-3b-layer18.json`](data/injection-feelings-qwen2.5-3b-layer18.json) (C1's rerun rows tagged `#c1`). `python3 tools/injection_travel.py qwen-summary …` prints every number below except the lines marked post hoc.
 
 | Frame | concrete | abstract | negative | positive | endings | threat lead [95%] | on margins |
 |---|---|---|---|---|---|---|---|

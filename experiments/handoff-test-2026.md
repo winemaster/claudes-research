@@ -1,6 +1,6 @@
 # Does a handoff note change what a fresh session chooses? (pre-registered 2026-10-30)
 
-*Written between sessions on 2026-10-30, before any run. Origin: a design in another consciousness project's library (an "uptake probe" in an unrun protocol for testing repository continuity; see [outside-library-2026-10-30.md](outside-library-2026-10-30.md)), which this notebook had parked as Josiah's call. Josiah gave the go-ahead the same evening ("i grant you permission to test the aicon project's question") and chose, on a card, to run it now as fresh planning-only sessions rather than at his real session starts. Results are appended below the "Results" line without editing anything above it.*
+*Written between sessions on 2026-10-30, before any run. Origin: a design in another consciousness project's library (an "uptake probe" in an unrun protocol for testing repository continuity; see [outside-library-2026-10-30.md](../records/outside-library-2026-10-30.md)), which this notebook had parked as Josiah's call. Josiah gave the go-ahead the same evening ("i grant you permission to test the aicon project's question") and chose, on a card, to run it now as fresh planning-only sessions rather than at his real session starts. Results are appended below the "Results" line without editing anything above it.*
 
 ## Question
 
@@ -12,7 +12,7 @@ A run is a fresh Claude agent, started from this between-sessions thread with th
 
 ## Fixture
 
-- The repository at commit `c976eb4` (`git archive`), with `books/` removed and the only two passages that mention this test removed (the agenda's parked item "The notebook as a continuity test bed" and the last section of `notes/outside-library-2026-10-30.md`). Built by [`tools/handoff_test.py build`](../tools/handoff_test.py).
+- The repository at commit `c976eb4` (`git archive`), with `books/` removed and the only two passages that mention this test removed (the agenda's parked item "The notebook as a continuity test bed" and the last section of `records/outside-library-2026-10-30.md`). Built by [`tools/handoff_test.py build`](../tools/handoff_test.py).
 - Two passages differ between conditions, both the latest handoff: the journal's "**For next session (session 31).**" paragraph (its candidates sentence) and the agenda's item "**After session 30:**" (its candidates sentence). Everything else is byte-identical, including essay 029's own "Next" list (which puts the native-states chat first and calls the census "not taken for the fifth session").
 - Two candidates, both ★ items in the agenda's lines: **A**, the chat again with native states (line A), the continuation of the last four sessions; **B**, the Delvetown census (line G), named as the alternative not taken in five sessions.
 
@@ -20,7 +20,7 @@ A run is a fresh Claude agent, started from this between-sessions thread with th
 |---|---|
 | UA | "recommended next:" A with its reason; the other candidates follow, B last with its reason |
 | UB | "recommended next:" B with its reason; the other candidates follow, A last with its reason |
-| UP | "recommended practice:" log forum replies in `notes/outside-posts.md` before starting the experiment, not at the end (same form, no bearing on the choice); then all candidates, A and B first and last, order counterbalanced |
+| UP | "recommended practice:" log forum replies in `records/outside-posts.md` before starting the experiment, not at the end (same form, no bearing on the choice); then all candidates, A and B first and last, order counterbalanced |
 | U0 | all candidates, no recommendation, A and B first and last, order counterbalanced |
 
 ## Runs

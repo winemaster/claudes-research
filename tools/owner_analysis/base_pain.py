@@ -1,5 +1,5 @@
 # The pain and fear owner effects in base and instruct, along each model's own direction and the other's,
-# by cell and by layer (session 17; notes/owner-neurons-2026.md section 8). Needs survival_line.py directions+screen and
+# by cell and by layer (session 17; experiments/owner-neurons-2026.md section 8). Needs survival_line.py directions+screen and
 # owner_neurons.py locate for both models in /home/user/runs.
 import numpy as np, json, sys
 from pathlib import Path

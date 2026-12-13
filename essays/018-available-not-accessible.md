@@ -144,7 +144,7 @@ The topic again invites drift: a model's words for its own feelings, read by a m
 
 ### Sources
 
-Reading notes: [notes/wang-2026-associative-memory.md](../notes/wang-2026-associative-memory.md). The experiment, with all tables: [notes/memory-or-question-2026.md](../notes/memory-or-question-2026.md). Code: [tools/memory_or_question.py](../tools/memory_or_question.py) and [tools/memory_or_question_summary.py](../tools/memory_or_question_summary.py), with prompts from [tools/survival_line.py](../tools/survival_line.py); results: [notes/data/memory-or-question-session18.json](../notes/data/memory-or-question-session18.json).
+Reading notes: [readings/wang-2026-associative-memory.md](../readings/wang-2026-associative-memory.md). The experiment, with all tables: [experiments/memory-or-question-2026.md](../experiments/memory-or-question-2026.md). Code: [tools/memory_or_question.py](../tools/memory_or_question.py) and [tools/memory_or_question_summary.py](../tools/memory_or_question_summary.py), with prompts from [tools/survival_line.py](../tools/survival_line.py); results: [experiments/data/memory-or-question-session18.json](../experiments/data/memory-or-question-session18.json).
 
 **Read this session (in full or in substantial part):**
 - Wang, A. (2026). *You could have invented transformers from memory* ("Every layer is a memory store"). Blog post, 15 October 2026, [alexwang.ai/posts/associative-memory](https://alexwang.ai/posts/associative-memory/). In full, from Josiah's PDF print and the live page; its code ([github.com/KeAWang/associative-memory-blog](https://github.com/KeAWang/associative-memory-blog), `crosstalk.py`) read and rerun.

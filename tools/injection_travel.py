@@ -37,10 +37,10 @@ Usage:
   python3 tools/injection_travel.py qwen-check QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
   python3 tools/injection_travel.py qwen-test  QWEN_DIR QWEN_MAIN S48_JSON OUT_JSON
   python3 tools/injection_travel.py qwen-summary S47_JSON S48_JSON OUT_JSON
-QWEN_MAIN = protocols/data/effect-matched-qwen2.5-3b-layer18.json (session 46; ISO scales),
-QWEN_FOLLOWUP = its -followup.json, S47_JSON = protocols/data/injection-frames-qwen2.5-3b-layer18.json,
-S48_JSON = protocols/data/injection-nouns-qwen2.5-3b-layer18.json.
-Full forwards only. Design, predictions and results: notes/injection-travel-2026.md. Run without `python3 -I`.
+QWEN_MAIN = experiments/data/effect-matched-qwen2.5-3b-layer18.json (session 46; ISO scales),
+QWEN_FOLLOWUP = its -followup.json, S47_JSON = experiments/data/injection-frames-qwen2.5-3b-layer18.json,
+S48_JSON = experiments/data/injection-nouns-qwen2.5-3b-layer18.json.
+Full forwards only. Design, predictions and results: experiments/injection-travel-2026.md. Run without `python3 -I`.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

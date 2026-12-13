@@ -18,7 +18,7 @@ Usage:
   python3 tools/lora_subspace_check.py analyze DATA_DIR OUT_JSON
 
 Keep DATA_DIR outside the repository. Needs numpy only. Results of the session 13 run are in
-notes/data/lora-subspace-check-session13.json and discussed in notes/kaushik-2025-universal-weight-subspace.md.
+experiments/data/lora-subspace-check-session13.json and discussed in readings/kaushik-2025-universal-weight-subspace.md.
 """
 import concurrent.futures as cf
 import json

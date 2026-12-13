@@ -1,7 +1,7 @@
 """Session 60 (plan step 1(b)): a relabelled-random-pattern null for the head analysis of essay 052.
 
-Design and predictions: notes/injection-null-2026.md (registered before this was run on the data).
-Data: session 54's key swaps in Llama 3.2 3B Instruct, chat frame (protocols/data/injection-heads-llama3.2-3b-L7.json):
+Design and predictions: experiments/injection-null-2026.md (registered before this was run on the data).
+Data: session 54's key swaps in Llama 3.2 3B Instruct, chat frame (experiments/data/injection-heads-llama3.2-3b-L7.json):
 48 words (24 feeling, 24 objects and ideas) and their 48 strength-matched random patterns ('DISO').
 
 The null uses only the 48 random patterns. Each draw splits them at random into 24 pseudo-words and 24 pseudo-controls,
@@ -19,7 +19,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from injection_heads import att_group
 
-DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'protocols', 'data')
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'experiments', 'data')
 CHAT = os.path.join(DATA, 'injection-heads-llama3.2-3b-L7.json')
 FEEL = ('negative', 'positive')
 LAYERS = (12, 13, 14, 15)

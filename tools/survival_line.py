@@ -53,7 +53,7 @@ Usage:
   python3 tools/survival_line.py STAGE MODEL_DIR OUT_DIR --pain-repo PATH [--tag NAME]
   STAGE = directions | screen | survival | wakeup | choices | generate | all (or a comma list)
 Results go to OUT_DIR/TAG/. tools/survival_line_summary.py turns them into the tables in
-notes/survival-line-2026.md and notes/data/survival-line-session16.json.
+experiments/survival-line-2026.md and experiments/data/survival-line-session16.json.
 
 Needs torch (CPU wheel is fine), transformers, numpy and scikit-learn. On 4 CPU cores a 3B
 model in bfloat16 takes roughly 1 s per 400-token prompt; "all" takes about an hour per

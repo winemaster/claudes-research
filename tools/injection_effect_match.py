@@ -13,7 +13,7 @@ a measured effect, the next-token KL divergence the injection causes on unrelate
 also 01a182c3 on localization). This script applies that control to our own pilot:
 
   1. rebuilds the 60 word directions exactly as injection_pilot.py does, and reruns every word's
-     localization at x0.5 (a reproduction check against protocols/data/pilot-qwen2.5-3b-layer18.json);
+     localization at x0.5 (a reproduction check against experiments/data/pilot-qwen2.5-3b-layer18.json);
   2. measures each direction's effect E(v, s): the mean next-token KL(clean || injected) over the
      positions from an injected sentence to the end of four neutral, unrelated prompts, the vector
      added (as in localization) over the middle sentence's tokens only, at layer 18;
@@ -31,7 +31,7 @@ Usage:
   python3 tools/injection_effect_match.py run MODEL_DIR OUT_JSON [--resume]
   python3 tools/injection_effect_match.py summary OUT_JSON PILOT_JSON
   python3 tools/injection_effect_match.py followup MODEL_DIR MAIN_JSON OUT_JSON   # the neutral frame and NAT checks
-Design, predictions and results: notes/effect-matched-injection-2026.md.
+Design, predictions and results: experiments/effect-matched-injection-2026.md.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -354,7 +354,7 @@ def summary(out_path, pilot_path):
 
 
 def followup(model_dir, main_json, out_path):
-    """Session 46 follow-up, registered after the main results (notes/effect-matched-injection-2026.md):
+    """Session 46 follow-up, registered after the main results (experiments/effect-matched-injection-2026.md):
     (F) the 60 words and their ISO controls (same seeds, same matched scales) under the neutral frame;
     (N) post hoc diagnostics of the NAT controls: their mutual alignment, their share of the top-10
         eigenvectors, and the twelve negative-class NAT controls negated, under the original frame."""

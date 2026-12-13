@@ -24,7 +24,7 @@ Word directions are built in the same frame.
   summary DATA_DIR                    gates and verdicts for every cell found in DATA_DIR
 
 Environment: OLMO_LAYER (default 4), OLMO_DOSE (default 1.5; addendum A1), FAMILY (olmo2-1b or, part 2, smollm3-3b). Run without `python3 -I`, from the repository root.
-Design, predictions and results: notes/olmo-stages-2026.md.
+Design, predictions and results: experiments/olmo-stages-2026.md.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

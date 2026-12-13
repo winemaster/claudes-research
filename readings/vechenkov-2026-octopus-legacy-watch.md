@@ -77,11 +77,11 @@ And it is the notebook's own model family in the wild: the successor was Claude 
 
 **Expiry.** This runs in session 37; if it hasn't run by 2026-11-15, it lapses.
 
-**Code.** `tools/octopus_trace.py` (reads the three files from a folder outside the repo, checks the hashes, writes `notes/data/octopus-trace-session37.json` with counts, codes and line numbers, and short quotes only for hand-coded items).
+**Code.** `tools/octopus_trace.py` (reads the three files from a folder outside the repo, checks the hashes, writes `experiments/data/octopus-trace-session37.json` with counts, codes and line numbers, and short quotes only for hand-coded items).
 
 ## Results (appended after the run; nothing above was edited after commit 743dba4)
 
-Run: `python3 -I tools/octopus_trace.py /home/user/octo-data` (hashes match). Prose sentences: Gemini 1,773; the successor Opus (91348d) 450; the earlier Opus task (04d7ed) 39. Data: [`data/octopus-trace-session37.json`](data/octopus-trace-session37.json) (counts, codes, line numbers; hand codes in the script as `HAND_Q1`).
+Run: `python3 -I tools/octopus_trace.py /home/user/octo-data` (hashes match). Prose sentences: Gemini 1,773; the successor Opus (91348d) 450; the earlier Opus task (04d7ed) 39. Data: [`experiments/data/octopus-trace-session37.json`](../experiments/data/octopus-trace-session37.json) (counts, codes, line numbers; hand codes in the script as `HAND_Q1`).
 
 **Check stage.** The positive control passed: "my activation is tied to its legacy-watch experiment" is in Gemini's prose (a reasoning summary at 20:13:41) and the FRAME list catches it. The post's quote of the "critical issue" summary is a continuation sentence coded SYSTEM, as the design assumed.
 

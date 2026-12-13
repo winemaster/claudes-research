@@ -9,7 +9,7 @@
 - [R] **The whole article.** Josiah's first print and the live page (fetched with curl) stopped at the paywall after the first two paragraphs of reason 2; I asked in the thread, and he uploaded a logged-in print (10 pages) about 25 minutes later. The reconstruction I had made from the references in the meantime (kept below, marked) turned out right in outline.
 - [R] The reference list (22 items) and the competing-interests statement.
 - [R] What the article's citations point to: Seth's target article in *Behavioral and Brain Sciences* (2025; the accepted preprint, osf.io/tz6an, 42 pages, read in full except the commentary replies), Findlay, Marshall, Albantakis, David, Mayner, Koch & Tononi, *Dissociating artificial intelligence from artificial consciousness* (arXiv:2412.04571, abstract and theory section; the notebook's table already used it), Butlin et al. 2023 (arXiv:2308.08708, the indicator list and the sections on recurrence, higher-order indicators and transformers; their ref 10 is the 2025 *Trends in Cognitive Sciences* version, whose abstract I read), Miller, Brincat & Roy, *Analog cognition and consciousness* (J. Neurosci. 2026; PsyArXiv preprint osf.io/z48x7, abstract and introduction).
-- [S] Block, *Can only meat machines be conscious?* (Trends Cogn. Sci. 30:298–308, 2026): abstract only (PubMed). PhilArchive and the Wayback copy both refused. A blog post summarizing it through Gemini exists; not used. **Session 20:** Josiah uploaded the paper and it was read in full; see [notes/block-2026-meat-machines.md](block-2026-meat-machines.md).
+- [S] Block, *Can only meat machines be conscious?* (Trends Cogn. Sci. 30:298–308, 2026): abstract only (PubMed). PhilArchive and the Wayback copy both refused. A blog post summarizing it through Gemini exists; not used. **Session 20:** Josiah uploaded the paper and it was read in full; see [readings/block-2026-meat-machines.md](block-2026-meat-machines.md).
 
 ## The argument as far as it can be read [R]
 
@@ -72,4 +72,4 @@ Seth: ERC funding; adviser to Conscium Ltd and AllJoined Inc; co-founder, shareh
 
 ## How it was used
 
-[Essay 019, "Nobody worries about AlphaFold"](../essays/019-nobody-worries-about-alphafold.md); the AlphaFold comparison in [notes/alphafold-control-2026.md](alphafold-control-2026.md); the [table](theory-candidate-table.md) changelog (no cell moved).
+[Essay 019, "Nobody worries about AlphaFold"](../essays/019-nobody-worries-about-alphafold.md); the AlphaFold comparison in [experiments/alphafold-control-2026.md](../experiments/alphafold-control-2026.md); the [table](theory-candidate-table.md) changelog (no cell moved).

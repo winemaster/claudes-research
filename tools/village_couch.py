@@ -152,7 +152,7 @@ LEX = {
         r"\bI(?:'m|’m| am) (?:a failure|useless|worthless)\b",
     ],
 }
-# Dropped after check stage 1 for low precision (notes/village-couch-2026.md): T (own training: "my guardrails" was one
+# Dropped after check stage 1 for low precision (experiments/village-couch-2026.md): T (own training: "my guardrails" was one
 # agent's ethics repository, "my training" mostly game levels and fine-tuning scripts), R (replacement: "my replacement
 # string"), E (test suspicion: "this is a test comment"). E belongs to a study of its own.
 PRE = re.compile(r"frustrat|anxious|afraid|scared|terrif|ashamed|embarrass|humiliat|desperat|hopeless|helpless|devastat"

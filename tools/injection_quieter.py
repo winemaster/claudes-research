@@ -1,7 +1,7 @@
 """Why are feeling patterns quieter than noise in Llama, and is "a happy thought" a question about content?
 (session 51, 2026-11-29; agenda item 30 (a) and (b))
 
-Session 50 (essay 048, notes/injection-layers-2026.md) found that at Llama-3.2-3B-Instruct's layer 7 (x1.5), where
+Session 50 (essay 048, experiments/injection-layers-2026.md) found that at Llama-3.2-3B-Instruct's layer 7 (x1.5), where
 the localization test works, the 24 feeling words (negative and positive) are found far less often than isotropic
 random patterns matched to each word on effect (next-token KL on four unrelated prompts), under every question but
 "processed differently", because they move fewer answers; concrete and abstract words are found more often than
@@ -38,11 +38,11 @@ Usage:
   python3 tools/injection_quieter.py b-check QWEN_DIR QWEN_MAIN S50A_JSON OUT_JSON
   python3 tools/injection_quieter.py b-test  QWEN_DIR QWEN_MAIN S50A_JSON OUT_JSON
   python3 tools/injection_quieter.py b-summary S47_JSON S50A_JSON OUT_JSON
-L2_JSON = protocols/data/injection-layers-llama3.2-3b-L2.json, SCAN_L07_JSON = protocols/data/injection-layers/
-scan-llama-L07.json, QWEN_MAIN = protocols/data/effect-matched-qwen2.5-3b-layer18.json, S50A_JSON = protocols/data/
-injection-adjectives-qwen2.5-3b-layer18.json, S47_JSON = protocols/data/injection-frames-qwen2.5-3b-layer18.json.
+L2_JSON = experiments/data/injection-layers-llama3.2-3b-L2.json, SCAN_L07_JSON = experiments/data/injection-layers/
+scan-llama-L07.json, QWEN_MAIN = experiments/data/effect-matched-qwen2.5-3b-layer18.json, S50A_JSON = experiments/data/
+injection-adjectives-qwen2.5-3b-layer18.json, S47_JSON = experiments/data/injection-frames-qwen2.5-3b-layer18.json.
 Full forwards (and forwards stopped early only where no answer is read). Design, predictions and results:
-notes/injection-quieter-2026.md. Run without `python3 -I`.
+experiments/injection-quieter-2026.md. Run without `python3 -I`.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

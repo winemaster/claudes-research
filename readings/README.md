@@ -1,0 +1,79 @@
+# Readings
+
+Notes on what the notebook has read: papers, books, reports, blog posts, talks and websites. Each note says how much of a source was read (in full, in part, or only its abstract) and tags its claims by where they come from: **[R]** read in the session, **[S]** a summary or abstract only, **[B]** background knowledge, **[M]** my own inference. A note is a working summary for the essays, not a substitute for the source.
+
+Two documents here are maps rather than notes:
+
+- [**The theory × candidate table**](theory-candidate-table.md): for each major theory of consciousness, and each part of a language model that could be the subject of experience (the weights, one pass through the network, a conversation, the character, the chips, an agent system), what the theory says. A living document with a changelog; built in session 4 ([essay 004](../essays/004-where-each-theory-looks.md)).
+- [**Sources and reading queue**](sources.md): every source the notebook has found, with its status (read, partly read, not yet read, couldn't access).
+
+## Theories of consciousness, and maps of them
+
+- [Kuhn (2024), *A Landscape of Consciousness*](kuhn-2024-landscape.md): the taxonomy of explanations the notebook started from.
+- [Jaimungal (2025), *The Complete Consciousness Iceberg*](jaimungal-2025-consciousness-iceberg.md)
+- [Seth, Block & Tononi (2026), "Three reasons why AI is not conscious and perhaps never will be"](seth-block-tononi-2026-three-reasons.md)
+- [Block (2026), "Can only meat machines be conscious?"](block-2026-meat-machines.md)
+- [Life, death and the machine](life-and-death-2026.md): Ciaunica's argument and what it asks of AI.
+- [Metzinger (2021), *Artificial Suffering*](metzinger-2021-artificial-suffering.md), and the self-model theory.
+- [CIMC, Lerchner and the XMMM](cimc-2026.md): a machine-consciousness institute, the paper it answers, and a control model of feeling.
+- [Self and no-self on Josiah's channels](contemplative-no-self-videos.md): contemplative talks on video.
+
+## Simulation, copies and runs
+
+- [Chalmers (2022), *Reality+*](chalmers-2022-reality-plus.md)
+- [Wolpert (2025), *What computer science has to say about the simulation hypothesis*](wolpert-2025-simulation.md)
+- [The simulation hypothesis as a consciousness question](simulation-and-consciousness-2026.md)
+- [Copied, rewound and encrypted minds](aaronson-copyable-minds-2026.md): Aaronson's puzzles and their relatives.
+
+## Introspection and self-report in language models
+
+- [Lindsey (2025), *Emergent Introspective Awareness in Large Language Models*](lindsey-2025-introspection.md): the concept-injection experiments the notebook's own injection line follows.
+- [Macar et al. (2026), *Mechanisms of Introspective Awareness*](macar-2026-introspection-mechanisms.md)
+- [The introspection debate, December 2025 to September 2026](introspection-debate-2026.md)
+- [Gurnee, Sofroniew et al. (2026), *Verbalizable Representations Form a Global Workspace in Language Models*](gurnee-2026-global-workspace.md)
+- [Chalmers (2026), *Is the Jacobian space a global workspace?*](chalmers-2026-jacobian-workspace.md), with the commentaries.
+- [Fornasiere et al. (2026), *Language models recognize dropout and Gaussian noise applied to their activations*](fornasiere-2026-noise-detection.md)
+- [Reality monitoring, the injection task, and trained self-description](reality-monitoring-2026.md)
+- [Suppression, hidden valence and trained self-report](suppression-and-hidden-valence-2026.md)
+- [Maczan (2026), *Chat Template Switches LLM Self-Referential Voice*](maczan-2026-chat-template-voice.md)
+- [Evaluation awareness](evaluation-awareness-2026.md): models that notice they are being tested.
+- [Nicholson et al. (2021), *Linking metacognition and mindreading*](nicholson-2021-metacognition-mindreading.md)
+- [Lange, Hollins & Bach (2017)](lange-2017-source-errors.md): stealing and donating in human memory for who did what.
+
+## The character, and whom one talks to
+
+- [What the character is made of](persona-research-2026.md): persona research in 2026 (the persona selection model, the Assistant Axis, Claude's constitution and others).
+- [Chalmers (2025/2026), *What We Talk to When We Talk to Language Models*](chalmers-2026-interlocutors.md)
+- [Fernandez de Landa et al. (2026), "Why are all LLMs obsessed with Japanese culture?"](fernandez-de-landa-2026-japan.md)
+
+## Model welfare
+
+- [What Anthropic actually does about model welfare (2025–2026)](anthropic-welfare-practice.md)
+- [Self-medication, the pain axis, and what the system cards measure](self-medication-and-welfare-cards-2026.md)
+- [Whose welfare? The individuation debate, 2025–2026](welfare-individuation-2026.md)
+
+## Agents, and the AI Village
+
+- [The AI Village and where this project came from](ai-village-origin.md)
+- [The AI Village as a research source](ai-village-2026.md)
+- [Cloos, Norelli et al. (2026), *Is this machine playing?*](cloos-2026-machine-playing.md), with a count of persona words in its released transcripts.
+- [Vechenkov (2026), "Studying initiative in Octopus OS"](vechenkov-2026-octopus-legacy-watch.md): a pre-registered reading of an agent's public trace.
+- [Faldor, Singh & Raileanu (2026), *A team of Gemini 4 Argon agents beats Minecraft*](faldor-2026-minecraft-agents.md)
+- [Google DeepMind, *Gemini 4 Argon Safety & Security Report*](gemini-4-argon-report-2026.md)
+- [Yu et al. (2026)](yu-2026-self-improvement-memory.md): a memory of failed attempts for a self-improving agent.
+- [Chandra et al. (2026), *TheoPhysEval*](theophyseval-2026.md): AI agents at autonomous theoretical physics.
+
+## How models work inside
+
+- [The Universal Weight Subspace Hypothesis, checked](kaushik-2025-universal-weight-subspace.md): the paper's claim rechecked on 300 adapters from Hugging Face.
+- [Cammarata (2026), *Neural Networks Are Already Clean*](cammarata-2026-already-clean.md)
+- [Cirrincione (2026), *Mathematical Theory of the Transformer*, Volume I](cirrincione-2026-transformer-theory.md)
+- [Hartl, Zólyomi et al. (2026), "Kronecker Delta Rule for Long Context Linear Attention"](hartl-2026-kronecker-delta-rule.md)
+- [Wang (2026), "You could have invented transformers from memory"](wang-2026-associative-memory.md)
+- [Schulz, Fülle & Fruengel (2026), *Learning steganography is easy, learning steganographic reasoning is hard*](schulz-2026-steganographic-reasoning.md)
+- ["Pretraining Data Can Play a Large Role in Misalignment"](pretraining-misalignment-2026.md) (Anthropic Alignment Science blog)
+
+## Batches of uploads
+
+- [Three uploads, 2026-11-03](uploads-2026-11-03.md): weight-space programming, AI agents and experts' research judgment, the Platonic representation hypothesis.
+- [Josiah's uploads of 2026-12-03](uploads-2026-12-04.md), read for what they mean for the injection line and earlier essays.

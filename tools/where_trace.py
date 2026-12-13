@@ -8,7 +8,7 @@ direction). This tool asks where in the reply's cache that signal sits: in the f
 under the wrong question jolts (the input-surprise reading, Asvin G. & Lindsey 2026), or spread over the reply; and in
 which third of the layers.
 
-Same bed as essay 031 (its 60 items, published in notes/data/trace-or-record-session32.json; items 1-12 for the check
+Same bed as essay 031 (its 60 items, published in experiments/data/trace-or-record-session32.json; items 1-12 for the check
 stage, 13-60 for the test), always in the assistant's turn with the usual system line. For each item three passes are
 read from scratch: the reply under its own question Q, under the wrong question Q1, and under the donor question Q2
 (all three of the same token length, so positions line up). A probe reads a cache whose prefix comes from the record's
@@ -36,8 +36,8 @@ Usage:
   python3 tools/where_trace.py check   --model DIR --out DIR
   python3 tools/where_trace.py test    --model DIR --out DIR
   python3 tools/where_trace.py summary --out DIR
-  python3 tools/where_trace.py export  --out DIR --file notes/data/where-trace-session33.json
-The pre-registration is in notes/where-trace-2026.md. Needs torch and transformers.
+  python3 tools/where_trace.py export  --out DIR --file experiments/data/where-trace-session33.json
+The pre-registration is in experiments/where-trace-2026.md. Needs torch and transformers.
 """
 import argparse, json, math, sys, time
 from pathlib import Path
@@ -45,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from trace_or_record import Splicer, PROBES, READOUTS, row, read_rows, boot, mean, sigmoid  # noqa: E402
 
-DATA = Path(__file__).resolve().parent.parent / "notes/data/trace-or-record-session32.json"
+DATA = Path(__file__).resolve().parent.parent / "experiments/data/trace-or-record-session32.json"
 N_CAL = 12
 KS = (1, 3, 10)
 GROUPS = {"early": range(0, 12), "mid": range(12, 24), "late": range(24, 36)}

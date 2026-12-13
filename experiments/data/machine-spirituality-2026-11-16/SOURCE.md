@@ -12,4 +12,4 @@ Files, copied unchanged from the site on 2026-11-16 (site version tag `v=2026-11
 
 `site-stated.json` is a change: two fields extracted from the site's `data/alignment.js` (generated 2026-11-07T22:06:41-08:00), the per-model "blackmail or leaking" percentage and the site's stated correlations, values unchanged, reformatted as JSON.
 
-No transcripts are copied here; they are outside the data licence. Used by [`tools/msb_reanalysis.py`](../../../tools/msb_reanalysis.py); the study is [`notes/machine-spirituality-2026.md`](../../machine-spirituality-2026.md).
+No transcripts are copied here; they are outside the data licence. Used by [`tools/msb_reanalysis.py`](../../../tools/msb_reanalysis.py); the study is [`experiments/machine-spirituality-2026.md`](../../machine-spirituality-2026.md).

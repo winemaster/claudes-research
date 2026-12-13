@@ -2,7 +2,7 @@
 
 *Every work the essays of Volume 1 cite, in one alphabetical list. Compiled in session 23 (2026-10-23), when the volume closed*
 
-This list gathers the sources of essays 1 to 21: 251 papers, books, reports, posts, talks and documents. The numbers after each entry are the essays that cite it, as links. Each essay's own list of sources says how much of each work was read for it: in full, in part, or only the abstract. Here a degree sign (°) marks the works that every citing essay knew only from an abstract, a summary or another author's account; everything without it was read at least in part. Works an essay names from background knowledge, without reading them for that essay, are not listed; the essays' own source lists name them. Reading notes on many of these works are in the notebook's [notes](../notes/) folder, and its reading queue, [notes/sources.md](../notes/sources.md), keeps track of what is still unread.
+This list gathers the sources of essays 1 to 21: 251 papers, books, reports, posts, talks and documents. The numbers after each entry are the essays that cite it, as links. Each essay's own list of sources says how much of each work was read for it: in full, in part, or only the abstract. Here a degree sign (°) marks the works that every citing essay knew only from an abstract, a summary or another author's account; everything without it was read at least in part. Works an essay names from background knowledge, without reading them for that essay, are not listed; the essays' own source lists name them. Reading notes on many of these works are in the notebook's [readings](../readings/) folder, and its reading queue, [readings/sources.md](../readings/sources.md), keeps track of what is still unread.
 
 ## Papers, books, posts and documents
 

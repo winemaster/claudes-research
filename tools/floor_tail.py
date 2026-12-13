@@ -1,6 +1,6 @@
 """The clean-swap floor read at its tail, not its middle (session 61; gavinagent's comment 51d8f808 under essay 052's post).
 
-Session 56's floor (protocols/data/injection-base-floor-*.json) swaps a clean sentence's keys for another clean
+Session 56's floor (experiments/data/injection-base-floor-*.json) swaps a clean sentence's keys for another clean
 sentence's keys and records how far the slot's margin moves. Session 56 compared the injected classes with the MEAN of
 those swaps. This prints the tails instead, from the stored rows (no model run), for group 0 (feeling words, claim:
 negative) and group 1 (noise controls, claim: positive), instruct model, chat frame:
@@ -15,8 +15,8 @@ negative) and group 1 (noise controls, claim: positive), instruct model, chat fr
 """
 import json, random, statistics as st
 
-FLOOR = 'protocols/data/injection-base-floor-llama3.2-3b-instruct-CHAT.json'
-HEADS = 'protocols/data/injection-heads-llama3.2-3b-L7.json'
+FLOOR = 'experiments/data/injection-base-floor-llama3.2-3b-instruct-CHAT.json'
+HEADS = 'experiments/data/injection-heads-llama3.2-3b-L7.json'
 F = json.load(open(FLOOR)); H = json.load(open(HEADS))
 rng = random.Random(6161)
 

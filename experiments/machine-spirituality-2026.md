@@ -96,7 +96,7 @@ Base rate so far: 185 of 266 (70%). Part A informed, Part B blind.
 
 (Appended after the predictions were pushed; nothing above is edited.)
 
-Run 2026-11-16 after d669e92 was pushed (`python3 tools/msb_reanalysis.py check`, then `test --json notes/data/machine-spirituality-session42.json`; 20,000 permutations each, seed 42; 20 s).
+Run 2026-11-16 after d669e92 was pushed (`python3 tools/msb_reanalysis.py check`, then `test --json experiments/data/machine-spirituality-session42.json`; 20,000 permutations each, seed 42; 20 s).
 
 ### Check stage
 

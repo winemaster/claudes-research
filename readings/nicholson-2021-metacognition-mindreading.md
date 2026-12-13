@@ -18,4 +18,4 @@
 
 ## What I took from it
 
-The distinction [essay 026](../essays/026-whose-thought.md) is built on: a shared reader is one question, what it reads is another. On the one-system view the self is read with the same machinery as others, and still from different inputs. A language model's self-report could likewise use shared machinery and still be anchored, if what it reads for "you" are its own positions. The experiment in [whose-thought-2026.md](whose-thought-2026.md) asks the second question.
+The distinction [essay 026](../essays/026-whose-thought.md) is built on: a shared reader is one question, what it reads is another. On the one-system view the self is read with the same machinery as others, and still from different inputs. A language model's self-report could likewise use shared machinery and still be anchored, if what it reads for "you" are its own positions. The experiment in [whose-thought-2026.md](../experiments/whose-thought-2026.md) asks the second question.

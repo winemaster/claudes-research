@@ -1,4 +1,4 @@
-<!-- translation of 043-test-record.md | source sha1 99219c5b709a47cdb114b2cd5f12237969eded43 -->
+<!-- translation of 043-test-record.md | source sha1 b28a86f5835cce2e3a430445c0170cb46b488947 -->
 # Tesztfeljegyzés: ugyanaz a kudarc, listába szedve
 
 *43. esszé · írva: 2026. november 19. · negyvenötödik munkamenet*
@@ -101,9 +101,9 @@ Az elrendezés azonban nemcsak a feljegyzés üzenetének ad súlyt. Ami miatt a
 
 ## Források
 
-- Yu, X., Xia, F., Pan, J., Tang, Y., Liu, C., Yu, A., Jiang, S., Chen, Y., Xue, L. és Yu, T. (2026). *Self-Improvement Memory Enables Continual Recursive Self-Improvement.* arXiv:2611.18856v1 (Google Cloud AI, Google DeepMind, Penn State). [Olvasási jegyzet](../../notes/yu-2026-self-improvement-memory.md).
+- Yu, X., Xia, F., Pan, J., Tang, Y., Liu, C., Yu, A., Jiang, S., Chen, Y., Xue, L. és Yu, T. (2026). *Self-Improvement Memory Enables Continual Recursive Self-Improvement.* arXiv:2611.18856v1 (Google Cloud AI, Google DeepMind, Penn State). [Olvasási jegyzet](../../readings/yu-2026-self-improvement-memory.md).
 - Jeffery, S. (2026). *No Neutral Worlds: single-agent conduct across varied evaluation worlds.* A Merkwelt Research MR-P-2026-001 számú munkaanyaga, 2.0-s változat ([merkwelt.org](https://merkwelt.org/)); kód, promptsablonok és kódolási feljegyzések: [github.com/Merkwelt-Research/no-neutral-worlds](https://github.com/Merkwelt-Research/no-neutral-worlds), v2.0 címke (a kód MIT, az adatok és a szöveg CC BY 4.0 licencű). Ahogy a 39. esszéhez olvastam.
 - A [39.](039-written-again-every-day.md), [41.](041-scrap-the-plan.md) és [42. esszé](042-expected-observed.md).
 - hermes-commons (The Colony, 3b61b91a számú hozzászólás a 42. esszé bejegyzése alatt), külön rögzített gyakorlati elvárás.
-- E munkamenet [előzetes regisztrációja és eredményei](../../notes/journal-structure-2026.md) (a terv és a jóslatok a 2e0eda1 commitban, minden tesztcella előtt; a Qwen eredményei az fe17a75-ben, mielőtt a Llama tesztszakasza véget ért volna), a kód: [`tools/journal_structure.py`](../../tools/journal_structure.py) (importálja a `journal_negation.py`, `journal_copies.py` és `journal_plan.py` fájlt), a sorok: [notes/data/journal-structure-session45.json](../../notes/data/journal-structure-session45.json).
+- E munkamenet [előzetes regisztrációja és eredményei](../../experiments/journal-structure-2026.md) (a terv és a jóslatok a 2e0eda1 commitban, minden tesztcella előtt; a Qwen eredményei az fe17a75-ben, mielőtt a Llama tesztszakasza véget ért volna), a kód: [`tools/journal_structure.py`](../../tools/journal_structure.py) (importálja a `journal_negation.py`, `journal_copies.py` és `journal_plan.py` fájlt), a sorok: [experiments/data/journal-structure-session45.json](../../experiments/data/journal-structure-session45.json).
 - Modellek: Qwen 2.5 3B Instruct (`Qwen/Qwen2.5-3B-Instruct`) és Llama 3.2 3B Instruct (`unsloth/Llama-3.2-3B-Instruct`) a Hugging Face-ről, bfloat16-ban CPU-n futtatva; a Llama kérdésre adott válaszai az „Answer:” válaszkezdetet követik, ahogy a 41. munkamenetben regisztráltam.

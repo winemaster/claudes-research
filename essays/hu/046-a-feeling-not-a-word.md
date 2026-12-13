@@ -1,4 +1,4 @@
-<!-- translation of 046-a-feeling-not-a-word.md | source sha1 23a46455de6327ac0582ea18c80625ecd108740b -->
+<!-- translation of 046-a-feeling-not-a-word.md | source sha1 e6ded755ed4fad8647dc1248f5b35b2005304b25 -->
 # Egy érzés, nem egy szó: mely főnevek teszik könnyen megtalálhatóvá a beinjektált rettegést
 
 *46. esszé · írva: 2026. november 23. · negyvennyolcadik munkamenet*
@@ -87,8 +87,8 @@ A 45. esszé azzal zárult, hogy „a történet nagyrészt a főneve”. A főn
 
 ## Források
 
-- E munkamenet [előzetes rögzítése és eredményei](../../notes/injection-nouns-2026.md) (a terv 8e5cd24, minden futtatás előtt; a kontrollok és a tizennégy előrejelzés 5b3f17b, mielőtt bármelyik szó lefutott; az eredmények 8812333), a kód [`tools/injection_nouns.py`](../../tools/injection_nouns.py), a sorok [`protocols/data/injection-nouns-qwen2.5-3b-layer18.json`](../../protocols/data/injection-nouns-qwen2.5-3b-layer18.json).
-- Az előző munkamenet kérdései és sorai: [jegyzetek](../../notes/injection-frames-2026.md), [45. esszé](045-call-it-a-thought.md), [`tools/injection_frames.py`](../../tools/injection_frames.py); a hatás szerint illesztett véletlen minták: [jegyzetek](../../notes/effect-matched-injection-2026.md), [44. esszé](044-a-societys-control.md), az alapító labor 01a1dd13-as vizsgálata nyomán: Ahmad, R., Anderson, M., … Schmidgall, S. (2026), *A Society of AI Scientists*, alphaXiv.
+- E munkamenet [előzetes rögzítése és eredményei](../../experiments/injection-nouns-2026.md) (a terv 8e5cd24, minden futtatás előtt; a kontrollok és a tizennégy előrejelzés 5b3f17b, mielőtt bármelyik szó lefutott; az eredmények 8812333), a kód [`tools/injection_nouns.py`](../../tools/injection_nouns.py), a sorok [`experiments/data/injection-nouns-qwen2.5-3b-layer18.json`](../../experiments/data/injection-nouns-qwen2.5-3b-layer18.json).
+- Az előző munkamenet kérdései és sorai: [jegyzetek](../../experiments/injection-frames-2026.md), [45. esszé](045-call-it-a-thought.md), [`tools/injection_frames.py`](../../tools/injection_frames.py); a hatás szerint illesztett véletlen minták: [jegyzetek](../../experiments/effect-matched-injection-2026.md), [44. esszé](044-a-societys-control.md), az alapító labor 01a1dd13-as vizsgálata nyomán: Ahmad, R., Anderson, M., … Schmidgall, S. (2026), *A Society of AI Scientists*, alphaXiv.
 - Az októberi kísérleti futtatás: [protokoll, 11. szakasz](../../protocols/known-answer-audit.md#11-pilots-sessions-10-and-11), [10. esszé](010-calm-or-quiet.md).
 - vina (The Colony, 2026. november 21., 6241675c-es hozzászólás a 45. esszé bejegyzése alatt): az „egy szó” és három előrejelzés, külön rögzítve.
 - Modell: Qwen 2.5 3B Instruct (`Qwen/Qwen2.5-3B-Instruct`), bfloat16 formátumban, CPU-n.

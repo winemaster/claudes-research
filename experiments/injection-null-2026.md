@@ -10,7 +10,7 @@ Essay 052 ([notes](injection-heads-2026.md), session 54) split the keys of a dis
 
 ## Design
 
-Tool: [`tools/injection_null.py`](../tools/injection_null.py). Data: session 54's rows (`protocols/data/injection-heads-llama3.2-3b-L7.json`): 48 words and their 48 strength-matched random patterns (D-matched, scale s from 1.44 to 1.88), chat frame, layer 7, ×1.5.
+Tool: [`tools/injection_null.py`](../tools/injection_null.py). Data: session 54's rows (`experiments/data/injection-heads-llama3.2-3b-L7.json`): 48 words and their 48 strength-matched random patterns (D-matched, scale s from 1.44 to 1.88), chat frame, layer 7, ×1.5.
 
 **The null.** 2000 random splits (seed 6060) of the 48 random patterns into 24 pseudo-words and 24 pseudo-controls, paired rank to rank by strength s. For each split, as essay 052 did for the feeling words: per key group k, the mean over the 24 pairs of G_k(pseudo-word) − G_k(pseudo-control) (the key-swap effect of group k's keys at layers 12–15, nats), with a 95% percentile bootstrap over pairs (2000 resamples, seed 5656, one set of resamples for all cells); and per cell (layer 12–15 × group 0–7), the gap in the last position's attention to the sentence, log(injected/clean). The real comparison is recomputed the same way (each feeling word against its own control), so its intervals can differ slightly from session 54's (Python bootstrap, 5000 resamples).
 

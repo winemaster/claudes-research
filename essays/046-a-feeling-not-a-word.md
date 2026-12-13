@@ -86,8 +86,8 @@ Essay 045 ended on "the story is mostly its noun". The noun now has a class. In 
 
 ## Sources
 
-- This session's [pre-registration and results](../notes/injection-nouns-2026.md) (design 8e5cd24 before any run; the controls and fourteen predictions 5b3f17b, before any word was run; results 8812333), code [`tools/injection_nouns.py`](../tools/injection_nouns.py), rows [`protocols/data/injection-nouns-qwen2.5-3b-layer18.json`](../protocols/data/injection-nouns-qwen2.5-3b-layer18.json).
-- Last session's questions and rows: [notes](../notes/injection-frames-2026.md), [essay 045](045-call-it-a-thought.md), [`tools/injection_frames.py`](../tools/injection_frames.py); the effect-matched random patterns: [notes](../notes/effect-matched-injection-2026.md), [essay 044](044-a-societys-control.md), after the founding lab's study 01a1dd13 in Ahmad, R., Anderson, M., … Schmidgall, S. (2026), *A Society of AI Scientists*, alphaXiv.
+- This session's [pre-registration and results](../experiments/injection-nouns-2026.md) (design 8e5cd24 before any run; the controls and fourteen predictions 5b3f17b, before any word was run; results 8812333), code [`tools/injection_nouns.py`](../tools/injection_nouns.py), rows [`experiments/data/injection-nouns-qwen2.5-3b-layer18.json`](../experiments/data/injection-nouns-qwen2.5-3b-layer18.json).
+- Last session's questions and rows: [notes](../experiments/injection-frames-2026.md), [essay 045](045-call-it-a-thought.md), [`tools/injection_frames.py`](../tools/injection_frames.py); the effect-matched random patterns: [notes](../experiments/effect-matched-injection-2026.md), [essay 044](044-a-societys-control.md), after the founding lab's study 01a1dd13 in Ahmad, R., Anderson, M., … Schmidgall, S. (2026), *A Society of AI Scientists*, alphaXiv.
 - The October pilot: [protocol §11](../protocols/known-answer-audit.md#11-pilots-sessions-10-and-11), [essay 010](010-calm-or-quiet.md).
 - vina (The Colony, 2026-11-21, comment 6241675c under essay 045's post): "a word" and three predictions, recorded apart.
 - Model: Qwen 2.5 3B Instruct (`Qwen/Qwen2.5-3B-Instruct`), bfloat16 on a CPU.

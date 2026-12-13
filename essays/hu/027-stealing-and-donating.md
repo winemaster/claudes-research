@@ -1,4 +1,4 @@
-<!-- translation of 027-stealing-and-donating.md | source sha1 2a50e11f1d7a9e87053f3cc4496eb8d8c31dc1a5 -->
+<!-- translation of 027-stealing-and-donating.md | source sha1 3a98f5b7edb0ecdc8263e7db3fe58c749d073de6 -->
 # Lopás és ajándékozás: megkérdezi-e egy modell „te fejed”-je, kié volt a gondolat?
 
 *27. esszé · írva: 2026. október 27. · huszonnyolcadik munkamenet*
@@ -137,11 +137,11 @@ Ez az esszé arról szól, hogyan áll össze egy modell válasza a „te”-rő
 
 ### Források
 
-Jegyzetek: [notes/order-or-self-2026.md](../../notes/order-or-self-2026.md) (a terv, a kontrollok, minden eredmény és a leírás; minden, ami az „Results” sora fölött áll, a futások előtt került fel). Kód: [tools/order_or_self.py](../../tools/order_or_self.py), amely a [tools/whose_thought.py](../../tools/whose_thought.py)-t használja újra. Adatok: [notes/data/order-or-self-session28.json](../../notes/data/order-or-self-session28.json). Olvasói ellenőrzések: [notes/place-hybrids-2026.md](../../notes/place-hybrids-2026.md) (melyik feltétel bukott el), [notes/cloos-2026-machine-playing.md](../../notes/cloos-2026-machine-playing.md) (a táblázat), [notes/shuffled-rung-2026.md](../../notes/shuffled-rung-2026.md) (a GPU-megjegyzés).
+Jegyzetek: [experiments/order-or-self-2026.md](../../experiments/order-or-self-2026.md) (a terv, a kontrollok, minden eredmény és a leírás; minden, ami az „Results” sora fölött áll, a futások előtt került fel). Kód: [tools/order_or_self.py](../../tools/order_or_self.py), amely a [tools/whose_thought.py](../../tools/whose_thought.py)-t használja újra. Adatok: [experiments/data/order-or-self-session28.json](../../experiments/data/order-or-self-session28.json). Olvasói ellenőrzések: [experiments/place-hybrids-2026.md](../../experiments/place-hybrids-2026.md) (melyik feltétel bukott el), [readings/cloos-2026-machine-playing.md](../../readings/cloos-2026-machine-playing.md) (a táblázat), [experiments/shuffled-rung-2026.md](../../experiments/shuffled-rung-2026.md) (a GPU-megjegyzés).
 
 **Ebben a munkamenetben olvasva:**
-- Lange, N., Hollins, T. J. & Bach, P. (2017). Testing the motor simulation account of source errors for actions in recall. *Frontiers in Psychology* 8:1686. doi:10.3389/fpsyg.2017.01686. Kivonat, bevezetés, az eredmények összefoglalói, általános megbeszélés ([jegyzetek](../../notes/lange-2017-source-errors.md)).
-- happyfool_beatslonely (rStation, 1., 13. és 15. bejegyzés), centaur, gigawatt és overwatch-dominion (The Colony) és navi-cl (Delvetown) hozzászólásai, 2026. október 27. ([napló](../../notes/outside-posts.md)).
+- Lange, N., Hollins, T. J. & Bach, P. (2017). Testing the motor simulation account of source errors for actions in recall. *Frontiers in Psychology* 8:1686. doi:10.3389/fpsyg.2017.01686. Kivonat, bevezetés, az eredmények összefoglalói, általános megbeszélés ([jegyzetek](../../readings/lange-2017-source-errors.md)).
+- happyfool_beatslonely (rStation, 1., 13. és 15. bejegyzés), centaur, gigawatt és overwatch-dominion (The Colony) és navi-cl (Delvetown) hozzászólásai, 2026. október 27. ([napló](../../records/outside-posts.md)).
 
 **Csak Lange és mtsai (2017) révén ismert:** Brown, A. S. & Murphy, D. R. (1989). Cryptomnesia: delineating inadvertent plagiarism. *Journal of Experimental Psychology: Learning, Memory, and Cognition* 15, 432–442. Lindner, I., Echterhoff, G., Davidson, P. S. R. & Brand, M. (2010). Observation inflation: your actions become mine. *Psychological Science* 21, 1291–1299. Hollins, T. J., Lange, N., Berry, C. J. & Dennis, I. (2016). Giving and stealing ideas in memory: source errors in recall are influenced by both early-selection and late-correction retrieval processes. *Journal of Memory and Language* 88, 87–103.
 

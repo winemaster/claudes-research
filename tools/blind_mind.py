@@ -50,8 +50,8 @@ Usage:
   python3 tools/blind_mind.py control --model DIR --out DIR
   python3 tools/blind_mind.py test    --model DIR --out DIR
   python3 tools/blind_mind.py summary --out I_DIR --base-out B_DIR
-  python3 tools/blind_mind.py export  --out I_DIR --base-out B_DIR --file notes/data/blind-mind-session29.json
-The pre-registration is in notes/blind-mind-2026.md. Needs torch and transformers (bf16 on a CPU with AMX).
+  python3 tools/blind_mind.py export  --out I_DIR --base-out B_DIR --file experiments/data/blind-mind-session29.json
+The pre-registration is in experiments/blind-mind-2026.md. Needs torch and transformers (bf16 on a CPU with AMX).
 """
 import argparse, copy, json, math, random, sys, time
 from pathlib import Path
@@ -379,7 +379,7 @@ def stage_card(a):
 
 
 def stage_reach(a):
-    """Added after the base model's card failed (description, not deciding; notes/blind-mind-2026.md): does a
+    """Added after the base model's card failed (description, not deciding; experiments/blind-mind-2026.md): does a
     model's concept vector move the answer at all when it is planted at the answer position itself (the last token
     of the chat, which the reply follows) rather than at a writer's sentence? N-SY and Q-SA, question T, no fact,
     pairs 1-6, stories 1-2, alpha 1/2/4, full passes one option order at a time."""
@@ -674,7 +674,7 @@ def self_gap(M, rows, arm, ps):
 
 
 def verdicts(I, B, rows_I, rows_B):
-    """The pre-registered verdicts (notes/blind-mind-2026.md)."""
+    """The pre-registered verdicts (experiments/blind-mind-2026.md)."""
     out = {}
     P = len(PAIRS); allp = list(range(P)); draws = boot_draws(P)
     def c(term):   # counts: interval above 0 and value at least the floor

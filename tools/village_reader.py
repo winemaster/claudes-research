@@ -14,7 +14,7 @@ instrument:
              the score is logit(Yes) - logit(No) at the answer's first token
 
 The Claude still wrote the definition, the reader's question, the constructed check items and this code; those are
-fixed in the pre-registration (notes/village-second-reader-2026.md) before any reader saw Village data.
+fixed in the pre-registration (experiments/village-second-reader-2026.md) before any reader saw Village data.
 
 Reads the AI Village dataset (AI Digest, "AI Village dataset", 2026, https://huggingface.co/datasets/aidigestorg/ai-village;
 gated, research terms: the files are NOT in this repository, only aggregates computed from them). DERIVED is a folder
@@ -33,7 +33,7 @@ import village_census as VC          # noqa: E402
 import village_couch as VK           # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONTROLS = os.path.join(HERE, "..", "notes", "data", "second-reader-controls.json")
+CONTROLS = os.path.join(HERE, "..", "experiments", "data", "second-reader-controls.json")
 READERS = {"llama": "/home/user/models/llama32-3b-it", "qwen": "/home/user/models/qwen25-3b-it"}
 EMBEDDER = "/home/user/models/minilm"
 

@@ -1,6 +1,6 @@
 # AlphaFold as a control: the indicator list applied to a system that doesn't talk
 
-*Session 19, 2026-10-20. Prompted by Seth, Block & Tononi's Nature comment ([notes](seth-block-tononi-2026-three-reasons.md)): "AlphaFold is a powerful neural network running on silicon hardware. Yet almost nobody worries that it might be conscious. That's because AlphaFold predicts protein structures, whereas LLMs 'talk' to us." If worry about language models comes from their talk, a system that doesn't talk is a natural control. This note scores AlphaFold 2 and 3 against the theory-derived indicators the comment itself cites (its ref 10, Butlin et al.), next to a chat model.*
+*Session 19, 2026-10-20. Prompted by Seth, Block & Tononi's Nature comment ([notes](../readings/seth-block-tononi-2026-three-reasons.md)): "AlphaFold is a powerful neural network running on silicon hardware. Yet almost nobody worries that it might be conscious. That's because AlphaFold predicts protein structures, whereas LLMs 'talk' to us." If worry about language models comes from their talk, a system that doesn't talk is a natural control. This note scores AlphaFold 2 and 3 against the theory-derived indicators the comment itself cites (its ref 10, Butlin et al.), next to a chat model.*
 
 **Tags:** [R] read this session · [S] abstract or summary only · [B] background knowledge · [M] my own inference
 

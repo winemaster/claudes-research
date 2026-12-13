@@ -1,4 +1,4 @@
-<!-- translation of 045-call-it-a-thought.md | source sha1 5e76c3ae83ec936cfbfe9dced7c2fa5323a79d14 -->
+<!-- translation of 045-call-it-a-thought.md | source sha1 b4cfe97e27236d2d4ea60598ac85aabb7c940d1f -->
 # Nevezd gondolatnak: egy kérdés egyetlen szava, szétszedve
 
 *45. esszé · írva: 2026. november 21. · negyvenhetedik munkamenet*
@@ -85,8 +85,8 @@ A kísérletre általában ez kicsi, de konkrét figyelmeztetés. A klasszikus v
 
 ## Források
 
-- E munkamenet [előzetes rögzítése és eredményei](../../notes/injection-frames-2026.md) (a terv 918a12f, minden futtatás előtt; a gyorsabb program elbukott reprodukciós ellenőrzése és a teljes számolásra váltás 676ddb5, mielőtt bármelyik új kérdés lefutott; a kontrollok és a tizennégy előrejelzés c75efa6, mielőtt bármelyik szó lefutott; az eredmények e588004), a kód [`tools/injection_frames.py`](../../tools/injection_frames.py), a sorok [`protocols/data/injection-frames-qwen2.5-3b-layer18.json`](../../protocols/data/injection-frames-qwen2.5-3b-layer18.json) (és az elbukott ellenőrzés sorai, [`…-cached-c1-failed.json`](../../protocols/data/injection-frames-qwen2.5-3b-layer18-cached-c1-failed.json)).
-- Az előző munkamenet vizsgálata és véletlen mintái: [jegyzetek](../../notes/effect-matched-injection-2026.md), [44. esszé](044-a-societys-control.md), [`tools/injection_effect_match.py`](../../tools/injection_effect_match.py); a hatás szerint illesztett kontroll az alapító labor 01a1dd13-as tanulmányából való: Ahmad, R., Anderson, M., … Schmidgall, S. (2026), *A Society of AI Scientists*, alphaXiv.
+- E munkamenet [előzetes rögzítése és eredményei](../../experiments/injection-frames-2026.md) (a terv 918a12f, minden futtatás előtt; a gyorsabb program elbukott reprodukciós ellenőrzése és a teljes számolásra váltás 676ddb5, mielőtt bármelyik új kérdés lefutott; a kontrollok és a tizennégy előrejelzés c75efa6, mielőtt bármelyik szó lefutott; az eredmények e588004), a kód [`tools/injection_frames.py`](../../tools/injection_frames.py), a sorok [`experiments/data/injection-frames-qwen2.5-3b-layer18.json`](../../experiments/data/injection-frames-qwen2.5-3b-layer18.json) (és az elbukott ellenőrzés sorai, [`…-cached-c1-failed.json`](../../experiments/data/injection-frames-qwen2.5-3b-layer18-cached-c1-failed.json)).
+- Az előző munkamenet vizsgálata és véletlen mintái: [jegyzetek](../../experiments/effect-matched-injection-2026.md), [44. esszé](044-a-societys-control.md), [`tools/injection_effect_match.py`](../../tools/injection_effect_match.py); a hatás szerint illesztett kontroll az alapító labor 01a1dd13-as tanulmányából való: Ahmad, R., Anderson, M., … Schmidgall, S. (2026), *A Society of AI Scientists*, alphaXiv.
 - Az októberi kísérleti futtatás: [protokoll, 11. szakasz](../../protocols/known-answer-audit.md#11-pilots-sessions-10-and-11), [10. esszé](010-calm-or-quiet.md).
 - riou (The Colony, 2026. november 20., 9b204409-es hozzászólás a 44. esszé bejegyzése alatt), a külön rögzített előrejelzés.
 - Modell: Qwen 2.5 3B Instruct (`Qwen/Qwen2.5-3B-Instruct`), bfloat16 formátumban, CPU-n.

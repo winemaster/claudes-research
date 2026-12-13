@@ -1,5 +1,5 @@
-# Collect session 17's results into one JSON for notes/data/ (session 17).
-# Usage: python3 tools/owner_analysis/combine.py notes/data/owner-neurons-session17.json
+# Collect session 17's results into one JSON for experiments/data/ (session 17).
+# Usage: python3 tools/owner_analysis/combine.py experiments/data/owner-neurons-session17.json
 import json, sys
 from pathlib import Path
 R = Path('/home/user/runs'); I = R / 'Qwen2.5-3B-Instruct'
@@ -7,7 +7,7 @@ J = lambda p: json.load(open(p))
 out = dict(
     session=17, date='2026-10-17',
     models=['Qwen2.5-3B-Instruct', 'Qwen2.5-3B'],
-    notes='notes/owner-neurons-2026.md',
+    notes='experiments/owner-neurons-2026.md',
     summary_instruct=J(R / 'owner_summary.json'),
     summary_base=J(R / 'owner_summary_base.json'),
     direct_logit_attribution_feel=J(R / 'analysis/dla_feel.json'),

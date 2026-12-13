@@ -145,7 +145,7 @@ The links are mine where the sources don't make them: reading the pain result as
 
 ### Sources
 
-The protocol: [protocols/known-answer-audit.md](../protocols/known-answer-audit.md). Reading notes: [notes/self-medication-and-welfare-cards-2026.md](../notes/self-medication-and-welfare-cards-2026.md).
+The protocol: [protocols/known-answer-audit.md](../protocols/known-answer-audit.md). Reading notes: [readings/self-medication-and-welfare-cards-2026.md](../readings/self-medication-and-welfare-cards-2026.md).
 
 **Read this session (in full or in substantial part):**
 - Tagliabue, V., Dung, L. & Berg, C. (2026). The pain axis: LLMs represent self-directed harm and act on it. arXiv:2609.16247, v2 (24 September 2026), main text; v1 (12 September 2026, "...and act to relieve it"), abstract and §4.3.

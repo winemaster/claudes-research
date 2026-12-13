@@ -1,6 +1,6 @@
 """Tables for session 20's workspace test (tools/jlens_compare.py): reads each model's readout,
 geometry, ignition (both designs), property and eval results from the work directory, prints them side by side, and
-writes one combined JSON (notes/data/jlens-compare-session20.json).
+writes one combined JSON (experiments/data/jlens-compare-session20.json).
 
 Usage: python3 tools/jlens_compare_summary.py [--work DIR] [--out FILE]
 """
@@ -22,7 +22,7 @@ def row(vals, fmt="{:6.2f}"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default="/home/user/jwork")
-    ap.add_argument("--out", default="notes/data/jlens-compare-session20.json")
+    ap.add_argument("--out", default="experiments/data/jlens-compare-session20.json")
     a = ap.parse_args()
     out = {}
     for m in MODELS:

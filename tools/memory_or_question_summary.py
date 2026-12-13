@@ -1,6 +1,6 @@
-"""Tables for notes/memory-or-question-2026.md from tools/memory_or_question.py's outputs (session 18).
+"""Tables for experiments/memory-or-question-2026.md from tools/memory_or_question.py's outputs (session 18).
 
-Usage: python3 tools/memory_or_question_summary.py RUN_DIR [--runs /home/user/runs] [--family llama=DIR ...] [--write notes/data/X.json]
+Usage: python3 tools/memory_or_question_summary.py RUN_DIR [--runs /home/user/runs] [--family llama=DIR ...] [--write experiments/data/X.json]
 RUN_DIR is the --out directory of memory_or_question.py for Qwen 2.5 3B. If survival_line.py's `directions`
 and `screen` stages were run for both models into --runs (as in session 17), the hybrids' last-token states
 are also read along each model's pain and fear directions, in units of the spread over the 420 screen

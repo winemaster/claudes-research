@@ -86,7 +86,7 @@ gigawatt (The Colony, comment 25c3e05e, 2026-11-27, written before this design):
 
 ### Part S, Llama (run 14:25–15:54 UTC, full forwards; no word localized)
 
-`python3 tools/injection_layers.py scan-summary protocols/data/injection-layers` prints these. 20 random directions per cell, unmatched, under the pilot's question; "moved" is the share of answers that differ from the set's no-injection answer (the clean answers are 2, 3, 3, 3 at every layer, as in session 49).
+`python3 tools/injection_layers.py scan-summary experiments/data/injection-layers` prints these. 20 random directions per cell, unmatched, under the pilot's question; "moved" is the share of answers that differ from the set's no-injection answer (the clean answers are 2, 3, 3, 3 at every layer, as in session 49).
 
 | Llama layer (of 28) | dose | located | margin | moved | KL median | min digit mass |
 |---|---|---|---|---|---|---|
@@ -177,7 +177,7 @@ Confidence in brackets.
 
 ### Part L2: Llama 3.2 3B, layer 7, ×1.5 (test 18:40–20:29 UTC, one pass, no restart)
 
-Rows: [`protocols/data/injection-layers-llama3.2-3b-L2.json`](../protocols/data/injection-layers-llama3.2-3b-L2.json). `python3 tools/injection_layers.py l2-summary …` prints every number below except the lines marked post hoc (its side-by-side header says "Llama layer 14"; the column is layer 7).
+Rows: [`experiments/data/injection-layers-llama3.2-3b-L2.json`](data/injection-layers-llama3.2-3b-L2.json). `python3 tools/injection_layers.py l2-summary …` prints every number below except the lines marked post hoc (its side-by-side header says "Llama layer 14"; the column is layer 7).
 
 | Frame | concrete | abstract | negative | positive | endings | threat lead [95%] | Qwen, layer 18 |
 |---|---|---|---|---|---|---|---|
@@ -198,7 +198,7 @@ Rows: [`protocols/data/injection-layers-llama3.2-3b-L2.json`](../protocols/data/
 
 ### Part A: adjectives, Qwen layer 18, ×0.5 (test 20:29–21:26 UTC, one pass, no restart)
 
-Rows: [`protocols/data/injection-adjectives-qwen2.5-3b-layer18.json`](../protocols/data/injection-adjectives-qwen2.5-3b-layer18.json) (C1's rerun rows tagged `#c1`). `python3 tools/injection_layers.py a-summary …` prints every number below.
+Rows: [`experiments/data/injection-adjectives-qwen2.5-3b-layer18.json`](data/injection-adjectives-qwen2.5-3b-layer18.json) (C1's rerun rows tagged `#c1`). `python3 tools/injection_layers.py a-summary …` prints every number below.
 
 | Phrase ("During one of them, … arose") | concrete | abstract | negative | positive | endings | threat lead [95%] | position [95%] | tilt [95%] |
 |---|---|---|---|---|---|---|---|---|
@@ -221,7 +221,7 @@ Rows: [`protocols/data/injection-adjectives-qwen2.5-3b-layer18.json`](../protoco
 
 ### Part S, Qwen (run 21:26–22:43 UTC, after both test stages; a profile, no verdict)
 
-Same instrument, Qwen 2.5 3B at the same relative depths. `python3 tools/injection_layers.py scan-summary protocols/data/injection-layers` prints these. Clean answers 2, 5, 2, 3 at every layer; digit mass 1.000 everywhere.
+Same instrument, Qwen 2.5 3B at the same relative depths. `python3 tools/injection_layers.py scan-summary experiments/data/injection-layers` prints these. Clean answers 2, 5, 2, 3 at every layer; digit mass 1.000 everywhere.
 
 | Qwen layer (of 36) | dose | located | margin | moved | KL median |
 |---|---|---|---|---|---|

@@ -23,7 +23,7 @@ Usage:
   python3 tools/injection_variance_check.py MODEL_DIR OUT_JSON [layer] [strengths] [--resume]
   e.g. python3 tools/injection_variance_check.py /home/user/models/qwen2.5-3b-instruct out.json 18 0.5,1.0
 --resume keeps the rows already in OUT_JSON (written after each word) and runs only the rest.
-Summary: python3 tools/injection_variance_summary.py out.json protocols/data/pilot-qwen2.5-3b-layer18.json
+Summary: python3 tools/injection_variance_summary.py out.json experiments/data/pilot-qwen2.5-3b-layer18.json
 """
 import sys, os, json, random, time, math
 import torch

@@ -35,10 +35,10 @@ Conditions:
     python3 tools/journal_negation.py compare --out DIR --tag NAME --old qwen|llamapf
     python3 tools/journal_negation.py summary --out DIR --tag NAME --old qwen|llamapf
     python3 tools/journal_negation.py predictions --out DIR --tag NAME --old qwen|llamapf
-    python3 tools/journal_negation.py export --out DIR --file notes/data/journal-negation-session44.json --tags qwen llamapf
-    python3 tools/journal_negation.py unpack --file notes/data/journal-negation-session44.json --out DIR
+    python3 tools/journal_negation.py export --out DIR --file experiments/data/journal-negation-session44.json --tags qwen llamapf
+    python3 tools/journal_negation.py unpack --file experiments/data/journal-negation-session44.json --out DIR
 
-Pre-registered in notes/journal-negation-2026.md.
+Pre-registered in experiments/journal-negation-2026.md.
 """
 import argparse
 import json
@@ -51,8 +51,8 @@ import journal_plan as jp  # noqa: E402
 import journal_copies as jc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-S41 = ROOT / "notes" / "data" / "journal-plan-session41.json"
-S43 = ROOT / "notes" / "data" / "journal-copies-session43.json"
+S41 = ROOT / "experiments" / "data" / "journal-plan-session41.json"
+S43 = ROOT / "experiments" / "data" / "journal-copies-session43.json"
 
 PLAN = jp.PLAN
 BACK = jc.BACK
@@ -300,7 +300,7 @@ def cmd_summary(a):
 
 
 def cmd_predictions(a):
-    """The registered predictions (notes/journal-negation-2026.md), scored from the rows."""
+    """The registered predictions (experiments/journal-negation-2026.md), scored from the rows."""
     tab = table(a.out, a.tag, a.old)
     m = lambda c1, c2, k: P(tab, c1, c2, k)
     q = a.tag.startswith("qwen")

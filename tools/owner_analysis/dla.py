@@ -1,4 +1,4 @@
-# Direct logit attribution of the owner contrast at "I feel:" (session 17; notes/owner-neurons-2026.md section 2)
+# Direct logit attribution of the owner contrast at "I feel:" (session 17; experiments/owner-neurons-2026.md section 2)
 import glob, json, numpy as np, torch
 from safetensors import safe_open
 from transformers import AutoTokenizer

@@ -11,7 +11,7 @@ Usage:
   python3 tools/count_runs.py              # prints the tables as Markdown
   python3 tools/count_runs.py --json OUT   # also writes every input and result to OUT
 
-Discussed in notes/counting-runs-2026.md and essays/014-a-return-of-runs.md.
+Discussed in experiments/counting-runs-2026.md and essays/014-a-return-of-runs.md.
 """
 import json
 import sys

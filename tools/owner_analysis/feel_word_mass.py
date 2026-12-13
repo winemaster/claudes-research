@@ -1,5 +1,5 @@
 # Next-word mass on negative-feeling, positive-feeling and status words at "I feel:", base vs instruct
-# (session 17; numbers in notes/owner-neurons-2026.md section 7). Reads the `locate` stage's saved
+# (session 17; numbers in experiments/owner-neurons-2026.md section 7). Reads the `locate` stage's saved
 # final hidden states (HF's last hidden state already has the final norm; embeddings are tied).
 import glob, json, sys, numpy as np, torch
 from safetensors import safe_open

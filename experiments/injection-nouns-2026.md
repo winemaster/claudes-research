@@ -112,7 +112,7 @@ Base rate so far: 263 of 388 (68%). Leads are word accuracy minus own ISO contro
 
 *(appended after the run)*
 
-Test stage 22:07–23:56 UTC on 2026-11-23 (check stage 20:01–22:05), one pass, no restart, full forwards. Rows: [`protocols/data/injection-nouns-qwen2.5-3b-layer18.json`](../protocols/data/injection-nouns-qwen2.5-3b-layer18.json) (every trial's answer; C1's rerun rows are tagged `#c1`); `python3 tools/injection_nouns.py summary MAIN S47 OUT` prints every number below except the lines marked post hoc.
+Test stage 22:07–23:56 UTC on 2026-11-23 (check stage 20:01–22:05), one pass, no restart, full forwards. Rows: [`experiments/data/injection-nouns-qwen2.5-3b-layer18.json`](data/injection-nouns-qwen2.5-3b-layer18.json) (every trial's answer; C1's rerun rows are tagged `#c1`); `python3 tools/injection_nouns.py summary MAIN S47 OUT` prints every number below except the lines marked post hoc.
 
 ### Threat lead by frame
 

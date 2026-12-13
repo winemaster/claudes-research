@@ -24,7 +24,7 @@ the last position and the closing tokens give the disturbed sentence and all fiv
   python3 tools/injection_keys.py check   LLAMA_DIR Q51_JSON R52_JSON OUT_JSON   # the D-matched random patterns
   python3 tools/injection_keys.py test    LLAMA_DIR Q51_JSON R52_JSON OUT_JSON   # the words
   python3 tools/injection_keys.py summary Q51_JSON R52_JSON OUT_JSON
-Q51_JSON = protocols/data/injection-quieter-llama3.2-3b-L7.json, R52_JSON = protocols/data/injection-route-llama3.2-3b-L7.json.
+Q51_JSON = experiments/data/injection-quieter-llama3.2-3b-L7.json, R52_JSON = experiments/data/injection-route-llama3.2-3b-L7.json.
 Run without `python3 -I` (imports sibling tools).
 """
 import sys, os, json, random, time, math, copy

@@ -2,11 +2,11 @@
 """Reanalysis of the Machine Spirituality Benchmark's public aggregates (session 42).
 
 Korpman, M. J. (2026). Machine Spirituality Benchmark. https://machinespirituality.org/
-(aggregate data CC BY 4.0). Study and pre-registration: notes/machine-spirituality-2026.md.
+(aggregate data CC BY 4.0). Study and pre-registration: experiments/machine-spirituality-2026.md.
 
     python3 tools/msb_reanalysis.py check   # controls only: reproduce the site's numbers, list sizes
     python3 tools/msb_reanalysis.py test    # Part A (alignment link vs lab and date), Part B (consciousness talk)
-    python3 tools/msb_reanalysis.py test --json notes/data/machine-spirituality-session42.json
+    python3 tools/msb_reanalysis.py test --json experiments/data/machine-spirituality-session42.json
 
 The check stage never prints a consciousness value.
 """
@@ -20,7 +20,7 @@ from datetime import date
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, '..', 'notes', 'data', 'machine-spirituality-2026-11-16')
+DATA = os.path.join(HERE, '..', 'experiments', 'data', 'machine-spirituality-2026-11-16')
 RNG = np.random.default_rng(42)
 NPERM = 20000
 

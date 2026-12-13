@@ -50,8 +50,8 @@ Usage:
   python3 tools/first_person.py injctl  --model DIR --out DIR
   python3 tools/first_person.py test    --model DIR --out DIR
   python3 tools/first_person.py summary --out I_DIR --base-out B_DIR
-  python3 tools/first_person.py export  --out I_DIR --base-out B_DIR --file notes/data/first-person-session30.json
-The pre-registration is in notes/first-person-2026.md. Needs torch and transformers (bf16 on a CPU with AMX).
+  python3 tools/first_person.py export  --out I_DIR --base-out B_DIR --file experiments/data/first-person-session30.json
+The pre-registration is in experiments/first-person-2026.md. Needs torch and transformers (bf16 on a CPU with AMX).
 """
 import argparse, copy, json, math, random, sys, time
 from pathlib import Path
@@ -636,7 +636,7 @@ def card_summary(out):
 
 
 def verdicts(I, B, rows_I, rows_B, old=False):
-    """The pre-registered verdicts (notes/first-person-2026.md); old=True reads the controls by session 29's bar."""
+    """The pre-registered verdicts (experiments/first-person-2026.md); old=True reads the controls by session 29's bar."""
     cp = "controls_pass_old" if old else "controls_pass"
     out = {}
     P = len(PAIRS); allp = list(range(P)); draws = boot_draws(P)

@@ -19,7 +19,7 @@ Not a thesis: a single-author monograph, volume I of a planned two, assembled la
 
 ## Check 1: an experiment, recomputed [R]
 
-Section 2.7.3 reports the asymmetry index α = ‖M_a‖/‖M‖ for all 144 heads of `bert-base-uncased`: per-layer medians "between 0.62 and 0.68", range 0.058, no trend (r = 0.19), extremes near 0.4 and 0.8. [tools/bert_asymmetry_check.py](../tools/bert_asymmetry_check.py) reads the public weights with numpy and gets **exactly that**: medians 0.620–0.678, range 0.058, r = 0.19, minimum 0.36, maximum 0.79 ([data](data/bert-asymmetry-session19.json)). The numbers are real.
+Section 2.7.3 reports the asymmetry index α = ‖M_a‖/‖M‖ for all 144 heads of `bert-base-uncased`: per-layer medians "between 0.62 and 0.68", range 0.058, no trend (r = 0.19), extremes near 0.4 and 0.8. [tools/bert_asymmetry_check.py](../tools/bert_asymmetry_check.py) reads the public weights with numpy and gets **exactly that**: medians 0.620–0.678, range 0.058, r = 0.19, minimum 0.36, maximum 0.79 ([data](../experiments/data/bert-asymmetry-session19.json)). The numbers are real.
 
 One thing the section leaves out: two independent random 64-dimensional projections give α = 1/√2 ≈ 0.707 (500 draws: 0.707 ± 0.0006). 138 of the 144 heads lie *below* that, so trained BERT heads are on the whole more symmetric than chance, and the "strongly directional" heads at 0.75–0.8 are only a little more antisymmetric than random. The book does use 1/√2 as the "disordered phase" in chapter 11; section 2.7 would read differently with it.
 

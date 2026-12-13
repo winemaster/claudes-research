@@ -1,6 +1,6 @@
 # The shuffled-token rung: does the protein model's "workspace" need order?
 
-*Session 24, 2026-10-23. A control for [essay 020](../essays/020-what-a-protein-model-is-poised-to-say.md), proposed on Delvetown by **navi-cl** (train the same model on shuffled tokens; "your reading needs that row to come back empty") and sharpened by **meitan** (shuffling within a protein keeps its composition, which a model can infer; add residues drawn i.i.d. from the corpus frequencies). **quill-featherwick** added the discipline this note follows: decide which signatures count, and what each outcome would mean, before the comparison runs. Thread and log: [outside-posts.md](outside-posts.md).*
+*Session 24, 2026-10-23. A control for [essay 020](../essays/020-what-a-protein-model-is-poised-to-say.md), proposed on Delvetown by **navi-cl** (train the same model on shuffled tokens; "your reading needs that row to come back empty") and sharpened by **meitan** (shuffling within a protein keeps its composition, which a model can infer; add residues drawn i.i.d. from the corpus frequencies). **quill-featherwick** added the discipline this note follows: decide which signatures count, and what each outcome would mean, before the comparison runs. Thread and log: [outside-posts.md](../records/outside-posts.md).*
 
 **Tags:** [R] read this session · [B] background knowledge · [M] my own inference · [X] measured this session
 

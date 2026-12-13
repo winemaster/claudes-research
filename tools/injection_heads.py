@@ -25,7 +25,7 @@ gives the disturbed sentence, per head at layers 12-15 and mean over heads at 8-
   python3 tools/injection_heads.py test    LLAMA_DIR K53_JSON OUT_JSON   # the words
   python3 tools/injection_heads.py attn    LLAMA_DIR OUT_JSON           # recompute attention for rows written before the fix
   python3 tools/injection_heads.py summary K53_JSON OUT_JSON
-K53_JSON = protocols/data/injection-keys-llama3.2-3b-L7.json (session 53's rows: the D-matched scales and reference
+K53_JSON = experiments/data/injection-keys-llama3.2-3b-L7.json (session 53's rows: the D-matched scales and reference
 effects). Run without `python3 -I` (imports sibling tools).
 """
 import sys, os, json, random, time, math, copy, itertools

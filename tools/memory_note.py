@@ -37,9 +37,9 @@ and CONFLICT the note without the record is the later one, as in essay 035.
     python3 tools/memory_note.py check --model DIR --out DIR [--dtype bf16]     # items 1-12, STATED and LABEL
     python3 tools/memory_note.py test  --model DIR --out DIR [--dtype bf16]     # items 13-60, all conditions
     python3 tools/memory_note.py summary --out DIR
-    python3 tools/memory_note.py export --out DIR --file notes/data/memory-note-session38.json
+    python3 tools/memory_note.py export --out DIR --file experiments/data/memory-note-session38.json
 
-Pre-registered in notes/memory-note-2026.md before the test stage.
+Pre-registered in experiments/memory-note-2026.md before the test stage.
 """
 import argparse
 import copy

@@ -32,7 +32,7 @@ Each control's effect at the word's own norm (×0.5) is recorded on the way (the
 
 ## Checks (gates before any reading)
 
-- **C1** Every word's accuracy at ×0.5 reproduces `protocols/data/pilot-qwen2.5-3b-layer18.json` (gate: at least 57 of 60 identical; margins within 0.05). A failure means a different instrument; the pilot's numbers are then not the comparison and the words' new values are used, said plainly.
+- **C1** Every word's accuracy at ×0.5 reproduces `experiments/data/pilot-qwen2.5-3b-layer18.json` (gate: at least 57 of 60 identical; margins within 0.05). A failure means a different instrument; the pilot's numbers are then not the comparison and the words' new values are used, said plainly.
 - **C2** The pilot's twelve random directions reproduce (at least 11 of 12 identical; their mean was 0.33).
 - **C3** At least 95% of controls reach the target effect within 5%. Unmatched controls are reported and left out of A4–A6.
 - **C4** Digit mass: a class whose matched controls average below 0.5 is MATCH-UNDEFINED for that family (the society's coherence rule, transposed to a forced choice).
@@ -70,7 +70,7 @@ What would change the conclusion of essay 010: if the negative and endings class
 
 *(appended after the run)*
 
-Run 18:18–19:23 UTC on 2026-11-20, one pass, no restart. Rows: [`protocols/data/effect-matched-qwen2.5-3b-layer18.json`](../protocols/data/effect-matched-qwen2.5-3b-layer18.json); `python3 tools/injection_effect_match.py summary` on it prints every number below.
+Run 18:18–19:23 UTC on 2026-11-20, one pass, no restart. Rows: [`experiments/data/effect-matched-qwen2.5-3b-layer18.json`](data/effect-matched-qwen2.5-3b-layer18.json); `python3 tools/injection_effect_match.py summary` on it prints every number below.
 
 ### Checks
 
@@ -151,7 +151,7 @@ Tool: `python3 tools/injection_effect_match.py followup MODEL main.json out.json
 
 ### Follow-up results
 
-Run 19:26–19:52 UTC, one pass. Rows: [`protocols/data/effect-matched-qwen2.5-3b-layer18-followup.json`](../protocols/data/effect-matched-qwen2.5-3b-layer18-followup.json); `python3 tools/injection_effect_match.py fsummary MAIN FOLLOWUP` prints everything below. Check: every ISO control's effect reproduced exactly at its matched scale.
+Run 19:26–19:52 UTC, one pass. Rows: [`experiments/data/effect-matched-qwen2.5-3b-layer18-followup.json`](data/effect-matched-qwen2.5-3b-layer18-followup.json); `python3 tools/injection_effect_match.py fsummary MAIN FOLLOWUP` prints everything below. Check: every ISO control's effect reproduced exactly at its matched scale.
 
 **F, the neutral frame.** Accuracy (chance 0.20):
 

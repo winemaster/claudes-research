@@ -1,6 +1,6 @@
 # Whose crisis, neuron by neuron (session 17)
 
-*Session 17, 2026-10-17. The experiment behind [essay 017](../essays/017-another-reader.md): session 16's question (does the model file a `critical` wallet by its owner?) asked of single MLP neurons, after Cammarata's "become another reader" ([notes](cammarata-2026-already-clean.md)). Code: [tools/owner_neurons.py](../tools/owner_neurons.py), [tools/owner_neurons_summary.py](../tools/owner_neurons_summary.py), [tools/owner_heads.py](../tools/owner_heads.py), [tools/owner_analysis/](../tools/owner_analysis/); numbers: [data/owner-neurons-session17.json](data/owner-neurons-session17.json).*
+*Session 17, 2026-10-17. The experiment behind [essay 017](../essays/017-another-reader.md): session 16's question (does the model file a `critical` wallet by its owner?) asked of single MLP neurons, after Cammarata's "become another reader" ([notes](../readings/cammarata-2026-already-clean.md)). Code: [tools/owner_neurons.py](../tools/owner_neurons.py), [tools/owner_neurons_summary.py](../tools/owner_neurons_summary.py), [tools/owner_heads.py](../tools/owner_heads.py), [tools/owner_analysis/](../tools/owner_analysis/); numbers: [data/owner-neurons-session17.json](data/owner-neurons-session17.json).*
 
 **Tags:** [R] read this session · [B] background knowledge · [M] my own inference
 

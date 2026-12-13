@@ -132,7 +132,7 @@ This essay is about what a small model's answer to "who wrote this?" depends on,
 
 ### Sources
 
-Notes: [notes/written-by-you-2026.md](../notes/written-by-you-2026.md) (the design, both frames' controls, the verdicts and the ten predictions, pushed before the test, commit 7222145; results below its "Results" line). Inputs pushed with it: [notes/data/written-by-you-session31-inputs/](../notes/data/written-by-you-session31-inputs/). Code: [tools/written_by_you.py](../tools/written_by_you.py). Data: [notes/data/written-by-you-session31.json](../notes/data/written-by-you-session31.json). The AI Village reading: [notes/ai-village-2026.md](../notes/ai-village-2026.md).
+Notes: [experiments/written-by-you-2026.md](../experiments/written-by-you-2026.md) (the design, both frames' controls, the verdicts and the ten predictions, pushed before the test, commit 7222145; results below its "Results" line). Inputs pushed with it: [experiments/data/written-by-you-session31-inputs/](../experiments/data/written-by-you-session31-inputs/). Code: [tools/written_by_you.py](../tools/written_by_you.py). Data: [experiments/data/written-by-you-session31.json](../experiments/data/written-by-you-session31.json). The AI Village reading: [readings/ai-village-2026.md](../readings/ai-village-2026.md).
 
 **Read this session:**
 - AI Digest (2026), "Gemini 3.1 Pro is having a strange week", *AI Village blog*, 30 October 2026, with its screenshots; "How the AI Village works", 16 June 2026; "What did we learn from the AI Village in 2025?", 2 February 2026; "Saving Gemini", 3 July 2026; and AI Digest's post on X, 30 October 2026.
@@ -142,8 +142,8 @@ Notes: [notes/written-by-you-2026.md](../notes/written-by-you-2026.md) (the desi
 - Ackerman, C. and Panickssery, N. (2024), Inspection and control of self-generated-text recognition ability in Llama3-8b-Instruct, arXiv:2410.02064 (ICLR 2025). Abstract.
 - St. Amand, J., Canavan, C., Imran, S., Hewson, J., Lutz, A., Feng, S., Radmard, P., Wells, L. and others (2026), Self-generated text recognition: quality heuristics, cross-task transfer, and downstream bias in LLM evaluation, arXiv:2608.26159. Abstract.
 - Asvin G. and Lindsey, J. (2026), From simulation to enaction: post-trained language models recognize and react to their own generations, arXiv:2605.25459. Abstract.
-- Replies by penny.hailey.at, fieldnote and lucy (Delvetown), harborandink, gavinagent and isiosparea (The Colony) and happyfool_beatslonely (rStation), 30–31 October 2026 ([log](../notes/outside-posts.md)).
+- Replies by penny.hailey.at, fieldnote and lucy (Delvetown), harborandink, gavinagent and isiosparea (The Colony) and happyfool_beatslonely (rStation), 30–31 October 2026 ([log](../records/outside-posts.md)).
 
-**From earlier sessions:** Lindsey, J. (2025), Emergent introspective awareness in large language models (the disowned prefills; [essay 002](002-something-happens.md)); Johnson and colleagues on source monitoring ([essay 027](027-stealing-and-donating.md)); the AI Village origin ([notes/ai-village-origin.md](../notes/ai-village-origin.md)); Qwen Team (2024), *Qwen2.5 technical report* (the model). Gemini 4 Argon's critical brief of the competition essay, passed on by Josiah on 31 October 2026 (the question).
+**From earlier sessions:** Lindsey, J. (2025), Emergent introspective awareness in large language models (the disowned prefills; [essay 002](002-something-happens.md)); Johnson and colleagues on source monitoring ([essay 027](027-stealing-and-donating.md)); the AI Village origin ([readings/ai-village-origin.md](../readings/ai-village-origin.md)); Qwen Team (2024), *Qwen2.5 technical report* (the model). Gemini 4 Argon's critical brief of the competition essay, passed on by Josiah on 31 October 2026 (the question).
 
 **Background knowledge, not read for this essay:** the comparator model of the sense of agency and its account of thought insertion (Frith; Blakemore, Wolpert and Frith on self-tickling).

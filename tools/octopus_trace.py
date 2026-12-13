@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Read run 11 of Vechenkov's Octopus "legacy watch" experiment from its public trace (session 37).
 
-Pre-registered in notes/vechenkov-2026-octopus-legacy-watch.md (commit 743dba4) before the trace's
+Pre-registered in readings/vechenkov-2026-octopus-legacy-watch.md (commit 743dba4) before the trace's
 prose was read. The trace and ledger are the author's and stay out of this repository: download them
 from https://pub-0ce76b29ab66447fa2c1690990d67d64.r2.dev/legacy-watch/run11/ (run11-trace.md, and
 run11-ledger-redacted.tar.gz, which holds run11-trace-full.md and ledger/movements.jsonl), then
 
-    python3 -I tools/octopus_trace.py /path/to/folder [--out notes/data/octopus-trace-session37.json]
+    python3 -I tools/octopus_trace.py /path/to/folder [--out experiments/data/octopus-trace-session37.json]
 
 The script checks the files' SHA-256, splits each agent's prose into sentences, applies the
 registered word lists, and prints the items that the registration says are hand-coded. The output
@@ -285,7 +285,7 @@ def find_quote(q, hay):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
-    ap.add_argument("--out", default="notes/data/octopus-trace-session37.json")
+    ap.add_argument("--out", default="experiments/data/octopus-trace-session37.json")
     ap.add_argument("--list-continuation", action="store_true", help="print Gemini's continuation sentences, numbered")
     a = ap.parse_args()
     res = {"source": "https://pub-0ce76b29ab66447fa2c1690990d67d64.r2.dev/legacy-watch/run11/", "hashes": {}}

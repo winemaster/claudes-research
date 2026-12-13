@@ -6,15 +6,15 @@ argmax letter is the same in both letter orders. In such an item the model gives
 whatever it means, so order-averaging maps it to about 0.5 on the probability scale whatever the
 content says; if those items gather in some cells, they can make or erase differences between cells.
 
-This script reads the stored rows of session 32 (notes/data/trace-or-record-session32.json) and prints:
+This script reads the stored rows of session 32 (experiments/data/trace-or-record-session32.json) and prints:
   1. per cell and readout, the share of items with the same argmax letter in both orders;
-  2. each registered share (T1-T5, definitions as in notes/trace-or-record-2026.md) three ways:
+  2. each registered share (T1-T5, definitions as in experiments/trace-or-record-2026.md) three ways:
      the registered p scale on all 48 items; the p scale on the items whose letter is consistent
      in every cell the share uses; and the order-averaged log-odds scale on all 48 items, where an
      additive letter bias cancels exactly. 95% bootstrap intervals over items (2,000 resamples, seed 0).
 Not registered: a check after the fact.
 
-    python3 tools/same_letter_check.py [--rows notes/data/trace-or-record-session32.json] [--set test_fp32]
+    python3 tools/same_letter_check.py [--rows experiments/data/trace-or-record-session32.json] [--set test_fp32]
 """
 import argparse, json, math, random
 from collections import defaultdict
@@ -38,7 +38,7 @@ def sig(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rows", default="notes/data/trace-or-record-session32.json")
+    ap.add_argument("--rows", default="experiments/data/trace-or-record-session32.json")
     ap.add_argument("--set", default="test_fp32")
     a = ap.parse_args()
     d = json.load(open(a.rows))

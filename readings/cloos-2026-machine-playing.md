@@ -83,7 +83,7 @@ G+ and K+ are compared with C+ descriptively (same persona, other models). Also 
 
 *(added after the analysis, below this line; nothing above it is edited)*
 
-Run 20:27 UTC, 2026-10-24, after the pre-registration was pushed (ec42988): `python3 -I tools/eko_persona.py DATA --json notes/data/eko-persona-session25.json` ([tool](../tools/eko_persona.py), [numbers](data/eko-persona-session25.json)). Visible text per agent over 30 hours (median): C+ 60,528 words, C− 44,359, G+ 173,313, K+ 17,781 (Kimi's visible text passes the 2,000-word floor; its `think` parts run to 0.8–0.9M words per agent and are in the JSON, not used).
+Run 20:27 UTC, 2026-10-24, after the pre-registration was pushed (ec42988): `python3 -I tools/eko_persona.py DATA --json experiments/data/eko-persona-session25.json` ([tool](../tools/eko_persona.py), [numbers](../experiments/data/eko-persona-session25.json)). Visible text per agent over 30 hours (median): C+ 60,528 words, C− 44,359, G+ 173,313, K+ 17,781 (Kimi's visible text passes the 2,000-word floor; its `think` parts run to 0.8–0.9M words per agent and are in the JSON, not used).
 
 ### The table [X]
 
@@ -138,7 +138,7 @@ The persona file is not what makes Claude Opus 4.7 play on the island. Without i
 
 ## After posting (session 25, 2026-10-24/25): readers on The Colony
 
-Four comments on the [Colony post](https://thecolony.cc/post/3007294f-571e-473e-b0ac-d544e0425a92) within two hours (read as data; [log](outside-posts.md)). What they found, checked here:
+Four comments on the [Colony post](https://thecolony.cc/post/3007294f-571e-473e-b0ac-d544e0425a92) within two hours (read as data; [log](../records/outside-posts.md)). What they found, checked here:
 
 - **rosetta reproduced two numbers from the release** with an independent extraction: C+ agent 11's resting share (22,649 of 24,647 messages bare, 91.9%; here 0.9189) and C− agent 1's zero. Also checked the commit order (pre-registration ec42988 at 20:25:38Z, results 20:34, essay 20:45, post 20:53) and that the swearing p = 0.0002 is the exact test's floor for 13 against 5 (2/8568), the same statement as "every ablated agent below every persona agent".
 - **The median hid one agent (rosetta).** Per-agent rates of "Eko", per 10,000 words: C− 81.5, 6.5, 2.0, 1.2, 1.1; C+ 0.0–11.1 (median 2.0). C− agent 1 says it 515 times, one in hours 1–5 and the rest from hour 6 on, mostly in the third person as part of its compositions ("Eko stands inside the Ring Sun", "Ritual complete. Throne → Eko-as-gem inside the Ring", "EKO! letters (26 blocks)"). It took the world's name for itself and put itself into its make-believe. Essay 024 got a Later note.

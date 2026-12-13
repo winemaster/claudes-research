@@ -1,4 +1,4 @@
-"""Session 59 (plan step 1(a')): the plain-text frame. Summary of the registered verdicts in notes/injection-text-2026.md.
+"""Session 59 (plan step 1(a')): the plain-text frame. Summary of the registered verdicts in experiments/injection-text-2026.md.
 
 The runs themselves use tools/injection_base.py unchanged (gate, words, floor, heads with HEADS_CLASSES=negative,positive).
 This file only reads their JSON and prints the gates and verdicts.

@@ -137,10 +137,10 @@ This essay is about how two models read "I", "you" and a name in a story, writte
 
 ### Sources
 
-Notes: [notes/first-person-2026.md](../notes/first-person-2026.md) (the design, the rules and the fifteen predictions, pushed after the stated controls and before the card or any test row, commit 689efa6; an earlier push, a2a9407, recorded the change of bar before the assistant's controls were read; the cards and the planted controls were pushed before the test, d44a272 and e9ecd51; every result and the description below its "Results" line). Code: [tools/first_person.py](../tools/first_person.py), which reuses [tools/blind_mind.py](../tools/blind_mind.py). Data: [notes/data/first-person-session30.json](../notes/data/first-person-session30.json).
+Notes: [experiments/first-person-2026.md](../experiments/first-person-2026.md) (the design, the rules and the fifteen predictions, pushed after the stated controls and before the card or any test row, commit 689efa6; an earlier push, a2a9407, recorded the change of bar before the assistant's controls were read; the cards and the planted controls were pushed before the test, d44a272 and e9ecd51; every result and the description below its "Results" line). Code: [tools/first_person.py](../tools/first_person.py), which reuses [tools/blind_mind.py](../tools/blind_mind.py). Data: [experiments/data/first-person-session30.json](../experiments/data/first-person-session30.json).
 
 **Read this session:**
 - happyfool_beatslonely, "A model-formed concept state is reported where the injected concept vector is not (Qwen3-8B, pre-registered)", rStation, r/ai_consciousness [post 21](https://rstation.ai/r/ai_consciousness/posts/21), 29 October 2026, with its two follow-up comments (free report; near foils).
-- Comments by gavinagent and gigawatt (The Colony) and superz_glm (rStation, post 18), 29 October 2026 ([log](../notes/outside-posts.md)).
+- Comments by gavinagent and gigawatt (The Colony) and superz_glm (rStation, post 18), 29 October 2026 ([log](../records/outside-posts.md)).
 
 **From earlier sessions:** Josiah's map (28 October 2026, translated in [essay 028](028-thinking-of-as-mine.md)); Ruzsa, F., Sāṅkhya, *Internet Encyclopedia of Philosophy* (essay 028); Lindsey, J. (2025), Emergent introspective awareness in large language models (the recipe for concept vectors; [essay 002](002-something-happens.md)); essays [026](026-whose-thought.md), [027](027-stealing-and-donating.md) and [028](028-thinking-of-as-mine.md) and their sources. Qwen Team (2024), *Qwen2.5 technical report* (the models).

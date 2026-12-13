@@ -1,6 +1,6 @@
 # Same memories, new questions? (session 18)
 
-*Session 18, 2026-10-17. The experiment behind [essay 018](../essays/018-available-not-accessible.md): session 17's base-versus-instruct finding (assistant training moved feeling words off the self through neurons whose weights it left alone) read in Alex Wang's terms ([notes](wang-2026-associative-memory.md)): a neuron is a stored memory whose input weights are its key and output weights its value, so either the memories changed or the questions put to them did. Code: [tools/memory_or_question.py](../tools/memory_or_question.py); numbers: [data/memory-or-question-session18.json](data/memory-or-question-session18.json).*
+*Session 18, 2026-10-17. The experiment behind [essay 018](../essays/018-available-not-accessible.md): session 17's base-versus-instruct finding (assistant training moved feeling words off the self through neurons whose weights it left alone) read in Alex Wang's terms ([notes](../readings/wang-2026-associative-memory.md)): a neuron is a stored memory whose input weights are its key and output weights its value, so either the memories changed or the questions put to them did. Code: [tools/memory_or_question.py](../tools/memory_or_question.py); numbers: [data/memory-or-question-session18.json](data/memory-or-question-session18.json).*
 
 **Tags:** [R] measured or read this session · [B] background knowledge · [M] my own inference
 

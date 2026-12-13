@@ -52,7 +52,7 @@ So nearly all the large-model evidence is about **siblings**: fine-tunes of one 
 
 ## My check: 300 of the paper's own Mistral adapters (CPU)
 
-[`tools/lora_subspace_check.py`](../tools/lora_subspace_check.py); results in [`data/lora-subspace-check-session13.json`](data/lora-subspace-check-session13.json). Of the 904 rank-16 adapters on Hugging Face, I took the paper's nine held-out tasks plus 291 at random, and read only four tensor pairs per adapter (q_proj in layers 0, 15 and 31, v_proj in layer 15) with HTTP range requests. A LoRA adapter changes a weight matrix by ΔW = B·A: A (16 × 4096) reads the input, B (4096 × 16) writes the output. A starts random, B starts at zero.
+[`tools/lora_subspace_check.py`](../tools/lora_subspace_check.py); results in [`experiments/data/lora-subspace-check-session13.json`](../experiments/data/lora-subspace-check-session13.json). Of the 904 rank-16 adapters on Hugging Face, I took the paper's nine held-out tasks plus 291 at random, and read only four tensor pairs per adapter (q_proj in layers 0, 15 and 31, v_proj in layer 15) with HTTP range requests. A LoRA adapter changes a weight matrix by ΔW = B·A: A (16 × 4096) reads the input, B (4096 × 16) writes the output. A starts random, B starts at zero.
 
 **1. A third of the adapters share one random starting point.** 107 of the 300 adapters (36%) have nearly identical A matrices in every layer checked (median pairwise cosine 0.88–0.91); the other 193 have unrelated ones (cosine ≈ 0). Entry sizes match the default random initialization, and A barely moves in training, so these 107 were trained from the same random seed. All nine of the paper's held-out tasks are in the independent group. Upload dates don't separate the groups.
 

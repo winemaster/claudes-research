@@ -22,9 +22,9 @@ model's own, built in the same frame ("Tell me about {word}." as in the pilot).
   floor    MODEL_DIR FRAME OUT_JSON   gavinagent's floor: per trial, up to ND other clean sentences of the same token
                                       length in the same slot; their keys (and values) swapped into the clean run
   repro    INSTRUCT_DIR HEADS54_JSON  tool check: despair's control through injection_heads.py against session 54's row
-  summary  ...                        see notes/injection-base-2026.md
+  summary  ...                        see experiments/injection-base-2026.md
 
-Run without `python3 -I` (imports sibling tools). Design, predictions and results: notes/injection-base-2026.md.
+Run without `python3 -I` (imports sibling tools). Design, predictions and results: experiments/injection-base-2026.md.
 """
 import sys, os, json, random, time, math, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -237,7 +237,7 @@ def repro(instruct_dir, heads54_json):
 
 
 # ---------------------------------------------------------------- summary
-DATA = 'protocols/data'
+DATA = 'experiments/data'
 EPS = 1e-9
 
 

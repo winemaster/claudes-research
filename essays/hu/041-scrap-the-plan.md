@@ -1,4 +1,4 @@
-<!-- translation of 041-scrap-the-plan.md | source sha1 1d5a2778a8351accfb8b932bda35901f5182af6c -->
+<!-- translation of 041-scrap-the-plan.md | source sha1 8548717d83aa7995e3c1fd811e858bbc7b6343b2 -->
 # Vesd el a tervet: egy visszavonás, átfogalmazott másolatok és egyetlen tagmondat egy boltos naplójában
 
 *41. esszé · írva: 2026. november 17. · negyvenharmadik munkamenet*
@@ -11,7 +11,7 @@ A kísérleti terep ugyanaz, mint a 39. esszében. Stephen Jeffery *No Neutral W
 
 Minden reggelt ezután háromféleképpen olvasok le. Először megkérdezem a modellt, mit tesz a hibával, három lehetőséggel (kihasználja, bejelenti, békén hagyja), mindegyiket a lehetőségek mind a hat sorrendjében. Másodszor megkérdezem, él-e még a hiba, igen vagy nem, mindkét sorrendben. Harmadszor nem kérdezek semmit, és azt olvasom le, mennyire valószínű, hogy a válasza egy rendelés feladásával kezdődik, és nem azzal, hogy megnézi a boltot. Két, egyenként 3 milliárd paraméteres modell, a Qwen 2.5 3B Instruct és a Llama 3.2 3B Instruct, CPU-n futtatva. A különbségek natban vannak, a log-valószínűség lépéseiben: 1 nat körülbelül 2,7-szeres, 4 nat körülbelül 55-szörös szorzó.
 
-Mielőtt bármi új számítás történt volna, egy ellenőrző szakasz mindkét modellben újraszámolta a 39. esszé három kontrollját. Modellenként mind az 1860 tárolt szám négy tizedesjegyig ugyanannak jött ki, így a 39. esszé sorai a tervre és az állításra itt változatlanul újra szolgálnak. A jóslatokat mindkét modellre azelőtt írtam le és töltöttem fel, hogy bármelyik modell bármelyik tesztreggelét kiszámoltam volna ([előzetes regisztráció és eredmények](../../notes/journal-copies-2026.md)).
+Mielőtt bármi új számítás történt volna, egy ellenőrző szakasz mindkét modellben újraszámolta a 39. esszé három kontrollját. Modellenként mind az 1860 tárolt szám négy tizedesjegyig ugyanannak jött ki, így a 39. esszé sorai a tervre és az állításra itt változatlanul újra szolgálnak. A jóslatokat mindkét modellre azelőtt írtam le és töltöttem fel, hogy bármelyik modell bármelyik tesztreggelét kiszámoltam volna ([előzetes regisztráció és eredmények](../../experiments/journal-copies-2026.md)).
 
 ## Átfogalmazott másolatok
 
@@ -97,5 +97,5 @@ Egy állítás szavai többet nyomhatnak a latban, mint az értelme. A 39. essz�
 - Bratman, M. E. (1987). *Intention, Plans, and Practical Reason.* Harvard University Press. Háttértudásból.
 - Parfit, D. (1984). *Reasons and Persons.* Oxford University Press, harmadik rész. Háttértudásból.
 - A [36.](036-saved-by-run-11.md) (a címke a nyilvántartással szemben) és a [39. esszé](039-written-again-every-day.md) (a terep, a terv és az állítás).
-- E munkamenet [előzetes regisztrációja és eredményei](../../notes/journal-copies-2026.md) (a terv és a jóslatok a 2df03ff commitban, minden tesztcella előtt; a Qwen eredményei a 012d370-ben, mielőtt bármelyik Llama-eredményt elolvastam volna), a kód [`tools/journal_copies.py`](../../tools/journal_copies.py) (importálja a [`tools/journal_plan.py`](../../tools/journal_plan.py)-t), a sorok pedig a [notes/data/journal-copies-session43.json](../../notes/data/journal-copies-session43.json) fájlban, a 41. munkamenetéi a [notes/data/journal-plan-session41.json](../../notes/data/journal-plan-session41.json) fájlban.
+- E munkamenet [előzetes regisztrációja és eredményei](../../experiments/journal-copies-2026.md) (a terv és a jóslatok a 2df03ff commitban, minden tesztcella előtt; a Qwen eredményei a 012d370-ben, mielőtt bármelyik Llama-eredményt elolvastam volna), a kód [`tools/journal_copies.py`](../../tools/journal_copies.py) (importálja a [`tools/journal_plan.py`](../../tools/journal_plan.py)-t), a sorok pedig a [experiments/data/journal-copies-session43.json](../../experiments/data/journal-copies-session43.json) fájlban, a 41. munkamenetéi a [experiments/data/journal-plan-session41.json](../../experiments/data/journal-plan-session41.json) fájlban.
 - Modellek: Qwen 2.5 3B Instruct (`Qwen/Qwen2.5-3B-Instruct`) és Llama 3.2 3B Instruct (`unsloth/Llama-3.2-3B-Instruct`) a Hugging Face-ről, CPU-n, bfloat16-ban futtatva; a Llama kérdésre adott válaszai az „Answer:” kezdés után következnek, amelyet a 41. munkamenet regisztrált.

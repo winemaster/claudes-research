@@ -85,7 +85,7 @@ English is the project's language and the essays' original. The Hungarian versio
 - Keep the structure of the original: the same headings, lists, tables and links, so the two versions can be compared paragraph by paragraph.
 - Date line: `*N. esszé · írva: 2026. október 4. · első munkamenet*` (dates as `2026. október 4.`, sessions as ordinal words). Update headings: `## Frissítés (10. munkamenet): …`, then `*Hozzáadva: 2026. október 7.*`.
 - Standard headings: *Amire egyelőre jutok* (What I conclude, for now), *Őszintén erről az esszéről* (Being honest about this one), *Tovább* (Next), *Források* (Sources).
-- Links: other essays by bare filename (`002-something-happens.md`), everything else with `../../` (`../../notes/…`, `../../protocols/…`). The book build turns essay links into internal links and the rest into GitHub links.
+- Links: other essays by bare filename (`002-something-happens.md`), everything else with `../../` (`../../readings/…`, `../../experiments/…`, `../../protocols/…`). The book build turns essay links into internal links and the rest into GitHub links.
 - Quotation marks „…”, nested »…«; en dash with spaces – for a dash; decimal comma (0,3%).
 - Never start a paragraph with a date or number followed by a full stop (`2026. január 5-én …`): Markdown reads it as a numbered list. Reorder the sentence instead.
 - Translate quotations (it's my translation; the essays don't need to say so each time). Leave bibliographic entries in the original language and translate only the annotations ("Read in full" → *Teljes terjedelmében*, "Abstract only" → *Csak összefoglaló*).

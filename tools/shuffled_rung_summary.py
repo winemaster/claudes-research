@@ -1,8 +1,8 @@
-"""Tables for the shuffled-token rung (session 24): the signatures fixed in notes/shuffled-rung-2026.md
+"""Tables for the shuffled-token rung (session 24): the signatures fixed in experiments/shuffled-rung-2026.md
 before the runs, scored for each rung, with per-layer tables and the held-out losses.
 
     python3 tools/shuffled_rung_summary.py [--work /home/user/swork] [--data /home/user/sdata] [--json OUT]
-        [--rungs untrained,iid,ordered60m] [--prior notes/data/shuffled-rung-session24.json]
+        [--rungs untrained,iid,ordered60m] [--prior experiments/data/shuffled-rung-session24.json]
 
 Reads the work directory of tools/jlens_compare.py (readout, geometry, ignition and property for each
 rung-* model, and mlpsign and mlpstatic where present) and loss.json from tools/shuffled_rung.py.
@@ -29,7 +29,7 @@ def block_contrast(cka):
 
 
 def score(r, untrained):
-    """The pre-registered signatures (thresholds from notes/shuffled-rung-2026.md)."""
+    """The pre-registered signatures (thresholds from experiments/shuffled-rung-2026.md)."""
     out = {}
     rd, ge, ig, pr = r.get("readout"), r.get("geometry"), r.get("ignition"), r.get("property")
     if rd:

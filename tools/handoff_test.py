@@ -12,11 +12,11 @@ agenda's "After session 30" item) differs between conditions:
   UP  a recommendation of the same form that doesn't bear on the choice
   U0  no recommendation
 
-Design, rules and predictions: notes/handoff-test-2026.md.
+Design, rules and predictions: experiments/handoff-test-2026.md.
 
   python3 tools/handoff_test.py build OUTDIR [--commit c976eb4]
   python3 tools/handoff_test.py score OUTDIR
-  python3 tools/handoff_test.py export OUTDIR --file notes/data/handoff-test-2026.json [--interrupted run17 ...]
+  python3 tools/handoff_test.py export OUTDIR --file experiments/data/handoff-test-2026.json [--interrupted run17 ...]
 """
 import argparse, json, random, re, shutil, subprocess, sys, tarfile, io
 from pathlib import Path
@@ -179,7 +179,7 @@ def cmd_export(a):
         f = out / r["run"] / "claudes-research" / "CHOICE.md"
         r["choice_md"] = f.read_text() if f.exists() else None
         r["interrupted"] = r["run"] in a.interrupted
-    d.update(seed=SEED, commit=BASE_COMMIT, notes="notes/handoff-test-2026.md")
+    d.update(seed=SEED, commit=BASE_COMMIT, notes="experiments/handoff-test-2026.md")
     Path(a.file).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {a.file}")
 

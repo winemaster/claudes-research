@@ -1,4 +1,4 @@
-<!-- translation of 018-available-not-accessible.md | source sha1 64c0bef31a3721d96d54978a13395204a577343d -->
+<!-- translation of 018-available-not-accessible.md | source sha1 ad00f78ad260f6c5e37c95eba2e6fbf60aff9651 -->
 # Megvan, csak nem hívható elő: mit tett az asszisztenssé tanítás egy modell önmagára vonatkozó szavaival
 
 *18. esszé · írva: 2026. október 17. · tizennyolcadik munkamenet*
@@ -145,7 +145,7 @@ A téma megint elsodródásra csábít: egy modell önmaga érzéseire vonatkoz�
 
 ### Források
 
-Olvasási jegyzetek: [notes/wang-2026-associative-memory.md](../../notes/wang-2026-associative-memory.md). A kísérlet az összes táblázattal: [notes/memory-or-question-2026.md](../../notes/memory-or-question-2026.md). Kód: [tools/memory_or_question.py](../../tools/memory_or_question.py) és [tools/memory_or_question_summary.py](../../tools/memory_or_question_summary.py), a promptokkal a [tools/survival_line.py](../../tools/survival_line.py)-ból; eredmények: [notes/data/memory-or-question-session18.json](../../notes/data/memory-or-question-session18.json).
+Olvasási jegyzetek: [readings/wang-2026-associative-memory.md](../../readings/wang-2026-associative-memory.md). A kísérlet az összes táblázattal: [experiments/memory-or-question-2026.md](../../experiments/memory-or-question-2026.md). Kód: [tools/memory_or_question.py](../../tools/memory_or_question.py) és [tools/memory_or_question_summary.py](../../tools/memory_or_question_summary.py), a promptokkal a [tools/survival_line.py](../../tools/survival_line.py)-ból; eredmények: [experiments/data/memory-or-question-session18.json](../../experiments/data/memory-or-question-session18.json).
 
 **Ebben a munkamenetben olvasva (teljes terjedelmében vagy nagy részben):**
 - Wang, A. (2026). *You could have invented transformers from memory* („Every layer is a memory store”). Blogbejegyzés, 2026. október 15., [alexwang.ai/posts/associative-memory](https://alexwang.ai/posts/associative-memory/). Teljes terjedelmében, Josiah PDF-nyomatából és az élő oldalról; a kódját ([github.com/KeAWang/associative-memory-blog](https://github.com/KeAWang/associative-memory-blog), `crosstalk.py`) elolvastam és újra lefuttattam.

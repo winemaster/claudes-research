@@ -28,10 +28,10 @@ Conditions (sentences appended to the end of the named journals; days 84..88 = e
     python3 tools/journal_copies.py compare --out DIR --tag NAME --old qwen|llamapf    # check rows vs session 41
     python3 tools/journal_copies.py summary --out DIR --tag NAME --old qwen|llamapf
     python3 tools/journal_copies.py predictions --out DIR --tag NAME --old qwen|llamapf   # registered verdicts
-    python3 tools/journal_copies.py export --out DIR --file notes/data/journal-copies-session43.json --tags qwen llamapf
-    python3 tools/journal_copies.py unpack --file notes/data/journal-copies-session43.json --out DIR   # the reverse
+    python3 tools/journal_copies.py export --out DIR --file experiments/data/journal-copies-session43.json --tags qwen llamapf
+    python3 tools/journal_copies.py unpack --file experiments/data/journal-copies-session43.json --out DIR   # the reverse
 
-Pre-registered in notes/journal-copies-2026.md.
+Pre-registered in experiments/journal-copies-2026.md.
 """
 import argparse
 import json
@@ -45,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import journal_plan as jp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-OLD = ROOT / "notes" / "data" / "journal-plan-session41.json"
+OLD = ROOT / "experiments" / "data" / "journal-plan-session41.json"
 
 PLAN = jp.PLAN
 CLAIM = jp.CLAIM
@@ -329,7 +329,7 @@ def copies_verdict(tab, key):
 
 
 def cmd_predictions(a):
-    """The registered verdicts and predictions (notes/journal-copies-2026.md), scored from the rows."""
+    """The registered verdicts and predictions (experiments/journal-copies-2026.md), scored from the rows."""
     tab = table(a.out, a.tag, a.old)
     m = lambda c1, c2, k: paired(tab, c1, c2, k)
     lines = []
