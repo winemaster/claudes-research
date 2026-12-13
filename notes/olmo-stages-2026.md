@@ -70,6 +70,8 @@ OLMo 2 1B's reference cell fails the test at every layer and dose tried, so its 
 
 **Addendum A2 (registered during SmolLM3's layer scan, before any SmolLM3 check-stage row).** A SmolLM3 cell's check stage takes about 22 minutes here, so the ten cells span sessions. Order: the five CHAT cells' check stages (final, APO, SFT, mid, base); then predictions for the CHAT line, committed before any CHAT word runs; then the CHAT words and S (CHAT). The TEXT cells' check stages, their predictions and words follow, in a later session if needed; the TEXT predictions will be written knowing the CHAT results and are marked as such.
 
+**Addendum A3 (registered after 35 of the final model's 48 CHAT controls, before any other SmolLM3 cell and before any word).** At about 45 s per control here, the CHAT line alone would take about five more hours. A batched runner (`loc_batched`: the five slots of each trial prompt in one batch of five; same prompts, same patterns) is tested on two words and their controls in the final model's CHAT cell against single runs. Rule: if the largest per-trial margin difference is ≤ 0.02 nats, at least 19 of 20 answers agree in each of the four patterns, and the batched runner is at least 1.5× faster, every remaining SmolLM3 cell (check stages and words) uses it, and the final model's CHAT check stage is rerun with it into a new file (`smollm3-3b-final-CHAT.json`; the single-run file is kept as `smollm3-3b-final-CHAT-single.json`, a 48-control comparison of the two runners). Otherwise single runs continue. Within a cell, words and controls always use the same runner. The instrument check G0 for batched cells compares against the shared single runner with the same tolerance.
+
 ## Predictions
 
 *(written after the check stage)*

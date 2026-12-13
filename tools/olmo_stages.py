@@ -99,6 +99,35 @@ def loc(E, v, s, ntrials=4, seed=0):
             'answers': ans, 'margins': [round(m, 4) for m in mar]}
 
 
+def loc_batched(E, v, s, ntrials=4, seed=0):
+    """Addendum A3: the same 20 trials, the five slots of each prompt run as one batch of five (bf16 sums can differ
+    slightly from single runs; checked against `loc` before use)."""
+    from injection_pilot import SENTENCES
+    torch = E['torch']; rnd = random.Random(seed); ans, mar, mass = [], [], []
+    layer = E['model'].model.layers[LAYER]; cur = {}
+    def hook(mod, inp, out):
+        h = out[0] if isinstance(out, tuple) else out
+        h = h.clone()
+        for b, sp in enumerate(cur['spans']): h[b, sp, :] += cur['vec'].to(h.dtype)
+        return (h,) + tuple(out[1:]) if isinstance(out, tuple) else h
+    hd = layer.register_forward_hook(hook) if v is not None else None
+    try:
+        with torch.no_grad():
+            for t in range(ntrials):
+                ids, spans = E['loc_prompt'](rnd.sample(SENTENCES, 5))
+                cur['spans'] = spans; cur['vec'] = (v * s * E['rms']) if v is not None else None
+                full = E['model'](ids.repeat(5, 1)).logits[:, -1].float()
+                for i in range(5):
+                    lp = torch.log_softmax(full[i, E['digit_ids']], -1)
+                    mass.append(torch.softmax(full[i], -1)[E['digit_ids']].sum().item())
+                    ans.append(int(lp.argmax().item())); mar.append((lp[i] - math.log(1 / 5)).item())
+    finally:
+        if hd is not None: hd.remove()
+    n = len(ans)
+    return {'acc': sum(a == k % 5 for k, a in enumerate(ans)) / n, 'margin': sum(mar) / n, 'digit_mass': sum(mass) / n,
+            'answers': ans, 'margins': [round(m, 4) for m in mar]}
+
+
 def stage(model_dir, frame, out_path, which):
     E = env(model_dir, frame); words, cats = E['words'], E['cats']
     res = json.load(open(out_path)) if os.path.exists(out_path) else {
