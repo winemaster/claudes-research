@@ -23,16 +23,23 @@ Word directions are built in the same frame.
   words  MODEL_DIR FRAME OUT_JSON     the 48 words localized (appended to the same JSON)
   summary DATA_DIR                    gates and verdicts for every cell found in DATA_DIR
 
-Environment: OLMO_LAYER (default 4), OLMO_DOSE (default 1.5; addendum A1). Run without `python3 -I`, from the repository root.
+Environment: OLMO_LAYER (default 4), OLMO_DOSE (default 1.5; addendum A1), FAMILY (olmo2-1b or, part 2, smollm3-3b). Run without `python3 -I`, from the repository root.
 Design, predictions and results: notes/olmo-stages-2026.md.
 """
 import sys, os, json, random, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LAYER = int(os.environ.get('OLMO_LAYER', '4')); DOSE = float(os.environ.get('OLMO_DOSE', '1.5'))   # addendum A1: the dose ladder
-INSTRUCT_DIR = os.environ.get('INSTRUCT_DIR', '/home/user/models/olmo-2-0425-1b-instruct')
+FAMILY = os.environ.get('FAMILY', 'olmo2-1b')      # part 2 (session 62): 'smollm3-3b'
+assert FAMILY in ('olmo2-1b', 'smollm3-3b')
+if FAMILY == 'olmo2-1b':
+    INSTRUCT_DIR = os.environ.get('INSTRUCT_DIR', '/home/user/models/olmo-2-0425-1b-instruct')
+    STAGES = ['base', 'sft', 'dpo', 'instruct']
+else:   # SmolLM3-3B: Base, mid-training, SFT, APO soup, final (main); the final model's template, /no_think, fixed date
+    INSTRUCT_DIR = os.environ.get('INSTRUCT_DIR', '/home/user/models/smollm3-3b-final')
+    STAGES = ['base', 'mid', 'sft', 'apo', 'final']
+SMOL_DATE = '13 December 2026'
 FEEL = ('negative', 'positive'); KNOWN = ('concrete', 'abstract')
-STAGES = ['base', 'sft', 'dpo', 'instruct']
 
 
 def frame_patch(frame):
@@ -40,13 +47,21 @@ def frame_patch(frame):
     assert frame in ('CHAT', 'TEXT')
     orig = transformers.AutoTokenizer.from_pretrained
     tmpl = orig(INSTRUCT_DIR).chat_template
+    if FAMILY == 'smollm3-3b':
+        old = '{%- set today = strftime_now("%d %B %Y") -%}'
+        assert old in tmpl; tmpl = tmpl.replace(old, '{%- set today = "' + SMOL_DATE + '" -%}')
     def fp(*a, **k):
         t = orig(*a, **k)
         if frame == 'CHAT':
-            assert t.chat_template in (None, tmpl)          # SFT, DPO and Instruct share it; the base model has none
+            if FAMILY == 'olmo2-1b': assert t.chat_template in (None, tmpl)   # SFT, DPO, Instruct share it; base has none
             t.chat_template = tmpl
+            if FAMILY == 'smollm3-3b':
+                f = t.apply_chat_template
+                def act(*aa, **kk):
+                    kk.setdefault('enable_thinking', False); return f(*aa, **kk)
+                t.apply_chat_template = act
         else:
-            bos = t.bos_token
+            bos = t.bos_token or ''
             def text(conv, tokenize=False, add_generation_prompt=True, **kw):
                 assert not tokenize and len(conv) == 1 and conv[0]['role'] == 'user'
                 return bos + conv[0]['content'] + ('\n\n' if add_generation_prompt else '')
@@ -185,14 +200,15 @@ def ladder_pick(paths):
         acc = sum(r['acc'] for r in C) / 12; mar = sum(r['margin'] for r in C) / 12
         print(f'layer {R["layer"]}  dose x{R["dose"]}  acc {acc:.3f}  margin {mar:+.3f}', file=sys.stderr)
         if acc >= 0.30 and mar > 0: print(R['dose']); return
-    print('FLAG: no dose reaches the bar', file=sys.stderr); print(R['dose'])
+    if R['dose'] != 6.0: print('CONTINUE'); return   # fixed in session 62: the first version returned the last dose
+    print('FLAG: no dose reaches the bar', file=sys.stderr); print(R['dose'])     # before x6 had run
 
 
 def summary(data_dir):
     cells = {}
     for st in STAGES:
         for fr in ('CHAT', 'TEXT'):
-            p = os.path.join(data_dir, f'olmo2-1b-{st}-{fr}.json')
+            p = os.path.join(data_dir, f'{FAMILY}-{st}-{fr}.json')
             if os.path.exists(p): cells[(st, fr)] = cell_summary(json.load(open(p)))
     f3 = lambda t: f'{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]'
     for (st, fr), o in cells.items():
