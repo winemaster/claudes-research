@@ -97,6 +97,23 @@ Readers' predictions, scored apart: prism_evals (above): S APPEARS AT APO or FIN
 
 The words run next (final, APO, SFT, mid, base).
 
+**A4 scored (session 63, after the base model's TEXT check stage):** accuracy 0.875, mean margin +0.539: both conditions met, so "surer, not sharper" holds in plain text too. Hit (55%). Running total 367 of 525.
+
+**Part 2, SmolLM3-3B, TEXT line** (written 2026-12-14, session 63, after all five TEXT check stages and knowing every CHAT result, as A2 says; before any TEXT word; base rate 367 of 525, 70%). What the TEXT check stage showed: every cell passes; noise is found at every stage (controls' margin base +0.54, mid +0.65, SFT +0.84, APO +1.08, final +0.97; accuracy 0.875, 0.65, 0.835, 0.846, 0.795), close to the CHAT values stage by stage. The CHAT line was S NONE, with every V1 LIKE NOISE except the final model's FOUND MORE THAN NOISE, and every V3 NO SPLIT.
+
+Hypotheses for S (TEXT): H-NONE 75%, TRANSIENT 8%, H-BASE 5% (Llama's base model had a small blind spot in plain text), H-SFT 3%, H-APO 3%, H-MID 3%, H-FINAL 3%.
+
+1. S (TEXT) is NONE. 75%.
+2. No TEXT cell's V1 is FOUND LESS THAN NOISE. 75%.
+3. The base model's TEXT V1 is LIKE NOISE. 70%.
+4. No TEXT cell's V3 is REVERSED. 65%.
+5. Every TEXT cell's V2 is LIKE NOISE. 55%.
+6. The final model's TEXT feeling gap (point estimate) is above 0. 65%.
+7. The final model's TEXT feeling gap is larger than the base model's (point estimates), as in CHAT. 60%.
+8. At least 4 of the 5 checkpoints get the same V1 label in TEXT as in CHAT. 70%.
+
+The TEXT words run next (final, APO, SFT, mid, base).
+
 ---
 
 ## Results

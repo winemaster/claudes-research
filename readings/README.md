@@ -38,6 +38,7 @@ Two documents here are maps rather than notes:
 - [Maczan (2026), *Chat Template Switches LLM Self-Referential Voice*](maczan-2026-chat-template-voice.md)
 - [Evaluation awareness](evaluation-awareness-2026.md): models that notice they are being tested.
 - [Nicholson et al. (2021), *Linking metacognition and mindreading*](nicholson-2021-metacognition-mindreading.md)
+- [Words for private events](private-events-and-emotion-words.md): Skinner (1945) on how a community teaches words for what it cannot see, Bugallo (2025) on behaviorism and AI, and Jackson et al. (2019) on emotion words across 2,474 languages.
 - [Lange, Hollins & Bach (2017)](lange-2017-source-errors.md): stealing and donating in human memory for who did what.
 - [Confidence as a second readout, and frames that fade](confidence-and-momentum-2026.md): type-2 (metacognitive) sensitivity from psychophysics for the injection test; Anthropic's incident assessment on frames that fade and reports that move without the action; McIntyre on counting minds (a second pass through another project's library, 2026-12-14).
 
