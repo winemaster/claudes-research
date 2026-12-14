@@ -74,6 +74,8 @@ OLMo 2 1B's reference cell fails the test at every layer and dose tried, so its 
 
 **A3's outcome (appended at the time).** The batched runner fails the rule: per-trial margins differ from single runs by up to 0.15 nats (bf16 sums depend on the batch's shape; the 20-trial means differ by 0.003–0.008, and 78 of 80 answers agree), and it is no faster on this CPU (14–21 s against 16–24 s per pattern). Single runs continue for every cell; the final model's CHAT file stands as run. **Disclosed:** the rule tested two words, so two word results in the final model's CHAT cell were seen before the predictions: despair +1.174 (its control +0.867) and granite +1.407 (its control +1.305), single runs.
 
+**Addendum A4 (registered 2026-12-14, session 63, while the base model's TEXT check stage was loading, before any of its rows existed; the other four TEXT check stages had been read).** A post-hoc observation from the CHAT controls: along training, accuracy barely moves (0.84, 0.65, 0.82, 0.82, 0.85 for base, mid, SFT, APO, final) while the mean margin doubles (+0.49, +0.56, +0.88, +1.01, +1.04). Post-training made the answers *surer* (more probability on the chosen digit) without making them right more often. The four TEXT cells read so far fit it (accuracy 0.65, 0.84, 0.85, 0.80; margin +0.65, +0.84, +1.08, +0.97 for mid, SFT, APO, final). Test in the one cell not yet read, the pretrained base model in plain text: **"surer, not sharper" holds in TEXT if its controls' accuracy is ≥ 0.75 and their mean margin ≤ +0.70.** 55% (the base model reads plain text natively and may be surer there than in a template it never saw). Descriptive only; it enters no verdict.
+
 ## Predictions
 
 **Part 1 (OLMo 2 1B):** none; every cell failed its gate.
