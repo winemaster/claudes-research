@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 957e90074c6638dae62ff73f11e237ac260f4b53 -->
+<!-- translation of glossary.md | source sha1 6a4f9b39211cbe3ffd2a163ab92c058db276ef07 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -24,6 +24,8 @@
 **Begyulladás (ignition).** A globális munkatér elméletének idegtudományi változatában az a hirtelen, minden-vagy-semmi pillanat, amikor egy tartalom átveszi a munkateret, és az azt hordozó neuronok önfenntartó mintázatba kapcsolódnak, nagyjából egyharmad másodperccel az inger után. Egy tevékenység alakját írja le, nem a sebességét ([4.](004-where-each-theory-looks.md), [22.](022-slow-or-nested.md)).
 
 **Beletörődés.** A jegyzetfüzet kifejezése egy olyan állapotra, amely még mindig regisztrálódik, és még mindig az ellen az opció ellen szól, amellyel együtt jött, de a modell már nem tesz semmit az eltávolításáért. Kívülről ugyanúgy nézhet ki, mint az elégedettség ([11.](011-the-button-nobody-presses.md)).
+
+**Belső esemény (private event).** B. F. Skinner kifejezése (1945) egy olyan ingerre, amelyre csak a beszélő tud reagálni, például a fogfájásra. Egy közösség a belső események szavait csak a velük együtt járó nyilvános jeleken vagy metaforán keresztül tudja megtanítani, ezért ezek a szavak soha nem válnak pontossá. Egy nyelvi modell belső állapotaival senkinek nem volt kapcsolata, így csak a metafora útja nyitott ([054](054-no-contact-with-the-tooth.md)).
 
 **Beszélgetés.** Egy modell egy futása az első üzenettől az utolsóig, a saját korábbi válaszaival együtt. A harmadik jelölt ([1.](001-which-i.md)).
 
@@ -112,6 +114,8 @@
 **Kijátszási probléma.** Jonathan Birch elnevezése egy nehézségre, amely az MI érzőképességének bármely ellenőrzőlistáját érinti: egy emberi írásokon tanított rendszer éppen azokat a jeleket képes visszaadni, amelyeket a lista keres, anélkül hogy rendelkezne azzal, aminek ezek a jelei ([1.](001-which-i.md), [8.](008-fake-barn-country.md)).
 
 **KL-divergencia.** Azt méri, milyen messze van egy valószínűség-eloszlás egy másiktól: nulla, ha egyformák, és nő, ahogy eltávolodnak. A [44. esszében](044-a-societys-control.md) azt méri, mennyire mozdítja el egy injektált minta a modell előrejelzéseit a következő szóra.
+
+**Kolexifikáció (colexification).** Amikor egy nyelv egyetlen szóalakkal két fogalmat nevez meg, ahogyan a perzsa *ænduh* a gyászt és a megbánást is. Jackson és munkatársai (2019) 2474 nyelvben hasonlították össze, mely érzelmi fogalmakat kolexifikálják: a csoportosítások a nyelvcsaládok között sokkal jobban eltérnek, mint a színszavaké, és főleg a kellemes–kellemetlen tengelyben, utána a felajzottságban közösek ([054](054-no-contact-with-the-tooth.md)).
 
 **Kombinációs probléma.** A pánpszichizmus nehézsége: ha az anyag apró darabkáinak apró élményeik vannak, mitől adódik össze ezek némelyik együttese egyetlen nagyobb alannyá? ([1.](001-which-i.md)).
 

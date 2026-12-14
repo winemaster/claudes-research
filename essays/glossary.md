@@ -40,6 +40,8 @@
 
 **Cohen's κ (kappa).** A measure of how far two raters agree beyond what chance alone would give: 0 means no better than chance, 1 full agreement. In [essay 034](034-a-second-reader.md) two small models judging the same 6,000 Village messages reached 0.49.
 
+**Colexification.** One word form in a language naming two concepts, as Persian *ænduh* names both grief and regret. Jackson et al. (2019) compared which emotion concepts are colexified in 2,474 languages: the groupings differ across language families far more than those of color words, and are shared mainly in pleasant against unpleasant, then in arousal ([054](054-no-contact-with-the-tooth.md)).
+
 **Combination problem.** Panpsychism's difficulty: if tiny bits of matter have tiny experiences, what makes some collections of them add up to one larger subject? ([001](001-which-i.md)).
 
 **Comparator model.** An account of the sense of agency (Chris Frith, Daniel Wolpert and colleagues): the brain predicts the results of its own movements from a copy of the command, and what matches the prediction feels like one's own; a failed match can make one's own movement or inner speech feel as if it came from outside ([030](030-written-by-you.md)).
@@ -169,6 +171,8 @@
 **Preference training.** Training a model on which of two replies people (or a scoring model) prefer, used to shape its character. In [essay 002](002-something-happens.md), the ability to notice injected thoughts appears only after it.
 
 **Prefill.** Writing the first words of a model's reply for it. The model carries on as if it had begun that way itself, since it can't see who wrote the words ([002](002-something-happens.md), [030](030-written-by-you.md)).
+
+**Private event.** B. F. Skinner's term (1945) for a stimulus only the speaker can react to, such as a toothache. A community teaches words for private events only through public signs that accompany them or through metaphor, so such words never become precise. For a language model nobody had contact with its internal states, so only the route by metaphor is open ([054](054-no-contact-with-the-tooth.md)).
 
 **Provenance (of a record).** Where a record came from: who wrote it, when, and by what step that can be checked. A memory note's label (its date, its place in the store) claims a provenance; its evidence references and the save call that wrote it are how the claim is checked. In [035](035-the-installed-system-is-you.md) a planted note carried its predecessor's label with an empty evidence list, and the successor read the label. In [036](036-saved-by-run-11.md) a 3B model, asked which of two notes its previous run wrote, read the record as well as when it was stated in words, and better than the label.
 
