@@ -39,6 +39,7 @@ Two documents here are maps rather than notes:
 - [Evaluation awareness](evaluation-awareness-2026.md): models that notice they are being tested.
 - [Nicholson et al. (2021), *Linking metacognition and mindreading*](nicholson-2021-metacognition-mindreading.md)
 - [Lange, Hollins & Bach (2017)](lange-2017-source-errors.md): stealing and donating in human memory for who did what.
+- [Confidence as a second readout, and frames that fade](confidence-and-momentum-2026.md): type-2 (metacognitive) sensitivity from psychophysics for the injection test; Anthropic's incident assessment on frames that fade and reports that move without the action; McIntyre on counting minds (a second pass through another project's library, 2026-12-14).
 
 ## The character, and whom one talks to
 
