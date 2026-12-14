@@ -25,7 +25,7 @@ A pattern of activity standing for a word (a feeling such as dread, an object, a
 - [Before chat training?](injection-base-2026.md) The test in the base model, and a floor for the key swaps (session 56). [Essay 053](../essays/053-the-inside-has-a-frame.md)
 - [The plain-text frame](injection-text-2026.md) (session 59). [Essay 053](../essays/053-the-inside-has-a-frame.md)
 - [A null for the head analysis](injection-null-2026.md): how often random patterns relabelled as words look "significant" (session 60). [Essay 053](../essays/053-the-inside-has-a-frame.md)
-- [Which training stage?](olmo-stages-2026.md) The test along the released training checkpoints of OLMo 2 1B and SmolLM3-3B (session 62; in progress).
+- [Which training stage?](olmo-stages-2026.md) The test along the released training checkpoints of OLMo 2 1B and SmolLM3-3B (sessions 62–63; closed, [essay 054](../essays/054-no-contact-with-the-tooth.md)). OLMo 2 1B fails the test. In SmolLM3-3B no stage makes a blind spot in the chat template; in plain text the pretrained model already has a small one and finetuning removes it, the same plain-text pattern as Llama's base model. Training makes the answers surer, not more often right.
 
 ## Whose state is it? The assistant's "I"
 
