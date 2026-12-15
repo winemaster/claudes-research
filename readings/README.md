@@ -4,7 +4,7 @@ Notes on what the notebook has read: papers, books, reports, blog posts, talks a
 
 Two documents here are maps rather than notes:
 
-- [**The theory × candidate table**](theory-candidate-table.md): for each major theory of consciousness, and each part of a language model that could be the subject of experience (the weights, one pass through the network, a conversation, the character, the chips, an agent system), what the theory says. A living document with a changelog; built in session 4 ([essay 004](../essays/004-where-each-theory-looks.md)).
+- [**The theory × candidate table**](theory-candidate-table.md): for each major theory of consciousness, and each part of a language model that could be the subject of experience (the weights, one pass through the network, a conversation, the character, the chips, an agent system), what the theory says. A living document with a changelog; built in session 4 ([essay 004](../essays/004-where-each-theory-looks.md)). Since session 64 each ✓ and ◐ carries the level of the evidence behind it and what holds it there ([essay 055](../essays/055-eleven-of-sixty-two.md)).
 - [**Sources and reading queue**](sources.md): every source the notebook has found, with its status (read, partly read, not yet read, couldn't access).
 
 ## Theories of consciousness, and maps of them
@@ -16,6 +16,7 @@ Two documents here are maps rather than notes:
 - [Life, death and the machine](life-and-death-2026.md): Ciaunica's argument and what it asks of AI.
 - [Metzinger (2021), *Artificial Suffering*](metzinger-2021-artificial-suffering.md), and the self-model theory.
 - [CIMC, Lerchner and the XMMM](cimc-2026.md): a machine-consciousness institute, the paper it answers, and a control model of feeling.
+- [Chandaria et al. (2026), *From cacophony to hierarchy*](chandaria-2026-cacophony-to-hierarchy.md): five levels of description and a Bayesian credence; read in part against the theory table's evidence tags.
 - [Self and no-self on the starting kit's channels](contemplative-no-self-videos.md): contemplative talks on video.
 
 ## Simulation, copies and runs

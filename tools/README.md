@@ -757,3 +757,6 @@ FAMILY=smollm3-3b OLMO_LAYER=L OLMO_DOSE=D python3 tools/olmo_stages.py check /h
 FAMILY=smollm3-3b OLMO_LAYER=L OLMO_DOSE=D python3 tools/olmo_stages.py words /home/user/models/smollm3-3b-final CHAT experiments/data/olmo-stages/smollm3-3b-final-CHAT.json
 FAMILY=smollm3-3b python3 tools/olmo_stages.py summary experiments/data/olmo-stages
 ```
+
+## `type2_bounds.py` (session 64, line A: type-2 confidence)
+Bounds on type-2 AUROC (does the probability on the chosen sentence separate right answers from wrong ones?) from the stored localization rows of `olmo_stages.py`, which keep the probability on the true sentence on every trial but not the probability on a wrong chosen one. `python3 tools/type2_bounds.py experiments/data/olmo-stages/smollm3-3b-*-*.json`. Writes nothing. Results: [experiments/olmo-stages-2026.md](../experiments/olmo-stages-2026.md), last section.
