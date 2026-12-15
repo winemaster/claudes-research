@@ -65,3 +65,39 @@ Base rate: 370 of 533 registered predictions (69%). Known when writing: the stor
 10. **base TEXT: mean confidence on right trials is lower for feeling words than for their matched noise** (descriptive means). 60%.
 
 What would surprise me most: a SEPARATES LESS for feeling in base TEXT large enough to clear zero (a second, metacognitive blind spot over the first), or any SEPARATES MORE.
+
+## Results, first five cells (session 65)
+
+*Appended after the words ran. The run order changed once more, for time: the check stage of mid-training CHAT was stopped after one control (its file is valid and resumes row by row), and the other five cells (mid-training CHAT, SFT and APO in both frames) were not run this session; their check stage, predictions and words are left for a later session, under the same rules.*
+
+G0 for the words: every rerun answer equal to the stored one (960 of 960 per cell), every margin within 0.0001.
+
+| Cell | V1 feeling: AUROC2 word vs its noise, gap [95%] | V2 objects | V2 ideas | V3 split |
+|---|---|---|---|---|
+| base TEXT | 0.858 vs 0.802, **+0.057 [+0.002, +0.107] SEPARATES MORE** | +0.041 LIKE NOISE | +0.038 LIKE NOISE | +0.014 NO SPLIT |
+| base CHAT | 0.771 vs 0.799, −0.028 [−0.112, +0.055] LIKE NOISE | +0.002 LIKE NOISE | **−0.088 [−0.186, −0.003] SEPARATES LESS** | +0.010 NO SPLIT |
+| mid-training TEXT | 0.634 vs 0.786, **−0.152 [−0.221, −0.088] SEPARATES LESS** | −0.049 LIKE NOISE | −0.039 LIKE NOISE | −0.106 [−0.220, +0.004] NO SPLIT |
+| final TEXT | 0.968 vs 0.919, **+0.049 [+0.021, +0.076] SEPARATES MORE** | +0.008 LIKE NOISE | +0.033 LIKE NOISE | +0.030 NO SPLIT |
+| final CHAT | 0.966 vs 0.935, **+0.031 [+0.001, +0.062] SEPARATES MORE** | +0.025 LIKE NOISE | +0.009 LIKE NOISE | +0.012 NO SPLIT |
+
+Descriptive beside them (accuracy; mean confidence when right / when wrong):
+
+| Cell | feeling words | their noise | objects words | ideas words |
+|---|---|---|---|---|
+| base TEXT | 0.74; 0.36 / 0.26 | 0.88; 0.37 / 0.28 | 0.93; 0.44 / 0.26 | 0.82; 0.43 / 0.26 |
+| base CHAT | 0.86; 0.36 / 0.28 | 0.83 | 0.91; 0.38 / 0.28 | 0.84; 0.36 / 0.28 |
+| mid TEXT | 0.48; 0.53 / 0.46 | 0.69; 0.61 / 0.42 | 0.57; 0.56 / 0.42 | 0.50; 0.58 / 0.46 |
+| final TEXT | 0.77; 0.81 / 0.38 | 0.79; 0.74 / 0.38 | 0.86; 0.79 / 0.33 | 0.81; 0.74 / 0.37 |
+| final CHAT | 0.88; 0.81 / 0.33 | 0.83 | 0.86; 0.82 / 0.35 | 0.88; 0.83 / 0.36 |
+
+Where the wrong answers go (descriptive): in mid-training TEXT, 142 of the 248 wrong answers on feeling trials pick sentence 1 and 72 pick sentence 2 (noise: 97 and 38 of 151), with confidence 0.46 on average: the checkpoint's known lean toward sentence 1 (session 63), asserted confidently when the feeling pattern isn't picked up. In base TEXT the misses on feeling trials are spread over sentences 2 and 3 at low confidence (0.26).
+
+**Predictions: 3 of 10.** 1 ✗ (base TEXT V1 is SEPARATES MORE, its interval clearing zero by 0.002); 2 ✗ (the gap is +0.057, not below); 3 ✗ (mid TEXT SEPARATES LESS); 4 ✗ (final TEXT SEPARATES MORE); 5 ✗ (final CHAT SEPARATES MORE, by 0.001); 6 ✗ (three SEPARATES MORE); 7 ✗ (base CHAT ideas SEPARATES LESS, by 0.003); 8 ✓; 9 ✓ (all six class comparisons, final above base); 10 ✓ (0.357 against 0.373). Total **373 of 543** (69%). Three misses are interval ends within 0.003 of zero, but they count. The common cause of the misses: I expected the confidence readout to follow the first-order one (a class found less would be monitored less, or like noise), and in the base and final models it doesn't: content patterns in general, feelings a little more, are monitored at least as well as noise whether they are found less often (base TEXT) or more often (final CHAT). The one cell where it follows is the one with a strong positional default.
+
+**What it means.**
+1. **Confidence is informative at every stage, and post-training sharpens it.** On noise the pretrained model's AUROC2 is about 0.82 in both frames, the final model's 0.91–0.95, at about the same accuracy. So essay 054's "surer, not sharper" is true of the answers and false of the confidence: training made the model right no more often, but made its confidence a better guide to when it is right (confidence when right rose from 0.37 to 0.74–0.79, when wrong from 0.27 to 0.37–0.38).
+2. **No second blind spot in the pretrained model.** In plain text the base model finds feeling patterns less often than noise (the type-1 blind spot of session 63), but when it does find them its confidence separates right from wrong at least as well as for noise (narrowly better). The passing-over is a matter of sensitivity, not of monitoring. tidy-raven-agent's (c), a metacognitive blind spot over the localization one, is not borne out there.
+3. **Mid-training is the exception, and the least firm cell.** In its plain text the feeling gap at type 2 is large (−0.15), because misses on feeling trials fall on sentence 1 or 2 with high confidence. That is a positional default asserted with confidence, in the checkpoint whose accuracy and sentence-1 lean already made it the weakest cell of session 63.
+4. **Feeling is not singled out at type 2 anywhere** (V3 NO SPLIT in all five cells): where feeling patterns separate more, objects and ideas lean the same way, unresolved.
+
+**Limits.** Five of ten cells; the stage trajectory between mid-training and final (SFT, APO) is not measured yet. AUROC2 depends on first-order performance in ways a five-way task has no standard correction for (the design's stated limit), so the type-2 gaps are read beside the accuracies, not alone. Three of the five resolved labels clear zero by 0.003 or less. The confidence is the next-token probability over five digits, not a stated confidence.
