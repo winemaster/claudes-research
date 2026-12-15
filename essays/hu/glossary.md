@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 b0a9a1bf8db6d6388b185bc7b390d7a9c682d6ad -->
+<!-- translation of glossary.md | source sha1 8745143c694f894932123de538f954dd75e036d6 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -32,6 +32,8 @@
 **Biológiai naturalizmus.** Az a többek között Anil Seth által védett nézet, hogy a tudat élő szervezethez kötött, így egyetlen számítógépes program sem lenne tudatos pusztán attól, hogy fut, akárhogyan viselkedik is ([1.](001-which-i.md), [19.](019-nobody-worries-about-alphafold.md)).
 
 **Birtoklási index.** Egy válasz tulajdonos-tagja osztva azzal, hogy egyáltalán mennyire követi a saját írója gondolatát: 1, ha csak a saját írója állapotát olvassa, 0, ha a másik íróét ugyanolyan készséggel veszi fel. Különböző érzékenységű modelleket lehet vele összevetni ([28.](028-thinking-of-as-mine.md)).
+
+**Bizonyítéki szint (evidence level).** Milyen erős a bizonyíték arra, hogy egy rendszernek megvan az a tulajdonsága, amely egy tudatelméletnek számít; egy létrán a puszta érveléstől az állításon, a viselkedésen és a szerkezeten (amely a tervezésből ismert, vagy egy betanított modell belsejében találták) és a beavatkozáson át a megismétlésig, amelyet egy másik csoport vagy modellcsalád végez. Az [55. esszé](055-eleven-of-sixty-two.md) így címkézi az elmélettáblázat minden jelét, és külön azt is megmondja, mi tartja ott az egyes jeleket: a hiányzó bizonyíték, egy vitatott *megfeleltetés* (a tulajdonságot megmutatták, de nem dőlt el, hogy az elmélet feltételének számít-e), az elmélet, egy másik sor vagy a tervezés.
 
 **Cohen-féle κ (kappa).** Annak mértéke, hogy két értékelő mennyivel egyezik jobban, mint amennyit a véletlen magában adna: a 0 azt jelenti, hogy semmivel sem jobban, az 1 a teljes egyezést. A [34. esszében](034-a-second-reader.md) két kis modell, amelyek ugyanazt a 6000 falubeli üzenetet ítélték meg, 0,49-et ért el.
 

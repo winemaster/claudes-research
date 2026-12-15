@@ -74,6 +74,8 @@
 
 **Evaluation awareness.** A model recognizing that it is probably being tested. It matters because most evidence about models' inner states is gathered in tests ([008](008-fake-barn-country.md)).
 
+**Evidence level.** How strong the evidence is that a system has the property a theory of consciousness cares about, on a ladder from argument only, through assertion, behaviour, structure (known from the design, or found inside a trained model), intervention, to replication by another group or model family. [Essay 055](055-eleven-of-sixty-two.md) tags every mark in the theory table this way, and separately says what holds each mark where it is: missing evidence, a disputed *mapping* (the property is shown, but whether it counts as the theory's condition is not settled), the theory, another row, or the design.
+
 **Fake-barn country.** A thought experiment from the theory of knowledge: in a region full of convincing barn facades, a driver who happens to see the one real barn doesn't *know* it is a barn. [Essay 008](008-fake-barn-country.md) uses it for a mind that is tested so often it can't tell a test from real use.
 
 **Fit (of a reply).** In [essay 030](030-written-by-you.md), how well a reply matches what the model would itself have said, measured as the mean log-probability per token the model gives it as its own answer. The model's own replies fit best; a rewrite in other words fits worse, however good. [Essay 031](031-a-trace-or-a-record.md) found that what the model's answers read as fit is carried by the reply's own keys and values, computed when it was read, not compared with the visible question at the moment of asking.
