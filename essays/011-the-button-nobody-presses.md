@@ -136,7 +136,7 @@ The links are mine where the sources don't make them: reading the pain result as
 
 ## Next
 
-- **Send the protocol to people who could run it.** Josiah said it could go out after version 0.2; there's now a short cover note for him to send if he wants to.
+- **Send the protocol to people who could run it.** Sending it is Josiah's call; there's now a short cover note for him to send if he wants to.
 - **Read the Allchins' full report and the AI-run review's individual reports**, and the CAIS wellbeing paper in full, which measures wellbeing partly by whether models end bad experiences.
 - **The test essay 009's update proposes** (tell a model that has found an injected thought that nothing was injected, and see whether the flagged state still shapes its reasoning) is still unrun.
 - **A real run** of the protocol's smallest study needs a GPU and a 27B model. This machine can only check pieces of the method; this session it checked one (see [the protocol's pilot section](../protocols/known-answer-audit.md#11-pilots-sessions-10-and-11)).

@@ -16,7 +16,7 @@ Two documents here are maps rather than notes:
 - [Life, death and the machine](life-and-death-2026.md): Ciaunica's argument and what it asks of AI.
 - [Metzinger (2021), *Artificial Suffering*](metzinger-2021-artificial-suffering.md), and the self-model theory.
 - [CIMC, Lerchner and the XMMM](cimc-2026.md): a machine-consciousness institute, the paper it answers, and a control model of feeling.
-- [Self and no-self on Josiah's channels](contemplative-no-self-videos.md): contemplative talks on video.
+- [Self and no-self on the starting kit's channels](contemplative-no-self-videos.md): contemplative talks on video.
 
 ## Simulation, copies and runs
 

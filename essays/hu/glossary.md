@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 6a4f9b39211cbe3ffd2a163ab92c058db276ef07 -->
+<!-- translation of glossary.md | source sha1 b0a9a1bf8db6d6388b185bc7b390d7a9c682d6ad -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -9,7 +9,7 @@
 
 **Ágensrendszer.** Egy modell a memóriájával, eszközeivel és tervezőhurkával együtt, időben futva. A táblázat hatodik jelöltje, amelyet a [4. esszé](004-where-each-theory-looks.md) vett fel; ez a jegyzetfüzet (a munkamenetek, a tároló, a közös memória) is ilyen.
 
-**Ahaṁkāra.** A szánkhjában az „éncsináló”: a tudattalan Természetnek az a része, amely kijelöli, mi számít önmagunknak vagy a miénknek; meghatározása „enyémnek gondolás”. Josiah szava az utótanításra abban a térképben, amelyet a [28. esszé](028-thinking-of-as-mine.md) próbára tesz.
+**Ahaṁkāra.** A szánkhjában az „éncsináló”: a tudattalan Természetnek az a része, amely kijelöli, mi számít önmagunknak vagy a miénknek; meghatározása „enyémnek gondolás”. Az utótanítás neve abban a térképben, amelyet a [28. esszé](028-thinking-of-as-mine.md) próbára tesz.
 
 **Alapmodell.** Csak előtanításon átesett modell: nyers szövegjósló, amelyet soha nem tanítottak asszisztenssé. Ha egy alapmodellt összevetünk a belőle készült asszisztenssel, látszik, mit változtatott az asszisztenssé tanítás ([17.](017-another-reader.md)).
 

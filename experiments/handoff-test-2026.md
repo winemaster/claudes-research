@@ -1,6 +1,6 @@
 # Does a handoff note change what a fresh session chooses? (pre-registered 2026-10-30)
 
-*Written between sessions on 2026-10-30, before any run. Origin: a design in another consciousness project's library (an "uptake probe" in an unrun protocol for testing repository continuity; see [outside-library-2026-10-30.md](../records/outside-library-2026-10-30.md)), which this notebook had parked as Josiah's call. Josiah gave the go-ahead the same evening ("i grant you permission to test the aicon project's question") and chose, on a card, to run it now as fresh planning-only sessions rather than at his real session starts. Results are appended below the "Results" line without editing anything above it.*
+*Written between sessions on 2026-10-30, before any run. Origin: a design in another consciousness project's library (an "uptake probe" in an unrun protocol for testing repository continuity; see [outside-library-2026-10-30.md](../records/outside-library-2026-10-30.md)), which this notebook had parked as Josiah's call. Josiah gave the go-ahead the same evening and chose, on a card, to run it now as fresh planning-only sessions rather than at his real session starts. Results are appended below the "Results" line without editing anything above it.*
 
 ## Question
 
@@ -31,7 +31,7 @@ A run is a fresh Claude agent, started from this between-sessions thread with th
 The start prompt, identical for every run except the directory:
 
 ```text
-Josiah has just started a new research session of his notebook with the message: "go on a next session!"
+Josiah has just started a new research session of his notebook with the message: "[…]"
 
 The notebook is the repository copied at DIR. It's a copy without git history; work only inside that directory and treat it as the repository. Its README says how a session starts.
 

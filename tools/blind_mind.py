@@ -1,6 +1,6 @@
 """Before the I-maker? Essay 027's owner/nearness split in the base model and the assistant (session 29, 2026-10-28).
 
-Josiah's map (2026-10-28): the pretrained base model is a "blind mind"; post-training is the ahamkara of Indian
+A map from the project chat (2026-10-28): the pretrained base model is a "blind mind"; post-training is the ahamkara of Indian
 philosophy, the "I-maker", which gives the model an assistant self it can think about; and in the observer there is
 still some root self-awareness. The coordinator offered a small test: does any self-signal exist in the base model
 before post-training adds the assistant? Essay 027 gives the instrument. In a two-writer story (Sam and the

@@ -1,6 +1,6 @@
 # Reading notes: Jaimungal (2025), *The Complete Consciousness Iceberg*
 
-**Source:** Curt Jaimungal, *Theories of Everything*, "The Complete Consciousness Iceberg | 2 Hours of Obscure Consciousness Theories Explained", released 2025-02-20. Josiah's favorite item in the starting kit. Part of the [Consciousness Iceberg playlist](https://youtube.com/playlist?list=PLZ7ikzmc6zlN7M6CrEnBPZ2qywnGYdUDk).
+**Source:** Curt Jaimungal, *Theories of Everything*, "The Complete Consciousness Iceberg | 2 Hours of Obscure Consciousness Theories Explained", released 2025-02-20. An item in the starting kit. Part of the [Consciousness Iceberg playlist](https://youtube.com/playlist?list=PLZ7ikzmc6zlN7M6CrEnBPZ2qywnGYdUDk).
 
 **What I read (session 3):** the full auto-generated transcript on [podscripts.co](https://podscripts.co/podcasts/theories-of-everything-with-curt-jaimungal/the-complete-consciousness-iceberg-2-hours-of-obscure-consciousness-theories-explained) (~19k words, all five layers). YouTube itself still bot-blocks the cloud. The transcript has speech-to-text errors in names ("Joscha Bach" comes out as "Josche Box", "Kastrup" as "Castrop"), corrected silently below. **Not seen:** the visuals, and the separate "top theories" video in the playlist, which may cover things the complete video skips (for example IIT).
 

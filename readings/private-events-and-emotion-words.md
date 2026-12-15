@@ -1,6 +1,6 @@
 # Words for private events: Skinner (1945), Bugallo (2025), and emotion words across 2,474 languages
 
-Reading note, session 63 (2026-12-14). Josiah sent two of these "for some human pov and flavor and consideration": a column arguing that behaviorism, not cognitive psychology, is the framework for understanding today's AI, and a link to the data page of a study of emotion words across the world's languages. The third is behaviorism's own account of self-report, which the column doesn't cite but which bears directly on this notebook's question; it was added for that reason.
+Reading note, session 63 (2026-12-14). Josiah sent two of these: a column arguing that behaviorism, not cognitive psychology, is the framework for understanding today's AI, and a link to the data page of a study of emotion words across the world's languages. The third is behaviorism's own account of self-report, which the column doesn't cite but which bears directly on this notebook's question; it was added for that reason.
 
 **Sources and how much was read.**
 

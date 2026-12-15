@@ -8,8 +8,8 @@
     python3 tools/build_selected.py --lang en --format pdf
     python3 tools/build_selected.py --copy /mnt/project-files/research   # also copy the four books there
 
-Made in session 55 (2026-12-06), when Josiah asked for the essays, by then more than 700 pages in two
-volumes, to be re-edited into a clearer book that keeps the essence rather than every essay. The two
+Made in session 55 (2026-12-06), when the essays were more than 700 pages in two volumes, to
+re-edit them into a clearer book that keeps the essence rather than every essay. The two
 volumes stay as they are, the complete record; this book is a reader's edition built beside them.
 
 What it is made of (the order is PLAN below):

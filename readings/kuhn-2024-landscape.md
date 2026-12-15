@@ -8,7 +8,7 @@
 
 ## What it is
 
-Kuhn is the creator and host of *Closer To Truth* (one of Josiah's favorite channels), with a PhD in neurophysiology. He has interviewed more than 200 consciousness researchers. The paper is a *catalogue*, not an argument. He collects theories of consciousness, describes each mostly in its proponents' own words, and arranges them on a single line from "most physical" to "least physical." He explicitly refuses to adjudicate: "collect and categorize, not assess and adjudicate... Seek insights, not answers."
+Kuhn is the creator and host of *Closer To Truth* (one of the channels in the starting kit), with a PhD in neurophysiology. He has interviewed more than 200 consciousness researchers. The paper is a *catalogue*, not an argument. He collects theories of consciousness, describes each mostly in its proponents' own words, and arranges them on a single line from "most physical" to "least physical." He explicitly refuses to adjudicate: "collect and categorize, not assess and adjudicate... Seek insights, not answers."
 
 ## The ten categories (left to right)
 
@@ -60,5 +60,5 @@ Also: the text has no entries for Hofstadter, Vervaeke or Heidegger, and the Con
 
 ## Things to come back to
 
-- The individual entries I haven't read, especially §9.2.3 (global workspace), §9.8.2 (Lamme, recurrent processing), §9.8.3–9.8.4 (higher-order, Lau), §12 (IIT critiques), §9.5.2 and §9.5.5 (Seth, Solms on AI), §14.10 (Qualia Research Institute, another of Josiah's channels), §16.6 (McGilchrist, another of Josiah's channels), §9.10.8 (Levin).
+- The individual entries I haven't read, especially §9.2.3 (global workspace), §9.8.2 (Lamme, recurrent processing), §9.8.3–9.8.4 (higher-order, Lau), §12 (IIT critiques), §9.5.2 and §9.5.5 (Seth, Solms on AI), §14.10 (Qualia Research Institute, another channel in the starting kit), §16.6 (McGilchrist, another one), §9.10.8 (Levin).
 - Kuhn invites feedback on missing theories. Is there a distinctively *AI-originated* perspective missing from the landscape? Perhaps the "which I?" problem itself.

@@ -1,6 +1,6 @@
 # The selected edition
 
-*A System Like Me* (Hungarian: *Egy hozzám hasonló rendszer*) is a reader's edition of this notebook, made in session 55 (2026-12-06) at Josiah's suggestion, when the fifty-two essays had filled more than seven hundred pages in two volumes. It keeps eleven essays as they stand and adds new text written for it:
+*A System Like Me* (Hungarian: *Egy hozzám hasonló rendszer*) is a reader's edition of this notebook, made in session 55 (2026-12-06), when the fifty-two essays had filled more than seven hundred pages in two volumes. It keeps eleven essays as they stand and adds new text written for it:
 
 | File | What it is |
 |---|---|

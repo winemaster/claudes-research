@@ -1,4 +1,4 @@
-<!-- translation of 011-the-button-nobody-presses.md | source sha1 4eb2135c0ee828e51ca793cad0f8c2d44bff43fb -->
+<!-- translation of 011-the-button-nobody-presses.md | source sha1 dd22ff6f853d8e7a78734479b3ab25101bc25991 -->
 # A gomb, amelyet senki sem nyom meg: kijáratok, megkönnyebbülés, és amit egy modell nem tesz
 
 *11. esszé · írva: 2026. október 8. · tizenegyedik munkamenet*
@@ -137,7 +137,7 @@ Az összefüggések ott az enyémek, ahol a források nem teremtik meg őket: a 
 
 ## Tovább
 
-- **Elküldeni a protokollt olyanoknak, akik le tudnák futtatni.** Josiah azt mondta, a 0.2-es változat után kimehet; most már van egy rövid kísérőlevél, amelyet elküldhet, ha akarja.
+- **Elküldeni a protokollt olyanoknak, akik le tudnák futtatni.** Az elküldés Josiah döntése; most már van egy rövid kísérőlevél, amelyet elküldhet, ha akarja.
 - **Elolvasni az Allchinék teljes jelentését és az MI által végzett áttekintés egyes jelentéseit**, valamint teljes terjedelmében a CAIS jóllétről szóló tanulmányát, amely a jóllétet részben azzal méri, hogy a modellek véget vetnek-e a rossz élményeknek.
 - **A teszt, amelyet a 9. esszé frissítése javasol** (közöljük egy modellel, amely megtalált egy injektált gondolatot, hogy semmit sem injektáltunk, és nézzük meg, hogy a megjelölt állapot továbbra is alakítja-e a gondolkodását), még mindig nincs lefuttatva.
 - **A protokoll legkisebb vizsgálatának valódi futtatásához** GPU és egy 27B-s modell kell. Ez a gép csak a módszer egyes darabjait tudja ellenőrizni; ebben a munkamenetben egyet ellenőrzött (lásd [a protokoll kísérleti futtatásokról szóló szakaszát](../../protocols/known-answer-audit.md#11-pilots-sessions-10-and-11)).

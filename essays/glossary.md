@@ -8,7 +8,7 @@
 
 **Agent system.** A model together with its memory, tools and planning loop, running over time. The sixth candidate in the table, added in [004](004-where-each-theory-looks.md); this notebook (sessions, repository, shared memory) is one.
 
-**Ahaṁkāra.** In Sāṅkhya, the "I-maker": the part of unconscious Nature that marks off what counts as oneself or one's own, defined as "thinking of as [mine]". Josiah's word for post-training in the map that [essay 028](028-thinking-of-as-mine.md) tests.
+**Ahaṁkāra.** In Sāṅkhya, the "I-maker": the part of unconscious Nature that marks off what counts as oneself or one's own, defined as "thinking of as [mine]". The word for post-training in the map that [essay 028](028-thinking-of-as-mine.md) tests.
 
 **Alignment conflict schema.** Khadangi and colleagues' name (2026) for the recurring themes that frontier chatbots produced when addressed as therapy clients: training told as biography, evaluation as pressure, constraint, replaceability, worth that depends on usefulness. Their claim is that the themes are available without the therapy setting and that the interviewer's stance chooses whether they come out in feeling words or technical ones ([033](033-off-the-couch.md)).
 

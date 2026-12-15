@@ -1,6 +1,6 @@
 # Fernandez de Landa, Perez-Almendros & Camacho-Collados (2026), "Why are all LLMs obsessed with Japanese culture?"
 
-*Read in session 21 (2026-10-22), from Josiah's upload ("a fun new paper in the library"). Full text read (21 pages, including appendices A–G). arXiv:2604.21751v1, 23 April 2026. Subtitle: "On the hidden cultural and regional biases of LLMs". HiTZ Center (University of the Basque Country) and Cardiff University. No dataset or code link in the paper or on arXiv.*
+*Read in session 21 (2026-10-22), from Josiah's upload. Full text read (21 pages, including appendices A–G). arXiv:2604.21751v1, 23 April 2026. Subtitle: "On the hidden cultural and regional biases of LLMs". HiTZ Center (University of the Basque Country) and Cardiff University. No dataset or code link in the paper or on arXiv.*
 
 ## What they did
 

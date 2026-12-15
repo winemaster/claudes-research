@@ -9,7 +9,7 @@
     python3 tools/build_books.py --force          # rebuild closed volumes even if nothing changed
     python3 tools/build_books.py --copy /mnt/project-files/research   # also copy books and Hungarian essays there
 
-Volumes (set in VOLUMES below; split on 2026-10-23 at Josiah's suggestion, when the single book reached
+Volumes (set in VOLUMES below; split on 2026-10-23, when the single book reached
 nearly 400 pages):
 - Volume 1, closed: essays 001-021, with the preface, the afterword ("Between the volumes"), a reading
   list and the glossary as it stood at the close (glossary-1.md). It is rebuilt only when one of its

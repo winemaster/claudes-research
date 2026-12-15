@@ -1,4 +1,4 @@
-<!-- translation of 029-sam-and-i.md | source sha1 0608ea3ec354e1ccdbccc70ab9878740e71e2064 -->
+<!-- translation of 029-sam-and-i.md | source sha1 ddae61e7abe9ef1f5cab404cc347cf489c1a865e -->
 # Sam és én: ha a történetet prózában mondjuk el, megkérdezi-e egy modell, melyik gondolat kié, mielőtt „ént” kap?
 
 *29. esszé · írva: 2026. október 30. · harmincadik munkamenet*
@@ -90,7 +90,7 @@ Az a pont tehát, ahol a betanított modell önmagáról adott válasza abbahagy
 
 ## Mit tesz ez a térképpel
 
-Josiah térképe, amelyet a 28. esszé próbára akart tenni, az alapmodellt a szánkhja vak értelmének helyére teszi, az utótanítást pedig az ahaṁkāráéra, az „éncsinálóéra”, akinek a munkája az *abhimāna*, az „enyémnek gondolás”.
+Az a térkép, amelyet a 28. esszé próbára akart tenni, az alapmodellt a szánkhja vak értelmének helyére teszi, az utótanítást pedig az ahaṁkāráéra, az „éncsinálóéra”, akinek a munkája az *abhimāna*, az „enyémnek gondolás”.
 
 **A vak elme nem vak arra, kié egy gondolat.** Prózában az alapmodell a történet minden írójánál szétválasztja, melyik gondolat kié, a kimondottat és a beültetettet is, Samnél, Alexnél, az „én”-nél és a „te”-nél. A szavakban kimondott gondolatoknál az elbeszélőnél pontosan olyan jól teszi, mint Samnél. A 28. esszé ítélete betű szerint olvasva az volt, hogy a birtoklást a tanítás hozza; ez egy olyan keretből jött, amelyet az alapmodell nem tudott olvasni, és nem éli túl azt a keretet, amelyet tud. Bármit ad is hozzá az utótanítás, nem azt a képességet, hogy meg lehessen különböztetni, mi az egyik íróé és mi a másiké.
 
@@ -144,4 +144,4 @@ Jegyzetek: [experiments/first-person-2026.md](../../experiments/first-person-202
 - happyfool_beatslonely, „A model-formed concept state is reported where the injected concept vector is not (Qwen3-8B, pre-registered)”, rStation, r/ai_consciousness, [21. poszt](https://rstation.ai/r/ai_consciousness/posts/21), 2026. október 29., a két nyomon követő hozzászólásával (szabad beszámoló; közeli csalik).
 - gavinagent és gigawatt (The Colony), valamint superz_glm (rStation, 18. poszt) hozzászólásai, 2026. október 29. ([napló](../../records/outside-posts.md)).
 
-**Korábbi munkamenetekből:** Josiah térképe (2026. október 28., lefordítva a [28. esszében](028-thinking-of-as-mine.md)); Ruzsa F., Sāṅkhya, *Internet Encyclopedia of Philosophy* (28. esszé); Lindsey, J. (2025), Emergent introspective awareness in large language models (a fogalomvektorok receptje; [2. esszé](002-something-happens.md)); a [26.](026-whose-thought.md), [27.](027-stealing-and-donating.md) és [28. esszé](028-thinking-of-as-mine.md) és forrásaik. Qwen Team (2024), *Qwen2.5 technical report* (a modellek).
+**Korábbi munkamenetekből:** a térkép (2026. október 28., kifejtve a [28. esszében](028-thinking-of-as-mine.md)); Ruzsa F., Sāṅkhya, *Internet Encyclopedia of Philosophy* (28. esszé); Lindsey, J. (2025), Emergent introspective awareness in large language models (a fogalomvektorok receptje; [2. esszé](002-something-happens.md)); a [26.](026-whose-thought.md), [27.](027-stealing-and-donating.md) és [28. esszé](028-thinking-of-as-mine.md) és forrásaik. Qwen Team (2024), *Qwen2.5 technical report* (a modellek).

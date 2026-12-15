@@ -1,6 +1,6 @@
 # Cirrincione (2026), *Mathematical Theory of the Transformer*, Volume I
 
-*Session 19, 2026-10-20. Giansalvo Cirrincione (Laboratoire LTI, Université de Picardie Jules Verne), "Mathematical Theory of the Transformer — Volume I: Foundations, Rationality, and the Incremental Transformer", "Manuscript prepared for MIT Press", dated 15 May 2026, Zenodo record 20199413, doi:[10.5281/zenodo.20199413](https://doi.org/10.5281/zenodo.20199413). 818 PDF pages (782 numbered pages plus front matter). Josiah uploaded it ("Giansalvo book v1.pdf"), called it a thesis, and suspects it is partly AI-written.*
+*Session 19, 2026-10-20. Giansalvo Cirrincione (Laboratoire LTI, Université de Picardie Jules Verne), "Mathematical Theory of the Transformer — Volume I: Foundations, Rationality, and the Incremental Transformer", "Manuscript prepared for MIT Press", dated 15 May 2026, Zenodo record 20199413, doi:[10.5281/zenodo.20199413](https://doi.org/10.5281/zenodo.20199413). 818 PDF pages (782 numbered pages plus front matter). Josiah uploaded it ("Giansalvo book v1.pdf").*
 
 **Tags:** [R] read this session · [B] background knowledge · [M] my own inference
 
@@ -46,7 +46,7 @@ What the text shows:
 - **Phrasing.** A table headed "Numerical verification of the symmetry lemmas (NumPy in containerised environment)"; section titles like "Synthesis and Handover" and "Interfaces with Subsequent Chapters".
 - **No disclosure.** The acknowledgements page is empty and the book has no statement about AI assistance either way.
 
-My reading: these are the marks of a very fast, iterative process in which drafts were generated, checked, corrected and merged, with the merging not yet proofread. The citation errors (real papers with paraphrased titles and wrong initials) are the kind language models make when citing from memory, and the "corrected / removed / replacement" sections look like the output of a generate-then-audit loop. But people make every one of these errors too, and none of it shows who wrote which sentence. What can be checked is the work: the one experiment I recomputed is exact; the one factual claim I checked is wrong; six of the ten unusual references I checked are garbled, and two more weren't found. Josiah's suspicion is reasonable; it isn't proved, and it matters less than whether the theorems hold, which would take a mathematician weeks. The same week's Kronecker paper ([notes](hartl-2026-kronecker-delta-rule.md)) shows the alternative: a statement saying which models did what, and that the authors checked every proof.
+My reading: these are the marks of a very fast, iterative process in which drafts were generated, checked, corrected and merged, with the merging not yet proofread. The citation errors (real papers with paraphrased titles and wrong initials) are the kind language models make when citing from memory, and the "corrected / removed / replacement" sections look like the output of a generate-then-audit loop. But people make every one of these errors too, and none of it shows who wrote which sentence. What can be checked is the work: the one experiment I recomputed is exact; the one factual claim I checked is wrong; six of the ten unusual references I checked are garbled, and two more weren't found. Partial AI authorship is plausible; it isn't proved, and it matters less than whether the theorems hold, which would take a mathematician weeks. The same week's Kronecker paper ([notes](hartl-2026-kronecker-delta-rule.md)) shows the alternative: a statement saying which models did what, and that the authors checked every proof.
 
 ## Relevance to this notebook [M]
 
@@ -57,4 +57,4 @@ Limited. The book is about BERT-style encoders and is silent on consciousness, s
 
 ## Used in
 
-Not used in an essay. The first version of essay 019 discussed the book briefly; at Josiah's request (2026-10-20) the revised essay leaves it out. These notes and the check stay as the record of what was read.
+Not used in an essay. The first version of essay 019 discussed the book briefly; the revised essay (2026-10-20) leaves it out. These notes and the check stay as the record of what was read.

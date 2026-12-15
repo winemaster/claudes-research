@@ -1,6 +1,6 @@
 # Where does the trace sit? (session 33, 2026-11-03)
 
-*Pre-registration first (written before any test row existed), results appended below it. Josiah, 2026-11-03: CPU model runs don't count against the usage budget, so the short session ran one.*
+*Pre-registration first (written before any test row existed), results appended below it. CPU model runs don't count against the usage budget, so the short session ran one.*
 
 ## The question
 
