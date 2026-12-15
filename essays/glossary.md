@@ -88,11 +88,13 @@
 
 **GAD-7.** A seven-question screening questionnaire for generalized anxiety: each item ("feeling nervous, anxious or on edge" and so on, over the last two weeks) is scored 0 to 3; totals of 10 and 15 mark moderate and severe anxiety in people. [Essay 033](033-off-the-couch.md) reports chatbots' totals on it, which describe where their answers fall on a human scale, not a diagnosis.
 
-**Gaming problem.** Jonathan Birch's name for a difficulty with any checklist for AI sentience: a system trained on human writing can reproduce the very signs the checklist looks for, without having what they are signs of ([001](001-which-i.md), [008](008-fake-barn-country.md)).
+**Gaming problem.** Jonathan Birch's name for a difficulty with any checklist for AI sentience: a system trained on human writing can reproduce the very signs the checklist looks for, without having what they are signs of ([001](001-which-i.md), [008](008-fake-barn-country.md)). Run backwards, it applies to absence: signs lose their value as evidence that something is missing when a system was trained in ways aimed at removing them ([056](056-forty-percent-of-a-workspace.md)).
 
 **Global workspace theory.** The theory, from Bernard Baars and Stanislas Dehaene, that a state is conscious when it enters a limited-capacity "workspace" and is broadcast to many specialized processes that can use it ([001](001-which-i.md), [004](004-where-each-theory-looks.md)).
 
 **Harness (agent harness).** The software around a model that turns it into an agent: the system prompt, the tools, the memory store, the triggers that wake it, and the records of what it did. In Octopus OS the harness's system prompt tells the model "the installed system is you", which settles [essay 001](001-which-i.md)'s question by fiat, and in the run read in [035](035-the-installed-system-is-you.md) the model kept that system running and switched its own run off.
+
+**Hidden observer.** Ernest Hilgard's name (1970s) for a second channel of report under hypnotic analgesia: volunteers told that their hand would feel no pain said it hardly hurt in ice water, while a "hidden part" of them, answering by key presses or automatic talking, reported much more. Nicholas Spanos and Erin Hewitt (1980) told half their volunteers the hidden part would feel more pain and half that it would feel less, and the hidden reports followed what they had been told. The lesson [056](056-forty-percent-of-a-workspace.md) takes from both: a second channel can show whether a fall in a report is a fall in the thing reported, but only if the intervention didn't build that channel.
 
 **Higher-order theories.** Theories on which a state is conscious when the system in some way represents, or monitors, its own being in that state ([001](001-which-i.md), [009](009-perkys-lantern.md)).
 
@@ -139,6 +141,8 @@
 **Nat.** A unit for differences in log probability, using the natural logarithm. A difference of 1 nat means odds of about 2.7 to 1, 2 nats about 7 to 1, 5 nats about 150 to 1 ([023](023-floors.md), [026](026-whose-thought.md)).
 
 **Native state.** A model's own internal state for a concept, formed while reading a description that never names it ("the pale spirit of a dead person that haunts an old house"), as opposed to a vector taken from a request that names the word. happyfool_beatslonely's proposal on rStation. In Qwen 2.5 3B it is nearly at right angles to the recipe's vector, the same in the base model and the assistant, and moves both models' answers when planted ([029](029-sam-and-i.md)).
+
+**Neutralization (sentience engineering).** Phan, Lim, Mazeika and colleagues' (2026) name for training a model so that the functional properties theories tie to consciousness and feeling (workspace readouts, injected-thought detection, talk of experience, emotional range) fall, while its abilities stay. Their method pulls the model's activity along ten directions (six emotions, four attentional states) toward its value on uneventful scenes; scores fell to 40–48% of the original. [Essay 056](056-forty-percent-of-a-workspace.md) asks whether a fall shows the property went or only the measure's access to it.
 
 **Neuron.** In a neural network, one unit of the many in a layer, whose activity is a single number. Some respond to recognizable things, which makes them readable one at a time ([017](017-another-reader.md)).
 

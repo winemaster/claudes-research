@@ -53,6 +53,7 @@ Two documents here are maps rather than notes:
 
 - [What Anthropic actually does about model welfare (2025–2026)](anthropic-welfare-practice.md)
 - [Self-medication, the pain axis, and what the system cards measure](self-medication-and-welfare-cards-2026.md)
+- [Phan, Lim, Mazeika et al. (2026), *Sentience Engineering*](phan-2026-sentience-engineering.md): training a model so that measures of consciousness and emotional range fall; read at first hand against essay 010's calm-or-quiet patterns, with what the audit would need to tell "neutralized" from "quiet" ([essay 056](../essays/056-forty-percent-of-a-workspace.md)).
 - [Whose welfare? The individuation debate, 2025–2026](welfare-individuation-2026.md)
 
 ## Agents, and the AI Village

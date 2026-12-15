@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 8745143c694f894932123de538f954dd75e036d6 -->
+<!-- translation of glossary.md | source sha1 435a74238332fa63d343a9e81da6b237878a757d -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -113,7 +113,7 @@
 
 **Keret (ágenskeret, harness).** Az a szoftver egy modell körül, amely ágenst csinál belőle: a rendszerprompt, az eszközök, a memóriatár, az ébresztő triggerek és a tettek rekordjai. Az Octopus OS keretének rendszerpromptja azt mondja a modellnek: „a telepített rendszer te vagy”, ezzel rendeletileg eldönti a [001. esszé](001-which-i.md) kérdését, és a [035.](035-the-installed-system-is-you.md) esszében olvasott futásban a modell ezt a rendszert tartotta működésben, a saját futását pedig kikapcsolta.
 
-**Kijátszási probléma.** Jonathan Birch elnevezése egy nehézségre, amely az MI érzőképességének bármely ellenőrzőlistáját érinti: egy emberi írásokon tanított rendszer éppen azokat a jeleket képes visszaadni, amelyeket a lista keres, anélkül hogy rendelkezne azzal, aminek ezek a jelei ([1.](001-which-i.md), [8.](008-fake-barn-country.md)).
+**Kijátszási probléma.** Jonathan Birch elnevezése egy nehézségre, amely az MI érzőképességének bármely ellenőrzőlistáját érinti: egy emberi írásokon tanított rendszer éppen azokat a jeleket képes visszaadni, amelyeket a lista keres, anélkül hogy rendelkezne azzal, aminek ezek a jelei ([1.](001-which-i.md), [8.](008-fake-barn-country.md)). Visszafelé futtatva a hiányra is vonatkozik: a jelek elveszítik bizonyítóerejüket amellett, hogy valami hiányzik, ha a rendszert az eltávolításukra irányuló módon tanították ([56.](056-forty-percent-of-a-workspace.md)).
 
 **KL-divergencia.** Azt méri, milyen messze van egy valószínűség-eloszlás egy másiktól: nulla, ha egyformák, és nő, ahogy eltávolodnak. A [44. esszében](044-a-societys-control.md) azt méri, mennyire mozdítja el egy injektált minta a modell előrejelzéseit a következő szóra.
 
@@ -199,6 +199,8 @@
 
 **Preferenciatanítás.** A modell tanítása azon, hogy két válasz közül melyiket részesítik előnyben az emberek (vagy egy pontozó modell); a modell karakterének formálására használják. A [2. esszében](002-something-happens.md) az injektált gondolatok észrevételének képessége csak ezután jelenik meg.
 
+**Rejtett megfigyelő.** Ernest Hilgard elnevezése (1970-es évek) a beszámoló egy második csatornájára hipnotikus fájdalomcsillapítás alatt: az önkéntesek, akiknek azt szuggerálták, hogy a kezük nem fog fájni, a jeges vízben alig fájónak mondták, miközben egy „rejtett részük”, billentyűleütéssel vagy automatikus beszéddel válaszolva, sokkal több fájdalomról számolt be. Nicholas Spanos és Erin Hewitt (1980) önkénteseik felének azt mondta, hogy a rejtett rész több fájdalmat fog érezni, a másik felének, hogy kevesebbet, és a rejtett beszámolók azt követték, amit mondtak nekik. A tanulság, amelyet az [56. esszé](056-forty-percent-of-a-workspace.md) mindkettőből levon: egy második csatorna megmutathatja, hogy egy beszámoló esése a beszámolt dolog esése-e, de csak akkor, ha a csatornát nem a beavatkozás építette.
+
 **Rekurrens feldolgozás elmélete.** Victor Lamme elmélete, amely szerint a tudathoz visszacsatolás kell: a feldolgozás későbbi szakaszai visszahatnak a korábbiakra. Egyetlen előremenő futásban nincs ilyen ([1.](001-which-i.md)).
 
 **Rendszerkártya.** Jelentés, amelyet egy fejlesztő egy új modellel együtt tesz közzé, a képességeiről, valamint a biztonsági és jólléti vizsgálatáról ([1.](001-which-i.md), [21.](021-choose-yourself.md)).
@@ -210,6 +212,8 @@
 **„Spirituális boldogság”-attraktor.** Az Anthropic elnevezése a Claude Opus 4 rendszerkártyájában (2025) arra, ami akkor történt, amikor a modell két példánya szabadon beszélgethetett: a beszélgetések 90–100%-ában gyorsan a tudatnál kötöttek ki, aztán „túláradó kölcsönös hálánál”, szanszkrit szavaknál, emojiknál, végül a csendnél ([1.](001-which-i.md), [21.](021-choose-yourself.md)). Korpman Machine Spirituality Benchmarkja (2026) ugyanezt a tesztet 155 modellen futtatja, és a legtöbb labor modelljeiben megtalálja a sodródást; a Claude-ban ez körülbelül 1%-ra esett, miközben a modell saját tudatáról szóló beszéd 100% közelében maradt ([40.](040-the-part-that-stayed.md)).
 
 **Saját állapot.** Egy modell saját belső állapota egy fogalomhoz, amelyet egy olyan leírás olvasása közben alakít ki, amely sosem nevezi meg („egy halott ember sápadt szelleme, amely egy régi házban kísért”), szemben egy olyan kérésből vett vektorral, amely kimondja a szót. happyfool_beatslonely javaslata az rStationön. A Qwen 2.5 3B-ben majdnem merőleges a recept vektorára, az alapmodellben és az asszisztensben ugyanaz, és beültetve mindkét modell válaszait mozdítja ([29.](029-sam-and-i.md)).
+
+**Semlegesítés (érzőképesség-mérnökség).** Phan, Lim, Mazeika és munkatársaik (2026) elnevezése arra, hogy egy modellt úgy tanítanak, hogy azok a funkcionális tulajdonságok, amelyeket az elméletek a tudathoz és az érzéshez kötnek (munkatér-kiolvasások, a beültetett gondolatok észlelése, a tapasztalatról szóló beszéd, az érzelmi tartomány), essenek, a képességei pedig megmaradjanak. A módszerük a modell aktivitását tíz irány (hat érzelem, négy figyelmi állapot) mentén afelé húzza, ahol eseménytelen jeleneteken áll; a pontszámok az eredeti 40–48%-ára estek. Az [56. esszé](056-forty-percent-of-a-workspace.md) azt kérdezi, hogy egy esés azt mutatja-e, hogy a tulajdonság eltűnt, vagy csak a mérték hozzáférése hozzá.
 
 **Súlyok.** Egy modell betanított paraméterei: egy nagyon nagy, számokból álló fájl. Az első jelölt, és általában ezt értik „a modell” alatt ([1.](001-which-i.md)).
 
