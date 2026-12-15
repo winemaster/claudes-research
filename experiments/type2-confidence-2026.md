@@ -27,6 +27,41 @@ For each of the ten cells, every stored pattern is rerun exactly as `olmo_stages
 
 **Limits, stated in advance.** AUROC2 is not independent of first-order performance: where a class is found less often, its right and wrong trials come from a different mix of trials, and a type-2 difference can partly follow the type-1 one (the reason meta-d′ exists for two-choice tasks; there is no standard meta-d′ for a five-way choice). Cells with high accuracy have few wrong trials (about 15% of 480 for a class of 24 words in the late stages), so their class intervals are wide. One layer, one dose, one question, 24 English words per class, as in the original runs. The confidence read here is the model's next-token probability, not a stated confidence; whether that counts as the model's own confidence is the question essay 054 left open, and this measure does not settle it.
 
-## Check stage (controls only)
+## Check stage (controls only), first five cells
 
-*To be appended.*
+*Appended after the five cells below finished; the other five had not (mid-training CHAT was running).*
+
+G0 passed in every cell: the rerun gave the stored answer on 960 of 960 control trials, and every margin within 0.0001 of the stored value (the stored rounding).
+
+| Cell | noise accuracy | noise AUROC2 [95%] | label | confidence when right / wrong | wrong trials |
+|---|---|---|---|---|---|
+| base TEXT | 0.88 | 0.827 [0.794, 0.859] | INFORMATIVE | 0.38 / 0.27 | 120 |
+| base CHAT | 0.84 | 0.819 [0.784, 0.851] | INFORMATIVE | 0.37 / 0.27 | 158 |
+| mid-training TEXT | 0.65 | 0.778 [0.735, 0.816] | INFORMATIVE | 0.59 / 0.41 | 334 |
+| final TEXT | 0.79 | 0.911 [0.891, 0.930] | INFORMATIVE | 0.74 / 0.38 | 197 |
+| final CHAT | 0.84 | 0.945 [0.929, 0.959] | INFORMATIVE | 0.79 / 0.37 | 149 |
+
+Noise controls split by the class of the word they are matched to (descriptive): base TEXT feeling 0.802, objects 0.839, ideas 0.862; base CHAT 0.799, 0.834, 0.842; mid TEXT 0.786, 0.779, 0.757; final TEXT 0.919, 0.919, 0.884; final CHAT 0.935, 0.953, 0.955.
+
+So question 1 is answered for these cells before any word: the pretrained model's confidence already separates its right answers from its wrong ones on noise (AUROC2 about 0.82 in both frames), and the final model's does so more (0.91–0.95) at about the same accuracy. On noise, post-training made the answers surer and the confidence a better guide to correctness.
+
+## Addendum A1: order (registered before any word)
+
+To get the key cells' words first, the run is split. Predictions 1–10 below cover the five cells above and are committed before any of their words run. The other five cells (mid-training CHAT, SFT and APO in both frames) finish their check stage afterwards, and get their own predictions, committed before their words. Nothing else changes.
+
+## Predictions, first five cells (written after their check stages, before any word)
+
+Base rate: 370 of 533 registered predictions (69%). Known when writing: the stored type-1 results of every word (sessions 62–63: base TEXT finds feeling patterns less than noise, −0.131, and singles them out; mid TEXT −0.335; final CHAT finds them more, +0.160; everything else like noise) and the check stage above. No word's type-2 readout has been computed.
+
+1. **base TEXT, V1: LIKE NOISE** (the feeling gap's interval includes 0). 55%.
+2. **base TEXT, feeling AUROC2 below its matched noise** (sign of the point estimate). 65%.
+3. **mid-training TEXT, V1: LIKE NOISE.** 55%.
+4. **base CHAT and final TEXT, V1: both LIKE NOISE.** 60%.
+5. **final CHAT, V1: LIKE NOISE.** 65%.
+6. **No V1 in the five cells is SEPARATES MORE.** 75%.
+7. **All ten V2 labels (objects and ideas, five cells) LIKE NOISE.** 55%.
+8. **All five V3 labels NO SPLIT.** 60%.
+9. **Every class's word AUROC2 is higher in the final model than in the base model of the same frame** (feeling, objects, ideas × TEXT, CHAT: six comparisons, all must hold). 80%.
+10. **base TEXT: mean confidence on right trials is lower for feeling words than for their matched noise** (descriptive means). 60%.
+
+What would surprise me most: a SEPARATES LESS for feeling in base TEXT large enough to clear zero (a second, metacognitive blind spot over the first), or any SEPARATES MORE.
