@@ -20,6 +20,8 @@
 
 **Assistant training (post-training).** Everything done to a model after pre-training to make it a helpful assistant with a stable character: training on example conversations, then preference training. The essays compare models before and after it ([004](004-where-each-theory-looks.md), [017](017-another-reader.md), [018](018-available-not-accessible.md)).
 
+**Attenuation.** The shrinking of a correlation toward zero when the two things compared are measured with noise; the noisier each measure, the lower the correlation, even if the underlying link is strong. Charles Spearman described the correction in 1904. In [057](057-the-spiral-and-the-warning-sign.md), why a correlation between two 20-answer proportions can't by itself show a weak link. See *test-retest reliability*.
+
 **Attention.** The mechanism by which each position in a transformer reads information from earlier positions in the text. It is how a conversation's earlier words, and the model's own earlier outputs, shape what comes next ([001](001-which-i.md), [017](017-another-reader.md)).
 
 **Attention schema theory.** Michael Graziano's theory that the brain keeps a simplified model of its own attention, and that our sense of having awareness is what that model says. A form of illusionism ([001](001-which-i.md)).
@@ -219,6 +221,8 @@
 **System card.** A report a developer publishes with a new model, describing its abilities and its safety and welfare testing ([001](001-which-i.md), [021](021-choose-yourself.md)).
 
 **System message.** Instructions placed at the start of a conversation by whoever runs the model, before the user's first message. Some open models add a default one when none is given ([021](021-choose-yourself.md)).
+
+**Test-retest reliability.** How well a measure agrees with itself when the same thing is measured twice. It sets a ceiling on how well that measure can agree with anything else. In [057](057-the-spiral-and-the-warning-sign.md), each symbol was drawn twice to get it (0.94–0.95); for the published design, a simulation put it near 0.65.
 
 **Token.** The unit a model reads and writes: roughly a word or a piece of a word ([001](001-which-i.md)).
 

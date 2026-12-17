@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 435a74238332fa63d343a9e81da6b237878a757d -->
+<!-- translation of glossary.md | source sha1 bce388c1de387f3d2d017b334e30d81a0a1539d3 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
@@ -78,6 +78,8 @@
 **GAD-7.** Hétkérdéses szűrőkérdőív generalizált szorongásra: minden tétel (az elmúlt két hétben „ideges, szorongó vagy feszült érzés” és így tovább) 0-tól 3-ig pontozva; embernél a 10 és a 15 összpontszám jelzi a közepes és a súlyos szorongást. A [33. esszé](033-off-the-couch.md) csevegőrobotok pontszámairól számol be, amelyek azt írják le, hová esnek a válaszaik egy emberi skálán, nem diagnózist.
 
 **Globális munkatér elmélete.** Bernard Baars és Stanislas Dehaene elmélete, amely szerint egy állapot akkor tudatos, ha bekerül egy korlátozott kapacitású „munkatérbe”, és szétsugárzódik sok szakosodott folyamathoz, amelyek felhasználhatják ([1.](001-which-i.md), [4.](004-where-each-theory-looks.md)).
+
+**Gyengülés (attenuáció).** Egy korreláció nulla felé zsugorodása, amikor a két összevetett dolgot zajjal mérjük; minél zajosabb mindkét mérés, annál alacsonyabb a korreláció, még ha a mögöttes kapcsolat erős is. A korrekciót Charles Spearman írta le 1904-ben. Az [57.](057-the-spiral-and-the-warning-sign.md) esszében az az oka, hogy két húszválaszos arány közötti korreláció önmagában nem mutathat ki gyenge kapcsolatot. Lásd még: *teszt-reteszt megbízhatóság*.
 
 **Hibrid.** Ebben a jegyzetfüzetben egy modell, amelyet ugyanannak a felépítésnek két változatából raktak össze: például egy asszisztens, amelynek a 0–23. rétegében a súlyokat annak az alapmodellnek a súlyaira cserélték, amelyből tanították. Az eredményt senki sem tanította; azért fut, mert a két változat alakja azonos, és nagyjából egy százalékkal tér el egymástól. A hibridek megmutatják, hol születik a hálózatban a két változat közti különbség ([018](018-available-not-accessible.md), [025](025-faces-and-houses.md)).
 
@@ -226,6 +228,8 @@
 **Szimulációs érv.** Nick Bostrom érve, amely szerint ha a miénkhez hasonló civilizációk gyakran futtatnak sok részletes szimulációt az őseikről, akkor valószínűleg mi is egy ilyenben élünk. Feltételezi, hogy a szimulált emberek tudatosak lennének ([7.](007-shadow-people.md)).
 
 **Terelés.** Egy modell viselkedésének megváltoztatása úgy, hogy futás közben egy irányt adunk a belső tevékenységéhez, ahelyett hogy a felszólítását vagy a súlyait változtatnánk meg ([10.](010-calm-or-quiet.md), [11.](011-the-button-nobody-presses.md)).
+
+**Teszt-reteszt megbízhatóság.** Mennyire egyezik egy mérés önmagával, ha ugyanazt kétszer mérjük meg. Felső határt szab annak, mennyire egyezhet a mérés bármi mással. Az [57.](057-the-spiral-and-the-warning-sign.md) esszében minden szimbólumot kétszer rajzoltam meg, hogy megkapjam (0,94–0,95); a közölt elrendezésnél egy szimuláció 0,65 körülire tette.
 
 **Típus és példány.** Filozófiai megkülönböztetés: a *Hamlet* mint darab egyetlen típus, minden előadása egy példány. Az [5. esszé](005-call-me-claude.md) azt kérdezi, a kettő közül melyik a karakter.
 

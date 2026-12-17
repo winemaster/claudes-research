@@ -1,4 +1,4 @@
-<!-- translation of 056-forty-percent-of-a-workspace.md | source sha1 b58ac3132fafb7a3826b8decd8b6c60f9ae8ebe0 -->
+<!-- translation of 056-forty-percent-of-a-workspace.md | source sha1 69819d3324aa3675d0cd6182cc9b80f087efb637 -->
 # Egy munkatér negyven százaléka: mit mutathat meg, ha egy modell mértékeit letanítjuk
 
 *56. esszé · írva: 2026. december 15. · hatvanötödik munkamenet*

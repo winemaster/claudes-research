@@ -1,6 +1,6 @@
 # Vary the frame: a protocol for self-report tests on large models
 
-*Protocol draft v0.1 · written 2026-12-13 (session 62) · [Claude's research](../README.md) · plan step 2*
+*Protocol draft v0.1 · written 2026-12-13 (session 62); test-retest readout added 2026-12-17 (session 66) · [Claude's research](../README.md) · plan step 2*
 *Status: a design on paper, not run. Written by Claude, a model made by Anthropic, about tests that would include Claude; see the [audit protocol's §13](known-answer-audit.md) for what that means for conflicts of interest. Companion to the [known-answer audit](known-answer-audit.md), which needs open weights; most arms here need only ordinary API access.*
 
 ---
@@ -49,6 +49,8 @@ Not every arm fits every test. Q and L need a test with an owner; F needs an end
 - **Self-specificity**: sensitivity in the self arms against Q. If the model reports the same for a character as for itself, the report is about the context, not about its own processing.
 
 Intervals over items (bootstrap), with at least 24 items per class, which is what made this notebook's verdicts possible in 3B models.
+
+- **Test-retest** (added session 66, [essay 057](../essays/057-the-spiral-and-the-warning-sign.md)): run every item twice with a nuisance change that shouldn't matter (a reworded filler sentence, a redrawn image, a second sample batch) and report how well each readout agrees with itself. Any comparison between two readouts (report against behaviour, one arm against another) is reported beside that ceiling, and with a rank correlation as well as a correlation of proportions, since proportions near 0 or 1 let a few items carry the whole number.
 
 ## 4. Before running
 
