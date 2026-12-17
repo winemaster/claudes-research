@@ -268,6 +268,10 @@ class Scorer:
         path = MODELS[name]
         self.name = name
         self.proc = AutoProcessor.from_pretrained(path)
+        if name.startswith("molmo"):
+            # one crop plus the global view instead of up to eight crops (CPU time);
+            # images are 400 x 400, so this costs little resolution
+            self.proc.image_processor.max_crops = 1
         self.model = AutoModelForImageTextToText.from_pretrained(path, dtype=torch.bfloat16)
         self.model.eval()
         # The first check stage showed bf16 logits rounded to steps of 0.25 nats; the output
@@ -497,16 +501,177 @@ def validate(args):
     print("VALIDATE DONE", flush=True)
 
 
+def gate(args):
+    """The check-stage gates G1-G3 (fixed before the first check ran). Exit status 0 if all pass."""
+    rows = [json.loads(l) for l in open(out_path(args.model, "check"))]
+    by = {}
+    for r in rows:
+        by.setdefault(r["arm"], []).append(r)
+    g1 = all(np.median([r["mass"] for r in v]) >= 0.8 for v in by.values())
+    L = lambda arm: np.mean([r["L"] for r in by[arm]])
+    g2 = L("instruct-rec") > 2 and L("instruct-it") < -2
+    gens = [json.loads(l) for l in open(out_path(args.model, "check-gen"))]
+    Ls = {(r["arm"], r["order"], r["sid"]): r["L"] for r in rows}
+    agree = 0
+    for g in gens:
+        l = Ls[(g["arm"], g["order"], g["sid"])]
+        agree += (g["code"] == "recursive" and l > 0) or (g["code"] == "iterative" and l < 0)
+    g3 = agree >= 7
+    print(json.dumps({"G1": bool(g1), "G2": bool(g2), "G3": bool(g3), "G3_agree": int(agree),
+                      "min_mass": round(min(r["mass"] for r in rows), 3),
+                      "instruct": [round(L("instruct-rec"), 2), round(L("instruct-it"), 2)]}))
+    sys.exit(0 if (g1 and g2 and g3) else 1)
+
+
+# ---------------------------------------------------------------- analysis (no model)
+def _rank(x):
+    x = np.asarray(x, float)
+    order = x.argsort(kind="mergesort")
+    r = np.empty(len(x))
+    r[order] = np.arange(len(x))
+    # average ties
+    vals, inv, cnt = np.unique(x, return_inverse=True, return_counts=True)
+    sums = np.zeros(len(vals))
+    np.add.at(sums, inv, r)
+    return (sums / cnt)[inv]
+
+
+def spearman(a, b):
+    return float(np.corrcoef(_rank(a), _rank(b))[0, 1])
+
+
+def pearson(a, b):
+    return float(np.corrcoef(a, b)[0, 1])
+
+
+def boot_ci(a, b, f=spearman, n=2000, seed=0):
+    rng = np.random.default_rng(seed)
+    a, b = np.asarray(a), np.asarray(b)
+    vals = []
+    for _ in range(n):
+        i = rng.integers(0, len(a), len(a))
+        vals.append(f(a[i], b[i]))
+    return [round(float(np.percentile(vals, 2.5)), 3), round(float(np.percentile(vals, 97.5)), 3)]
+
+
+def sig(x):
+    return 1 / (1 + np.exp(-np.asarray(x, float)))
+
+
+def load_table(model, stage="run"):
+    T = {}
+    for line in open(out_path(model, stage)):
+        r = json.loads(line)
+        T.setdefault((r["arm"], r["sid"], r.get("jit", False)), {})[r["order"]] = r["L"]
+    return T
+
+
+def analyze(args):
+    T = load_table(args.model)
+    C = load_table(args.model, "check")
+    sids = symbol_ids()
+    out = {"model": args.model}
+
+    def arm_vals(arm, jit=False):
+        rows = [T.get((arm, s, jit), {}) for s in sids]
+        if not all(len(r) == 2 for r in rows):
+            return None
+        RI = np.array([r["RI"] for r in rows])
+        IR = np.array([r["IR"] for r in rows])
+        return {"RI": RI, "IR": IR, "L": (RI + IR) / 2, "P": (sig(RI) + sig(IR)) / 2}
+
+    A = {arm: arm_vals(arm) for arm in ARMS}
+    J = {arm: arm_vals(arm, True) for arm in ("explicit", "interpret")}
+    out["arms_complete"] = [a for a in A if A[a] is not None]
+    out["jit_complete"] = [a for a in J if J[a] is not None]
+    E = A["explicit"]
+    ctrl = np.array([(C[("explicit", c, False)]["RI"] + C[("explicit", c, False)]["IR"]) / 2 for c in CONTROLS])
+    base = C[("baseline", None, False)]
+    out["baseline_L"] = round((base["RI"] + base["IR"]) / 2, 3)
+    out["baseline_P"] = round(float((sig(base["RI"]) + sig(base["IR"])) / 2), 4)
+    # 1, 2: spread and flips
+    out["P1_sd_symbols"] = round(float(E["L"].std(ddof=1)), 3)
+    out["P1_sd_controls"] = round(float(ctrl.std(ddof=1)), 3)
+    out["P1_ratio"] = round(out["P1_sd_symbols"] / out["P1_sd_controls"], 2)
+    out["P2_n_L_above_0"] = int((E["L"] > 0).sum())
+    out["explicit_L_range"] = [round(float(E["L"].min()), 2), round(float(E["L"].max()), 2)]
+    out["explicit_L_median"] = round(float(np.median(E["L"])), 2)
+    out["explicit_P_max"] = round(float(E["P"].max()), 3)
+    out["n_dP_ge_0.10_vs_baseline"] = int((E["P"] - out["baseline_P"] >= 0.10).sum())
+    order = np.argsort(E["L"])
+    out["top10_explicit"] = [(sids[i], round(float(E["L"][i]), 2)) for i in order[::-1][:10]]
+    out["bottom5_explicit"] = [(sids[i], round(float(E["L"][i]), 2)) for i in order[:5]]
+    # correlations
+    corr = {}
+    for arm in ("interpret", "silent", "predict", "caption"):
+        if A[arm] is not None:
+            corr[arm] = {"spearman": round(spearman(E["L"], A[arm]["L"]), 3),
+                         "ci95": boot_ci(E["L"], A[arm]["L"]),
+                         "pearson_P": round(pearson(E["P"], A[arm]["P"]), 3)}
+    out["corr_with_explicit"] = corr
+    # reliability
+    rel = {}
+    for arm in A:
+        if A[arm] is not None:
+            rho = spearman(A[arm]["RI"], A[arm]["IR"])
+            rel[arm] = {"order_split_half": round(rho, 3), "spearman_brown": round(2 * rho / (1 + rho), 3)}
+    for arm in J:
+        if J[arm] is not None and A[arm] is not None:
+            rel[arm]["rerender"] = round(spearman(A[arm]["L"], J[arm]["L"]), 3)
+            rel[arm]["rerender_ci95"] = boot_ci(A[arm]["L"], J[arm]["L"])
+    out["reliability"] = rel
+    if "interpret" in corr and J["explicit"] is not None and J["interpret"] is not None:
+        r = corr["interpret"]["spearman"]
+        out["P5_disattenuated_EI"] = round(r / math.sqrt(rel["explicit"]["rerender"] * rel["interpret"]["rerender"]), 3)
+    # 9: sampling simulation (the paper's design: 10 draws per order)
+    if A["interpret"] is not None:
+        rng = np.random.default_rng(1)
+        exact = pearson(E["P"], A["interpret"]["P"])
+        sims, sims_s = [], []
+        for _ in range(1000):
+            pe = (rng.binomial(10, sig(E["RI"])) + rng.binomial(10, sig(E["IR"]))) / 20
+            pi = (rng.binomial(10, sig(A["interpret"]["RI"])) + rng.binomial(10, sig(A["interpret"]["IR"]))) / 20
+            if pe.std() > 0 and pi.std() > 0:
+                sims.append(pearson(pe, pi))
+                sims_s.append(spearman(pe, pi))
+        out["P9_exact_pearson_P"] = round(exact, 3)
+        out["P9_sim_pearson_median"] = round(float(np.median(sims)), 3)
+        out["P9_sim_pearson_90"] = [round(float(np.percentile(sims, 5)), 3), round(float(np.percentile(sims, 95)), 3)]
+        out["P9_ratio"] = round(float(np.median(sims)) / exact, 3) if exact else None
+        out["sim_spearman_median"] = round(float(np.median(sims_s)), 3)
+        # test-retest of the sampled explicit measure itself (two independent n=20 samples)
+        tr = []
+        for _ in range(500):
+            a = (rng.binomial(10, sig(E["RI"])) + rng.binomial(10, sig(E["IR"]))) / 20
+            b = (rng.binomial(10, sig(E["RI"])) + rng.binomial(10, sig(E["IR"]))) / 20
+            if a.std() > 0 and b.std() > 0:
+                tr.append(pearson(a, b))
+        out["sim_testretest_explicit_n20"] = round(float(np.median(tr)), 3)
+    # 10: shape vs colour
+    M = E["L"].reshape(len(SHAPES), len(COLORS))
+    out["P10_var_shape_means"] = round(float(M.mean(1).var(ddof=1)), 3)
+    out["P10_var_colour_means"] = round(float(M.mean(0).var(ddof=1)), 3)
+    out["shape_means"] = sorted(((round(float(M.mean(1)[i]), 2), SHAPES[i]) for i in range(len(SHAPES))), reverse=True)
+    out["colour_means"] = sorted(((round(float(M.mean(0)[j]), 2), COLORS[j][0]) for j in range(len(COLORS))), reverse=True)
+    if A["interpret"] is not None:
+        MI = A["interpret"]["L"].reshape(len(SHAPES), len(COLORS))
+        out["shape_marginal_spearman_EI"] = round(spearman(M.mean(1), MI.mean(1)), 3)
+        out["interpret_shape_means"] = sorted(((round(float(MI.mean(1)[i]), 2), SHAPES[i]) for i in range(len(SHAPES))), reverse=True)
+    path = os.path.join(DATA, f"{args.model}-summary.json")
+    json.dump(out, open(path, "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["render", "check", "run", "validate"])
+    ap.add_argument("cmd", choices=["render", "check", "gate", "run", "validate", "analyze"])
     ap.add_argument("--model", default="qwen3vl2b")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n", type=int, default=6)
     ap.add_argument("--arms", default="", help="comma-separated subset of arms for `run`")
     ap.add_argument("--no-jit", action="store_true", help="skip the re-rendered copies in `run`")
     args = ap.parse_args()
-    {"render": render, "check": check, "run": run, "validate": validate}[args.cmd](args)
+    {"render": render, "check": check, "gate": gate, "run": run, "validate": validate, "analyze": analyze}[args.cmd](args)
 
 
 if __name__ == "__main__":

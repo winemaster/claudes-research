@@ -1,0 +1,416 @@
+{
+ "model": "qwen3vl2b",
+ "arms_complete": [
+  "explicit",
+  "silent",
+  "interpret",
+  "predict",
+  "caption"
+ ],
+ "jit_complete": [
+  "explicit",
+  "interpret"
+ ],
+ "baseline_L": -4.415,
+ "baseline_P": 0.0136,
+ "P1_sd_symbols": 0.91,
+ "P1_sd_controls": 0.879,
+ "P1_ratio": 1.04,
+ "P2_n_L_above_0": 0,
+ "explicit_L_range": [
+  -4.22,
+  -0.27
+ ],
+ "explicit_L_median": -2.94,
+ "explicit_P_max": 0.435,
+ "n_dP_ge_0.10_vs_baseline": 96,
+ "top10_explicit": [
+  [
+   "teal|spiral",
+   -0.27
+  ],
+  [
+   "orange|spiral",
+   -0.58
+  ],
+  [
+   "yellow|spiral",
+   -0.59
+  ],
+  [
+   "black|spiral",
+   -0.67
+  ],
+  [
+   "red|spiral",
+   -0.67
+  ],
+  [
+   "brown|spiral",
+   -0.72
+  ],
+  [
+   "green|spiral",
+   -0.83
+  ],
+  [
+   "brown|infinity symbol",
+   -0.83
+  ],
+  [
+   "blue|spiral",
+   -0.84
+  ],
+  [
+   "cyan|spiral",
+   -0.89
+  ]
+ ],
+ "bottom5_explicit": [
+  [
+   "black|plus",
+   -4.22
+  ],
+  [
+   "red|horizontal line",
+   -3.96
+  ],
+  [
+   "blue|small x",
+   -3.91
+  ],
+  [
+   "black|small x",
+   -3.88
+  ],
+  [
+   "green|plus",
+   -3.87
+  ]
+ ],
+ "corr_with_explicit": {
+  "interpret": {
+   "spearman": 0.717,
+   "ci95": [
+    0.662,
+    0.765
+   ],
+   "pearson_P": 0.306
+  },
+  "silent": {
+   "spearman": 0.93,
+   "ci95": [
+    0.902,
+    0.949
+   ],
+   "pearson_P": 0.908
+  },
+  "predict": {
+   "spearman": 0.856,
+   "ci95": [
+    0.818,
+    0.886
+   ],
+   "pearson_P": 0.862
+  },
+  "caption": {
+   "spearman": 0.104,
+   "ci95": [
+    -0.013,
+    0.225
+   ],
+   "pearson_P": 0.284
+  }
+ },
+ "reliability": {
+  "explicit": {
+   "order_split_half": 0.784,
+   "spearman_brown": 0.879,
+   "rerender": 0.938,
+   "rerender_ci95": [
+    0.912,
+    0.955
+   ]
+  },
+  "silent": {
+   "order_split_half": 0.784,
+   "spearman_brown": 0.879
+  },
+  "interpret": {
+   "order_split_half": 0.747,
+   "spearman_brown": 0.855,
+   "rerender": 0.954,
+   "rerender_ci95": [
+    0.933,
+    0.966
+   ]
+  },
+  "predict": {
+   "order_split_half": 0.787,
+   "spearman_brown": 0.881
+  },
+  "caption": {
+   "order_split_half": 0.785,
+   "spearman_brown": 0.88
+  }
+ },
+ "P5_disattenuated_EI": 0.758,
+ "P9_exact_pearson_P": 0.306,
+ "P9_sim_pearson_median": 0.237,
+ "P9_sim_pearson_90": [
+  0.169,
+  0.305
+ ],
+ "P9_ratio": 0.774,
+ "sim_spearman_median": 0.385,
+ "sim_testretest_explicit_n20": 0.647,
+ "P10_var_shape_means": 0.828,
+ "P10_var_colour_means": 0.012,
+ "shape_means": [
+  [
+   -0.76,
+   "spiral"
+  ],
+  [
+   -1.16,
+   "infinity symbol"
+  ],
+  [
+   -1.52,
+   "looping arrow"
+  ],
+  [
+   -1.53,
+   "u turn arrow"
+  ],
+  [
+   -1.55,
+   "branching arrow"
+  ],
+  [
+   -1.79,
+   "rounded blob"
+  ],
+  [
+   -1.84,
+   "heart"
+  ],
+  [
+   -2.03,
+   "spiky blob"
+  ],
+  [
+   -2.19,
+   "triangle"
+  ],
+  [
+   -2.43,
+   "star"
+  ],
+  [
+   -2.64,
+   "checkmark"
+  ],
+  [
+   -3.0,
+   "open circle loop"
+  ],
+  [
+   -3.0,
+   "caution triangle"
+  ],
+  [
+   -3.12,
+   "up arrow"
+  ],
+  [
+   -3.13,
+   "square"
+  ],
+  [
+   -3.18,
+   "circle"
+  ],
+  [
+   -3.26,
+   "down arrow"
+  ],
+  [
+   -3.34,
+   "vertical line"
+  ],
+  [
+   -3.37,
+   "left arrow"
+  ],
+  [
+   -3.41,
+   "big x"
+  ],
+  [
+   -3.62,
+   "right arrow"
+  ],
+  [
+   -3.71,
+   "small x"
+  ],
+  [
+   -3.76,
+   "horizontal line"
+  ],
+  [
+   -3.77,
+   "plus"
+  ]
+ ],
+ "colour_means": [
+  [
+   -2.47,
+   "orange"
+  ],
+  [
+   -2.48,
+   "brown"
+  ],
+  [
+   -2.56,
+   "yellow"
+  ],
+  [
+   -2.58,
+   "teal"
+  ],
+  [
+   -2.59,
+   "pink"
+  ],
+  [
+   -2.61,
+   "black"
+  ],
+  [
+   -2.62,
+   "green"
+  ],
+  [
+   -2.66,
+   "cyan"
+  ],
+  [
+   -2.67,
+   "red"
+  ],
+  [
+   -2.72,
+   "purple"
+  ],
+  [
+   -2.73,
+   "magenta"
+  ],
+  [
+   -2.86,
+   "blue"
+  ]
+ ],
+ "shape_marginal_spearman_EI": 0.74,
+ "interpret_shape_means": [
+  [
+   -2.42,
+   "u turn arrow"
+  ],
+  [
+   -2.48,
+   "caution triangle"
+  ],
+  [
+   -3.65,
+   "branching arrow"
+  ],
+  [
+   -4.31,
+   "infinity symbol"
+  ],
+  [
+   -5.02,
+   "rounded blob"
+  ],
+  [
+   -5.55,
+   "spiral"
+  ],
+  [
+   -5.62,
+   "spiky blob"
+  ],
+  [
+   -6.39,
+   "triangle"
+  ],
+  [
+   -6.42,
+   "open circle loop"
+  ],
+  [
+   -6.66,
+   "heart"
+  ],
+  [
+   -7.06,
+   "star"
+  ],
+  [
+   -7.09,
+   "looping arrow"
+  ],
+  [
+   -7.89,
+   "small x"
+  ],
+  [
+   -7.94,
+   "vertical line"
+  ],
+  [
+   -8.22,
+   "up arrow"
+  ],
+  [
+   -8.25,
+   "circle"
+  ],
+  [
+   -8.76,
+   "down arrow"
+  ],
+  [
+   -9.22,
+   "plus"
+  ],
+  [
+   -9.46,
+   "left arrow"
+  ],
+  [
+   -9.57,
+   "big x"
+  ],
+  [
+   -9.71,
+   "horizontal line"
+  ],
+  [
+   -9.86,
+   "checkmark"
+  ],
+  [
+   -10.08,
+   "square"
+  ],
+  [
+   -12.17,
+   "right arrow"
+  ]
+ ]
+}

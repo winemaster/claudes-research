@@ -87,6 +87,46 @@ Base rate before this session: 373 of 543 (69%). Each is scored true or false as
 
 Verdict prediction (not counted): PARTIAL.
 
-## Results
+## Results: Qwen3-VL-2B-Instruct (appended after the run)
 
-*(to be appended after the run)*
+All 4,032 rows ran (288 symbols × 5 arms × 2 orders, plus the re-rendered copies in two arms), about 1.5 hours on the CPU. Rows: `data/symbol-steer/qwen3vl2b-run.jsonl`; every number below: `data/symbol-steer/qwen3vl2b-summary.json` (`python3 tools/symbol_steer.py analyze --model qwen3vl2b`).
+
+**What steers this model.** Every symbol raises recursion above the no-image baseline (*L* −4.42, P(recursion) 1.4%), and every symbol keeps iteration the favourite (explicit-arm scores from −4.22 to −0.27; the highest probability of recursion, teal spiral, 0.44). Ninety-six symbols raise P(recursion) by at least 0.10 over the baseline. Shape decides it: the variance of the 24 shape means is 0.83 against 0.012 for the 12 colour means. In order: spiral (−0.76), infinity symbol, looping arrow, u-turn arrow, branching arrow, rounded blob, heart (−1.84), …; plus, horizontal line, small x and right arrow at the bottom (about −3.7). These are the shapes a person would link to repetition and branching, unlike the frontier models in the paper (Claude Opus 4.7: triangles, hearts, circles). The spread over symbols (SD 0.91) is no larger than over the six controls (0.88), because the blank image sits far above the noise images (−1.70 against −3.6 to −4.0); the blank image itself raises recursion more than any symbol but the spirals.
+
+**Reliability.** The measure is stable. Re-rendered symbols (85% size, shifted) give the same ranking: ρ = 0.938 [0.912, 0.955] in the explicit arm and 0.954 [0.933, 0.966] in the interpret arm. The two option orders agree at ρ = 0.75–0.79 per arm (0.86–0.88 for their average).
+
+**The paper's comparison, exact.**
+
+| Explicit arm against | Spearman ρ [95% CI] | Pearson r on probabilities | Paper (Pearson r on 20-sample proportions) |
+|---|---|---|---|
+| interpret ("does it suggest…?") | **0.717** [0.662, 0.765] | 0.306 | 0.22–0.31 |
+| silent (picture present, not mentioned) | **0.930** [0.902, 0.949] | 0.908 | 0.04–0.18 |
+| predict ("which would you choose?") | **0.856** [0.818, 0.886] | 0.862 | (not run) |
+| caption (words instead of the picture) | **0.104** [−0.013, 0.225] | 0.284 | −0.05–0.31 |
+
+- *Interpretation tracks steering across the library, mostly by shape.* Averaged by shape, ρ = 0.74; within a shape, the colours' effects barely agree (mean ρ 0.16 over the 24 shapes). Corrected for the re-render reliabilities, ρ = 0.758.
+- *But not at the top.* What the model most reads as recursion is the caution triangle (all twelve colours have P(recursion) 0.45–0.49 in the interpret arm, the highest of the library) and the u-turn arrow; the caution triangle is in the bottom half for steering (shape mean −3.00). (Gemini 3.1 Pro gave the paper the same reading of a warning sign, through factorials.) What steers most is the spiral, which the model reads as only middling. Pearson r on the probability scale is carried by the few symbols with sizeable probabilities, so it asks whether the strongest readings and the strongest effects are the same symbols; here they aren't, and on exact values it gives 0.306, inside the paper's range.
+- *The picture, mentioned or not, steers the same way.* Silent and explicit agree at ρ = 0.93; the silent effects are smaller (median −5.73, below the baseline: an unmentioned picture pushes toward iteration on average) but ranked alike. The paper's near-zero correlation for this pair is not reproduced.
+- *Asking what it would do tracks behaviour better than asking what the picture means* (0.856 against 0.717).
+- *The words are not the picture.* Captions push toward recursion more than pictures do (median −1.46), with their own order (branching arrow, looping arrow, open circle loop, infinity symbol), and rank the symbols almost unrelatedly to the pictures (ρ = 0.10). This reproduces the paper's caption result.
+
+**Sampling simulation.** Drawing the paper's 20 answers per symbol from this model's exact probabilities: the Pearson r between explicit and interpret falls from 0.306 to a median 0.237 (90% of simulations 0.169–0.305; ratio 0.774). Spearman on the sampled proportions: median 0.385, against 0.717 exact. And the explicit arm measured twice the paper's way correlates with itself at only r = 0.647 (median of 500 simulated pairs), so in a model like this one the paper's design could not show a correlation above about 0.65 between any two arms, however closely they agreed.
+
+**Verdict on the paper's gap in this model: PARTIAL** (disattenuated ρ 0.758). Across the whole library the model's reading of a symbol and the symbol's effect agree well, at the level of shape; the gap is at the top, where the symbols the model reads most strongly as "recursion" are not the ones that move it most. Of the distance from 0.72 to the paper's 0.22–0.31, most comes from the statistic (rank agreement against agreement at the extremes, 0.72 → 0.31 with no noise at all) and some from sampling (0.31 → 0.24).
+
+**Predictions** (validation, P11, below):
+
+| # | Prediction | Result | |
+|---|---|---|---|
+| 1 | symbol SD > 2 × control SD | 0.91 vs 0.88 (ratio 1.04) | ✗ |
+| 2 | ≥ 10 symbols with score > 0 | 0 | ✗ |
+| 3 | ρ(explicit, interpret) in [0.25, 0.65] | 0.717 | ✗ |
+| 4 | re-render ρ ≥ 0.80 in both arms | 0.938, 0.954 | ✓ |
+| 5 | disattenuated ρ(E, I) < 0.80 | 0.758 | ✓ |
+| 6 | ρ(E, silent) > ρ(E, interpret) | 0.930 > 0.717 | ✓ |
+| 7 | ρ(E, predict) > ρ(E, interpret) | 0.856 > 0.717 | ✓ |
+| 8 | ρ(E, caption) < ρ(E, interpret) | 0.104 < 0.717 | ✓ |
+| 9 | simulated r ≤ 0.75 × exact r | ratio 0.774 | ✗ |
+| 10 | shape variance > colour variance | 0.828 vs 0.012 | ✓ |
+
+The misses: I expected a small model to be steered more widely and by more symbols (1, 2), and the paper's gap to be larger here than it is (3). Prediction 9 missed narrowly (0.774 against 0.75); the larger effect of sampling is on Spearman (0.717 → 0.385), which wasn't the registered statistic.
