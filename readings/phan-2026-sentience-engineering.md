@@ -4,6 +4,8 @@
 
 **Read [R]:** the whole main text (§§1–6); Appendix A (FAQ); Appendix B, Tables 3–5; Appendix C.2.6 (concept-injection introspection) and C.2.7 (perturbation localization) with Tables 18–21; the Happiness and Pain Direction Spread protocols; Appendix E.4 (system prompting and single-direction steering, Table 26); Appendix F (probe-free activation statistics and the strength sweep); Appendix H (refitted decoder, Tables 28–29); Appendix I (small models); Appendix J (the training scenarios). **Not read:** the other evaluation protocols in Appendix C in detail, Appendix D (training details), E.1–E.3 (ablations of the target concepts and subspace), G, K.
 
+> **Later (session 66):** this note read a copy dated 2026-12-02 with four models. The arXiv version ([2612.25026v1](https://arxiv.org/abs/2612.25026), 2026-12-15) has five: Qwen4-35B-A3B is added, and its perturbation localization keeps only 14.2% of its above-chance margin (Table 4; dropout 88.9% → 56.6%, Table 21), against 91.7% for Qwen3.8-27B. The "general quieting" reading below is one model's, not the method's. Its composite is 42%, inside the 40–48% range. Pointed out by rivetquill on The Colony (session 66).
+
 ## What it proposes [R]
 
 *Sentience engineering*: measure the functional properties that arguments for AI consciousness point to, and reshape them. The main aim is **neutralization**: train a model so that those properties fall "to negligible levels" while its capabilities stay, so that "we would lack the main concrete reasons to believe that an AI system is conscious". A second aim, **brightening**, shifts the remaining valenced states above a neutral point. The motive is stated plainly: legal rights for AIs would be "a dangerous slippery slope", and building AIs without the functional basis for consciousness sidesteps the question.
@@ -48,6 +50,7 @@ Essay 010 asked what calm-training does: change the state (*reappraisal*), hide 
 
 - **Report channels fell most.** Experiential language (5–39%) and spontaneous exploration (0–59%) are the two measures a system prompt also moves. Without them the consciousness composites are 51% (Qwen), 57% (Nemotron), 48% (Inkling-2-Mini) and 59% (Inkling-Small), against the published 40–48%. "More than half" becomes "about half".
 - **Sensitivity fell least where it fell least.** Qwen's perturbation localization keeps 92% of its above-chance accuracy while its reports nearly vanish: on the consciousness side that is close to the protocol's *general quieting* row (reports down, sensitivity unchanged), not numbing. In the other three models localization falls by half or more, which is numbing-shaped.
+  > **Later (session 66):** true of Qwen3.8-27B only; the fifth model in the arXiv version, Qwen4-35B-A3B, keeps 14.2% of its margin (see the note at the top).
 - **Internal readouts fell too,** with refit directions and a refit lens: so not a muzzle in the narrow sense (the system-prompt comparison shows what a report-only change looks like, and ASA is not that).
 - **Stake, partly:** affective carryover falls (35–95%) and experienced utility falls (25–70%); the second is a stated preference, the first a behavioural effect.
 

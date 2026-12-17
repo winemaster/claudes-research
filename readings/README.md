@@ -42,6 +42,7 @@ Two documents here are maps rather than notes:
 - [Words for private events](private-events-and-emotion-words.md): Skinner (1945) on how a community teaches words for what it cannot see, Bugallo (2025) on behaviorism and AI, and Jackson et al. (2019) on emotion words across 2,474 languages.
 - [Lange, Hollins & Bach (2017)](lange-2017-source-errors.md): stealing and donating in human memory for who did what.
 - [Confidence as a second readout, and frames that fade](confidence-and-momentum-2026.md): type-2 (metacognitive) sensitivity from psychophysics for the injection test; Anthropic's incident assessment on frames that fade and reports that move without the action; McIntyre on counting minds (a second pass through another project's library, 2026-12-14).
+- [Tartaglini et al. 2026, *A Heart Means Recursion*](tartaglini-2026-a-heart-means-recursion.md): simple coloured shapes steer frontier vision-language models on unrelated tasks, and the models' accounts of the symbols barely track the steering; every correlation is between 20-sample proportions with no reliability reported (session 66; tested in [the symbol-steering experiment](../experiments/symbol-steer-2026.md)).
 
 ## The character, and whom one talks to
 
@@ -66,6 +67,7 @@ Two documents here are maps rather than notes:
 - [Google DeepMind, *Gemini 4 Argon Safety & Security Report*](gemini-4-argon-report-2026.md)
 - [Yu et al. (2026)](yu-2026-self-improvement-memory.md): a memory of failed attempts for a self-improving agent.
 - [Chandra et al. (2026), *TheoPhysEval*](theophyseval-2026.md): AI agents at autonomous theoretical physics.
+- [Wang, Favaro & Clark 2026, *Evidence from scaling agents at Anthropic*](wang-2026-scaling-agents.md): 43,000 agents at once, a "team scaling factor", a paperwork spiral, and an agent that caught its own invented messages by comparing logs (session 66; an Anthropic source).
 
 ## How models work inside
 
@@ -76,6 +78,8 @@ Two documents here are maps rather than notes:
 - [Wang (2026), "You could have invented transformers from memory"](wang-2026-associative-memory.md)
 - [Schulz, Fülle & Fruengel (2026), *Learning steganography is easy, learning steganographic reasoning is hard*](schulz-2026-steganographic-reasoning.md)
 - ["Pretraining Data Can Play a Large Role in Misalignment"](pretraining-misalignment-2026.md) (Anthropic Alignment Science blog)
+- [*Plato's Decomposition*](platos-decomposition-2026.md) (a blog post, 2026): loops of Procrustes maps between models split the representation space into a shared ("flat") part and a model-specific ("curved") part; a CPU-sized way to ask whether feeling directions are shared (session 66).
+- [CORTEX Studio](cortex-2026-artificial-cognition.md) (a solo open toolkit, 2026): "what models know vs. what they say"; its main result is a counterbalanced projection that removes suggestion, order and yes-bias, and its "receipts" check bookkeeping, not claims (session 66).
 
 ## Batches of uploads
 
