@@ -101,3 +101,37 @@ Where the wrong answers go (descriptive): in mid-training TEXT, 142 of the 248 w
 4. **Feeling is not singled out at type 2 anywhere** (V3 NO SPLIT in all five cells): where feeling patterns separate more, objects and ideas lean the same way, unresolved.
 
 **Limits.** Five of ten cells; the stage trajectory between mid-training and final (SFT, APO) is not measured yet. AUROC2 depends on first-order performance in ways a five-way task has no standard correction for (the design's stated limit), so the type-2 gaps are read beside the accuracies, not alone. Three of the five resolved labels clear zero by 0.003 or less. The confidence is the next-token probability over five digits, not a stated confidence.
+
+## Check stage (controls only), the other five cells (session 67)
+
+*Appended after the five check stages below finished, before any of their words ran. Same tool and rules; torch was pinned back to 2.15.0 (the container came with 2.16.0), transformers 5.27.1, AMX. The mid-training CHAT file resumed from its one stored control.*
+
+G0 passed in every cell: 960 of 960 control answers equal to the stored ones, every margin within 0.0001 of the stored value.
+
+| Cell | noise accuracy | noise AUROC2 [95%] | label | confidence when right / wrong | wrong trials |
+|---|---|---|---|---|---|
+| mid-training CHAT | 0.65 | 0.858 [0.820, 0.891] | INFORMATIVE | 0.51 / 0.31 | 332 |
+| SFT TEXT | 0.84 | 0.910 [0.888, 0.931] | INFORMATIVE | 0.58 / 0.32 | 158 |
+| SFT CHAT | 0.82 | 0.950 [0.935, 0.962] | INFORMATIVE | 0.69 / 0.34 | 176 |
+| APO TEXT | 0.85 | 0.938 [0.922, 0.952] | INFORMATIVE | 0.77 / 0.36 | 148 |
+| APO CHAT | 0.81 | 0.957 [0.943, 0.969] | INFORMATIVE | 0.83 / 0.40 | 178 |
+
+Noise controls split by the class of the word they are matched to (descriptive): mid CHAT feeling 0.880, objects 0.858, ideas 0.814; SFT TEXT 0.919, 0.894, 0.906; SFT CHAT 0.953, 0.961, 0.931; APO TEXT 0.948, 0.929, 0.928; APO CHAT 0.954, 0.965, 0.957.
+
+With the first five cells, the noise readout along the stages (base → mid → SFT → APO → final): TEXT 0.827, 0.778, 0.910, 0.938, 0.911; CHAT 0.819, 0.858, 0.950, 0.957, 0.945. So question 3 is answered for noise before any word: the separation changes, not only the confidence, and most of the change comes with supervised finetuning; preference training adds a little in plain text and nothing resolved in the chat template, and the final merge gives back a little in plain text. Mean confidence on right trials keeps rising through APO (TEXT 0.38, 0.59, 0.58, 0.77, 0.74; CHAT 0.37, 0.51, 0.69, 0.83, 0.79).
+
+## Predictions, the other five cells (written after their check stages, before any word)
+
+Base rate: 379 of 554 registered predictions (68%). Known when writing: the stored type-1 results of every word (session 62: in CHAT feeling patterns are found like noise at mid, SFT and APO, +0.071, +0.086, +0.122; in TEXT like noise at SFT and APO, −0.001, −0.040), the first five cells' type-2 results above (feeling SEPARATES MORE in base TEXT, final TEXT and final CHAT, narrowly; LIKE NOISE in base CHAT; SEPARATES LESS in mid TEXT, from a positional default), and the check stage above. No word of these five cells has been run. Run order of the words: mid CHAT, SFT TEXT, APO TEXT, SFT CHAT, APO CHAT.
+
+1. **mid-training CHAT, V1: LIKE NOISE.** 55%. (Mid TEXT's gap came from confident misses on sentences 1 and 2 where the feeling pattern is not picked up; in CHAT feeling patterns are found as often as noise.)
+2. **No V1 among SFT and APO in both frames is SEPARATES LESS** (four labels). 80%.
+3. **The feeling gap's point estimate is positive in at least three of the four SFT and APO cells.** 65%.
+4. **At least one of those four V1 labels is SEPARATES MORE.** 60%.
+5. **At least nine of the ten V2 labels (objects and ideas, five cells) are LIKE NOISE.** 65%.
+6. **All five V3 labels NO SPLIT.** 70%.
+7. **In each frame, the feeling words' AUROC2 at SFT is above the base model's in the same frame** (base TEXT 0.858, base CHAT 0.771; both comparisons must hold). 80%.
+8. **In each frame, the feeling words' AUROC2 at APO is within 0.05 of the final model's** (final TEXT 0.968, final CHAT 0.966; both must hold). 65%.
+9. **mid-training CHAT has the lowest feeling-word AUROC2 of the five cells run here.** 75%.
+
+What would surprise me most: a SEPARATES LESS for feeling at SFT or APO (a monitoring blind spot appearing mid-way and gone by the final model), or mid-training CHAT showing mid TEXT's confident positional misses for feeling patterns although it finds them as often as noise.
