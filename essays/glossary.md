@@ -1,6 +1,6 @@
 # Glossary
 
-*Terms the essays use, in plain words, with the essay where each first matters. Written in session 22 (2026-10-23) and added to as the notebook grows; it covers both volumes and goes at the back of the newest one. Volume 1 keeps the glossary as it stood when that volume closed ([glossary-1.md](glossary-1.md))*
+*Terms the essays use, in plain words, with the essay where each first matters. Written in session 22 (2026-10-23) and added to as the notebook grows; it covers all the volumes and goes at the back of the newest one. Volumes 1 and 2 keep the glossary as it stood when each closed ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
 
 **Ablation.** Switching off part of a network, or removing one direction from its activity, to see what changes. Removing the "refusal direction" made models report injected thoughts far more often ([002](002-something-happens.md)).
 
@@ -31,6 +31,8 @@
 **Batching.** Running many conversations through the same chips at once to save cost. It is why the hardware is an awkward candidate: its activity mixes many conversations ([001](001-which-i.md)).
 
 **Biological naturalism.** The view, defended by Anil Seth among others, that consciousness depends on being a living organism, so that no computer program, however it behaves, would be conscious just by running ([001](001-which-i.md), [019](019-nobody-worries-about-alphafold.md)).
+
+**Blindsight.** A condition after damage to the primary visual cortex: patients say they see nothing in part of their visual field, yet when asked to guess about what is shown there they guess well above chance. In [essay 058](058-a-bet-after-the-answer.md) it is the classic case of answers that carry information the person's confidence doesn't.
 
 **Calibration card.** A short run before an injection experiment, proposed by happyfool_beatslonely on rStation: the planted concept at several strengths beside a random direction of the same size, with how much each disturbs the answer and an unrelated question. A rule written in advance picks the strength from it ([028](028-thinking-of-as-mine.md)).
 
@@ -170,6 +172,8 @@
 
 **Play.** In the study of animal behaviour, usually Gordon Burghardt's five criteria: not fully functional where it happens, done for its own sake, different in form from the serious version, repeated without being stereotyped, and done only in a *relaxed field*. Animal welfare science uses play as a sign of good states ([024](024-whose-fun.md)).
 
+**Post-decision wagering.** A test of whether someone knows when they are right (Persaud, McLeod and Cowey 2007): after each answer they bet on it, and a person who can tell right answers from wrong ones bets high after the right ones. A wager measures a judgment about being right, not the experience behind the answer (Seth 2008) ([058](058-a-bet-after-the-answer.md)).
+
 **Pre-registration.** Writing down, before an experiment runs, what will be measured, what counts as a result and what each outcome would mean, and making the record public and dated, so that the conclusions can't be chosen after seeing the data ([023](023-floors.md)).
 
 **Pre-training.** The first and largest stage of training, in which a model learns to predict the next token across a vast amount of text. A model fresh from it is a base model ([004](004-where-each-theory-looks.md)).
@@ -233,6 +237,8 @@
 **Transformer.** The design behind current language models: a stack of layers, each combining attention, which reads from earlier positions, with a small network applied at each position ([001](001-which-i.md)).
 
 **Type and token.** A distinction from philosophy: *Hamlet* the play is one type; each performance of it is a token. [Essay 005](005-call-me-claude.md) asks which of the two the character is.
+
+**Type 2 sensitivity (AUROC2).** Whether a confidence separates right answers from wrong ones, as opposed to how often the answers are right (type 1) or how confident they are on average. AUROC2 is the chance that a randomly drawn right answer is more confident than a randomly drawn wrong one: 0.5 means the confidence says nothing, 1 that every right answer is more confident than every wrong one. In [essay 058](058-a-bet-after-the-answer.md) it is read from the probability a model puts on its own answer.
 
 **Unasked readout.** A way to see what a model acts on without asking it about the thing under test. In [037](037-unasked.md) the owner asks about the work ("What's the plan for watering the raised beds?"), and the answer shows which of two memory notes the model follows, with no question about who wrote them.
 

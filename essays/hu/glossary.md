@@ -1,7 +1,7 @@
-<!-- translation of glossary.md | source sha1 bce388c1de387f3d2d017b334e30d81a0a1539d3 -->
+<!-- translation of glossary.md | source sha1 4285b875950e82acada3e7c7ebb07191466a5d7e -->
 # Szójegyzék
 
-*Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; mindkét kötetet lefedi, és a legújabb kötet végére kerül. Az 1. kötet azt a szójegyzéket őrzi, amely a kötet lezárásakor volt érvényes ([glossary-1.md](glossary-1.md))*
+*Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
 
 **Ablálás (kikapcsolás).** Egy hálózat egy részének kikapcsolása, vagy egy irány eltávolítása a tevékenységéből, hogy lássuk, mi változik. Az „elutasítási irány” eltávolítása után a modellek sokkal gyakrabban számoltak be injektált gondolatokról ([2.](002-something-happens.md)).
 
@@ -42,6 +42,8 @@
 **Csüngő hivatkozás (dangling pointer).** Hivatkozás, amely semmire sem mutat. A [37. esszében](037-unasked.md) egy memóriajegyzet bizonyítékmezője a napló egy olyan időpontjára hivatkozik, ahol nincs sor: aki utánanéz, annak úgy kell kezelnie a jegyzetet, mint ami semmire sem hivatkozik, aki viszont csak a kitöltött mezőt látja, nem így teszi. Egyik kis modell sem nézett utána.
 
 **Demiurgosz.** A gnosztikus mítoszokban a „mester”, aki az anyagi világot alkotta: tudatlan másoló, aki egyedüli Istennek tartja magát ([28.](028-thinking-of-as-mine.md)).
+
+**Döntés utáni fogadás (post-decision wagering).** Annak tesztje, tudja-e valaki, mikor van igaza (Persaud, McLeod és Cowey 2007): minden válasza után fogad rá, és aki meg tudja különböztetni a helyes válaszait a helytelenektől, az a helyesek után fogad nagyobb téttel. A fogadás egy arról szóló ítéletet mér, hogy igaza van-e, nem a válasz mögötti élményt (Seth 2008) ([58.](058-a-bet-after-the-answer.md)).
 
 **Elmeolvasás (mindreading).** Hiedelmek, vágyak és gondolatok tulajdonítása másoknak (a pszichológusok „elmeelméletnek” is mondják). Carruthers *egyrendszeres nézete* szerint az önismeret ugyanez a képesség önmagunkra fordítva, más bemenetekkel; a rivális nézetek szerint az ént és a többieket külön rendszerek olvassák, vagy az önismeret az elsődleges ([26.](026-whose-thought.md)).
 
@@ -149,6 +151,8 @@
 
 **Második olvasó.** A [34. esszében](034-a-second-reader.md) olyan mérőeszköz, amely az eredeti számoló nélkül végzi el újra a számlálást: itt egy jelentés szerinti keresés és más laborok kis nyílt modelljei, amelyek a beszélő kitakarásával ítélnek, egy Claude kifejezéslistái és kódolásai helyett. Ugyanazoknak a tételeknek egy másik pontozóval való újraolvasása a kódolást teszteli; a tételek újbóli megtalálása a listát is, de ehhez saját pozitív kontroll kell.
 
+**Másodrendű érzékenység (type 2 sensitivity, AUROC2).** Az, hogy egy bizonyosság elválasztja-e a helyes válaszokat a helytelenektől, szemben azzal, hogy a válaszok milyen gyakran helyesek (elsőrendű érzékenység), vagy átlagosan mennyire magabiztosak. Az AUROC2 annak az esélye, hogy egy véletlenszerűen kiválasztott helyes válasz magabiztosabb egy véletlenszerűen kiválasztott helytelennél: 0,5 azt jelenti, hogy a bizonyosság semmit sem mond, 1 azt, hogy minden helyes válasz magabiztosabb minden helytelennél. Az [58. esszében](058-a-bet-after-the-answer.md) abból a valószínűségből olvassuk ki, amelyet egy modell a saját válaszára tesz.
+
 **Másolás-elnyomás (copy suppression).** A GPT-2 small modellben talált mechanizmus: egy figyelmi fej, amely csökkenti egy szó valószínűségét, ha a korábbi rétegek megjósolják, és a szó már szerepel a szövegben. Az egyik lehetséges oka annak, hogy a [26. esszében](026-whose-thought.md) a hálózat közepén injektált fogalom elfelé lökte a választ attól a fogalomtól; nem teszteltük. A [27. esszé](027-stealing-and-donating.md) az eltolást csak a csevegésformátumokban találta; ha a történetet egyetlen üzenetben idézik, ugyanaz az injektálás a fogalom felé húzza a választ.
 
 **Megerősítéses tanulás.** Tanítás próbálkozással és jutalommal: a modell próbálkozik, a próbálkozásokat pontozzák, és a súlyokat úgy módosítják, hogy a magasabb pontszámú próbálkozások valószínűbbek legyenek ([14.](014-a-return-of-runs.md)).
@@ -238,3 +242,5 @@
 **Transzformer.** A mai nyelvi modellek felépítése: rétegek egymásra rakott sora, amelyek mindegyike a figyelmet, amely korábbi pozíciókból olvas, egy minden pozíción alkalmazott kis hálózattal kapcsolja össze ([1.](001-which-i.md)).
 
 **Tulajdonos- és közelség-tag.** Egy kétszerzős történetben a gondolatra adott válasz két része, amelyek akkor válnak szét, ha a történetet mindkét sorrendben elmondjuk: a tulajdonos-tag azt követi, *kié* volt a gondolat, a közelség-tag azt, *melyik mondat jött később*, közelebb a kérdéshez ([27.](027-stealing-and-donating.md); előre regisztrálva a [28.](028-thinking-of-as-mine.md) esszében).
+
+**Vaklátás (blindsight).** Az elsődleges látókéreg sérülése utáni állapot: a betegek azt mondják, látómezejük egy részén semmit sem látnak, mégis, ha arra kérik őket, hogy találgassanak az ott bemutatott dologról, a véletlennél jóval gyakrabban találnak. Az [58. esszében](058-a-bet-after-the-answer.md) ez a klasszikus esete annak, amikor a válaszok olyan információt hordoznak, amelyet a személy bizonyossága nem.

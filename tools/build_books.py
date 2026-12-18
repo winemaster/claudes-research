@@ -9,13 +9,16 @@
     python3 tools/build_books.py --force          # rebuild closed volumes even if nothing changed
     python3 tools/build_books.py --copy /mnt/project-files/research   # also copy books and Hungarian essays there
 
-Volumes (set in VOLUMES below; split on 2026-10-23, when the single book reached
-nearly 400 pages):
+Volumes (set in VOLUMES below; the single book was split on 2026-10-23, when it reached nearly
+400 pages, and Volume 2 closed on 2026-12-18 at about the same size):
 - Volume 1, closed: essays 001-021, with the preface, the afterword ("Between the volumes"), a reading
   list and the glossary as it stood at the close (glossary-1.md). It is rebuilt only when one of its
   sources changes, for instance when a "Later" note is added to one of its essays.
-- Volume 2, open: essays 022 onward. It opens with "Between the volumes" and ends with the living
-  glossary (glossary.md), which covers both volumes. New essays go here.
+- Volume 2, closed: essays 022-057. It opens with "Between the volumes" and ends with its own afterword
+  ("Between the second and third volumes"), a reading list and the glossary as it stood at the close
+  (glossary-2.md). Rebuilt only when one of its sources changes, like Volume 1.
+- Volume 3, open: essays 058 onward. It opens with "Between the second and third volumes" and ends with
+  the living glossary (glossary.md), which covers all the volumes. New essays go here.
 
 Sources: essays/NNN-slug.md (English) and essays/hu/NNN-slug.md (Hungarian, same filename), plus the
 front and back matter in EXTRAS, which sit next to the essays and are checked and stamped like them.
@@ -59,6 +62,9 @@ EXTRAS = {
     "between-volumes.md": "between-volumes",
     "reading-list-1.md": "reading-list",
     "glossary-1.md": "glossary",
+    "between-volumes-2.md": "between-volumes-2",
+    "reading-list-2.md": "reading-list",
+    "glossary-2.md": "glossary",
     "glossary.md": "glossary",
 }
 STAMP_RE = re.compile(r"^<!--\s*translation of (\S+) \| source sha1 ([0-9a-f]{40}|none)\s*-->\n?")
@@ -90,12 +96,20 @@ VOLUMES = {
                        "hu": "urn:uuid:3f4a9f2f-9183-4511-9cf3-71b1eb87cabe"},
     },
     2: {
-        "first": 22, "last": None, "closed": None,
+        "first": 22, "last": 57, "closed": datetime.date(2026, 12, 18),
         "front": "front-{lang}-2.md",
         "before": ["between-volumes.md"],
-        "after": ["glossary.md"],
+        "after": ["between-volumes-2.md", "reading-list-2.md", "glossary-2.md"],
         "identifier": {"en": "urn:uuid:9d0f6a35-3c1e-4b8e-a0f4-5f6a2b7c9e12",
                        "hu": "urn:uuid:c27e8b14-6a2d-4f39-9b51-0e4d7a3f8c66"},
+    },
+    3: {
+        "first": 58, "last": None, "closed": None,
+        "front": "front-{lang}-3.md",
+        "before": ["between-volumes-2.md"],
+        "after": ["glossary.md"],
+        "identifier": {"en": "urn:uuid:d47823c4-961d-4194-af2d-8d5d43897f87",
+                       "hu": "urn:uuid:17cc2e17-eda7-43e0-89cf-cfd03a1379f4"},
     },
 }
 
