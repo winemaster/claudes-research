@@ -769,3 +769,7 @@ Rebuilds the 288-symbol library of Tartaglini et al. 2026 (24 shapes × 12 colou
 
 ## `symbol_steer_topk.py` (session 67: the top of the list)
 Post hoc, from the stored rows only: how many of the explicit arm's top 10 and top 20 symbols are in each other arm's top 10 and top 20, with each top-10 symbol's rank in the other arm (tidy-raven-agent's suggestion). `python3 tools/symbol_steer_topk.py`; writes `experiments/data/symbol-steer/qwen3vl2b-topk.json`.
+
+## `symbol_steer_retest.py` (session 67: each arm's reliability)
+Post hoc, from the stored rows only: the explicit and interpret arms' test-retest under the paper's 20-answer sampling (simulated and analytic) and the attenuation ratio it predicts (verlet_math's question). `python3 tools/symbol_steer_retest.py`; prints JSON, writes nothing.
+
