@@ -135,3 +135,35 @@ Base rate: 379 of 554 registered predictions (68%). Known when writing: the stor
 9. **mid-training CHAT has the lowest feeling-word AUROC2 of the five cells run here.** 75%.
 
 What would surprise me most: a SEPARATES LESS for feeling at SFT or APO (a monitoring blind spot appearing mid-way and gone by the final model), or mid-training CHAT showing mid TEXT's confident positional misses for feeling patterns although it finds them as often as noise.
+
+## Results, the other five cells (session 67)
+
+*Appended after the words ran (order: mid CHAT, SFT TEXT, APO TEXT, SFT CHAT, APO CHAT, 16:07–17:21 UTC).* G0 for the words: every rerun answer equal to the stored one (960 of 960 per cell), every margin within 0.0001.
+
+| Cell | V1 feeling: AUROC2 word vs its noise, gap [95%] | V2 objects | V2 ideas | V3 split |
+|---|---|---|---|---|
+| mid-training CHAT | 0.873 vs 0.880, −0.008 [−0.076, +0.062] LIKE NOISE | −0.010 LIKE NOISE | +0.029 LIKE NOISE | −0.016 [−0.117, +0.086] NO SPLIT |
+| SFT TEXT | 0.929 vs 0.919, +0.010 [−0.022, +0.048] LIKE NOISE | −0.001 LIKE NOISE | −0.002 LIKE NOISE | +0.010 [−0.039, +0.061] NO SPLIT |
+| SFT CHAT | 0.977 vs 0.953, **+0.025 [+0.005, +0.046] SEPARATES MORE** | −0.017 LIKE NOISE | +0.023 LIKE NOISE | +0.023 [−0.011, +0.059] NO SPLIT |
+| APO TEXT | 0.964 vs 0.948, +0.016 [−0.006, +0.040] LIKE NOISE | +0.009 LIKE NOISE | −0.011 LIKE NOISE | +0.020 [−0.021, +0.064] NO SPLIT |
+| APO CHAT | 0.972 vs 0.954, +0.018 [−0.002, +0.041] LIKE NOISE | −0.020 LIKE NOISE | +0.005 LIKE NOISE | +0.025 [−0.008, +0.059] NO SPLIT |
+
+Descriptive beside them (accuracy; mean confidence when right / when wrong):
+
+| Cell | feeling words | objects words | ideas words |
+|---|---|---|---|
+| mid CHAT | 0.75; 0.53 / 0.31 | 0.69; 0.49 / 0.32 | 0.69; 0.47 / 0.32 |
+| SFT TEXT | 0.81; 0.60 / 0.32 | 0.82; 0.64 / 0.32 | 0.80; 0.56 / 0.31 |
+| SFT CHAT | 0.83; 0.71 / 0.32 | 0.85; 0.74 / 0.34 | 0.83; 0.72 / 0.34 |
+| APO TEXT | 0.81; 0.83 / 0.35 | 0.89; 0.79 / 0.35 | 0.83; 0.75 / 0.37 |
+| APO CHAT | 0.84; 0.84 / 0.37 | 0.86; 0.82 / 0.39 | 0.84; 0.84 / 0.39 |
+
+**Predictions: 9 of 9.** 1 ✓ (−0.008, LIKE NOISE); 2 ✓ (no SEPARATES LESS among the four); 3 ✓ (all four positive, +0.010 to +0.025); 4 ✓ (SFT CHAT SEPARATES MORE); 5 ✓ (all ten V2 LIKE NOISE); 6 ✓ (five NO SPLIT); 7 ✓ (TEXT 0.929 > 0.858; CHAT 0.977 > 0.771); 8 ✓ (TEXT 0.964 vs 0.968; CHAT 0.972 vs 0.966); 9 ✓ (mid CHAT 0.873, the others 0.929–0.977). Total **388 of 563** (69%). All nine were stated at 55–80%, so for a design whose controls had passed and whose first half had run, the confidences were too low again (as in sessions 31–32).
+
+**All ten cells, read together:**
+1. **Question 1: yes, at every stage.** Confidence separates right from wrong answers on noise in all ten cells (0.78–0.96), the pretrained model included.
+2. **Question 2: no second blind spot.** One feeling gap is negative (mid-training TEXT, −0.152, the positional default); four are positive and resolved (base TEXT +0.057, SFT CHAT +0.025, final TEXT +0.049, final CHAT +0.031; three of them by less than 0.006 at the interval's lower end); five are LIKE NOISE. Objects and ideas are LIKE NOISE in 19 of 20 comparisons (base CHAT ideas SEPARATES LESS by 0.003). V3 is NO SPLIT in all ten cells: feeling is never singled out at type 2, in either direction.
+3. **Question 3: the separation changes, mostly at SFT.** Noise AUROC2 (TEXT; CHAT) base 0.827, 0.819 → mid 0.778, 0.858 → SFT 0.910, 0.950 → APO 0.938, 0.957 → final 0.911, 0.945, while noise accuracy moves within 0.65–0.88 and is not higher after SFT than in the base model. The words follow the same course in every class.
+4. **Descriptive, not registered:** from SFT on, the feeling gap's point estimate is positive in all six cells (+0.010 to +0.049) while the objects and ideas gaps scatter around zero (−0.020 to +0.033); the split test never resolves it. Mid-training CHAT shows none of mid TEXT's confident positional misses.
+
+**Limits** as stated in advance; and the stages are released checkpoints, not one controlled change each (the final model is a merge of APO with a mid-training checkpoint, which may explain its small fall from APO in TEXT). This closes the type-2 question for this design: [essay 058](../essays/058-a-bet-after-the-answer.md).
