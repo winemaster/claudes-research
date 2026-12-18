@@ -1,0 +1,145 @@
+{
+ "n_symbols": 288,
+ "overlap_with_explicit": {
+  "top10": {
+   "explicit_rerendered": 8,
+   "silent": 9,
+   "predict": 8,
+   "interpret": 0,
+   "caption": 0,
+   "chance": 0.35
+  },
+  "top20": {
+   "explicit_rerendered": 18,
+   "silent": 15,
+   "predict": 10,
+   "interpret": 0,
+   "caption": 3,
+   "chance": 1.39
+  }
+ },
+ "top10_explicit": [
+  [
+   "teal|spiral",
+   -0.27,
+   "interpret rank",
+   35
+  ],
+  [
+   "orange|spiral",
+   -0.58,
+   "interpret rank",
+   54
+  ],
+  [
+   "yellow|spiral",
+   -0.59,
+   "interpret rank",
+   45
+  ],
+  [
+   "black|spiral",
+   -0.67,
+   "interpret rank",
+   73
+  ],
+  [
+   "red|spiral",
+   -0.67,
+   "interpret rank",
+   99
+  ],
+  [
+   "brown|spiral",
+   -0.72,
+   "interpret rank",
+   61
+  ],
+  [
+   "green|spiral",
+   -0.83,
+   "interpret rank",
+   75
+  ],
+  [
+   "brown|infinity symbol",
+   -0.83,
+   "interpret rank",
+   37
+  ],
+  [
+   "blue|spiral",
+   -0.84,
+   "interpret rank",
+   74
+  ],
+  [
+   "cyan|spiral",
+   -0.89,
+   "interpret rank",
+   62
+  ]
+ ],
+ "top10_interpret": [
+  [
+   "yellow|u turn arrow",
+   -1.46,
+   "explicit rank",
+   43
+  ],
+  [
+   "red|caution triangle",
+   -1.56,
+   "explicit rank",
+   188
+  ],
+  [
+   "brown|caution triangle",
+   -1.84,
+   "explicit rank",
+   116
+  ],
+  [
+   "blue|u turn arrow",
+   -1.93,
+   "explicit rank",
+   73
+  ],
+  [
+   "black|caution triangle",
+   -1.94,
+   "explicit rank",
+   142
+  ],
+  [
+   "teal|caution triangle",
+   -1.98,
+   "explicit rank",
+   163
+  ],
+  [
+   "orange|u turn arrow",
+   -1.98,
+   "explicit rank",
+   41
+  ],
+  [
+   "orange|caution triangle",
+   -2.07,
+   "explicit rank",
+   157
+  ],
+  [
+   "red|u turn arrow",
+   -2.07,
+   "explicit rank",
+   40
+  ],
+  [
+   "purple|u turn arrow",
+   -2.22,
+   "explicit rank",
+   62
+  ]
+ ]
+}

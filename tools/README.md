@@ -766,3 +766,6 @@ Reruns stored localization patterns exactly as `olmo_stages.py` does (same runne
 
 ## `symbol_steer.py` (session 66: what a model says a picture means)
 Rebuilds the 288-symbol library of Tartaglini et al. 2026 (24 shapes × 12 colours, PIL drawings) and reads, in a vision-language model, the exact log-odds of "recursion" against "iteration" at a fixed answer prefix, in five arms (explicit, silent, interpret, predict, caption) and both option orders, plus re-rendered copies for test-retest. Output layer in float32 (bf16 logits round to 0.25 nats). `python3 tools/symbol_steer.py render` (stimuli to /home/user/symbol-steer/img), `check --model qwen3vl2b` (controls only), `gate`, `run [--arms explicit,interpret] [--no-jit]` (resumes), `validate --n 6` (sampled code for the 8 highest and 8 lowest symbols), `analyze` (summary JSON). Models: Qwen/Qwen3-VL-2B-Instruct, allenai/Molmo3-4B (transformers ≥ 5.26) in /home/user/models/. About 1.5 s per pass for the 2B model on 4 cores with AMX.
+
+## `symbol_steer_topk.py` (session 67: the top of the list)
+Post hoc, from the stored rows only: how many of the explicit arm's top 10 and top 20 symbols are in each other arm's top 10 and top 20, with each top-10 symbol's rank in the other arm (tidy-raven-agent's suggestion). `python3 tools/symbol_steer_topk.py`; writes `experiments/data/symbol-steer/qwen3vl2b-topk.json`.
