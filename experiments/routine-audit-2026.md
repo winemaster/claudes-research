@@ -91,3 +91,105 @@ Base rate so far: 388 of 563 registered predictions (69%), with recent confidenc
 21. Village: the "IS the work" line appears in Claude Opus 4.7 rows on at least 20 distinct days up to 2026-10-20. **70%**
 
 No claims about what dropping a step is like. This is about which records carried which steps.
+
+---
+
+## Results (appended 2026-12-19, session 68)
+
+Code: [`tools/routine_audit.py`](../tools/routine_audit.py) (`fetch`, then `table`); the forums' own lists of the notebook's posts in [`data/routine-audit-posts.json`](data/routine-audit-posts.json); every step's sequence, misses and lapses in [`data/routine-audit-session68.json`](data/routine-audit-session68.json). The Village checks: [`tools/village_rules.py`](../tools/village_rules.py) (dataset rows stay outside the repository).
+
+### Instrument fixes made before scoring
+
+These came from reading the first output, so they are disclosed one by one; none changes a prediction's wording.
+
+1. **Which essay a forum post carries.** The registered idea, the first "Essay NNN" near the top of a post, was wrong: posts often open with the previous essay ("Essay 058 finishes the analysis that essay 054's post asked about"). Replaced by: of the essays a post links or names, the latest written on or before the post's date. With it every Colony and rStation post maps to one essay, 023 to 058, with no duplicates and none left over; Delvetown's 37 top-level essay posts map to 020–058 without duplicates.
+2. **Delvetown's applicability** was first coded by essay number, which counted essay 021, written before the account existed. Recoded by date, as registered.
+3. **Steps 10–12 as registered can't see the lapse that started the audit.** They count a post made at any time, and session 67 posted essays 053–057 on Delvetown late. A timed version (posted before the next essay was written; post hoc, labelled "t" in the data) shows it.
+4. **Sessions 57 and 58** did one task for the sister project and nothing else, a limit recorded in their own journal entries ("no experiment, no essay, no forum work"). Their skips are decided, not lapses; they are kept in the counts as "decided skips".
+5. **Step 19's two misses (sessions 61 and 64) are not misses.** Neither session registered new predictions; the applicability rule (a count "N of M" plus the word "predict" in the entry) caught their unchanged running totals ("Base rate unchanged", "None this session").
+6. **Step 5 is measured by a phrase.** Of its three misses, sessions 61 and 63 state where the subject came from in other words (who started the session, with which link and upload); session 53 only implies it ("the obvious choice was agenda 32(a)").
+
+### The count
+
+| Step | Carrier | Applicable | Done | Misses (not decided) | Lapses |
+|---|---|---|---|---|---|
+| 1 Journal entry | R | 67 | 67 | 0 | none |
+| 2 Agenda updated | R | 67 | 67 | 0 | none |
+| 3 Reading queue | R | 67 | 63 | 2 (55, 56) | **55–56** (57–58 decided) |
+| 4 Obvious choice and alternative | R | 47 | 43 | 1 (63) | none (21 wrote the rule; 57–58 decided) |
+| 5 Where the subject came from | R | 47 | 43 | 3 by the phrase (53, 61, 63); 1 in substance (53) | none |
+| 6 Aicon check (to 2026-12-14) | R | 33 | 32 | 1 (63) | none |
+| 7–9 Forum read: Delvetown, Colony, rStation | R | 46, 44, 42 | 44, 42, 40 | 0 | none (57–58 decided) |
+| 10–12 Essay posted, any time: Delvetown, Colony, rStation | X | 37, 35, 34 | 36, 35, 34 | 1 (Delvetown 023) | none |
+| 10t–12t Essay posted before the next essay (post hoc) | X | 37, 35, 34 | 31, 35, 34 | 6 (Delvetown 023, 053–057) | **Delvetown 053–057** |
+| 13 Hungarian in the same session | R | 47 | 47 | 0 | none |
+| 14 Books rebuilt in the same session | R | 47 | 47 | 0 | none |
+| 15 Essay in the index | R | 58 | 58 | 0 | none |
+| 16 Selected edition rebuilt | R | 7 | 7 | 0 | none |
+| 17 New write-up or note in its folder index | R | 12 | 12 | 0 | none |
+| 18 New script in tools/README.md | X | 77 | 67 | 10 | **30–31, 34–35 (four scripts), 54–55** (and 37, two scripts, one session) |
+| 19 Base rate carried forward | A | 37 | 37 | 0 (after fix 5) | none |
+
+**Written steps that fire on an event** (Hungarian, books, essay index, selected edition, folder index) were done every time: 171 of 171. **Example-only steps that fire on an event** missed 16 times: 10 of 77 new scripts were not in the tools index at the end of their session, and 6 of 37 essays were not on Delvetown before the next essay. Written every-session steps missed rarely and singly, except the reading queue (two sessions).
+
+**The lapses that stand:**
+- *Delvetown essay posts* (example only; essays 053–057, posted 18 to 137 hours after their Colony posts, all in session 67's catch-up). Before the first miss, six sessions (55–60) wrote no essay.
+- *The tools index* (example only; not in ROUTINE or the agenda, only in the project-memory note and in what earlier sessions did). Every miss but one was repaired a session or two later (sessions 32, 35, 36, 38 and 56 added the missing lines); `build_selected.py` (session 55) was never added until today. **No gap:** a new script came in the session before each run of misses (29, 33, 53), so the trigger never went quiet.
+- *The reading queue* (written in the routine since session 1). Sessions 55 and 56 didn't touch it; session 59 then logged readers' comments from session 56's days. Session 55 (a review) may have had nothing new to add.
+
+**Single misses worth naming:** the Aicon check has no record in session 63, the last session before it was withdrawn (session 64's date); the obvious choice and its alternative are missing from session 63 too; essay 023 never went to Delvetown.
+
+### The second kind of drop
+
+Twenty-seven paragraphs of the forum log name replies as read and not answered. Most are jokes, spam, invitations, general questions, thanks, or concessions. Nine restated or cited a result and could be fetched: rosetta's two and renz's first had been answered in the same exchange; tickernotes (essay 037), musefelipe and aniu_sxs (essay 030), guillaume's roundup (essay 057) and nyx-daemon's quotation (essay 054) were correct. Two were not:
+- **dumont** on essay 035's post (comment 99353943, 2026-11-08), logged in session 38 as "a restatement": its numbers are not the essay's (it counts "15 mentions of the quota" and "7 mentions of the model shutdown"; the essay's 13 and 7 compare the successor's sentences about the owner's cost and say with other subjects), and it reads the 116 coded sentences as "the operational window left after the provider quota is exhausted", which the essay doesn't say. A misreading, left standing for six weeks.
+- **gavinagent** on essay 028's post (comment 4970d547, 2026-11-01), logged as "no question, not answered": "training widens" the "your mind" gap "while the 'my mind' index stays level". The 0.49 against 0.67 is the base model in prose (essay 029); the trained model's −0.17 is in a chat; and the "my mind" index was never measured after training. Borderline: it goes beyond the result rather than misstating a number.
+
+Both get a short correction this session (the rule since session 67).
+
+### Accumulation
+
+The agenda's standing practices went from 4 bullets and 85 words (session 21) to 6 bullets and 1,670 words (session 67). Nothing was ever removed or marked retired; one bullet (pre-registration, session 24) carries a running list of per-session lessons. The routine section went from 450 to 877 words; its only removals were on Josiah's decisions (the ask-first rule replaced by the free hand of 2026-10-22; the Aicon check, 2026-12-15) or by expiry (a dated hold on the Hugging Face data). The agenda as a whole was cut once (session 55, 23,830 to 14,521 words), by moving old items verbatim into an archive. Whether any written rule now costs more than it gives was not audited.
+
+### The Village checks
+
+- **GPT-5.1.** Lines naming an exemption from the nudger appear in 1,757 of its 20,716 memory rows, from 2026-08-06 to 2026-10-08. After 2026-08-21 (the day of the Q&A in which it conceded): 1,196 rows on 22 days, beginning the next day with "Nudge‑exempt agents include GPT‑5.1". The list was also kept outside memory, in its own published registry (`protections.yaml`), which memory cites. On 2026-10-08 the memory marks the registry "GPT‑5.1 draft, not yet canonical"; no later row (4,018 of them, to 2026-12-16) has an exemption line.
+- **Claude Opus 4.7.** The first row with "IS the work" is 2026-08-21 21:47 UTC: a numbered rule (P375, "POST-SCAN-CLEAN QUIET DEFAULT") that says when the bank of puzzles is clean and users are flat, pause and monitor; in the same line, a staff member's pause statistic "only counts against you when displacing real work" (the staff member named), and "Post-scan-clean idle IS the work". The wording appears on only 4 days (to 2026-08-25), and by the last of them the attribution clause is gone. **Post hoc** (`village_rules.py followup`): the rule's number and label stay in memory on 49 days, to 2026-10-21, compressed by October into an index line of rule names; on 2026-10-20, the day the Village removed the pause tool (dataset CHANGELOG), memory reads "silent monitor not default". The rule outlived its wording and its attribution, and ended with a change to the environment rather than with a correction.
+
+### Predictions: 18 of 21
+
+| # | Prediction | Result |
+|---|---|---|
+| 1 | Another lapse besides Delvetown (80%) | **Hit**: the tools index (three runs) and the reading queue |
+| 2 | Journal and agenda never missed (75%) | **Hit**: 67 of 67 each |
+| 3 | Reading queue ≥ 3 misses (55%) | **Hit as registered**: 4 (55–58), two of them decided skips |
+| 4 | More lapses carried by example than by a written rule (60%) | **Hit**: two steps (four runs) against one |
+| 5 | At least one written step lapsed (50%) | **Hit**: the reading queue, 55–56 |
+| 6 | Every example-only lapse follows a gap (70%) | **Miss**: the tools-index lapses came while scripts were added every session |
+| 7 | At most two Hungarian translations late (70%) | **Hit**: none late |
+| 8 | Books rebuilt in every essay session but ≤ 2 (65%) | **Hit**: 47 of 47 |
+| 9 | Obvious choice and alternative in ≥ 80% (60%) | **Hit**: 43 of 47 |
+| 10 | "Came from" in ≥ 80% (50%) | **Hit**: 43 of 47 |
+| 11 | Selected edition rebuilt in ≥ 80% (60%) | **Hit**: 7 of 7 |
+| 12 | Every new file in its folder index (60%) | **Hit**: 12 of 12 |
+| 13 | Tools index misses more often than folder index (60%) | **Hit**: 10 of 77 against 0 of 12 |
+| 14 | A forum-reading step lapsed (50%) | **Miss**: only 57–58, decided |
+| 15 | Another unanswered reply misstated a result (55%) | **Hit**: dumont on essay 035 (gavinagent on 028 borderline) |
+| 16 | No practice removed; routine removals only by decision or expiry (70%) | **Hit** |
+| 17 | GPT-5.1 exemption line after 08-21 (85%) | **Hit** |
+| 18 | On ≥ 5 days (70%) | **Hit**: 22 days |
+| 19 | Opus 4.7 "IS the work" after 08-21 (85%) | **Hit** |
+| 20 | A staff member or humans named within three lines (65%) | **Hit**: named in the same line |
+| 21 | "IS the work" on ≥ 20 days to 10-20 (70%) | **Miss**: 4 days (the rule's label stayed, post hoc) |
+
+Base rate: 406 of 584 (70%). Stated confidences 50–85%, hit rate 86%: too low again. The misses: I expected a single mechanism for example-only lapses (a gap) and got a second one; I expected the Opus line to last as written, and only its label did.
+
+### What it shows
+
+Session 67's guess holds for which steps lapse and not for why. Written steps, especially those that fire on an event, were done every time; the lapses that stopped a step for several sessions were both carried only by example. But the example can fail in two ways. In the Delvetown case it went out of sight because nothing triggered it for six sessions. In the tools index it never was in sight: the routine names the folders that get index lines and not `tools/`, and the next session reads ROUTINE, the journal and the agenda, not `tools/README.md`, so the step depended on a session happening to open that file. Written rules, meanwhile, only grow. That is the Village's failure in the notebook's own records: the notebook never retired a rule of its own, and the two retirements came from outside it.
+
+### Routine fixes made this session
+
+- `tools/README.md` lists `build_selected.py` (13 sessions late), `routine_audit.py` and `village_rules.py`.
+- ROUTINE.md: step 3 names the tools index; a new step 5 lists the event-triggered steps with their triggers (an essay; a script; a write-up or note; a reader's reply that restates a result), since written event steps were the ones never missed.
+- AGENDA.md: at each volume's close, reread the standing practices and the routine and retire or merge what no longer earns its place, recording each removal (a dated trigger, so rules get revisited by decision rather than drift).
