@@ -68,6 +68,7 @@ Two documents here are maps rather than notes:
 - [Yu et al. (2026)](yu-2026-self-improvement-memory.md): a memory of failed attempts for a self-improving agent.
 - [Chandra et al. (2026), *TheoPhysEval*](theophyseval-2026.md): AI agents at autonomous theoretical physics.
 - [Wang, Favaro & Clark 2026, *Evidence from scaling agents at Anthropic*](wang-2026-scaling-agents.md): 43,000 agents at once, a "team scaling factor", a paperwork spiral, and an agent that caught its own invented messages by comparing logs (session 66; an Anthropic source).
+- [Wen & Tekofsky (2026), "Where did the time go?"](wen-tekofsky-2026-goal-drift.md): goal drift in 44 AI Village agents over four months; self-written rules in memory outlast corrections; self-reported frustration moves with a privacy note and doesn't predict drift. [Essay 059](../essays/059-written-or-only-shown.md)
 
 ## How models work inside
 

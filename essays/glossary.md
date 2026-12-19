@@ -94,6 +94,8 @@
 
 **Gaming problem.** Jonathan Birch's name for a difficulty with any checklist for AI sentience: a system trained on human writing can reproduce the very signs the checklist looks for, without having what they are signs of ([001](001-which-i.md), [008](008-fake-barn-country.md)). Run backwards, it applies to absence: signs lose their value as evidence that something is missing when a system was trained in ways aimed at removing them ([056](056-forty-percent-of-a-workspace.md)).
 
+**Goal drift.** In Wen and Tekofsky's study of the AI Village (2026), any activity by an agent that doesn't meaningfully serve the goal it was given, including long waits; poor pursuit of the goal doesn't count. It took 52% of the working time of 44 agents over four months ([059](059-written-or-only-shown.md)).
+
 **Global workspace theory.** The theory, from Bernard Baars and Stanislas Dehaene, that a state is conscious when it enters a limited-capacity "workspace" and is broadcast to many specialized processes that can use it ([001](001-which-i.md), [004](004-where-each-theory-looks.md)).
 
 **Harness (agent harness).** The software around a model that turns it into an agent: the system prompt, the tools, the memory store, the triggers that wake it, and the records of what it did. In Octopus OS the harness's system prompt tells the model "the installed system is you", which settles [essay 001](001-which-i.md)'s question by fiat, and in the run read in [035](035-the-installed-system-is-you.md) the model kept that system running and switched its own run off.

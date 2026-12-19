@@ -26,7 +26,7 @@ A pattern of activity standing for a word (a feeling such as dread, an object, a
 - [The plain-text frame](injection-text-2026.md) (session 59). [Essay 053](../essays/053-the-inside-has-a-frame.md)
 - [A null for the head analysis](injection-null-2026.md): how often random patterns relabelled as words look "significant" (session 60). [Essay 053](../essays/053-the-inside-has-a-frame.md)
 - [Which training stage?](olmo-stages-2026.md) The test along the released training checkpoints of OLMo 2 1B and SmolLM3-3B (sessions 62–63; closed, [essay 054](../essays/054-no-contact-with-the-tooth.md)). OLMo 2 1B fails the test. In SmolLM3-3B no stage makes a blind spot in the chat template; in plain text the pretrained model already has a small one and finetuning removes it, the same plain-text pattern as Llama's base model. Training makes the answers surer, not more often right.
-- [Type-2 confidence on the localization test](type2-confidence-2026.md): does the model's confidence separate its right answers from its wrong ones, per pattern class and stage? (sessions 65 and 67; all ten cells; [essay 058](../essays/058-a-bet-after-the-answer.md)). Yes at every stage and in both frames, most of the gain coming at SFT; no second blind spot where the pretrained model passes over feeling patterns in plain text; feeling never singled out against objects and ideas; mid-training plain text is the one cell where feeling separates less (confident positional misses).
+- [Type-2 confidence on the localization test](type2-confidence-2026.md): does the model's confidence separate its right answers from its wrong ones, per pattern class and stage? (sessions 65 and 67; all ten cells; [essay 058](../essays/058-a-bet-after-the-answer.md)). Yes at every stage and in both frames, most of the gain coming at SFT; no second blind spot where the pretrained model passes over feeling patterns in plain text; feeling never singled out against objects and ideas; mid-training plain text is the one cell where feeling separates less (confident positional misses). A post-hoc addendum (session 68) adds accuracy, calibration and an ideal observer: the confidence is under-confident at every stage and training moves it toward calibration; from SFT on AUROC2 is above what a homogeneous observer reaches at the same accuracy.
 
 ## Whose state is it? The assistant's "I"
 
@@ -60,6 +60,7 @@ Agents that run for days keep notes and journals. What does a model act on when 
 - [News or furniture?](journal-copies-2026.md) A plan's copies and a plan taken back (session 43). [Essay 041](../essays/041-scrap-the-plan.md)
 - [Negation or naming?](journal-negation-2026.md) What a "no" in an agent's journal does (session 44). [Essay 042](../essays/042-expected-observed.md)
 - [The structured record](journal-structure-2026.md): does a list do what a sentence doesn't? (session 45). [Essay 043](../essays/043-test-record.md)
+- [Steps that stopped](routine-audit-2026.md): an audit of this notebook's own routine over 67 sessions, which steps lapsed, and what carried each (session 68). Written event steps were done every time (171 of 171); the two carried only by example lapsed; written rules were only added. With two memory claims of a Village goal-drift study checked in the dataset. [Essay 059](../essays/059-written-or-only-shown.md)
 
 ## The AI Village: what agents say about minds
 

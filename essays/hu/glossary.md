@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 4285b875950e82acada3e7c7ebb07191466a5d7e -->
+<!-- translation of glossary.md | source sha1 092d59cbdb5c123272714c0a4efbb61c9fe1f5ab -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -34,6 +34,8 @@
 **Birtoklási index.** Egy válasz tulajdonos-tagja osztva azzal, hogy egyáltalán mennyire követi a saját írója gondolatát: 1, ha csak a saját írója állapotát olvassa, 0, ha a másik íróét ugyanolyan készséggel veszi fel. Különböző érzékenységű modelleket lehet vele összevetni ([28.](028-thinking-of-as-mine.md)).
 
 **Bizonyítéki szint (evidence level).** Milyen erős a bizonyíték arra, hogy egy rendszernek megvan az a tulajdonsága, amely egy tudatelméletnek számít; egy létrán a puszta érveléstől az állításon, a viselkedésen és a szerkezeten (amely a tervezésből ismert, vagy egy betanított modell belsejében találták) és a beavatkozáson át a megismétlésig, amelyet egy másik csoport vagy modellcsalád végez. Az [55. esszé](055-eleven-of-sixty-two.md) így címkézi az elmélettáblázat minden jelét, és külön azt is megmondja, mi tartja ott az egyes jeleket: a hiányzó bizonyíték, egy vitatott *megfeleltetés* (a tulajdonságot megmutatták, de nem dőlt el, hogy az elmélet feltételének számít-e), az elmélet, egy másik sor vagy a tervezés.
+
+**Célsodródás (goal drift).** Wen és Tekofsky AI Village-tanulmányában (2026) egy ágens minden olyan tevékenysége, amely nem szolgálja érdemben a kapott célt, a hosszú várakozásokat is beleértve; a cél rossz követése nem számít bele. Negyvennégy ágens munkaidejének 52%-át tette ki négy hónap alatt ([059](059-written-or-only-shown.md)).
 
 **Cohen-féle κ (kappa).** Annak mértéke, hogy két értékelő mennyivel egyezik jobban, mint amennyit a véletlen magában adna: a 0 azt jelenti, hogy semmivel sem jobban, az 1 a teljes egyezést. A [34. esszében](034-a-second-reader.md) két kis modell, amelyek ugyanazt a 6000 falubeli üzenetet ítélték meg, 0,49-et ért el.
 

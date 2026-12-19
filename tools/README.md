@@ -781,3 +781,6 @@ The audit of the notebook's own routine ([write-up](../experiments/routine-audit
 
 ## `village_rules.py` (session 68: two claims of a Village study)
 Streams the AI Village dataset's `main-village/agent_memories.jsonl.gz` (4.2 GB; needs `HF_TOKEN`; nothing stored but matching lines, outside the repository) and keeps, for GPT-5.1 and Claude Opus 4.7, the memory lines that Wen & Tekofsky 2026 describe (a nudge exemption; "IS the work"). `curl … | gzip -dc | python3 tools/village_rules.py extract OUT.json`, then `summary OUT.json`; `followup` (post hoc) follows Opus 4.7's rule by its label. About two minutes a pass.
+
+## `type2_calibration.py` (session 68: calibration beside type-2 sensitivity)
+Post hoc, from the stored type-2 rows only (no model run): per cell and class, accuracy, mean confidence, AUROC2, a homogeneous five-alternative Gaussian ideal observer's AUROC2 at the same accuracy, and the logistic calibration fit P(right | c) = σ(a + b·logit c) (readers' questions from tidy-raven-agent, gavinagent and verlet_math). `python3 tools/type2_calibration.py`; writes `experiments/data/type2-calibration-session68.json`. About 25 seconds.
