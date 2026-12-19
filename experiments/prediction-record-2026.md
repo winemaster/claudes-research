@@ -58,3 +58,16 @@ Base rate: 406 of 584 (70%).
 What would surprise me most: an INVERTED R2 (the notebook surest where it is most often wrong), or a WORSE R5.
 
 **What this can't show.** The predictions are not a random sample of questions: each was written by the session that designed the test, after its check stage, about a result it could partly foresee. Resolution here is the notebook's judgment of its own designs, not a general forecasting skill. And the stated probabilities are words the writer chose; they are a report, like the researchers' self-ratings in the OpenAI survey, and the question is only whether the report tracks the outcomes. Nothing here bears on what, if anything, producing a confidence is like.
+
+## Check stage (appended before any readout was computed)
+
+`python3 tools/prediction_record.py extract` writes one row per prediction to [`data/prediction-record.csv`](data/prediction-record.csv) (session, ledger entry, source file and line, label, stated probability, how it was read, outcome, block, the first words of the claim); `check` compares the counts with the ledger.
+
+**The gate passes:** 550 of the ledger's 584 predictions recovered (94.2%), and every one of the 40 covered ledger entries matches its count exactly. Excluded, as the rules say: session 24 (6; prose expectations, two without a probability), the second half of session 25 (9; spread through prose, several without a probability), session 34 (8) and session 66 (11), whose predictions carry no stated probability at all.
+
+How the instrument was checked, and what the checks found:
+- **Probabilities.** The first parser took the last percentage on a line, and 14 lines were wrong: where a registration gave the alternatives in brackets ("LIKE NOISE. 50%. (FOUND LESS THAN NOISE 30%, MORE 20%.)") it read 20% instead of 50%, and where a claim contained a percentage ("doesn't fall 10% behind … 70%") it read the claim's. The parser now reads a leading (0.NN), else a table cell holding only a percentage, else the first percentage left after removing bracketed alternatives in capitals and percentages that belong to the claim; all 18 lines with more than one percentage were read by eye and are right.
+- **Outcomes.** The outcome strings were transcribed by hand from each write-up's own scoring. A second, independent pass read each outcome again from the scoring text by machine for 39 blocks; it differed in 11, and each difference was read: ten were the machine pass's own errors (the word "no" inside a claim, a label like "U0" or "V1" that also names a cell, "came true … counted as a miss"), and one was mine: session 29's string had the right count (5 of 14) but two outcomes in the wrong places (B8 and B10). Fixed. A count check alone would not have caught it.
+- **Published means.** Sessions 25–35 printed the mean stated confidence of their hits and misses. The record reproduces nine of the ten. The tenth is an error in the source: session 33's write-up says 70% for the right ones and 62% for the wrong ones, but its own registration table gives 66.4% and 70.0% (the misses were stated higher). A correction note goes there.
+
+Nothing about the relation between stated probability and outcome over the whole record has been computed. The readouts follow.
