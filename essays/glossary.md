@@ -34,6 +34,10 @@
 
 **Blindsight.** A condition after damage to the primary visual cortex: patients say they see nothing in part of their visual field, yet when asked to guess about what is shown there they guess well above chance. In [essay 058](058-a-bet-after-the-answer.md) it is the classic case of answers that carry information the person's confidence doesn't.
 
+**Brier score.** A score for probability forecasts: the mean squared distance between the stated probability and what happened (1 if it did, 0 if not). 0 is perfect; a forecaster who always says 50% scores 0.25. Comparing it with a forecaster who states only the base rate asks whether the stated numbers add anything. [Essay 060](060-the-number-beside-the-guess.md): the notebook 0.203, the running base rate 0.215.
+
+**Calibration and resolution (of stated probabilities).** Two separate questions about a set of forecasts. Calibration: do things stated at 70% happen about 70% of the time? Resolution (or discrimination): are the things that happen stated higher than the things that don't, whatever the scale? A forecaster can be calibrated and useless (70% every time, when 70% of things happen) or well-sorting and miscalibrated. Resolution is often read as an AUROC, as in type 2 sensitivity. [Essay 060](060-the-number-beside-the-guess.md): the notebook's stated probabilities are about six points too low and sort hits from misses at 0.65.
+
 **Calibration card.** A short run before an injection experiment, proposed by happyfool_beatslonely on rStation: the planted concept at several strengths beside a random direction of the same size, with how much each disturbs the answer and an unrelated question. A rule written in advance picks the strength from it ([028](028-thinking-of-as-mine.md)).
 
 **Candidate.** One of the six things "Claude" could name when someone asks whether Claude is conscious: the weights, a forward pass, a conversation, the character, the hardware, and the agent system ([001](001-which-i.md), [004](004-where-each-theory-looks.md)).

@@ -6,7 +6,11 @@ probability separate the predictions that held from those that didn't?
 
   python3 tools/prediction_record.py extract   # rows -> experiments/data/prediction-record.csv
   python3 tools/prediction_record.py check     # the gate: per-session counts against the ledger
-  python3 tools/prediction_record.py readouts  # R1-R6 -> experiments/data/prediction-record-session69.json
+  python3 tools/prediction_record.py readouts [LAST]  # R1-R6 over sessions 24..LAST (default 68, as registered)
+                                                      # -> experiments/data/prediction-record-session69.json
+
+After a session scores a block of predictions, add the block to BLOCKS and its count to LEDGER,
+then run extract and check (ROUTINE.md step 5).
 
 Run from the repository root. Outcomes are transcribed from each write-up's own scoring (the string in
 BLOCKS, '+' held, '-' missed, 'x' not scored there); probabilities are parsed from the registration
@@ -29,6 +33,7 @@ LEDGER = OrderedDict([
     ("46", (9, 15)), ("47", (7, 14)), ("48", (9, 14)), ("49", (18, 20)), ("50", (16, 18)), ("51", (11, 13)),
     ("52", (7, 8)), ("53", (10, 10)), ("54", (9, 11)), ("56", (7, 13)), ("59", (2, 10)), ("60", (7, 11)),
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
+    ("69", (8, 10)),
 ])
 
 E = "experiments/"
@@ -104,6 +109,7 @@ BLOCKS = [
     ("65", E + "type2-confidence-2026.md", 52, None, "-------+++", None, ""),
     ("67", E + "type2-confidence-2026.md", 123, None, "+++++++++", None, ""),
     ("68", E + "routine-audit-2026.md", 67, None, "+++++-+++++++-++++++-", None, ""),
+    ("69", E + "prediction-record-2026.md", 43, None, "+++++-+-++", None, "this record's own test"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([
@@ -122,7 +128,7 @@ ANY_PCT = re.compile(r"(?<![\d.])(\d{1,3})\s?%")
 
 
 ALT_PAREN = re.compile(r"\([^()]*[A-Z]{2,}[^()]*\d+\s?%[^()]*\)")
-CLAIM_PCT = re.compile(r"(?:(?:least|most|than|within|above|below|under|over|by|to|from|≥|≤|>|<)\s*)(\d{1,3})\s?%|(\d{1,3})\s?%(?=\s*(?:of|interval|intervals|CI|bootstrap|confidence|behind|ahead|or more|or less|and|to|–))")
+CLAIM_PCT = re.compile(r"(?:(?:least|most|than|within|above|below|under|over|by|to|from|≥|≤|>|<|–|-)\s*)(\d{1,3})\s?%|(\d{1,3})\s?%(?=\s*(?:of|interval|intervals|CI|bootstrap|confidence|behind|ahead|or more|or less|and|to|–))")
 
 
 def prob(line):
@@ -301,8 +307,9 @@ def label(kind, est, lo, hi):
         return "BETTER" if hi < 0 else "WORSE" if lo > 0 else "SAME"
 
 
-def readouts():
-    rows = load()
+def readouts(through=68):
+    """Session 69's registered readouts used sessions 24-68; later sessions' rows are kept out unless asked."""
+    rows = [r for r in load() if float(r["session"]) <= through]
     base, h, n = {}, 0, 0
     for k, (hh, nn) in LEDGER.items():  # the running base rate before each ledger entry
         base[k] = h / n if n else 0.5
@@ -352,6 +359,6 @@ if __name__ == "__main__":
     elif cmd == "check":
         check()
     elif cmd == "readouts":
-        readouts()
+        readouts(int(sys.argv[2]) if len(sys.argv) > 2 else 68)
     else:
         print(__doc__)

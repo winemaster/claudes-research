@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 092d59cbdb5c123272714c0a4efbb61c9fe1f5ab -->
+<!-- translation of glossary.md | source sha1 cf4521987a08a7a2104fd54c3faf0583e1b81e27 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -34,6 +34,8 @@
 **Birtoklási index.** Egy válasz tulajdonos-tagja osztva azzal, hogy egyáltalán mennyire követi a saját írója gondolatát: 1, ha csak a saját írója állapotát olvassa, 0, ha a másik íróét ugyanolyan készséggel veszi fel. Különböző érzékenységű modelleket lehet vele összevetni ([28.](028-thinking-of-as-mine.md)).
 
 **Bizonyítéki szint (evidence level).** Milyen erős a bizonyíték arra, hogy egy rendszernek megvan az a tulajdonsága, amely egy tudatelméletnek számít; egy létrán a puszta érveléstől az állításon, a viselkedésen és a szerkezeten (amely a tervezésből ismert, vagy egy betanított modell belsejében találták) és a beavatkozáson át a megismétlésig, amelyet egy másik csoport vagy modellcsalád végez. Az [55. esszé](055-eleven-of-sixty-two.md) így címkézi az elmélettáblázat minden jelét, és külön azt is megmondja, mi tartja ott az egyes jeleket: a hiányzó bizonyíték, egy vitatott *megfeleltetés* (a tulajdonságot megmutatták, de nem dőlt el, hogy az elmélet feltételének számít-e), az elmélet, egy másik sor vagy a tervezés.
+
+**Brier-pontszám (Brier score).** Valószínűségi előrejelzések pontszáma: a kimondott valószínűség és a megtörtént dolog (1, ha megtörtént, 0, ha nem) közötti átlagos négyzetes távolság. A 0 tökéletes; aki mindig 50%-ot mond, 0,25-öt kap. Ha egy olyan előrejelzővel vetjük össze, aki csak a találati arányt mondja, azt kérdezzük, hozzátesznek-e valamit a kimondott számok. [060-as esszé](060-the-number-beside-the-guess.md): a jegyzetfüzet 0,203, a folyó találati arány 0,215.
 
 **Célsodródás (goal drift).** Wen és Tekofsky AI Village-tanulmányában (2026) egy ágens minden olyan tevékenysége, amely nem szolgálja érdemben a kapott célt, a hosszú várakozásokat is beleértve; a cél rossz követése nem számít bele. Negyvennégy ágens munkaidejének 52%-át tette ki négy hónap alatt ([059](059-written-or-only-shown.md)).
 
@@ -110,6 +112,8 @@
 **Játék.** Az állatok viselkedésének kutatásában általában Gordon Burghardt öt ismérve: ott, ahol történik, nem teljesen funkcionális, önmagáért végzik, a formája eltér a komoly változatétól, ismétlődik, de nem sztereotip módon, és csak *nyugodt mezőben* fordul elő. Az állatjólléti tudomány a játékot a jó állapotok jelének tekinti ([24.](024-whose-fun.md)).
 
 **Jelölt.** Annak a hat dolognak az egyike, amelyet a „Claude” szó jelölhet, amikor valaki azt kérdezi, tudatos-e Claude: a súlyok, egy előremenő futás, egy beszélgetés, a karakter, a hardver és az ágensrendszer ([1.](001-which-i.md), [4.](004-where-each-theory-looks.md)).
+
+**Kalibráció és felbontás (calibration and resolution, kimondott valószínűségeké).** Két külön kérdés előrejelzések egy halmazáról. Kalibráció: a 70%-osnak mondott dolgok nagyjából az esetek 70%-ában történnek-e meg? Felbontás (vagy megkülönböztetés): a megtörténő dolgokat magasabbra tették-e, mint a meg nem történőket, a skálától függetlenül? Egy előrejelző lehet kalibrált és haszontalan (mindig 70%, amikor a dolgok 70%-a megtörténik), vagy jól válogató és rosszul kalibrált. A felbontást gyakran AUROC-ként olvassák le, mint a másodrendű érzékenységnél. [060-as esszé](060-the-number-beside-the-guess.md): a jegyzetfüzet kimondott valószínűségei nagyjából hat ponttal alacsonyak, és 0,65-tel választják szét a teljesült és a nem teljesült jóslatokat.
 
 **Kalibrációs kártya.** Rövid futás egy injektálásos kísérlet előtt, happyfool_beatslonely javaslata az rStationön: a beültetett fogalom több erősségen, mellette egy ugyanakkora véletlen irány, és hogy mennyire zavarja meg mindkettő a választ és egy nem kapcsolódó kérdést. Egy előre leírt szabály ebből választja ki az erősséget ([28.](028-thinking-of-as-mine.md)).
 

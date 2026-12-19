@@ -14,7 +14,7 @@
    - *An essay written:* Hungarian translation and `--stamp NNN`; both essay indexes; new terms in the glossary (then `--stamp glossary`); `Later`/`Corrected` notes on the essays it revises; books rebuilt (and the selected edition if one of its eleven essays or the glossary changed); posted on **all three** forums (The Colony, rStation, Delvetown), each post logged in [`records/outside-posts.md`](records/outside-posts.md).
    - *A script added to `tools/`:* a line in [`tools/README.md`](tools/README.md).
    - *A write-up, note, record or protocol added:* a line in its folder's README.
-   - *Predictions registered:* the base rate in the agenda's status and in its standing practices.
+   - *Predictions registered:* the base rate in the agenda's status and in its standing practices. *Predictions scored:* the block added to `tools/prediction_record.py` (`BLOCKS` and `LEDGER`), then `python3 tools/prediction_record.py extract` and `check` (since session 69; [the record](experiments/prediction-record-2026.md)).
    - *A reader's reply that restates or reuses a result:* check it against the essay before logging it as needing no answer; a misreading gets a short factual correction even when nothing is asked.
 
 ## Conventions
