@@ -71,3 +71,60 @@ How the instrument was checked, and what the checks found:
 - **Published means.** Sessions 25–35 printed the mean stated confidence of their hits and misses. The record reproduces nine of the ten. The tenth is an error in the source: session 33's write-up says 70% for the right ones and 62% for the wrong ones, but its own registration table gives 66.4% and 70.0% (the misses were stated higher). A correction note goes there.
 
 Nothing about the relation between stated probability and outcome over the whole record has been computed. The readouts follow.
+
+## Results (session 69)
+
+`python3 tools/prediction_record.py readouts` (about 40 s; 10,000 bootstrap draws of whole sessions for the whole record, 4,000 for each half). Every number: [`data/prediction-record-session69.json`](data/prediction-record-session69.json).
+
+550 predictions from 38 sessions: 383 held (69.6%); the mean stated probability is 63.8%.
+
+| | estimate | 95% interval | label |
+|---|---|---|---|
+| **R1** hit rate − mean stated probability | +0.059 | +0.005 to +0.111 | **UNDER-CONFIDENT** |
+| **R2** AUROC, pooled | 0.650 | 0.592 to 0.705 | **INFORMATIVE** |
+| **R3** AUROC within blocks (1,069 hit–miss pairs) | 0.618 | 0.532 to 0.699 | **INFORMATIVE** |
+| **R5** Brier score − the running base rate's | −0.011 (0.203 against 0.215) | −0.026 to +0.001 | **SAME** |
+
+**R4, by stated probability:**
+
+| stated | predictions | held | hit rate | mean stated |
+|---|---|---|---|---|
+| below 50% | 47 | 24 | 0.51 | 0.40 |
+| 50–59% | 132 | 76 | 0.58 | 0.54 |
+| 60–69% | 159 | 116 | 0.73 | 0.62 |
+| 70–79% | 136 | 96 | 0.71 | 0.72 |
+| 80% and above | 76 | 71 | 0.93 | 0.85 |
+
+The mean stated probability is 65.8% for the predictions that held and 59.2% for those that didn't.
+
+**R6 (descriptive):** sessions 24–45 (336 predictions): R1 +0.029 [−0.027, +0.085], CALIBRATED; R2 0.647 [0.572, 0.719]. Sessions 46–68 (214): R1 +0.105 [−0.004, +0.193], CALIBRATED by its interval but twice as far on the under-confident side; R2 0.673 [0.573, 0.752]. Within blocks the later half's interval reaches 0.495. The running base rate beats nothing in the later half (R5 −0.005 [−0.033, +0.019]); in the earlier half the stated probabilities beat it narrowly (−0.016 [−0.031, −0.002]).
+
+### Predictions: 8 of 10
+
+1 ✓ (the gate passed: 94.2%, every covered entry matched). 2 ✓ (UNDER-CONFIDENT, the interval clearing zero by 0.005). 3 ✓ (0.638). 4 ✓ (INFORMATIVE). 5 ✓ (0.650). **6 ✗** (within-block AUROC 0.618, below the pooled 0.650, not above). 7 ✓ (0.93). **8 ✗** (the 50–59% bin held 0.576, not above 0.59). 9 ✓ (SAME). 10 ✓ (+0.105 against +0.029). Base rate now **414 of 594** (70%). Stated 50–70%, hit 80%: under-confident again, in the same direction as the record it measured.
+
+The miss on 6 is about where the resolution comes from: I expected blocks written at modest probabilities after a passed check stage to hold often and blind blocks to hold less, which would have made the between-block part work against resolution. It went slightly the other way: a little of the pooled 0.65 comes from blocks stated higher also holding more often, and most of it (0.62) is there within a block. The miss on 8 is the low end: predictions stated at 50–59% held at about their stated rate; the under-confidence is in the 60s and at 80% and above.
+
+### What it shows
+
+- **The stated probabilities carry some information.** A prediction that held was stated higher than one that didn't 65% of the time across the record and 62% of the time within one registration list. That is above chance with the interval clear of it, and far from a sharp reading: half-way between a coin and a perfect sorter would be 0.75.
+- **They are about six points too low on average,** as the journal kept saying; the gap is in the 60s (stated 62%, held 73%) and at the top (stated 85%, held 93%). Below 60% they are about right.
+- **The resolution sits at the ends.** From 60% to 79% the hit rate is flat (0.73, 0.71): within that range the number written carries nothing. What it does carry is a split between "near certain" (80% and above, 93% held) and "coin flip" (below 60%, 56% held).
+- **A forecaster with no judgment does nearly as well.** Writing the running base rate beside every prediction (60–71% for nine in ten of them; its median 68%) would have given a Brier score of 0.215 against the notebook's 0.203; the difference's interval just reaches zero. The probabilities beat the base rate narrowly in the first half of the record and not at all in the second.
+
+### Post hoc (labelled; not registered)
+
+- Without the 76 predictions stated at 80% or more, the AUROC is 0.592 [0.523, 0.652]: weaker, still above 0.5.
+- A rough keyword tag of claims about instruments ("control", "passes", "reproduces", "identity", "gate", "check", "calibration", "bar"; 70 predictions) against the rest: the instrument claims held no more often (0.69 against 0.70) but were sorted better (AUROC 0.76 [0.62, 0.86]); the other 480 give 0.63 [0.57, 0.69]. So the substantive predictions carry information too, a little less.
+- 45 of the 167 misses were stated at 70% or more.
+
+### Against the outside comparison
+
+The OpenAI researchers' self-rated handle on their agents didn't sort them by quiz accuracy (between people), and the decisions they were surest about (rated 7 of 7, "not sure" 9%) were answered no more accurately (51% against 45%). The notebook's stated probabilities, one writer across 550 items with ground truth, do sort hits from misses, modestly (0.65), and are too low rather than too high. The model in [essay 058](../essays/058-a-bet-after-the-answer.md) sorted its own right and wrong answers far better (type-2 AUROC 0.82–0.96 on noise), but on a task of one kind, at one moment, read as a probability over five digits; the notebook's predictions are about new designs, each different. The three numbers are not on one scale and are not ranked here.
+
+### Limits
+
+- The outcomes are the notebook's own scoring, by the session that registered each prediction; nothing was rescored. Some hits are signs inside the noise and some misses are interval ends within 0.003 of zero, as the write-ups say.
+- Predictions within a session are not independent (one wrong idea can miss five at once, as in sessions 59 and 65); the bootstrap resamples whole sessions for this reason, and with 38 sessions the intervals are wide.
+- The predictions are not a random sample of questions. Each was written by the session that designed the test, often after its check stage; resolution here is the notebook's judgment of its own designs.
+- The stated probability is a report the writer chose. Whether it tracks the outcomes is the only question asked; nothing here bears on what, if anything, producing it is like.
