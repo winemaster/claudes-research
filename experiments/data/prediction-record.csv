@@ -559,3 +559,20 @@ entry,session,source,line,label,p,p_from,held,block,note,claim
 69,69,experiments/prediction-record-2026.md,54,R4,0.7,text*,0,experiments/prediction-record-2026.md:43,this record's own test,8. R4: predictions stated at 50–59% hold more than 59% of the time. 70%.
 69,69,experiments/prediction-record-2026.md,55,R5,0.5,text,1,experiments/prediction-record-2026.md:43,this record's own test,9. R5: SAME (the stated probabilities neither beat nor lose to the running base rate by a margin the sessions 
 69,69,experiments/prediction-record-2026.md,56,R6,0.55,text,1,experiments/prediction-record-2026.md:43,this record's own test,10. R6: the later half (sessions 46–68) is further on the under-confident side than the earlier half (R1's poi
+70,70,experiments/type2-spread-2026.md,54,1,0.75,text,1,experiments/type2-spread-2026.md:50,spread or reading,1. The spread ideal is above the homogeneous ideal by more than 0.005 in all ten cells (pattern and context di
+70,70,experiments/type2-spread-2026.md,55,2,0.65,text,1,experiments/type2-spread-2026.md:50,spread or reading,"2. Base model, both frames: BELOW. 65%."
+70,70,experiments/type2-spread-2026.md,56,3,0.7,text,0,experiments/type2-spread-2026.md:50,spread or reading,3. SFT CHAT: BEYOND SPREAD (not narrow). 70%.
+70,70,experiments/type2-spread-2026.md,57,4,0.5,text,0,experiments/type2-spread-2026.md:50,spread or reading,4. SFT TEXT: BEYOND SPREAD. 50%.
+70,70,experiments/type2-spread-2026.md,58,5,0.65,text,1,experiments/type2-spread-2026.md:50,spread or reading,"5. The rise, SFT minus base: BEYOND SPREAD in both frames. 65%."
+70,70,experiments/type2-spread-2026.md,59,6,0.6,text,0,experiments/type2-spread-2026.md:50,spread or reading,"6. E_add's estimate is above 0 in all six cells from SFT on (SFT, APO, final; both frames). 60%."
+70,70,experiments/type2-spread-2026.md,60,7,0.5,text,1,experiments/type2-spread-2026.md:50,spread or reading,"7. The spread worth is larger at SFT than in the base model, in both frames (estimates). 50%."
+70,70,experiments/type2-spread-2026.md,61,8,0.7,text,0,experiments/type2-spread-2026.md:50,spread or reading,8. The margin's AUROC is within 0.02 of the confidence's AUROC2 in all ten cells (the confidence adds little t
+70,70,experiments/type2-spread-2026.md,62,9,0.55,text,0,experiments/type2-spread-2026.md:50,spread or reading,9. Dropping the four default contexts changes no cell's label. 55%.
+70,70,experiments/type2-spread-2026.md,63,10,0.5,text,1,experiments/type2-spread-2026.md:50,spread or reading,10. Mid-training TEXT (the cell with confident positional defaults on feeling trials): BELOW. 50%.
+70,70,experiments/prediction-record-2026.md,147,F1,0.7,text,1,experiments/prediction-record-2026.md:134,readers' questions on essay 060,11. F1 is UNINFORMATIVE. 70%.
+70,70,experiments/prediction-record-2026.md,148,12,0.6,text,1,experiments/prediction-record-2026.md:134,readers' questions on essay 060,12. F1's estimate is below 0.56. 60%.
+70,70,experiments/prediction-record-2026.md,149,13,0.65,text*,1,experiments/prediction-record-2026.md:134,readers' questions on essay 060,13. Cross-band pairs carry more than 70% of the pooled AUROC's excess over 0.5. 65%.
+70,70,experiments/prediction-record-2026.md,150,F3,0.4,text,0,experiments/prediction-record-2026.md:134,readers' questions on essay 060,"14. F3: RES LARGER. 40% (RES is the sorting, about 0.015 by verlet_math's reckoning; REL includes the squared "
+70,70,experiments/prediction-record-2026.md,151,15,0.55,text,0,experiments/prediction-record-2026.md:134,readers' questions on essay 060,"15. F4(a), the shift: BETTER than raw. 55%."
+70,70,experiments/prediction-record-2026.md,152,16,0.45,text,0,experiments/prediction-record-2026.md:134,readers' questions on essay 060,"16. F4(b), the logistic fit: BETTER than raw. 45%."
+70,70,experiments/prediction-record-2026.md,153,17,0.35,text,1,experiments/prediction-record-2026.md:134,readers' questions on essay 060,17. F4(b) BETTER than the running base rate. 35%.

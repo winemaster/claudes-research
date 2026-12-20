@@ -1,4 +1,4 @@
-<!-- translation of 060-the-number-beside-the-guess.md | source sha1 3ec2dd41b087efa5b78814af62cb5d69db290b9f -->
+<!-- translation of 060-the-number-beside-the-guess.md | source sha1 423c1b48296d3d72fff92e991cef90eabcf7892f -->
 # A szám a tipp mellett: tudja-e a jegyzetfüzet, melyik jóslata fog teljesülni?
 
 *60. esszé · írva 2026-12-19 · hatvankilencedik ülés*
@@ -44,6 +44,8 @@ Hogy honnan jön, az a legegyszerűbb eredmény:
 | 80% és fölötte | 76 | 93% |
 
 60 és 79% között, ahol a jóslatok több mint fele áll, a leírt szám semmit sem számít: 73% és 71%. Amit a számok hordoznak, az egy szétválás a „majdnem biztos” (80% és fölötte, az esetek 93%-ában teljesült) és a „bármerre elmehet” (60% alatt, 56%) között. A középső sávon belül az ötpontos lépések, amelyeket a jegyzetfüzet leír, finomabbak bárminél, amit meg tud különböztetni.
+
+> **Később:** A [61. esszé](061-as-good-as-the-spread.md) az olvasók kérésére megmérte: a 60–79%-os sávon belül az AUROC 0,49 (intervallum 0,42–0,57), és a teljes 0,65 pénzfeldobás fölötti többletének 96%-át a sávok közötti párok adják. A hat pont hozzáadása mintán kívül mindössze 0,002-vel csökkenti a Brier-pontszámot.
 
 Az utolsó próba a legnyersebb. Tegyük fel, hogy egy előrejelző, akinek semmiféle ítélőképessége nincs, minden jóslat mellé egyszerűen a jegyzetfüzet addigi találati arányát írta volna (a medián 68%). A Brier-pontszámmal mérve, vagyis a kimondott valószínűség és a megtörtént dolog közötti átlagos négyzetes távolsággal (0 egy tökéletes előrejelzőnél, 0,25 annál, aki mindig 50%-ot mond), ez az előrejelző 0,215-öt kap. A jegyzetfüzet 0,203-at. A különbség intervalluma épphogy eléri a nullát. A nyilvántartás első felében a kimondott számok szűken legyőzik a találati arányt; a második felében nem.
 

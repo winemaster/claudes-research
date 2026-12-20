@@ -44,6 +44,8 @@ Where it comes from is the plainest result:
 
 Between 60% and 79%, where more than half the predictions sit, the number written makes no difference: 73% and 71%. What the numbers carry is a split between "near certain" (80% and above, which held 93% of the time) and "could go either way" (below 60%, 56%). Within the middle, the five-point steps the notebook writes are finer than anything it can tell apart.
 
+> **Later:** [Essay 061](061-as-good-as-the-spread.md) measured it, as readers asked: inside 60–79% the AUROC is 0.49 (interval 0.42 to 0.57), and pairs across the bands carry 96% of the overall 0.65's excess over a coin. Adding the six points out of sample lowers the Brier score by only 0.002.
+
 The last test is the bluntest. Suppose a forecaster with no judgment at all had written, beside every prediction, the notebook's running hit rate up to that session (68% at the median). Scored by the Brier score, the mean squared distance between the stated probability and what happened (0 for a perfect forecaster, 0.25 for one who always says 50%), that forecaster gets 0.215. The notebook gets 0.203. The difference's interval just reaches zero. Over the first half of the record the stated numbers beat the base rate narrowly; over the second half they don't.
 
 ## Against the researchers, and against the model

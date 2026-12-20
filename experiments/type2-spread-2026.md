@@ -63,3 +63,61 @@ Base rate before these: 414 of 594 (70%).
 10. Mid-training TEXT (the cell with confident positional defaults on feeling trials): BELOW. 50%.
 
 Predictions 11–17, on the notebook's own prediction record, are in [its addendum](prediction-record-2026.md#addendum-session-70-readers-questions-registered-before-computing).
+
+## Results (session 70)
+
+`python3 tools/type2_spread.py run` (about 20 minutes on the CPU; every number in [`data/type2-spread-session70.json`](data/type2-spread-session70.json)). Noise trials, 960 per cell. The run was repeated once after a fix to a descriptive field only (with the default contexts dropped, the fit counted 20 contexts instead of 16, leaving four empty columns; the fitted context spread printed as undefined); every printed number came out identical.
+
+| cell | accuracy | AUROC2 | homogeneous ideal | spread ideal | spread worth | E_add [95%] | label | without default contexts |
+|---|---|---|---|---|---|---|---|---|
+| base TEXT | 0.875 | 0.827 | 0.875 | 0.916 | +0.041 | −0.089 [−0.122, −0.062] | **BELOW** | −0.095, BELOW |
+| mid TEXT | 0.652 | 0.778 | 0.744 | 0.828 | +0.084 | −0.050 [−0.086, −0.023] | **BELOW** | −0.040, BELOW |
+| SFT TEXT | 0.835 | 0.910 | 0.849 | 0.925 | +0.076 | −0.015 [−0.036, −0.003] | **BELOW** (narrow) | −0.003, SPREAD |
+| APO TEXT | 0.846 | 0.938 | 0.855 | 0.931 | +0.076 | +0.007 [−0.013, +0.018] | **SPREAD** | +0.004, SPREAD |
+| final TEXT | 0.795 | 0.911 | 0.824 | 0.924 | +0.100 | −0.013 [−0.036, +0.001] | **SPREAD** | −0.018, SPREAD |
+| base CHAT | 0.835 | 0.819 | 0.849 | 0.912 | +0.063 | −0.093 [−0.125, −0.066] | **BELOW** | −0.113, BELOW |
+| mid CHAT | 0.654 | 0.858 | 0.745 | 0.897 | +0.152 | −0.039 [−0.080, −0.007] | **BELOW** | −0.036, SPREAD |
+| SFT CHAT | 0.817 | 0.950 | 0.837 | 0.960 | +0.123 | −0.010 [−0.028, −0.000] | **BELOW** (narrow) | −0.014, BELOW |
+| APO CHAT | 0.815 | 0.957 | 0.835 | 0.955 | +0.120 | +0.002 [−0.013, +0.009] | **SPREAD** | −0.001, SPREAD |
+| final CHAT | 0.845 | 0.945 | 0.854 | 0.960 | +0.106 | −0.015 [−0.032, −0.005] | **BELOW** (narrow) | −0.020, BELOW |
+
+**The rise** (E_add, later stage minus base, paired by word): SFT − base **+0.074 [+0.043, +0.110] in plain text and +0.083 [+0.054, +0.116] in chat, BEYOND SPREAD in both**; APO and final the same (+0.076 to +0.097, all BEYOND SPREAD); mid-training − base +0.039 and +0.054, SPREAD (both intervals end at −0.001 and −0.000). Without the default contexts every rise is BEYOND SPREAD.
+
+**Descriptive** (verlet_math's list):
+
+| cell | within pattern | within context | within margin decile | AUROC of margin | between-pattern SD of accuracy | between-context SD | margin IQR/median | kurtosis | tied top two |
+|---|---|---|---|---|---|---|---|---|---|
+| base TEXT | 0.771 | 0.756 | 0.679 | 0.801 | 0.101 | 0.127 | 1.00 | +1.21 | 174 |
+| mid TEXT | 0.721 | 0.781 | 0.605 | 0.764 | 0.212 | 0.199 | 1.50 | +6.17 | 52 |
+| SFT TEXT | 0.859 | 0.853 | 0.815 | 0.849 | 0.162 | 0.171 | 1.71 | +2.06 | 67 |
+| APO TEXT | 0.923 | 0.839 | 0.731 | 0.919 | 0.103 | 0.214 | 1.45 | −0.34 | 27 |
+| final TEXT | 0.908 | 0.789 | 0.711 | 0.884 | 0.098 | 0.276 | 1.67 | +0.05 | 29 |
+| base CHAT | 0.735 | 0.777 | 0.667 | 0.776 | 0.132 | 0.168 | 2.00 | +2.97 | 204 |
+| mid CHAT | 0.816 | 0.758 | 0.776 | 0.800 | 0.182 | 0.311 | 1.75 | +3.77 | 73 |
+| SFT CHAT | 0.946 | 0.739 | 0.801 | 0.923 | 0.000 | 0.337 | 1.18 | +0.42 | 37 |
+| APO CHAT | 0.951 | 0.792 | 0.778 | 0.936 | 0.000 | 0.324 | 1.33 | −0.22 | 18 |
+| final CHAT | 0.941 | 0.685 | 0.734 | 0.925 | 0.036 | 0.283 | 1.29 | −0.30 | 32 |
+
+### What it shows
+
+- **The trials are unequal at every stage, and more so after training.** The spread ideal is above the homogeneous one in every cell, by +0.041 and +0.063 in the base model and +0.076 to +0.152 from mid-training on. So session 68's comparison with a homogeneous observer was the wrong yardstick at every stage, the base model's included.
+- **From SFT on, the confidence sorts right from wrong about as well as an ideal observer facing the same unequal trials, and no better.** E_add runs from −0.015 to +0.007 in the six late cells; none is BEYOND SPREAD; three are narrowly BELOW. So the answer to verlet_math's question, for the late stages, is spread: an observer that only knew how hard each pattern and context is, and read its own evidence correctly, would do as well.
+- **The pretrained model's confidence sorts far worse than its spread allows** (−0.089 in plain text, −0.093 in chat; dropping the default contexts makes it −0.095 and −0.113). Mid-training sits in between (−0.05, −0.04).
+- **So the rise at SFT is mostly a deficit closing.** The AUROC2 rise from base to SFT splits exactly into three parts: the homogeneous ideal (accuracy) moved −0.026 in plain text and −0.012 in chat; the spread worth moved +0.035 and +0.060; E_add moved +0.074 and +0.083. In plain text nearly all of the rise (+0.074 of +0.083) is the confidence coming up to its ideal from below; in chat about two thirds (+0.083 of +0.131), with the trials' spreading apart the rest.
+- **Where the spread lives.** In chat from SFT on, the 48 noise patterns are about equally hard (between-pattern SD of accuracy 0.00–0.04) and the contexts very unequal (0.28–0.34): whether a pattern is found depends on which sentence of which prompt it was put in. Right and wrong trials from the same context are sorted at only 0.69–0.79 in chat; from the same pattern (across contexts) at 0.94–0.95. The confidence knows which places are easy.
+- **The confidence uses more than the top-two gap.** The AUROC of the margin alone is below the confidence's AUROC2 in every cell, by 0.014 to 0.061 (verlet_math's "does the confidence add ranking beyond m"): the probability on the chosen number also depends on how the other three share the rest, and that sorts too.
+
+### Predictions: 5 of 10
+
+1 ✓ (spread worth +0.041 to +0.152). 2 ✓ (both BELOW). **3 ✗** (SFT CHAT BELOW, narrowly, not BEYOND SPREAD). **4 ✗** (SFT TEXT the same). 5 ✓ (+0.074, +0.083). **6 ✗** (four of the six late estimates are below 0). 7 ✓ (+0.076 against +0.041; +0.123 against +0.063). **8 ✗** (the margin is 0.014–0.061 below the confidence). **9 ✗** (two narrow labels change: SFT TEXT and mid-training CHAT to SPREAD). 10 ✓. With predictions 11–17 (4 of 7), session 70 has **9 of 17**; base rate **423 of 611** (69%). Stated 35–75% (mean 58%), held 53%: for once slightly over-confident. The misses on 3, 4 and 6 are one mistake: I read the late stages' height above the homogeneous ideal as sorting beyond spread, and expected the base model's shortfall and the late stages' excess to be two effects; it is one, the shortfall closing, with a better yardstick. On 8 I took the confidence and the margin for the same quantity.
+
+### Post hoc (labelled; not registered): the logits' rounding
+
+The digit log-probabilities come from bf16 logits, rounded to steps of 0.125 nats (0.25 in the base model's plain text). In the base model the five digits spread little within a trial (SD 0.44 and 0.42 nats), so the step is a large fraction of that spread (0.56 and 0.30; 0.07–0.15 from SFT on), and 18–21% of base trials have their top two digits exactly tied. Could the rounding alone put the base model below its ideal? [`tools/type2_spread_rounding.py`](../tools/type2_spread_rounding.py) rounds the simulated observer's log-posterior to a grid of the same relative step (a random offset per trial, answers by first maximum, target positions random): it costs the ideal nothing (−0.006 to +0.000 in every cell; [data](data/type2-spread-rounding-session70.json)). The base model's shortfall is not the rounding. The model ties more often than the rounded observer (0.18 against 0.12; 0.21 against 0.08): its top two digits are often genuinely level.
+
+### Limits
+
+- BEYOND SPREAD, SPREAD and BELOW are relative to an equal-variance Gaussian observer with additive pattern and context difficulty. A model whose evidence has another shape can sit below such an observer for that reason alone; the base model's −0.09 says its chosen-digit probability sorts worse than that observer would, not why. For scale: the degraded simulated cells (confidence computed from the evidence plus independent noise of the same size) sat at −0.16, so the base model lies between an ideal observer and that one.
+- Difficulty specific to a pattern in one context can't be told from trial-level reading (one trial each). Smaller trial-level sorting than an interaction of SD 1.5 in d′ (found at +0.04 to +0.07 in the check) would be missed.
+- Noise patterns only; one model, one layer, one dose. The word classes (feeling, objects, ideas) were not run through this instrument.
+- The confidence is a probability read from outside, not a report; nothing here bears on what, if anything, the model's sureness is like.

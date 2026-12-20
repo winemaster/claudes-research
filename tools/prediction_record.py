@@ -35,7 +35,7 @@ LEDGER = OrderedDict([
     ("46", (9, 15)), ("47", (7, 14)), ("48", (9, 14)), ("49", (18, 20)), ("50", (16, 18)), ("51", (11, 13)),
     ("52", (7, 8)), ("53", (10, 10)), ("54", (9, 11)), ("56", (7, 13)), ("59", (2, 10)), ("60", (7, 11)),
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
-    ("69", (8, 10)),
+    ("69", (8, 10)), ("70", (9, 17)),
 ])
 
 E = "experiments/"
@@ -112,6 +112,8 @@ BLOCKS = [
     ("67", E + "type2-confidence-2026.md", 123, None, "+++++++++", None, ""),
     ("68", E + "routine-audit-2026.md", 67, None, "+++++-+++++++-++++++-", None, ""),
     ("69", E + "prediction-record-2026.md", 43, None, "+++++-+-++", None, "this record's own test"),
+    ("70", E + "type2-spread-2026.md", 50, None, "++--+-+--+", None, "spread or reading"),
+    ("70", E + "prediction-record-2026.md", 134, None, "+++---+", None, "readers' questions on essay 060"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([

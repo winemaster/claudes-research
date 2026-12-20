@@ -202,7 +202,7 @@ def resample(T, picks):
 
 
 def core(T, rng, reps, bias=None):
-    npat, nctx = int(T["pat"].max()) + 1, 20
+    npat, nctx = int(T["pat"].max()) + 1, int(T["ctx"].max()) + 1   # 20, or 16 with the default contexts dropped
     acc = T["ok"].mean()
     d0 = d_for(acc)
     dhat = fit(T["ok"], T["pat"], T["ctx"], npat, nctx)
