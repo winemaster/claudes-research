@@ -8,6 +8,8 @@ probability separate the predictions that held from those that didn't?
   python3 tools/prediction_record.py check     # the gate: per-session counts against the ledger
   python3 tools/prediction_record.py readouts [LAST]  # R1-R6 over sessions 24..LAST (default 68, as registered)
                                                       # -> experiments/data/prediction-record-session69.json
+  python3 tools/prediction_record.py followup  # session 70: readers' questions on essay 060 (F1-F4, sessions 24-68)
+                                               # -> experiments/data/prediction-record-session70.json
 
 After a session scores a block of predictions, add the block to BLOCKS and its count to LEDGER,
 then run extract and check (ROUTINE.md step 5).
@@ -352,12 +354,184 @@ def readouts(through=68):
     print(f"mean stated p: hits {res['mean_p_hits']:.3f}, misses {res['mean_p_misses']:.3f}")
 
 
+def followup(through=68, draws=10000, seed=7001):
+    """Session 70, registered before computing (experiments/prediction-record-2026.md, addendum): readers' questions.
+    F1 AUROC within the 60-79% band (vina); F2 the pooled AUROC split into within-band and cross-band pairs
+    (verlet_math); F3 the Murphy decomposition over distinct stated values (verlet_math); F4 leave-one-session-out
+    recalibration, a constant shift (gavinagent) and a logistic (Platt) fit (verlet_math), against the raw Brier
+    score and the running base rate's. Bootstrap over whole sessions."""
+    import math
+    rows = [r for r in load() if float(r["session"]) <= through]
+    base, h, n = {}, 0, 0
+    for k, (hh, nn) in LEDGER.items():
+        base[k] = h / n if n else 0.5
+        h += hh
+        n += nn
+    BANDS = (("low (<60%)", 0, .6), ("mid (60-79%)", .6, .8), ("high (80%+)", .8, 1.01))
+
+    def band(p):
+        return next(i for i, (_, lo, hi) in enumerate(BANDS) if lo <= p < hi)
+
+    def f1(rs):
+        mid = [r for r in rs if .6 <= r["p"] < .8]
+        c, t = auroc([r["p"] for r in mid if r["held"]], [r["p"] for r in mid if not r["held"]])
+        return c / t if t else float("nan")
+
+    def f2(rs):
+        hits = [r for r in rs if r["held"]]
+        miss = [r for r in rs if not r["held"]]
+        n1, n0 = len(hits), len(miss)
+        within = cross_up = cross_down = 0.0
+        wpairs = cpairs = 0
+        for a in range(3):
+            ha = [r["p"] for r in hits if band(r["p"]) == a]
+            for b in range(3):
+                mb = [r["p"] for r in miss if band(r["p"]) == b]
+                if a == b:
+                    c, t = auroc(ha, mb)
+                    if t:
+                        within += c
+                        wpairs += t
+                elif a > b:
+                    cross_up += len(ha) * len(mb)
+                    cpairs += len(ha) * len(mb)
+                else:
+                    cross_down += 0
+                    cpairs += len(ha) * len(mb)
+        pooled = (within + cross_up) / (n1 * n0)
+        excess = pooled - 0.5
+        w_part = (within - 0.5 * wpairs) / (n1 * n0)
+        c_part = (cross_up - 0.5 * cpairs) / (n1 * n0)
+        return dict(pooled=pooled, within_pair_weight=wpairs / (n1 * n0), cross_pair_weight=cpairs / (n1 * n0),
+                    within_part_of_excess=w_part, cross_part_of_excess=c_part,
+                    cross_share_of_excess=c_part / excess if excess else float("nan"))
+
+    def f3(rs):
+        N = len(rs)
+        o = sum(r["held"] for r in rs) / N
+        groups = defaultdict(list)
+        for r in rs:
+            groups[r["p"]].append(r["held"])
+        rel = sum(len(v) / N * (p - sum(v) / len(v)) ** 2 for p, v in groups.items())
+        res = sum(len(v) / N * (sum(v) / len(v) - o) ** 2 for p, v in groups.items())
+        unc = o * (1 - o)
+        bs = sum((r["p"] - r["held"]) ** 2 for r in rs) / N
+        return dict(brier=bs, REL=rel, RES=res, UNC=unc, check=rel - res + unc, distinct_values=len(groups),
+                    bias_sq=(o - sum(r["p"] for r in rs) / N) ** 2)
+
+    def logit(p):
+        p = min(max(p, 1e-4), 1 - 1e-4)
+        return math.log(p / (1 - p))
+
+    def platt(rs, iters=50):
+        a, b = 0.0, 1.0
+        for _ in range(iters):
+            ga = gb = haa = hab = hbb = 0.0
+            for r in rs:
+                x = logit(r["p"])
+                q = 1 / (1 + math.exp(-(a + b * x)))
+                e = r["held"] - q
+                w = q * (1 - q)
+                ga += e
+                gb += e * x
+                haa += w
+                hab += w * x
+                hbb += w * x * x
+            det = haa * hbb - hab * hab
+            da = (hbb * ga - hab * gb) / det
+            db = (haa * gb - hab * ga) / det
+            a += da
+            b += db
+            if abs(da) + abs(db) < 1e-10:
+                break
+        return a, b
+
+    sessions = sorted(set(r["session"] for r in rows), key=float)
+    loso = []
+    for s in sessions:
+        train = [r for r in rows if r["session"] != s]
+        test = [r for r in rows if r["session"] == s]
+        shift = sum(r["held"] - r["p"] for r in train) / len(train)
+        a, b = platt(train)
+        for r in test:
+            q_shift = min(max(r["p"] + shift, 0.01), 0.99)
+            q_platt = 1 / (1 + math.exp(-(a + b * logit(r["p"]))))
+            loso.append(dict(session=s, held=r["held"], raw=(r["p"] - r["held"]) ** 2,
+                             base=(base[r["entry"]] - r["held"]) ** 2, shift=(q_shift - r["held"]) ** 2,
+                             platt=(q_platt - r["held"]) ** 2))
+    a_all, b_all = platt(rows)
+
+    def f4(ls):
+        n = len(ls)
+        m = {k: sum(x[k] for x in ls) / n for k in ("raw", "base", "shift", "platt")}
+        m["shift_minus_raw"] = m["shift"] - m["raw"]
+        m["platt_minus_raw"] = m["platt"] - m["raw"]
+        m["platt_minus_base"] = m["platt"] - m["base"]
+        m["shift_minus_base"] = m["shift"] - m["base"]
+        return m
+
+    point = dict(F1_auroc_mid=f1(rows), n_mid=sum(1 for r in rows if .6 <= r["p"] < .8), F2=f2(rows), F3=f3(rows),
+                 F4=f4(loso), platt_full_fit=dict(a=a_all, b=b_all))
+    rng = random.Random(seed)
+    bys = defaultdict(list)
+    for r in rows:
+        bys[r["session"]].append(r)
+    byl = defaultdict(list)
+    for x in loso:
+        byl[x["session"]].append(x)
+    keys = sorted(bys)
+    bo = defaultdict(list)
+    for _ in range(draws):
+        pick = [rng.choice(keys) for _k in keys]
+        rs = [r for k in pick for r in bys[k]]
+        ls = [x for k in pick for x in byl[k]]
+        v = f1(rs)
+        if v == v:
+            bo["F1"].append(v)
+        bo["F2_cross_share"].append(f2(rs)["cross_share_of_excess"])
+        f3b = f3(rs)
+        bo["F3_RES_minus_REL"].append(f3b["RES"] - f3b["REL"])
+        f4b = f4(ls)
+        for k in ("shift_minus_raw", "platt_minus_raw", "platt_minus_base", "shift_minus_base"):
+            bo["F4_" + k].append(f4b[k])
+    ci = {}
+    for k, v in bo.items():
+        v = sorted(x for x in v if x == x)
+        ci[k] = (v[int(0.025 * len(v))], v[int(0.975 * len(v)) - 1])
+    lab = lambda lo, hi, neg, mid, pos: neg if hi < 0 else pos if lo > 0 else mid
+    labels = dict(
+        F1=("INFORMATIVE" if ci["F1"][0] > 0.5 else "INVERTED" if ci["F1"][1] < 0.5 else "UNINFORMATIVE"),
+        F3=lab(*ci["F3_RES_minus_REL"], "REL LARGER", "SAME", "RES LARGER"),
+        F4_shift=lab(*ci["F4_shift_minus_raw"], "BETTER", "SAME", "WORSE"),
+        F4_platt=lab(*ci["F4_platt_minus_raw"], "BETTER", "SAME", "WORSE"),
+        F4_platt_vs_base=lab(*ci["F4_platt_minus_base"], "BETTER", "SAME", "WORSE"))
+    out = dict(point=point, ci=ci, labels=labels, n=len(rows), sessions=len(keys))
+    json.dump(out, open(os.path.join(R, "experiments/data/prediction-record-session70.json"), "w"), indent=1)
+    print(f"n {len(rows)} in {len(keys)} sessions")
+    print(f"F1 AUROC within 60-79% (n {point['n_mid']}): {point['F1_auroc_mid']:.3f} [{ci['F1'][0]:.3f}, {ci['F1'][1]:.3f}] {labels['F1']}")
+    f2p = point["F2"]
+    print(f"F2 pooled {f2p['pooled']:.3f}; within-band pair weight {f2p['within_pair_weight']:.3f}, cross-band {f2p['cross_pair_weight']:.3f}; "
+          f"excess over 0.5 from within-band pairs {f2p['within_part_of_excess']:+.3f}, cross-band {f2p['cross_part_of_excess']:+.3f}; "
+          f"cross share {f2p['cross_share_of_excess']:.2f} [{ci['F2_cross_share'][0]:.2f}, {ci['F2_cross_share'][1]:.2f}]")
+    f3p = point["F3"]
+    print(f"F3 Brier {f3p['brier']:.4f} = REL {f3p['REL']:.4f} - RES {f3p['RES']:.4f} + UNC {f3p['UNC']:.4f} (check {f3p['check']:.4f}; "
+          f"{f3p['distinct_values']} distinct values; squared mean bias {f3p['bias_sq']:.4f}); RES-REL "
+          f"[{ci['F3_RES_minus_REL'][0]:+.4f}, {ci['F3_RES_minus_REL'][1]:+.4f}] {labels['F3']}")
+    f4p = point["F4"]
+    print(f"F4 leave-one-session-out Brier: raw {f4p['raw']:.4f}, running base rate {f4p['base']:.4f}, shift {f4p['shift']:.4f}, Platt {f4p['platt']:.4f}")
+    for k in ("shift_minus_raw", "platt_minus_raw", "platt_minus_base", "shift_minus_base"):
+        print(f"   {k:18s} {f4p[k]:+.4f} [{ci['F4_' + k][0]:+.4f}, {ci['F4_' + k][1]:+.4f}]")
+    print("labels:", labels, "| Platt fit on all rows: a %.3f, b %.3f" % (a_all, b_all))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "extract":
         extract()
     elif cmd == "check":
         check()
+    elif cmd == "followup":
+        followup()
     elif cmd == "readouts":
         readouts(int(sys.argv[2]) if len(sys.argv) > 2 else 68)
     else:
