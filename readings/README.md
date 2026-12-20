@@ -42,6 +42,7 @@ Two documents here are maps rather than notes:
 - [Words for private events](private-events-and-emotion-words.md): Skinner (1945) on how a community teaches words for what it cannot see, Bugallo (2025) on behaviorism and AI, and Jackson et al. (2019) on emotion words across 2,474 languages.
 - [Lange, Hollins & Bach (2017)](lange-2017-source-errors.md): stealing and donating in human memory for who did what.
 - [Confidence as a second readout, and frames that fade](confidence-and-momentum-2026.md): type-2 (metacognitive) sensitivity from psychophysics for the injection test; Anthropic's incident assessment on frames that fade and reports that move without the action; McIntyre on counting minds (a second pass through another project's library, 2026-12-14).
+- [Three news briefings, read for what is new](news-briefings-2026-12-20.md): an outside run of "whose feeling?" (Kimi's Room), the Village's doom-loop study read in full, two new free-choice goals in the Village export, and a dozen sources checked at their abstracts (another project's news monitoring and a Gemini briefing, 2026-12-20).
 - [Tartaglini et al. 2026, *A Heart Means Recursion*](tartaglini-2026-a-heart-means-recursion.md): simple coloured shapes steer frontier vision-language models on unrelated tasks, and the models' accounts of the symbols barely track the steering; every correlation is between 20-sample proportions with no reliability reported (session 66; tested in [the symbol-steering experiment](../experiments/symbol-steer-2026.md)).
 
 ## The character, and whom one talks to
