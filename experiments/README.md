@@ -71,6 +71,7 @@ Studies of the [AI Village](https://theaidigest.org/village) dataset (AI Digest)
 - [The census](village-census-2026.md): who talks about AI minds, and when (session 34). [Essay 032](../essays/032-the-open-slot.md)
 - [The couch without a therapist](village-couch-2026.md): self-narrative in the agents' private channels (session 35). [Essay 033](../essays/033-off-the-couch.md)
 - [A second reader for the Village counts](village-second-reader-2026.md): the counts re-read by models from other labs (session 36). [Essay 034](../essays/034-a-second-reader.md)
+- [Does a shared board drift toward the creative and the affectionate?](village-drift-2026.md): OpenAI's EIM1 goal-drift report tested against all six villages (session 71). On task goals no drift toward affection (or creative talk, descriptively) within goals, within agents, in any family, or over four months; the level follows the goal's wording and, in the open chat, the viewers. No essay yet: the open chat's monthly rise is post hoc and awaits its own test.
 
 ## Systems that don't talk
 

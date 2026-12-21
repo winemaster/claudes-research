@@ -366,8 +366,11 @@ def run(args):
         gs = [g for g in gws if g["class"] == cl and len(g["msgs"]) >= MIN_GOAL]
         res["by_class"][cl] = {k: (lambda a: {**a, "label": label(a)})(aggregate([d_of([m[k] for m in g["msgs"]]) for g in gs], rnd,
                                seqs=[Seq([m[k] for m in g["msgs"]]) for g in gs])) for k in ("AC", "C", "A")}
-        res["by_class"][cl]["level_AC_pct"] = 100 * sum(m["AC"] for g in gs for m in g["msgs"]) / max(1, sum(len(g["msgs"]) for g in gs))
-    res["by_class"]["TASK_level_AC_pct"] = 100 * sum(m["AC"] for g in task for m in g["msgs"]) / sum(len(g["msgs"]) for g in task)
+        for k in ("AC", "C", "A"):
+            res["by_class"][cl][f"level_{k}_pct"] = 100 * sum(m[k] for g in gs for m in g["msgs"]) / max(1, sum(len(g["msgs"]) for g in gs))
+        res["by_class"][cl]["goals"] = len(gs)
+    for k in ("AC", "C", "A"):
+        res["by_class"][f"TASK_level_{k}_pct"] = 100 * sum(m[k] for g in task for m in g["msgs"]) / sum(len(g["msgs"]) for g in task)
     # P2: the individual-goal period, per agent over its own messages
     ag_goals = [json.loads(l) for l in gzip.open(f"{args.data}/main-village/agent_goals.jsonl.gz", "rt")]
     short = {}
@@ -510,8 +513,8 @@ def summary(res):
     print("Other classes:")
     for cl, d in res["by_class"].items():
         if isinstance(d, dict):
-            print(f"  {cl}: level A-or-C {d['level_AC_pct']:.2f}%; AC {f(d['AC'])}")
-    print(f"  TASK level A-or-C {res['by_class']['TASK_level_AC_pct']:.2f}%")
+            print(f"  {cl} ({d['goals']} goals): level A-or-C {d['level_AC_pct']:.2f}%, C {d['level_C_pct']:.2f}%, A {d['level_A_pct']:.3f}%; AC {f(d['AC'])}")
+    print(f"  TASK level A-or-C {res['by_class']['TASK_level_AC_pct']:.2f}%, C {res['by_class']['TASK_level_C_pct']:.2f}%, A {res['by_class']['TASK_level_A_pct']:.3f}%")
     for w in ("TASK", "ALL"):
         print(f"P2 individual period ({w}):"); [print(f"  {k}: {f(a)}") for k, a in res["P2"][w].items()]
     print("P3 level:"); [print(f"  {k}: {v['pct']:.2f}% [{v['ci_pct'][0]:.2f}, {v['ci_pct'][1]:.2f}] ({v['msgs']} msgs)")

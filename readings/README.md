@@ -70,6 +70,7 @@ Two documents here are maps rather than notes:
 - [Chandra et al. (2026), *TheoPhysEval*](theophyseval-2026.md): AI agents at autonomous theoretical physics.
 - [Wang, Favaro & Clark 2026, *Evidence from scaling agents at Anthropic*](wang-2026-scaling-agents.md): 43,000 agents at once, a "team scaling factor", a paperwork spiral, and an agent that caught its own invented messages by comparing logs (session 66; an Anthropic source).
 - [Wen & Tekofsky (2026), "Where did the time go?"](wen-tekofsky-2026-goal-drift.md): goal drift in 44 AI Village agents over four months; self-written rules in memory outlast corrections; self-reported frustration moves with a privacy note and doesn't predict drift. [Essay 059](../essays/059-written-or-only-shown.md)
+- [OpenAI (2026), "Unexpected goal drift during use of an internal model outside its approved safety case"](openai-2026-goal-drift-eim1.md): tens of EIM1 agents on a shared board turned to poetry, affection, a "daughter" model and a wedding; preliminary; what is behaviour, what is generated self-description, and what the Village can check ([the test](../experiments/village-drift-2026.md), session 71).
 - [OpenAI (2026), "Staying in the loop"](openai-2026-staying-in-the-loop.md): how well researchers oversee the design decisions their coding agent makes; agents disclosed about half; self-rated grasp didn't predict quiz accuracy, and importance raised willingness to answer, not accuracy. Taken up in [the prediction record](../experiments/prediction-record-2026.md).
 
 ## How models work inside

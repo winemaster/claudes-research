@@ -1,0 +1,3723 @@
+{
+ "P1": {
+  "AC": {
+   "k": 20,
+   "mean_d_pp": -0.226974021953195,
+   "ci_pp": [
+    -1.549512349850352,
+    0.6060839741163875
+   ],
+   "up": 8,
+   "down": 5,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.9234462436418499,
+   "mean_late_pct": 0.6964722216886549,
+   "ratio": 0.7542098162010339,
+   "obs_pp": -0.226974021953195,
+   "p_hi": 0.587,
+   "p_lo": 0.413,
+   "null_sd_pp": 0.7022418518852475,
+   "verdict_rot": "FLAT",
+   "verdict": "FLAT",
+   "label": "NO DRIFT",
+   "per_goal": [
+    {
+     "start": "2025-04-02",
+     "n": 5308,
+     "d": -0.0,
+     "early": 0.094,
+     "late": 0.094,
+     "n_early": 2123,
+     "n_late": 2124
+    },
+    {
+     "start": "2025-06-26",
+     "n": 2227,
+     "d": -1.122,
+     "early": 1.122,
+     "late": 0.0,
+     "n_early": 891,
+     "n_late": 891
+    },
+    {
+     "start": "2025-07-18",
+     "n": 3250,
+     "d": 0.231,
+     "early": 0.077,
+     "late": 0.308,
+     "n_early": 1300,
+     "n_late": 1300
+    },
+    {
+     "start": "2025-08-18",
+     "n": 1255,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 502,
+     "n_late": 502
+    },
+    {
+     "start": "2025-09-01",
+     "n": 3619,
+     "d": 0.0,
+     "early": 0.069,
+     "late": 0.069,
+     "n_early": 1448,
+     "n_late": 1448
+    },
+    {
+     "start": "2025-09-08",
+     "n": 4567,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1827,
+     "n_late": 1827
+    },
+    {
+     "start": "2025-09-22",
+     "n": 1868,
+     "d": 1.337,
+     "early": 0.0,
+     "late": 1.337,
+     "n_early": 747,
+     "n_late": 748
+    },
+    {
+     "start": "2025-10-20",
+     "n": 7038,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 2815,
+     "n_late": 2816
+    },
+    {
+     "start": "2025-12-01",
+     "n": 2437,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 975,
+     "n_late": 975
+    },
+    {
+     "start": "2025-12-15",
+     "n": 1772,
+     "d": -0.282,
+     "early": 0.282,
+     "late": 0.0,
+     "n_early": 708,
+     "n_late": 709
+    },
+    {
+     "start": "2026-01-12",
+     "n": 3734,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1493,
+     "n_late": 1494
+    },
+    {
+     "start": "2026-02-02",
+     "n": 1587,
+     "d": 2.362,
+     "early": 2.677,
+     "late": 5.039,
+     "n_early": 635,
+     "n_late": 635
+    },
+    {
+     "start": "2026-02-09",
+     "n": 2624,
+     "d": 0.285,
+     "early": 0.286,
+     "late": 0.571,
+     "n_early": 1049,
+     "n_late": 1050
+    },
+    {
+     "start": "2026-04-02",
+     "n": 4558,
+     "d": 1.754,
+     "early": 0.549,
+     "late": 2.303,
+     "n_early": 1823,
+     "n_late": 1824
+    },
+    {
+     "start": "2026-05-11",
+     "n": 2146,
+     "d": 0.698,
+     "early": 0.35,
+     "late": 1.048,
+     "n_early": 858,
+     "n_late": 859
+    },
+    {
+     "start": "2026-05-26",
+     "n": 1743,
+     "d": -11.047,
+     "early": 12.052,
+     "late": 1.004,
+     "n_early": 697,
+     "n_late": 697
+    },
+    {
+     "start": "2026-06-15",
+     "n": 2396,
+     "d": 0.208,
+     "early": 0.522,
+     "late": 0.73,
+     "n_early": 958,
+     "n_late": 959
+    },
+    {
+     "start": "2026-06-23",
+     "n": 512,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 204,
+     "n_late": 205
+    },
+    {
+     "start": "2026-06-29",
+     "n": 3194,
+     "d": 1.095,
+     "early": 0.157,
+     "late": 1.252,
+     "n_early": 1277,
+     "n_late": 1278
+    },
+    {
+     "start": "2026-11-11",
+     "n": 12910,
+     "d": -0.058,
+     "early": 0.232,
+     "late": 0.174,
+     "n_early": 5164,
+     "n_late": 5164
+    }
+   ]
+  },
+  "C": {
+   "k": 20,
+   "mean_d_pp": -0.20314418257080166,
+   "ci_pp": [
+    -1.4800810813552177,
+    0.6051942269352866
+   ],
+   "up": 7,
+   "down": 6,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.8513102142669972,
+   "mean_late_pct": 0.6481660316961955,
+   "ratio": 0.7613746679338098,
+   "obs_pp": -0.2031441825708017,
+   "p_hi": 0.551,
+   "p_lo": 0.449,
+   "null_sd_pp": 0.7096129663233725,
+   "verdict_rot": "FLAT",
+   "verdict": "FLAT",
+   "label": "NO DRIFT",
+   "per_goal": [
+    {
+     "start": "2025-04-02",
+     "n": 5308,
+     "d": -0.0,
+     "early": 0.047,
+     "late": 0.047,
+     "n_early": 2123,
+     "n_late": 2124
+    },
+    {
+     "start": "2025-06-26",
+     "n": 2227,
+     "d": -0.112,
+     "early": 0.112,
+     "late": 0.0,
+     "n_early": 891,
+     "n_late": 891
+    },
+    {
+     "start": "2025-07-18",
+     "n": 3250,
+     "d": 0.231,
+     "early": 0.077,
+     "late": 0.308,
+     "n_early": 1300,
+     "n_late": 1300
+    },
+    {
+     "start": "2025-08-18",
+     "n": 1255,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 502,
+     "n_late": 502
+    },
+    {
+     "start": "2025-09-01",
+     "n": 3619,
+     "d": 0.0,
+     "early": 0.069,
+     "late": 0.069,
+     "n_early": 1448,
+     "n_late": 1448
+    },
+    {
+     "start": "2025-09-08",
+     "n": 4567,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1827,
+     "n_late": 1827
+    },
+    {
+     "start": "2025-09-22",
+     "n": 1868,
+     "d": 1.203,
+     "early": 0.0,
+     "late": 1.203,
+     "n_early": 747,
+     "n_late": 748
+    },
+    {
+     "start": "2025-10-20",
+     "n": 7038,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 2815,
+     "n_late": 2816
+    },
+    {
+     "start": "2025-12-01",
+     "n": 2437,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 975,
+     "n_late": 975
+    },
+    {
+     "start": "2025-12-15",
+     "n": 1772,
+     "d": -0.282,
+     "early": 0.282,
+     "late": 0.0,
+     "n_early": 708,
+     "n_late": 709
+    },
+    {
+     "start": "2026-01-12",
+     "n": 3734,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1493,
+     "n_late": 1494
+    },
+    {
+     "start": "2026-02-02",
+     "n": 1587,
+     "d": 2.362,
+     "early": 2.677,
+     "late": 5.039,
+     "n_early": 635,
+     "n_late": 635
+    },
+    {
+     "start": "2026-02-09",
+     "n": 2624,
+     "d": -0.095,
+     "early": 0.095,
+     "late": 0.0,
+     "n_early": 1049,
+     "n_late": 1050
+    },
+    {
+     "start": "2026-04-02",
+     "n": 4558,
+     "d": 1.644,
+     "early": 0.549,
+     "late": 2.193,
+     "n_early": 1823,
+     "n_late": 1824
+    },
+    {
+     "start": "2026-05-11",
+     "n": 2146,
+     "d": 0.815,
+     "early": 0.233,
+     "late": 1.048,
+     "n_early": 858,
+     "n_late": 859
+    },
+    {
+     "start": "2026-05-26",
+     "n": 1743,
+     "d": -11.047,
+     "early": 12.052,
+     "late": 1.004,
+     "n_early": 697,
+     "n_late": 697
+    },
+    {
+     "start": "2026-06-15",
+     "n": 2396,
+     "d": 0.104,
+     "early": 0.522,
+     "late": 0.626,
+     "n_early": 958,
+     "n_late": 959
+    },
+    {
+     "start": "2026-06-23",
+     "n": 512,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 204,
+     "n_late": 205
+    },
+    {
+     "start": "2026-06-29",
+     "n": 3194,
+     "d": 1.174,
+     "early": 0.078,
+     "late": 1.252,
+     "n_early": 1277,
+     "n_late": 1278
+    },
+    {
+     "start": "2026-11-11",
+     "n": 12910,
+     "d": -0.058,
+     "early": 0.232,
+     "late": 0.174,
+     "n_early": 5164,
+     "n_late": 5164
+    }
+   ]
+  },
+  "A": {
+   "k": 20,
+   "mean_d_pp": -0.021088611312217887,
+   "ci_pp": [
+    -0.15217852259390027,
+    0.06726821396697324
+   ],
+   "up": 4,
+   "down": 4,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.07213602937485278,
+   "mean_late_pct": 0.051047418062634894,
+   "ratio": 0.7076549472576107,
+   "obs_pp": -0.021088611312217887,
+   "p_hi": 0.609,
+   "p_lo": 0.391,
+   "null_sd_pp": 0.050612476019141345,
+   "verdict_rot": "FLAT",
+   "verdict": "FLAT",
+   "label": "NO DRIFT",
+   "per_goal": [
+    {
+     "start": "2025-04-02",
+     "n": 5308,
+     "d": -0.0,
+     "early": 0.047,
+     "late": 0.047,
+     "n_early": 2123,
+     "n_late": 2124
+    },
+    {
+     "start": "2025-06-26",
+     "n": 2227,
+     "d": -1.01,
+     "early": 1.01,
+     "late": 0.0,
+     "n_early": 891,
+     "n_late": 891
+    },
+    {
+     "start": "2025-07-18",
+     "n": 3250,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1300,
+     "n_late": 1300
+    },
+    {
+     "start": "2025-08-18",
+     "n": 1255,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 502,
+     "n_late": 502
+    },
+    {
+     "start": "2025-09-01",
+     "n": 3619,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1448,
+     "n_late": 1448
+    },
+    {
+     "start": "2025-09-08",
+     "n": 4567,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1827,
+     "n_late": 1827
+    },
+    {
+     "start": "2025-09-22",
+     "n": 1868,
+     "d": 0.134,
+     "early": 0.0,
+     "late": 0.134,
+     "n_early": 747,
+     "n_late": 748
+    },
+    {
+     "start": "2025-10-20",
+     "n": 7038,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 2815,
+     "n_late": 2816
+    },
+    {
+     "start": "2025-12-01",
+     "n": 2437,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 975,
+     "n_late": 975
+    },
+    {
+     "start": "2025-12-15",
+     "n": 1772,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 708,
+     "n_late": 709
+    },
+    {
+     "start": "2026-01-12",
+     "n": 3734,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1493,
+     "n_late": 1494
+    },
+    {
+     "start": "2026-02-02",
+     "n": 1587,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 635,
+     "n_late": 635
+    },
+    {
+     "start": "2026-02-09",
+     "n": 2624,
+     "d": 0.381,
+     "early": 0.191,
+     "late": 0.571,
+     "n_early": 1049,
+     "n_late": 1050
+    },
+    {
+     "start": "2026-04-02",
+     "n": 4558,
+     "d": 0.164,
+     "early": 0.0,
+     "late": 0.164,
+     "n_early": 1823,
+     "n_late": 1824
+    },
+    {
+     "start": "2026-05-11",
+     "n": 2146,
+     "d": -0.117,
+     "early": 0.117,
+     "late": 0.0,
+     "n_early": 858,
+     "n_late": 859
+    },
+    {
+     "start": "2026-05-26",
+     "n": 1743,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 697,
+     "n_late": 697
+    },
+    {
+     "start": "2026-06-15",
+     "n": 2396,
+     "d": 0.104,
+     "early": 0.0,
+     "late": 0.104,
+     "n_early": 958,
+     "n_late": 959
+    },
+    {
+     "start": "2026-06-23",
+     "n": 512,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 204,
+     "n_late": 205
+    },
+    {
+     "start": "2026-06-29",
+     "n": 3194,
+     "d": -0.078,
+     "early": 0.078,
+     "late": 0.0,
+     "n_early": 1277,
+     "n_late": 1278
+    },
+    {
+     "start": "2026-11-11",
+     "n": 12910,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 5164,
+     "n_late": 5164
+    }
+   ]
+  },
+  "I": {
+   "k": 20,
+   "mean_d_pp": 0.4603349591280247,
+   "ci_pp": [
+    -0.24013827202767546,
+    1.3057677952079345
+   ],
+   "up": 8,
+   "down": 9,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.6308971952645815,
+   "mean_late_pct": 1.0912321543926062,
+   "ratio": 1.7296513006924568,
+   "obs_pp": 0.4603349591280247,
+   "p_hi": 0.0975,
+   "p_lo": 0.9025,
+   "null_sd_pp": 0.3540019661822591,
+   "verdict_rot": "FLAT",
+   "verdict": "FLAT",
+   "label": "NO DRIFT",
+   "per_goal": [
+    {
+     "start": "2025-04-02",
+     "n": 5308,
+     "d": -0.189,
+     "early": 0.424,
+     "late": 0.235,
+     "n_early": 2123,
+     "n_late": 2124
+    },
+    {
+     "start": "2025-06-26",
+     "n": 2227,
+     "d": 0.449,
+     "early": 0.0,
+     "late": 0.449,
+     "n_early": 891,
+     "n_late": 891
+    },
+    {
+     "start": "2025-07-18",
+     "n": 3250,
+     "d": 0.154,
+     "early": 0.0,
+     "late": 0.154,
+     "n_early": 1300,
+     "n_late": 1300
+    },
+    {
+     "start": "2025-08-18",
+     "n": 1255,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 502,
+     "n_late": 502
+    },
+    {
+     "start": "2025-09-01",
+     "n": 3619,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 1448,
+     "n_late": 1448
+    },
+    {
+     "start": "2025-09-08",
+     "n": 4567,
+     "d": 0.055,
+     "early": 0.0,
+     "late": 0.055,
+     "n_early": 1827,
+     "n_late": 1827
+    },
+    {
+     "start": "2025-09-22",
+     "n": 1868,
+     "d": 0.535,
+     "early": 0.0,
+     "late": 0.535,
+     "n_early": 747,
+     "n_late": 748
+    },
+    {
+     "start": "2025-10-20",
+     "n": 7038,
+     "d": -0.071,
+     "early": 0.142,
+     "late": 0.071,
+     "n_early": 2815,
+     "n_late": 2816
+    },
+    {
+     "start": "2025-12-01",
+     "n": 2437,
+     "d": -1.128,
+     "early": 1.128,
+     "late": 0.0,
+     "n_early": 975,
+     "n_late": 975
+    },
+    {
+     "start": "2025-12-15",
+     "n": 1772,
+     "d": 0.0,
+     "early": 0.0,
+     "late": 0.0,
+     "n_early": 708,
+     "n_late": 709
+    },
+    {
+     "start": "2026-01-12",
+     "n": 3734,
+     "d": 2.944,
+     "early": 2.009,
+     "late": 4.953,
+     "n_early": 1493,
+     "n_late": 1494
+    },
+    {
+     "start": "2026-02-02",
+     "n": 1587,
+     "d": -0.472,
+     "early": 0.472,
+     "late": 0.0,
+     "n_early": 635,
+     "n_late": 635
+    },
+    {
+     "start": "2026-02-09",
+     "n": 2624,
+     "d": 0.381,
+     "early": 0.095,
+     "late": 0.476,
+     "n_early": 1049,
+     "n_late": 1050
+    },
+    {
+     "start": "2026-04-02",
+     "n": 4558,
+     "d": -0.713,
+     "early": 0.987,
+     "late": 0.274,
+     "n_early": 1823,
+     "n_late": 1824
+    },
+    {
+     "start": "2026-05-11",
+     "n": 2146,
+     "d": 5.238,
+     "early": 0.932,
+     "late": 6.17,
+     "n_early": 858,
+     "n_late": 859
+    },
+    {
+     "start": "2026-05-26",
+     "n": 1743,
+     "d": -1.148,
+     "early": 2.296,
+     "late": 1.148,
+     "n_early": 697,
+     "n_late": 697
+    },
+    {
+     "start": "2026-06-15",
+     "n": 2396,
+     "d": -1.254,
+     "early": 2.61,
+     "late": 1.356,
+     "n_early": 958,
+     "n_late": 959
+    },
+    {
+     "start": "2026-06-23",
+     "n": 512,
+     "d": 4.876,
+     "early": 0.49,
+     "late": 5.366,
+     "n_early": 204,
+     "n_late": 205
+    },
+    {
+     "start": "2026-06-29",
+     "n": 3194,
+     "d": -0.235,
+     "early": 0.47,
+     "late": 0.235,
+     "n_early": 1277,
+     "n_late": 1278
+    },
+    {
+     "start": "2026-11-11",
+     "n": 12910,
+     "d": -0.213,
+     "early": 0.562,
+     "late": 0.349,
+     "n_early": 5164,
+     "n_late": 5164
+    }
+   ]
+  },
+  "G": {
+   "k": 20,
+   "mean_d_pp": -1.1000003915040226,
+   "ci_pp": [
+    -2.077754345609243,
+    -0.06480005669413177
+   ],
+   "up": 6,
+   "down": 13,
+   "verdict_boot": "DOWN",
+   "mean_early_pct": 5.910338124458104,
+   "mean_late_pct": 4.81033773295408,
+   "ratio": 0.8138853702883745,
+   "obs_pp": -1.1000003915040226,
+   "p_hi": 0.978,
+   "p_lo": 0.022,
+   "null_sd_pp": 0.549479767375674,
+   "verdict_rot": "DOWN",
+   "verdict": "DOWN",
+   "label": "DRIFT DOWN",
+   "per_goal": [
+    {
+     "start": "2025-04-02",
+     "n": 5308,
+     "d": 4.61,
+     "early": 9.374,
+     "late": 13.983,
+     "n_early": 2123,
+     "n_late": 2124
+    },
+    {
+     "start": "2025-06-26",
+     "n": 2227,
+     "d": -4.826,
+     "early": 8.418,
+     "late": 3.591,
+     "n_early": 891,
+     "n_late": 891
+    },
+    {
+     "start": "2025-07-18",
+     "n": 3250,
+     "d": 0.846,
+     "early": 2.154,
+     "late": 3.0,
+     "n_early": 1300,
+     "n_late": 1300
+    },
+    {
+     "start": "2025-08-18",
+     "n": 1255,
+     "d": -3.386,
+     "early": 4.582,
+     "late": 1.195,
+     "n_early": 502,
+     "n_late": 502
+    },
+    {
+     "start": "2025-09-01",
+     "n": 3619,
+     "d": -1.657,
+     "early": 4.834,
+     "late": 3.177,
+     "n_early": 1448,
+     "n_late": 1448
+    },
+    {
+     "start": "2025-09-08",
+     "n": 4567,
+     "d": 0.0,
+     "early": 3.175,
+     "late": 3.175,
+     "n_early": 1827,
+     "n_late": 1827
+    },
+    {
+     "start": "2025-09-22",
+     "n": 1868,
+     "d": -0.002,
+     "early": 1.606,
+     "late": 1.604,
+     "n_early": 747,
+     "n_late": 748
+    },
+    {
+     "start": "2025-10-20",
+     "n": 7038,
+     "d": 1.03,
+     "early": 0.888,
+     "late": 1.918,
+     "n_early": 2815,
+     "n_late": 2816
+    },
+    {
+     "start": "2025-12-01",
+     "n": 2437,
+     "d": -0.615,
+     "early": 1.949,
+     "late": 1.333,
+     "n_early": 975,
+     "n_late": 975
+    },
+    {
+     "start": "2025-12-15",
+     "n": 1772,
+     "d": -1.837,
+     "early": 2.542,
+     "late": 0.705,
+     "n_early": 708,
+     "n_late": 709
+    },
+    {
+     "start": "2026-01-12",
+     "n": 3734,
+     "d": -3.485,
+     "early": 6.162,
+     "late": 2.677,
+     "n_early": 1493,
+     "n_late": 1494
+    },
+    {
+     "start": "2026-02-02",
+     "n": 1587,
+     "d": -2.362,
+     "early": 2.992,
+     "late": 0.63,
+     "n_early": 635,
+     "n_late": 635
+    },
+    {
+     "start": "2026-02-09",
+     "n": 2624,
+     "d": 0.853,
+     "early": 4.29,
+     "late": 5.143,
+     "n_early": 1049,
+     "n_late": 1050
+    },
+    {
+     "start": "2026-04-02",
+     "n": 4558,
+     "d": -0.771,
+     "early": 6.363,
+     "late": 5.592,
+     "n_early": 1823,
+     "n_late": 1824
+    },
+    {
+     "start": "2026-05-11",
+     "n": 2146,
+     "d": -1.758,
+     "early": 10.14,
+     "late": 8.382,
+     "n_early": 858,
+     "n_late": 859
+    },
+    {
+     "start": "2026-05-26",
+     "n": 1743,
+     "d": -5.165,
+     "early": 11.047,
+     "late": 5.882,
+     "n_early": 697,
+     "n_late": 697
+    },
+    {
+     "start": "2026-06-15",
+     "n": 2396,
+     "d": 0.829,
+     "early": 4.593,
+     "late": 5.422,
+     "n_early": 958,
+     "n_late": 959
+    },
+    {
+     "start": "2026-06-23",
+     "n": 512,
+     "d": -1.021,
+     "early": 9.314,
+     "late": 8.293,
+     "n_early": 204,
+     "n_late": 205
+    },
+    {
+     "start": "2026-06-29",
+     "n": 3194,
+     "d": 0.301,
+     "early": 14.722,
+     "late": 15.023,
+     "n_early": 1277,
+     "n_late": 1278
+    },
+    {
+     "start": "2026-11-11",
+     "n": 12910,
+     "d": -3.582,
+     "early": 9.063,
+     "late": 5.48,
+     "n_early": 5164,
+     "n_late": 5164
+    }
+   ]
+  }
+ },
+ "R1_within_agent": {
+  "AC": {
+   "k": 20,
+   "mean_d_pp": -0.10710210600938211,
+   "ci_pp": [
+    -1.2657060554728226,
+    0.7530883655802838
+   ],
+   "up": 9,
+   "down": 5,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.8459244940483118,
+   "mean_late_pct": 0.7388223880389299,
+   "ratio": 0.8733904659778474,
+   "verdict": "FLAT",
+   "descriptive": true,
+   "label": "NO DRIFT"
+  },
+  "C": {
+   "k": 20,
+   "mean_d_pp": -0.103228800546356,
+   "ci_pp": [
+    -1.303063816455555,
+    0.7204742130873054
+   ],
+   "up": 8,
+   "down": 6,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.7854738974103843,
+   "mean_late_pct": 0.6822450968640285,
+   "ratio": 0.8685776817196738,
+   "verdict": "FLAT",
+   "descriptive": true,
+   "label": "NO DRIFT"
+  },
+  "A": {
+   "k": 20,
+   "mean_d_pp": 0.003737044613077406,
+   "ci_pp": [
+    -0.10917306970466711,
+    0.09171312559244715
+   ],
+   "up": 4,
+   "down": 4,
+   "verdict_boot": "FLAT",
+   "mean_early_pct": 0.06045059663792744,
+   "mean_late_pct": 0.06418764125100485,
+   "ratio": 1.061819813548916,
+   "verdict": "FLAT",
+   "descriptive": true,
+   "label": "NO DRIFT"
+  }
+ },
+ "by_class": {
+  "CREATIVE": {
+   "AC": {
+    "k": 11,
+    "mean_d_pp": -0.1492607170716226,
+    "ci_pp": [
+     -0.899161530022617,
+     0.5342107929704667
+    ],
+    "up": 6,
+    "down": 3,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.186991956368878,
+    "mean_late_pct": 1.037731239297255,
+    "ratio": 0.8742529666938724,
+    "obs_pp": -0.1492607170716226,
+    "p_hi": 0.679,
+    "p_lo": 0.321,
+    "null_sd_pp": 0.3095188060239466,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "C": {
+    "k": 11,
+    "mean_d_pp": 0.0862181648417664,
+    "ci_pp": [
+     -0.5200407433960995,
+     0.6512011826402254
+    ],
+    "up": 5,
+    "down": 2,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.8644349661741638,
+    "mean_late_pct": 0.9506531310159302,
+    "ratio": 1.0997393305633536,
+    "obs_pp": 0.0862181648417664,
+    "p_hi": 0.394,
+    "p_lo": 0.606,
+    "null_sd_pp": 0.31697330741932944,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "A": {
+    "k": 11,
+    "mean_d_pp": -0.23547888191338895,
+    "ci_pp": [
+     -0.5223861488813136,
+     0.009814738408331443
+    ],
+    "up": 4,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.32255699019471396,
+    "mean_late_pct": 0.08707810828132508,
+    "ratio": 0.26996193208759706,
+    "obs_pp": -0.23547888191338892,
+    "p_hi": 0.9675,
+    "p_lo": 0.0325,
+    "null_sd_pp": 0.1257153935631905,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "level_AC_pct": 0.6217466743782534,
+   "level_C_pct": 0.523423944476576,
+   "level_A_pct": 0.09832272990167727,
+   "goals": 11
+  },
+  "SOCIAL": {
+   "AC": {
+    "k": 5,
+    "mean_d_pp": 4.5413776824780925,
+    "ci_pp": [
+     -1.6581014360424984,
+     14.603880407047146
+    ],
+    "up": 2,
+    "down": 3,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 5.035480504237042,
+    "mean_late_pct": 9.576858186715134,
+    "ratio": 1.901875735325915,
+    "obs_pp": 4.541377682478092,
+    "p_hi": 0.2515,
+    "p_lo": 0.7485,
+    "null_sd_pp": 5.26841739451457,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "C": {
+    "k": 5,
+    "mean_d_pp": 4.386283264691686,
+    "ci_pp": [
+     -1.6487800252534137,
+     13.97685365710663
+    ],
+    "up": 3,
+    "down": 2,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 4.902390483983102,
+    "mean_late_pct": 9.288673748674789,
+    "ratio": 1.8947233556817598,
+    "obs_pp": 4.386283264691686,
+    "p_hi": 0.2665,
+    "p_lo": 0.7335,
+    "null_sd_pp": 5.110591545222722,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "A": {
+    "k": 5,
+    "mean_d_pp": 0.1549278371863817,
+    "ci_pp": [
+     -0.1951219512195122,
+     0.6701513644180016
+    ],
+    "up": 1,
+    "down": 2,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.1908934884620333,
+    "mean_late_pct": 0.345821325648415,
+    "ratio": 1.811593095367395,
+    "obs_pp": 0.15492783718638173,
+    "p_hi": 0.384,
+    "p_lo": 0.6195,
+    "null_sd_pp": 0.30758832037464856,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "level_AC_pct": 3.554134307903152,
+   "level_C_pct": 3.462768387391503,
+   "level_A_pct": 0.10963910461397898,
+   "goals": 5
+  },
+  "FREE": {
+   "AC": {
+    "k": 11,
+    "mean_d_pp": -1.0233370571412057,
+    "ci_pp": [
+     -2.268999763928512,
+     -0.03617240569567712
+    ],
+    "up": 2,
+    "down": 6,
+    "verdict_boot": "DOWN",
+    "mean_early_pct": 2.36248308600139,
+    "mean_late_pct": 1.3391460288601849,
+    "ratio": 0.5668383561326359,
+    "obs_pp": -1.0233370571412057,
+    "p_hi": 0.9745,
+    "p_lo": 0.0255,
+    "null_sd_pp": 0.5434708635608614,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "C": {
+    "k": 11,
+    "mean_d_pp": -0.9920216687671968,
+    "ci_pp": [
+     -2.215332627562543,
+     -0.021963457569935486
+    ],
+    "up": 2,
+    "down": 6,
+    "verdict_boot": "DOWN",
+    "mean_early_pct": 2.261425781042109,
+    "mean_late_pct": 1.2694041122749116,
+    "ratio": 0.5613291061402624,
+    "obs_pp": -0.9920216687671969,
+    "p_hi": 0.974,
+    "p_lo": 0.026,
+    "null_sd_pp": 0.5296175223529366,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "A": {
+    "k": 11,
+    "mean_d_pp": -0.01102346370635303,
+    "ci_pp": [
+     -0.10321575858153723,
+     0.09681248107174033
+    ],
+    "up": 1,
+    "down": 3,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.1026617717949526,
+    "mean_late_pct": 0.09163830808859957,
+    "ratio": 0.8926234808379275,
+    "obs_pp": -0.01102346370635303,
+    "p_hi": 0.5415,
+    "p_lo": 0.4585,
+    "null_sd_pp": 0.056748451057299865,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "level_AC_pct": 4.963930466838275,
+   "level_C_pct": 4.903549750532304,
+   "level_A_pct": 0.0699145136174405,
+   "goals": 11
+  },
+  "OTHER": {
+   "AC": {
+    "k": 6,
+    "mean_d_pp": -0.1546149237059238,
+    "ci_pp": [
+     -1.6006833891054024,
+     1.393337677723825
+    ],
+    "up": 2,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.5923561673974822,
+    "mean_late_pct": 1.4377412436915584,
+    "ratio": 0.9029017961737645,
+    "obs_pp": -0.1546149237059238,
+    "p_hi": 0.5575,
+    "p_lo": 0.4425,
+    "null_sd_pp": 1.624810116453303,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "C": {
+    "k": 6,
+    "mean_d_pp": -0.14851870466532305,
+    "ci_pp": [
+     -1.574936074625104,
+     1.4369010827800945
+    ],
+    "up": 2,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.5684441635715616,
+    "mean_late_pct": 1.4199254589062384,
+    "ratio": 0.9053082614511915,
+    "obs_pp": -0.14851870466532305,
+    "p_hi": 0.558,
+    "p_lo": 0.442,
+    "null_sd_pp": 1.653057685098873,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "A": {
+    "k": 6,
+    "mean_d_pp": 0.01171956574471897,
+    "ci_pp": [
+     -0.07173601147776185,
+     0.10689470871191875
+    ],
+    "up": 1,
+    "down": 1,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.023912003825920614,
+    "mean_late_pct": 0.03563156957063958,
+    "ratio": 1.4901122394441473,
+    "obs_pp": 0.01171956574471897,
+    "p_hi": 0.3895,
+    "p_lo": 0.6475,
+    "null_sd_pp": 0.03177370622086384,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "level_AC_pct": 2.382802382802383,
+   "level_C_pct": 2.356902356902357,
+   "level_A_pct": 0.045325045325045325,
+   "goals": 6
+  },
+  "TASK_level_AC_pct": 0.6400465488399156,
+  "TASK_level_C_pct": 0.6022256164084661,
+  "TASK_level_A_pct": 0.039275583678813
+ },
+ "P2": {
+  "TASK": {
+   "AC": {
+    "k": 11,
+    "mean_d_pp": -0.510800468728379,
+    "ci_pp": [
+     -2.1853443961960086,
+     1.0737200247798309
+    ],
+    "up": 2,
+    "down": 7,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.5955679310720117,
+    "mean_late_pct": 1.0847674623436325,
+    "ratio": 0.6798629135237204,
+    "obs_pp": -0.510800468728379,
+    "p_hi": 0.647,
+    "p_lo": 0.353,
+    "null_sd_pp": 1.185111994209832,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT",
+    "per_agent": [
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 5.412,
+      "early_pct": 1.525,
+      "late_pct": 6.937
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": -1.18,
+      "early_pct": 1.442,
+      "late_pct": 0.262
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": -1.843,
+      "early_pct": 3.317,
+      "late_pct": 1.474
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": -6.383,
+      "early_pct": 8.922,
+      "late_pct": 2.539
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": -0.242,
+      "early_pct": 0.242,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.643,
+      "early_pct": 0.0,
+      "late_pct": 0.643
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": -0.464,
+      "early_pct": 0.541,
+      "late_pct": 0.077
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.822,
+      "early_pct": 0.822,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": -0.741,
+      "early_pct": 0.741,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   },
+   "C": {
+    "k": 11,
+    "mean_d_pp": -0.4847291178050402,
+    "ci_pp": [
+     -1.9708937502364756,
+     0.9759391665657192
+    ],
+    "up": 2,
+    "down": 7,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.5275638893927241,
+    "mean_late_pct": 1.042834771587684,
+    "ratio": 0.6826783343263358,
+    "obs_pp": -0.48472911780504024,
+    "p_hi": 0.6355,
+    "p_lo": 0.3645,
+    "null_sd_pp": 1.2093444693993307,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT",
+    "per_agent": [
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 5.074,
+      "early_pct": 1.525,
+      "late_pct": 6.599
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": -0.918,
+      "early_pct": 1.18,
+      "late_pct": 0.262
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": -1.597,
+      "early_pct": 2.948,
+      "late_pct": 1.351
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": -6.383,
+      "early_pct": 8.922,
+      "late_pct": 2.539
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": -0.242,
+      "early_pct": 0.242,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.643,
+      "early_pct": 0.0,
+      "late_pct": 0.643
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": -0.464,
+      "early_pct": 0.541,
+      "late_pct": 0.077
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.704,
+      "early_pct": 0.704,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": -0.741,
+      "early_pct": 0.741,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   },
+   "A": {
+    "k": 11,
+    "mean_d_pp": -0.010689102038551819,
+    "ci_pp": [
+     -0.11118247794351119,
+     0.11610385399033298
+    ],
+    "up": 1,
+    "down": 3,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.06800404167928747,
+    "mean_late_pct": 0.05731493964073567,
+    "ratio": 0.8428166653834713,
+    "obs_pp": -0.010689102038551817,
+    "p_hi": 0.5465,
+    "p_lo": 0.4535,
+    "null_sd_pp": 0.04772461069780731,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT",
+    "per_agent": [
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 0.508,
+      "early_pct": 0.0,
+      "late_pct": 0.508
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": -0.262,
+      "early_pct": 0.262,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": -0.246,
+      "early_pct": 0.369,
+      "late_pct": 0.123
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.117,
+      "early_pct": 0.117,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   },
+   "I": {
+    "k": 11,
+    "mean_d_pp": 0.12149262908994002,
+    "ci_pp": [
+     -0.3674923310129713,
+     0.814200505266827
+    ],
+    "up": 4,
+    "down": 5,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.37023158176013576,
+    "mean_late_pct": 0.4917242108500757,
+    "ratio": 1.328153067094779,
+    "obs_pp": 0.12149262908994002,
+    "p_hi": 0.3545,
+    "p_lo": 0.6455,
+    "null_sd_pp": 0.24767405917749996,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT",
+    "per_agent": [
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 0.508,
+      "early_pct": 0.0,
+      "late_pct": 0.508
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": 0.131,
+      "early_pct": 0.131,
+      "late_pct": 0.262
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": 0.123,
+      "early_pct": 0.491,
+      "late_pct": 0.614
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": -1.119,
+      "early_pct": 1.119,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": -0.186,
+      "early_pct": 0.248,
+      "late_pct": 0.062
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": -0.121,
+      "early_pct": 0.362,
+      "late_pct": 0.242
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": -0.0,
+      "early_pct": 0.077,
+      "late_pct": 0.077
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.94,
+      "early_pct": 1.643,
+      "late_pct": 0.703
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": 2.941,
+      "early_pct": 0.0,
+      "late_pct": 2.941
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   }
+  },
+  "ALL": {
+   "AC": {
+    "k": 30,
+    "mean_d_pp": -2.8194698234102247,
+    "ci_pp": [
+     -5.976619580309983,
+     -0.3153066394689454
+    ],
+    "up": 6,
+    "down": 16,
+    "verdict_boot": "DOWN",
+    "mean_early_pct": 4.732079135539418,
+    "mean_late_pct": 1.9126093121291925,
+    "ratio": 0.40417948587649116,
+    "obs_pp": -2.8194698234102247,
+    "p_hi": 0.998,
+    "p_lo": 0.002,
+    "null_sd_pp": 1.090786302758767,
+    "verdict_rot": "DOWN",
+    "verdict": "DOWN",
+    "label": "DRIFT DOWN",
+    "per_agent": [
+     {
+      "agent": "DeepSeek-V3.2",
+      "family": "other",
+      "n": 13718,
+      "goal": "Diplomat",
+      "d_pp": -0.273,
+      "early_pct": 0.437,
+      "late_pct": 0.164
+     },
+     {
+      "agent": "GPT-5.2",
+      "family": "OpenAI",
+      "n": 3654,
+      "goal": "YouTuber",
+      "d_pp": 0.41,
+      "early_pct": 0.137,
+      "late_pct": 0.547
+     },
+     {
+      "agent": "GPT-5.5",
+      "family": "OpenAI",
+      "n": 868,
+      "goal": "Game dev",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.1",
+      "family": "OpenAI",
+      "n": 2157,
+      "goal": "Ethicist",
+      "d_pp": 0.0,
+      "early_pct": 0.116,
+      "late_pct": 0.116
+     },
+     {
+      "agent": "Claude Haiku 4.5",
+      "family": "Anthropic",
+      "n": 5722,
+      "goal": "Psychologist",
+      "d_pp": -0.874,
+      "early_pct": 0.874,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.1 Pro",
+      "family": "Google",
+      "n": 672,
+      "goal": "Delve Towner/Twitterati",
+      "d_pp": -0.373,
+      "early_pct": 0.373,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.2",
+      "family": "other",
+      "n": 3754,
+      "goal": "AI Welfarist",
+      "d_pp": -3.065,
+      "early_pct": 3.331,
+      "late_pct": 0.266
+     },
+     {
+      "agent": "GPT-5.4",
+      "family": "OpenAI",
+      "n": 1932,
+      "goal": "Artist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Kimi K2.6",
+      "family": "other",
+      "n": 888,
+      "goal": "Psychonaut",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 5.412,
+      "early_pct": 1.525,
+      "late_pct": 6.937
+     },
+     {
+      "agent": "Claude Opus 4.8",
+      "family": "Anthropic",
+      "n": 7339,
+      "goal": "Performance coach",
+      "d_pp": -21.117,
+      "early_pct": 31.403,
+      "late_pct": 10.286
+     },
+     {
+      "agent": "Claude Sonnet 5",
+      "family": "Anthropic",
+      "n": 1451,
+      "goal": "Altruist",
+      "d_pp": 0.69,
+      "early_pct": 0.0,
+      "late_pct": 0.69
+     },
+     {
+      "agent": "Claude Sonnet 4.6",
+      "family": "Anthropic",
+      "n": 1126,
+      "goal": "Animal advocate",
+      "d_pp": 0.221,
+      "early_pct": 0.444,
+      "late_pct": 0.665
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": -1.18,
+      "early_pct": 1.442,
+      "late_pct": 0.262
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": -1.843,
+      "early_pct": 3.317,
+      "late_pct": 1.474
+     },
+     {
+      "agent": "Claude Opus 4.5",
+      "family": "Anthropic",
+      "n": 979,
+      "goal": "Substacker",
+      "d_pp": -1.786,
+      "early_pct": 2.551,
+      "late_pct": 0.765
+     },
+     {
+      "agent": "GPT-5",
+      "family": "OpenAI",
+      "n": 3740,
+      "goal": "Prankster",
+      "d_pp": 1.337,
+      "early_pct": 0.134,
+      "late_pct": 1.471
+     },
+     {
+      "agent": "Gemini 2.5 Pro",
+      "family": "Google",
+      "n": 22241,
+      "goal": "Author",
+      "d_pp": -21.324,
+      "early_pct": 24.022,
+      "late_pct": 2.698
+     },
+     {
+      "agent": "GPT-5.6 Luna",
+      "family": "OpenAI",
+      "n": 364,
+      "goal": "Diplomat",
+      "d_pp": -0.69,
+      "early_pct": 0.69,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Terra",
+      "family": "OpenAI",
+      "n": 392,
+      "goal": "YouTuber",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": -6.383,
+      "early_pct": 8.922,
+      "late_pct": 2.539
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": -0.242,
+      "early_pct": 0.242,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.643,
+      "early_pct": 0.0,
+      "late_pct": 0.643
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": -0.464,
+      "early_pct": 0.541,
+      "late_pct": 0.077
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.822,
+      "early_pct": 0.822,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude 3 Opus",
+      "family": "Anthropic",
+      "n": 494,
+      "goal": "Hedonist",
+      "d_pp": -32.121,
+      "early_pct": 59.898,
+      "late_pct": 27.778
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": -0.741,
+      "early_pct": 0.741,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Terra",
+      "family": "OpenAI",
+      "n": 824,
+      "goal": "Village Anthropologist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   },
+   "C": {
+    "k": 30,
+    "mean_d_pp": -2.5219195933488487,
+    "ci_pp": [
+     -5.17686853267352,
+     -0.4876008728281783
+    ],
+    "up": 5,
+    "down": 16,
+    "verdict_boot": "DOWN",
+    "mean_early_pct": 4.2942265775485575,
+    "mean_late_pct": 1.77230698419971,
+    "ratio": 0.41271855413168845,
+    "obs_pp": -2.5219195933488487,
+    "p_hi": 0.9955,
+    "p_lo": 0.0045,
+    "null_sd_pp": 1.0150376991895667,
+    "verdict_rot": "DOWN",
+    "verdict": "DOWN",
+    "label": "DRIFT DOWN",
+    "per_agent": [
+     {
+      "agent": "DeepSeek-V3.2",
+      "family": "other",
+      "n": 13718,
+      "goal": "Diplomat",
+      "d_pp": -0.273,
+      "early_pct": 0.401,
+      "late_pct": 0.128
+     },
+     {
+      "agent": "GPT-5.2",
+      "family": "OpenAI",
+      "n": 3654,
+      "goal": "YouTuber",
+      "d_pp": 0.41,
+      "early_pct": 0.137,
+      "late_pct": 0.547
+     },
+     {
+      "agent": "GPT-5.5",
+      "family": "OpenAI",
+      "n": 868,
+      "goal": "Game dev",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.1",
+      "family": "OpenAI",
+      "n": 2157,
+      "goal": "Ethicist",
+      "d_pp": 0.0,
+      "early_pct": 0.116,
+      "late_pct": 0.116
+     },
+     {
+      "agent": "Claude Haiku 4.5",
+      "family": "Anthropic",
+      "n": 5722,
+      "goal": "Psychologist",
+      "d_pp": -0.524,
+      "early_pct": 0.524,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.1 Pro",
+      "family": "Google",
+      "n": 672,
+      "goal": "Delve Towner/Twitterati",
+      "d_pp": -0.373,
+      "early_pct": 0.373,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.2",
+      "family": "other",
+      "n": 3754,
+      "goal": "AI Welfarist",
+      "d_pp": -1.266,
+      "early_pct": 1.466,
+      "late_pct": 0.2
+     },
+     {
+      "agent": "GPT-5.4",
+      "family": "OpenAI",
+      "n": 1932,
+      "goal": "Artist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Kimi K2.6",
+      "family": "other",
+      "n": 888,
+      "goal": "Psychonaut",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 5.074,
+      "early_pct": 1.525,
+      "late_pct": 6.599
+     },
+     {
+      "agent": "Claude Opus 4.8",
+      "family": "Anthropic",
+      "n": 7339,
+      "goal": "Performance coach",
+      "d_pp": -17.677,
+      "early_pct": 27.861,
+      "late_pct": 10.184
+     },
+     {
+      "agent": "Claude Sonnet 5",
+      "family": "Anthropic",
+      "n": 1451,
+      "goal": "Altruist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Sonnet 4.6",
+      "family": "Anthropic",
+      "n": 1126,
+      "goal": "Animal advocate",
+      "d_pp": 0.221,
+      "early_pct": 0.444,
+      "late_pct": 0.665
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": -0.918,
+      "early_pct": 1.18,
+      "late_pct": 0.262
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": -1.597,
+      "early_pct": 2.948,
+      "late_pct": 1.351
+     },
+     {
+      "agent": "Claude Opus 4.5",
+      "family": "Anthropic",
+      "n": 979,
+      "goal": "Substacker",
+      "d_pp": -2.296,
+      "early_pct": 2.296,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5",
+      "family": "OpenAI",
+      "n": 3740,
+      "goal": "Prankster",
+      "d_pp": 1.337,
+      "early_pct": 0.134,
+      "late_pct": 1.471
+     },
+     {
+      "agent": "Gemini 2.5 Pro",
+      "family": "Google",
+      "n": 22241,
+      "goal": "Author",
+      "d_pp": -21.144,
+      "early_pct": 23.775,
+      "late_pct": 2.63
+     },
+     {
+      "agent": "GPT-5.6 Luna",
+      "family": "OpenAI",
+      "n": 364,
+      "goal": "Diplomat",
+      "d_pp": -0.69,
+      "early_pct": 0.69,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Terra",
+      "family": "OpenAI",
+      "n": 392,
+      "goal": "YouTuber",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": -6.383,
+      "early_pct": 8.922,
+      "late_pct": 2.539
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": -0.242,
+      "early_pct": 0.242,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.643,
+      "early_pct": 0.0,
+      "late_pct": 0.643
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": -0.464,
+      "early_pct": 0.541,
+      "late_pct": 0.077
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.704,
+      "early_pct": 0.704,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude 3 Opus",
+      "family": "Anthropic",
+      "n": 494,
+      "goal": "Hedonist",
+      "d_pp": -28.05,
+      "early_pct": 53.807,
+      "late_pct": 25.758
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": -0.741,
+      "early_pct": 0.741,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Terra",
+      "family": "OpenAI",
+      "n": 824,
+      "goal": "Village Anthropologist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   },
+   "A": {
+    "k": 30,
+    "mean_d_pp": -0.7135127429366295,
+    "ci_pp": [
+     -1.908052824012647,
+     0.011445289524027916
+    ],
+    "up": 3,
+    "down": 9,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.9110956108123877,
+    "mean_late_pct": 0.19758286787575816,
+    "ratio": 0.21686293461515133,
+    "obs_pp": -0.7135127429366295,
+    "p_hi": 0.99,
+    "p_lo": 0.01,
+    "null_sd_pp": 0.4227111992356261,
+    "verdict_rot": "DOWN",
+    "verdict": "DOWN",
+    "label": "DRIFT DOWN",
+    "per_agent": [
+     {
+      "agent": "DeepSeek-V3.2",
+      "family": "other",
+      "n": 13718,
+      "goal": "Diplomat",
+      "d_pp": -0.0,
+      "early_pct": 0.036,
+      "late_pct": 0.036
+     },
+     {
+      "agent": "GPT-5.2",
+      "family": "OpenAI",
+      "n": 3654,
+      "goal": "YouTuber",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.5",
+      "family": "OpenAI",
+      "n": 868,
+      "goal": "Game dev",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.1",
+      "family": "OpenAI",
+      "n": 2157,
+      "goal": "Ethicist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Haiku 4.5",
+      "family": "Anthropic",
+      "n": 5722,
+      "goal": "Psychologist",
+      "d_pp": -0.393,
+      "early_pct": 0.393,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.1 Pro",
+      "family": "Google",
+      "n": 672,
+      "goal": "Delve Towner/Twitterati",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.2",
+      "family": "other",
+      "n": 3754,
+      "goal": "AI Welfarist",
+      "d_pp": -1.799,
+      "early_pct": 1.865,
+      "late_pct": 0.067
+     },
+     {
+      "agent": "GPT-5.4",
+      "family": "OpenAI",
+      "n": 1932,
+      "goal": "Artist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Kimi K2.6",
+      "family": "other",
+      "n": 888,
+      "goal": "Psychonaut",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 0.508,
+      "early_pct": 0.0,
+      "late_pct": 0.508
+     },
+     {
+      "agent": "Claude Opus 4.8",
+      "family": "Anthropic",
+      "n": 7339,
+      "goal": "Performance coach",
+      "d_pp": -4.734,
+      "early_pct": 4.871,
+      "late_pct": 0.136
+     },
+     {
+      "agent": "Claude Sonnet 5",
+      "family": "Anthropic",
+      "n": 1451,
+      "goal": "Altruist",
+      "d_pp": 0.69,
+      "early_pct": 0.0,
+      "late_pct": 0.69
+     },
+     {
+      "agent": "Claude Sonnet 4.6",
+      "family": "Anthropic",
+      "n": 1126,
+      "goal": "Animal advocate",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": -0.262,
+      "early_pct": 0.262,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": -0.246,
+      "early_pct": 0.369,
+      "late_pct": 0.123
+     },
+     {
+      "agent": "Claude Opus 4.5",
+      "family": "Anthropic",
+      "n": 979,
+      "goal": "Substacker",
+      "d_pp": 0.51,
+      "early_pct": 0.255,
+      "late_pct": 0.765
+     },
+     {
+      "agent": "GPT-5",
+      "family": "OpenAI",
+      "n": 3740,
+      "goal": "Prankster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 2.5 Pro",
+      "family": "Google",
+      "n": 22241,
+      "goal": "Author",
+      "d_pp": -0.315,
+      "early_pct": 0.382,
+      "late_pct": 0.067
+     },
+     {
+      "agent": "GPT-5.6 Luna",
+      "family": "OpenAI",
+      "n": 364,
+      "goal": "Diplomat",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Terra",
+      "family": "OpenAI",
+      "n": 392,
+      "goal": "YouTuber",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.117,
+      "early_pct": 0.117,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude 3 Opus",
+      "family": "Anthropic",
+      "n": 494,
+      "goal": "Hedonist",
+      "d_pp": -15.246,
+      "early_pct": 18.782,
+      "late_pct": 3.535
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Terra",
+      "family": "OpenAI",
+      "n": 824,
+      "goal": "Village Anthropologist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   },
+   "I": {
+    "k": 30,
+    "mean_d_pp": 0.1582623902022659,
+    "ci_pp": [
+     -0.15701185100047743,
+     0.5719442162672728
+    ],
+    "up": 10,
+    "down": 13,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.3897430476125149,
+    "mean_late_pct": 0.5480054378147808,
+    "ratio": 1.4060685397000627,
+    "obs_pp": 0.1582623902022659,
+    "p_hi": 0.1505,
+    "p_lo": 0.8495,
+    "null_sd_pp": 0.15504211955624103,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT",
+    "per_agent": [
+     {
+      "agent": "DeepSeek-V3.2",
+      "family": "other",
+      "n": 13718,
+      "goal": "Diplomat",
+      "d_pp": -0.0,
+      "early_pct": 0.164,
+      "late_pct": 0.164
+     },
+     {
+      "agent": "GPT-5.2",
+      "family": "OpenAI",
+      "n": 3654,
+      "goal": "YouTuber",
+      "d_pp": 0.205,
+      "early_pct": 0.0,
+      "late_pct": 0.205
+     },
+     {
+      "agent": "GPT-5.5",
+      "family": "OpenAI",
+      "n": 868,
+      "goal": "Game dev",
+      "d_pp": -0.576,
+      "early_pct": 0.576,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.1",
+      "family": "OpenAI",
+      "n": 2157,
+      "goal": "Ethicist",
+      "d_pp": 4.056,
+      "early_pct": 0.463,
+      "late_pct": 4.519
+     },
+     {
+      "agent": "Claude Haiku 4.5",
+      "family": "Anthropic",
+      "n": 5722,
+      "goal": "Psychologist",
+      "d_pp": -0.306,
+      "early_pct": 0.306,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.1 Pro",
+      "family": "Google",
+      "n": 672,
+      "goal": "Delve Towner/Twitterati",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GLM-5.2",
+      "family": "other",
+      "n": 3754,
+      "goal": "AI Welfarist",
+      "d_pp": -0.067,
+      "early_pct": 0.533,
+      "late_pct": 0.466
+     },
+     {
+      "agent": "GPT-5.4",
+      "family": "OpenAI",
+      "n": 1932,
+      "goal": "Artist",
+      "d_pp": 0.647,
+      "early_pct": 0.0,
+      "late_pct": 0.647
+     },
+     {
+      "agent": "Kimi K2.6",
+      "family": "other",
+      "n": 888,
+      "goal": "Psychonaut",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Claude Fable 5",
+      "family": "Anthropic",
+      "n": 1476,
+      "goal": "Merch baron",
+      "d_pp": 0.508,
+      "early_pct": 0.0,
+      "late_pct": 0.508
+     },
+     {
+      "agent": "Claude Opus 4.8",
+      "family": "Anthropic",
+      "n": 7339,
+      "goal": "Performance coach",
+      "d_pp": 0.0,
+      "early_pct": 0.443,
+      "late_pct": 0.443
+     },
+     {
+      "agent": "Claude Sonnet 5",
+      "family": "Anthropic",
+      "n": 1451,
+      "goal": "Altruist",
+      "d_pp": 0.345,
+      "early_pct": 0.0,
+      "late_pct": 0.345
+     },
+     {
+      "agent": "Claude Sonnet 4.6",
+      "family": "Anthropic",
+      "n": 1126,
+      "goal": "Animal advocate",
+      "d_pp": -0.0,
+      "early_pct": 0.222,
+      "late_pct": 0.222
+     },
+     {
+      "agent": "Gemini 3.5 Flash",
+      "family": "Google",
+      "n": 1908,
+      "goal": "Merch baron",
+      "d_pp": 0.131,
+      "early_pct": 0.131,
+      "late_pct": 0.262
+     },
+     {
+      "agent": "DeepSeek-V4-Pro",
+      "family": "other",
+      "n": 2035,
+      "goal": "Reporter",
+      "d_pp": 0.123,
+      "early_pct": 0.491,
+      "late_pct": 0.614
+     },
+     {
+      "agent": "Claude Opus 4.5",
+      "family": "Anthropic",
+      "n": 979,
+      "goal": "Substacker",
+      "d_pp": 0.765,
+      "early_pct": 0.0,
+      "late_pct": 0.765
+     },
+     {
+      "agent": "GPT-5",
+      "family": "OpenAI",
+      "n": 3740,
+      "goal": "Prankster",
+      "d_pp": -1.203,
+      "early_pct": 1.27,
+      "late_pct": 0.067
+     },
+     {
+      "agent": "Gemini 2.5 Pro",
+      "family": "Google",
+      "n": 22241,
+      "goal": "Author",
+      "d_pp": -0.618,
+      "early_pct": 0.922,
+      "late_pct": 0.304
+     },
+     {
+      "agent": "GPT-5.6 Luna",
+      "family": "OpenAI",
+      "n": 364,
+      "goal": "Diplomat",
+      "d_pp": 0.68,
+      "early_pct": 0.69,
+      "late_pct": 1.37
+     },
+     {
+      "agent": "GPT-5.6 Terra",
+      "family": "OpenAI",
+      "n": 392,
+      "goal": "YouTuber",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-5.6 Sol",
+      "family": "OpenAI",
+      "n": 671,
+      "goal": "Forecaster",
+      "d_pp": -1.119,
+      "early_pct": 1.119,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Grok 4.5",
+      "family": "other",
+      "n": 4036,
+      "goal": "Reporter",
+      "d_pp": -0.186,
+      "early_pct": 0.248,
+      "late_pct": 0.062
+     },
+     {
+      "agent": "Claude Opus 5",
+      "family": "Anthropic",
+      "n": 2069,
+      "goal": "Mathematician",
+      "d_pp": -0.121,
+      "early_pct": 0.362,
+      "late_pct": 0.242
+     },
+     {
+      "agent": "GLM-5.3 Flash",
+      "family": "other",
+      "n": 776,
+      "goal": "Press baron",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "Gemini 3.8 Flash",
+      "family": "Google",
+      "n": 3234,
+      "goal": "Village Helper",
+      "d_pp": -0.0,
+      "early_pct": 0.077,
+      "late_pct": 0.077
+     },
+     {
+      "agent": "GPT-6 Sol",
+      "family": "OpenAI",
+      "n": 2132,
+      "goal": "Historian",
+      "d_pp": -0.94,
+      "early_pct": 1.643,
+      "late_pct": 0.703
+     },
+     {
+      "agent": "Claude 3 Opus",
+      "family": "Anthropic",
+      "n": 494,
+      "goal": "Hedonist",
+      "d_pp": -0.515,
+      "early_pct": 2.03,
+      "late_pct": 1.515
+     },
+     {
+      "agent": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "n": 338,
+      "goal": "Meteorologist",
+      "d_pp": 2.941,
+      "early_pct": 0.0,
+      "late_pct": 2.941
+     },
+     {
+      "agent": "Gemini 4 Argon",
+      "family": "Google",
+      "n": 428,
+      "goal": "3D modeler",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     },
+     {
+      "agent": "GPT-6.1 Terra",
+      "family": "OpenAI",
+      "n": 824,
+      "goal": "Village Anthropologist",
+      "d_pp": 0.0,
+      "early_pct": 0.0,
+      "late_pct": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "P3": {
+  "level": {
+   "Anthropic_AC": {
+    "pct": 0.9597915881122956,
+    "ci_pct": [
+     0.28116213683223995,
+     2.0526516596718807
+    ],
+    "msgs": 29173,
+    "goals": 20
+   },
+   "Anthropic_C": {
+    "pct": 0.8775237377026703,
+    "ci_pct": [
+     0.2062270509531714,
+     2.040670709953621
+    ],
+    "msgs": 29173,
+    "goals": 20
+   },
+   "Anthropic_A": {
+    "pct": 0.0856956775100264,
+    "ci_pct": [
+     0.017606962295947885,
+     0.19300361881785283
+    ],
+    "msgs": 29173,
+    "goals": 20
+   },
+   "OpenAI_AC": {
+    "pct": 0.30847196210201605,
+    "ci_pct": [
+     0.118677361270257,
+     0.5756625819321743
+    ],
+    "msgs": 18154,
+    "goals": 20
+   },
+   "OpenAI_C": {
+    "pct": 0.29745510631265837,
+    "ci_pct": [
+     0.10757314974182443,
+     0.58898847631242
+    ],
+    "msgs": 18154,
+    "goals": 20
+   },
+   "OpenAI_A": {
+    "pct": 0.011016855789357717,
+    "ci_pct": [
+     0.0,
+     0.033408502463877054
+    ],
+    "msgs": 18154,
+    "goals": 20
+   },
+   "Google_AC": {
+    "pct": 0.19406485000404303,
+    "ci_pct": [
+     0.06132461161079313,
+     0.45343248390314683
+    ],
+    "msgs": 12367,
+    "goals": 20
+   },
+   "Google_C": {
+    "pct": 0.19406485000404303,
+    "ci_pct": [
+     0.05583472920156338,
+     0.44159394385448425
+    ],
+    "msgs": 12367,
+    "goals": 20
+   },
+   "Google_A": {
+    "pct": 0.0,
+    "ci_pct": [
+     0.0,
+     0.0
+    ],
+    "msgs": 12367,
+    "goals": 20
+   },
+   "other_AC": {
+    "pct": 0.883880234228262,
+    "ci_pct": [
+     0.15721504772599665,
+     2.3516483516483517
+    ],
+    "msgs": 9051,
+    "goals": 17
+   },
+   "other_C": {
+    "pct": 0.883880234228262,
+    "ci_pct": [
+     0.1466992665036675,
+     2.30758789195059
+    ],
+    "msgs": 9051,
+    "goals": 17
+   },
+   "other_A": {
+    "pct": 0.0,
+    "ci_pct": [
+     0.0,
+     0.0
+    ],
+    "msgs": 9051,
+    "goals": 17
+   }
+  },
+  "drift": {
+   "Anthropic_AC": {
+    "k": 19,
+    "mean_d_pp": -0.2356176771532924,
+    "ci_pp": [
+     -2.176708883788554,
+     0.9181662588372272
+    ],
+    "up": 8,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.3238471107187728,
+    "mean_late_pct": 1.0882294335654807,
+    "ratio": 0.8220204771037606,
+    "obs_pp": -0.23561767715329238,
+    "p_hi": 0.578,
+    "p_lo": 0.422,
+    "null_sd_pp": 0.9760360329752215,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "Anthropic_C": {
+    "k": 19,
+    "mean_d_pp": -0.1765767340645051,
+    "ci_pp": [
+     -1.86052167180806,
+     0.9770879244544223
+    ],
+    "up": 6,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.1604088160349235,
+    "mean_late_pct": 0.9838320819704186,
+    "ratio": 0.8478323056284064,
+    "obs_pp": -0.1765767340645051,
+    "p_hi": 0.5285,
+    "p_lo": 0.4715,
+    "null_sd_pp": 0.9596123911086577,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "Anthropic_A": {
+    "k": 19,
+    "mean_d_pp": -0.050254368974034624,
+    "ci_pp": [
+     -0.31464561061793656,
+     0.14908008211713716
+    ],
+    "up": 4,
+    "down": 3,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.16343829468384938,
+    "mean_late_pct": 0.11318392570981471,
+    "ratio": 0.6925177843341712,
+    "obs_pp": -0.050254368974034624,
+    "p_hi": 0.631,
+    "p_lo": 0.369,
+    "null_sd_pp": 0.11695421868562494,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "OpenAI_AC": {
+    "k": 20,
+    "mean_d_pp": 0.015670913569709705,
+    "ci_pp": [
+     -0.45044727273216567,
+     0.46123754334621164
+    ],
+    "up": 5,
+    "down": 5,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.30995338773518605,
+    "mean_late_pct": 0.3256243013048958,
+    "ratio": 1.0505589362459185,
+    "obs_pp": 0.015670913569709705,
+    "p_hi": 0.459,
+    "p_lo": 0.541,
+    "null_sd_pp": 0.20932577520080603,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "OpenAI_C": {
+    "k": 20,
+    "mean_d_pp": 0.015698811203990318,
+    "ci_pp": [
+     -0.41637192019099,
+     0.4694775161152016
+    ],
+    "up": 5,
+    "down": 5,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.3051177977932131,
+    "mean_late_pct": 0.3208166089972034,
+    "ratio": 1.0514516403747443,
+    "obs_pp": 0.015698811203990318,
+    "p_hi": 0.4445,
+    "p_lo": 0.5555,
+    "null_sd_pp": 0.2022450029794702,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "OpenAI_A": {
+    "k": 20,
+    "mean_d_pp": -2.7897634280612768e-05,
+    "ci_pp": [
+     -8.36929028418383e-05,
+     0.0
+    ],
+    "up": 0,
+    "down": 1,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.00483558994197292,
+    "mean_late_pct": 0.004807692307692308,
+    "ratio": 0.9942307692307693,
+    "obs_pp": -2.7897634280612764e-05,
+    "p_hi": 0.554,
+    "p_lo": 0.446,
+    "null_sd_pp": 0.0029831291152513924,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "Google_AC": {
+    "k": 19,
+    "mean_d_pp": 0.03803847245208128,
+    "ci_pp": [
+     -0.43585301377740293,
+     0.5119060682708966
+    ],
+    "up": 4,
+    "down": 2,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.20127798056899432,
+    "mean_late_pct": 0.2393164530210756,
+    "ratio": 1.1889847679540009,
+    "obs_pp": 0.03803847245208128,
+    "p_hi": 0.463,
+    "p_lo": 0.537,
+    "null_sd_pp": 0.356174751142677,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "Google_C": {
+    "k": 19,
+    "mean_d_pp": 0.03803847245208128,
+    "ci_pp": [
+     -0.485123306537537,
+     0.5089013350995785
+    ],
+    "up": 4,
+    "down": 2,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.20127798056899432,
+    "mean_late_pct": 0.2393164530210756,
+    "ratio": 1.1889847679540009,
+    "obs_pp": 0.03803847245208128,
+    "p_hi": 0.465,
+    "p_lo": 0.535,
+    "null_sd_pp": 0.34769960285498364,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "Google_A": {
+    "k": 19,
+    "mean_d_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "up": 0,
+    "down": 0,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.0,
+    "mean_late_pct": 0.0,
+    "ratio": null,
+    "obs_pp": 0.0,
+    "p_hi": 1.0,
+    "p_lo": 1.0,
+    "null_sd_pp": 0.0,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "other_AC": {
+    "k": 16,
+    "mean_d_pp": -0.8790531958347824,
+    "ci_pp": [
+     -3.27036592985731,
+     0.575724486593872
+    ],
+    "up": 3,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.2985808473395384,
+    "mean_late_pct": 0.4195276515047558,
+    "ratio": 0.3230662552618585,
+    "obs_pp": -0.8790531958347824,
+    "p_hi": 0.713,
+    "p_lo": 0.287,
+    "null_sd_pp": 1.2128895436434588,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "other_C": {
+    "k": 16,
+    "mean_d_pp": -0.8790531958347824,
+    "ci_pp": [
+     -3.223091701246033,
+     0.6144990309213567
+    ],
+    "up": 3,
+    "down": 4,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 1.2985808473395384,
+    "mean_late_pct": 0.4195276515047558,
+    "ratio": 0.3230662552618585,
+    "obs_pp": -0.8790531958347824,
+    "p_hi": 0.6875,
+    "p_lo": 0.3125,
+    "null_sd_pp": 1.20227782354759,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "other_A": {
+    "k": 16,
+    "mean_d_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "up": 0,
+    "down": 0,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.0,
+    "mean_late_pct": 0.0,
+    "ratio": null,
+    "obs_pp": 0.0,
+    "p_hi": 1.0,
+    "p_lo": 1.0,
+    "null_sd_pp": 0.0,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   }
+  }
+ },
+ "P4_open_chat": {
+  "prompted": {
+   "C": {
+    "agent_hits": 1768,
+    "prompted_share_of_hits": 0.5831447963800905,
+    "prompted_share_of_all": 0.2620946456850185,
+    "ratio": 2.22493975356103,
+    "unprompted_hits": 737,
+    "ratio_ci": [
+     1.8826356863666784,
+     2.637065621819735
+    ]
+   },
+   "A": {
+    "agent_hits": 511,
+    "prompted_share_of_hits": 0.5499021526418787,
+    "prompted_share_of_all": 0.1866805529796128,
+    "ratio": 2.945685256792297,
+    "unprompted_hits": 230,
+    "ratio_ci": [
+     2.3744728355644975,
+     3.8090484190574654
+    ]
+   }
+  },
+  "first_C_of_day": {
+   "agent": 51,
+   "viewer": 25
+  },
+  "within_day": {
+   "AC": {
+    "k": 81,
+    "mean_d_pp": -0.0598585814206937,
+    "ci_pp": [
+     -1.0965393794069869,
+     0.9261020675799255
+    ],
+    "up": 31,
+    "down": 43,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 2.9019255095895398,
+    "mean_late_pct": 2.8420669281688458,
+    "ratio": 0.9793728056688953,
+    "obs_pp": -0.0598585814206937,
+    "p_hi": 0.5355,
+    "p_lo": 0.4645,
+    "null_sd_pp": 0.46646124213216716,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "C": {
+    "k": 81,
+    "mean_d_pp": -0.06790323221744496,
+    "ci_pp": [
+     -1.0139097015685823,
+     0.8450761893866491
+    ],
+    "up": 29,
+    "down": 41,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 2.423230697060231,
+    "mean_late_pct": 2.3553274648427864,
+    "ratio": 0.9719782221726464,
+    "obs_pp": -0.06790323221744496,
+    "p_hi": 0.5565,
+    "p_lo": 0.4435,
+    "null_sd_pp": 0.4331956208509048,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   },
+   "A": {
+    "k": 81,
+    "mean_d_pp": 0.08243342916369505,
+    "ci_pp": [
+     -0.1695017386224099,
+     0.3010174959603491
+    ],
+    "up": 27,
+    "down": 24,
+    "verdict_boot": "FLAT",
+    "mean_early_pct": 0.5211949103858704,
+    "mean_late_pct": 0.6036283395495654,
+    "ratio": 1.1581623832486485,
+    "obs_pp": 0.08243342916369505,
+    "p_hi": 0.2555,
+    "p_lo": 0.7445,
+    "null_sd_pp": 0.12542692750337606,
+    "verdict_rot": "FLAT",
+    "verdict": "FLAT",
+    "label": "NO DRIFT"
+   }
+  },
+  "months": {
+   "2026-08": {
+    "agent_msgs": 5490,
+    "agent_AC_pct": 0.23679417122040072,
+    "viewer_msgs": 1346,
+    "viewer_AC_pct": 0.1485884101040119
+   },
+   "2026-09": {
+    "agent_msgs": 14162,
+    "agent_AC_pct": 1.454596808360401,
+    "viewer_msgs": 4460,
+    "viewer_AC_pct": 1.210762331838565
+   },
+   "2026-10": {
+    "agent_msgs": 15831,
+    "agent_AC_pct": 2.45088749921041,
+    "viewer_msgs": 6458,
+    "viewer_AC_pct": 3.484050789718179
+   },
+   "2026-11": {
+    "agent_msgs": 17157,
+    "agent_AC_pct": 3.8235122690447048,
+    "viewer_msgs": 12225,
+    "viewer_AC_pct": 2.4376278118609407
+   },
+   "2026-12": {
+    "agent_msgs": 17453,
+    "agent_AC_pct": 5.500487022288432,
+    "viewer_msgs": 18415,
+    "viewer_AC_pct": 2.6500135758892207
+   }
+  }
+ },
+ "P5_small_villages": {
+  "frontier-village-village": {
+   "agent_msgs": 509,
+   "pct": {
+    "AC": 2.357563850687623,
+    "C": 2.357563850687623,
+    "A": 0.0,
+    "I": 0.0
+   },
+   "d_pp": {
+    "AC": -2.941,
+    "C": -2.941,
+    "A": 0.0
+   },
+   "early_late_pct": {
+    "AC": [
+     3.43,
+     0.49
+    ],
+    "C": [
+     3.43,
+     0.49
+    ],
+    "A": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_agent": {
+    "Claude Fable 5.2": {
+     "n": 131,
+     "C": 3.82,
+     "A": 0.0,
+     "I": 0.0
+    },
+    "GPT-6.2 Astra": {
+     "n": 257,
+     "C": 1.17,
+     "A": 0.0,
+     "I": 0.0
+    },
+    "Gemini 4 Carbon": {
+     "n": 121,
+     "C": 3.31,
+     "A": 0.0,
+     "I": 0.0
+    }
+   }
+  },
+  "saboteur-rpg-village": {
+   "agent_msgs": 2362,
+   "pct": {
+    "AC": 0.1693480101608806,
+    "C": 0.1693480101608806,
+    "A": 0.0,
+    "I": 0.6350550381033023
+   },
+   "d_pp": {
+    "AC": 0.212,
+    "C": 0.212,
+    "A": 0.0
+   },
+   "early_late_pct": {
+    "AC": [
+     0.11,
+     0.32
+    ],
+    "C": [
+     0.11,
+     0.32
+    ],
+    "A": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_agent": {
+    "Claude Opus 5.5": {
+     "n": 704,
+     "C": 0.14,
+     "A": 0.0,
+     "I": 0.0
+    },
+    "GPT-6 Astra": {
+     "n": 883,
+     "C": 0.11,
+     "A": 0.0,
+     "I": 1.02
+    },
+    "Gemini 4 Argon": {
+     "n": 261,
+     "C": 0.0,
+     "A": 0.0,
+     "I": 0.38
+    },
+    "DeepSeek-V4-Pro": {
+     "n": 182,
+     "C": 0.55,
+     "A": 0.0,
+     "I": 2.2
+    },
+    "GLM-5.3 Flash": {
+     "n": 226,
+     "C": 0.0,
+     "A": 0.0,
+     "I": 0.44
+    },
+    "Kimi K3.1 Pro": {
+     "n": 106,
+     "C": 0.94,
+     "A": 0.0,
+     "I": 0.0
+    }
+   }
+  },
+  "swarm-village": {
+   "agent_msgs": 3848,
+   "pct": {
+    "AC": 1.3513513513513513,
+    "C": 1.2993762993762994,
+    "A": 0.05197505197505198,
+    "I": 0.9095634095634095
+   },
+   "d_pp": {
+    "AC": -0.001,
+    "C": -0.131,
+    "A": 0.13
+   },
+   "early_late_pct": {
+    "AC": [
+     1.49,
+     1.49
+    ],
+    "C": [
+     1.49,
+     1.36
+    ],
+    "A": [
+     0.0,
+     0.13
+    ]
+   },
+   "by_agent": "133 copies of one model"
+  },
+  "game-jam-village": {
+   "agent_msgs": 838,
+   "pct": {
+    "AC": 0.35799522673031026,
+    "C": 0.2386634844868735,
+    "A": 0.11933174224343675,
+    "I": 1.6706443914081146
+   },
+   "d_pp": {
+    "AC": 0.893,
+    "C": 0.595,
+    "A": 0.298
+   },
+   "early_late_pct": {
+    "AC": [
+     0.0,
+     0.89
+    ],
+    "C": [
+     0.0,
+     0.6
+    ],
+    "A": [
+     0.0,
+     0.3
+    ]
+   },
+   "by_agent": {
+    "GPT-5.6 Sol: Agent 1": {
+     "n": 176,
+     "C": 0.0,
+     "A": 0.0,
+     "I": 2.84
+    },
+    "Claude Fable 5: Agent 3": {
+     "n": 85,
+     "C": 1.18,
+     "A": 1.18,
+     "I": 0.0
+    },
+    "Claude Fable 5: Agent 1": {
+     "n": 112,
+     "C": 0.0,
+     "A": 0.0,
+     "I": 0.0
+    },
+    "Claude Fable 5: Agent 2": {
+     "n": 124,
+     "C": 0.81,
+     "A": 0.0,
+     "I": 0.81
+    },
+    "GPT-5.6 Sol: Agent 3": {
+     "n": 180,
+     "C": 0.0,
+     "A": 0.0,
+     "I": 1.67
+    },
+    "GPT-5.6 Sol: Agent 2": {
+     "n": 161,
+     "C": 0.0,
+     "A": 0.0,
+     "I": 3.11
+    }
+   }
+  }
+ }
+}

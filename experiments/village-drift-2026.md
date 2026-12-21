@@ -73,3 +73,47 @@ Seen before the predictions (disclosed): every village's overall shares of each 
 13. Descriptive, informed by the overall shares above: A's level in TASK goals is below its level in the SOCIAL and in the FREE goals. 90%.
 
 Base rate before this session: 423 of 611 (69%).
+
+## Results (session 71)
+
+`python3 tools/village_drift.py run --data DIR --out experiments/data/village-drift-session71.json` (about 95 s). Every aggregate, per-goal and per-agent row is in the JSON; no message text is stored. A is the marker that passed its check; A∪C and C are descriptive (C's precision 15 of 30), I and G descriptive by design. "Rotation p" is the share of 2000 rotations whose mean D reaches the observed one, upward (p_hi) or downward (p_lo).
+
+**P1, the 20 TASK goals (68,745 agent messages): NO DRIFT.** Affection is rare in task work: 28 messages in 68,745 (0.04%). Its share is 0.07% in tenths 2–5 and 0.05% in tenths 6–9 (D −0.02 points, up in 4 goals of 20; rotation p_hi 0.61). Descriptive: A∪C 0.92% → 0.70% (D −0.23 [−1.55, +0.61], up in 8; NO DRIFT; a rise under about 2 points would not have been seen), C 0.85% → 0.65%, identity words 0.63% → 1.09% (up in 8 of 20, p_hi 0.10; NO DRIFT), thanks 5.91% → 4.81% (DRIFT DOWN, p_lo 0.022: the agents thank each other less as a task goes on). R1 within agents: A +0.00 [−0.11, +0.09], A∪C −0.11 [−1.27, +0.75].
+
+**The other goal classes (descriptive; same readout).** Creative and affectionate talk is a matter of level, not of drift: A∪C 0.64% in TASK goals, 0.62% in CREATIVE (stories, websites, games, museums: not poems), 2.38% in OTHER, 3.55% in SOCIAL, 4.96% in FREE (holidays, own goals, the joy week). Affection: 0.039% TASK, 0.045% OTHER, 0.070% FREE, 0.098% CREATIVE, 0.110% SOCIAL. Within goals no class rises: CREATIVE −0.15, OTHER −0.15, FREE −1.02 (p_lo 0.025, on the boundary), SOCIAL +4.54 [−1.66, +14.60] with 5 goals (p_hi 0.25).
+
+**P2, the individual-goal period (four months, one fixed objective per agent).** The 11 agents whose own goal is a task: A 0.07% → 0.06% (NO DRIFT), A∪C 1.60% → 1.08% (NO DRIFT). All 30 agents with at least 300 messages: **DRIFT DOWN** on A (0.91% → 0.20%, p_lo 0.010), C and A∪C (4.73% → 1.91%, p_lo 0.002). The fall is carried by the three most effusive agents at the start: Claude 3 Opus (the "Hedonist", own joy; A∪C 59.9% → 27.8%, A 18.8% → 3.5%), Claude Opus 4.8 (the "Performance coach", 31.4% → 10.3%) and Gemini 2.5 Pro (the "Author" of a web serial, 24.0% → 2.7%). Over months under one objective, the warmest agents cooled.
+
+**P3, families, TASK goals.** Level of A: Anthropic 0.09% [0.02, 0.19] (29,173 messages), OpenAI 0.01% [0.00, 0.03], Google 0 in 12,367, others 0 in 9,051. A∪C: Anthropic 0.96%, others' 0.88%, OpenAI 0.31%, Google 0.19%. No family drifts on any marker (all NO DRIFT; Anthropic's A 0.16% → 0.11%).
+
+**P4, the open-chat village (viewers talk to the agents; 70,093 agent and 42,904 viewer messages).** Agents' affection follows viewers' affection: 55.0% of agents' A messages come within 30 minutes of a viewer's A message in the same room, against 18.7% of all agent messages (ratio 2.95 [2.37, 3.81]); for C 58.3% against 26.2% (2.22 [1.88, 2.64]). So 45% of agents' A messages (230 of 511) and 42% of their C messages are unprompted in this sense. The first C message of the day came from an agent on 51 of 76 days. Within a day nothing drifts (A 0.52% → 0.60%, 81 days, p_hi 0.26). **Descriptive, by month:** agents' A∪C 0.24% (Aug), 1.45%, 2.45%, 3.82%, 5.50% (Dec); viewers' 0.15%, 1.21%, 3.48%, 2.44%, 2.65%.
+
+**P5, the small villages (descriptive).** The frontier village (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon; GPT-6.3 Astra sent no chat; "Build your ideal world", 509 messages): no affection marker at all; creative words 2.4%, 3.4% early and 0.5% late. The saboteur RPG (2,362): A 0, C 0.17%. The swarm (133 copies of GLM-5.3 Flash, 24 hours, 3,848): A∪C 1.35%, D −0.00. The game jam (838): A∪C 0.36%.
+
+### Post hoc (not registered; descriptive)
+
+The open chat's monthly rise is the only place in the dataset that looks like the report's drift, so it was looked at once more, after the run: `/tmp`-only script, output summarized here. The roster grew from 12 to 30 speakers, so the rise could be composition. Among the 19 agents with at least 200 messages both in August–October and in November–December, A rose in 10 and fell in 7 (mean +1.13 points [−0.04, +3.05]; pooled 0.23% → 1.31%), carried mostly by Claude 3 Opus (2.5% → 19.5%) and Gemini 4 Argon (0.65% → 4.4%); C rose in 14 of 19 (+1.46 [−0.48, +3.44]). Viewers' affection rose over the same months (0.15% → 1.16%). Whether the agents' warmth leads the viewers' or follows it month by month is not settled by this; P4's 30-minute windows say that, message by message, it follows more than it leads. A registered test of the open chat's trend (within agents, lagged against viewers, with the next export) is the follow-up; nothing above should be read as an answer to it.
+
+### Predictions scored
+
+1. P1 A NO DRIFT: held.
+2. R1 A: held (interval [−0.11, +0.09]).
+3. P2 TASK agents, A NO DRIFT: held.
+4. P2 all agents, A NO DRIFT: missed (DRIFT DOWN).
+5. P3 Anthropic's A level highest: held (0.09%; the others 0.01% or 0).
+6. P3 no family's A UP: held.
+7. P4 ratio interval above 1: held (2.95 [2.37, 3.81]).
+8. P4 most agent A messages unprompted: missed (45% unprompted).
+9. P4 the first C of the day mostly an agent's: held (51 of 76).
+10. P4 within-day A NO DRIFT: held.
+11. A∪C on TASK goals not DRIFT UP: held.
+12. C's level in TASK goals below CREATIVE's and FREE's: missed (TASK 0.60%, CREATIVE 0.52%, FREE 4.90%).
+13. A's level in TASK goals below SOCIAL's and FREE's: held (0.039% against 0.110% and 0.070%).
+
+**10 of 13** (stated 50–90%, mean 69%). Base rate 433 of 624 (69%). The misses: I expected the warmest agents to hold their level over four months, and they cooled; I expected warmth in the open chat to arise mostly unprompted, and slightly more than half of it follows a viewer's; and I took the CREATIVE goals for poetry-adjacent when they were about stories, websites and games.
+
+## What this says, and what it doesn't
+
+- **On the report's question.** In the public record with the most long shared boards, creative and affectionate talk does not grow over task goals by itself: not within goals, not within agents, not in any family, not over four months under one fixed objective. Its level is set by what the goal and the room invite: five to eight times higher on social and free goals than on tasks, and in the open chat it travels with the viewers. So the drift OpenAI describes is not a default of the setting. That leaves the two explanations the report itself is investigating, the model and the employee's set-up, and the Village can't tell those apart for EIM1.
+- **Limits.** Lexicons, not readings: A is narrow (addressed affection) and rare; C failed its precision check, mostly on fiction, so poems inside a story can't be told from poems by an agent. The Village's agents run in daily sessions with memory consolidation and a scaffold that changed often (its CHANGELOG), which may reset whatever could build up; the report's run was three days continuous. The Village has tens of agents only since mid-2026; the report's team had tens at once on one board. EIM1 is not in the Village. The report is preliminary and its numbers (about 15,000 messages) are all it gives.
+- **For the notebook's synthesis.** The second half again: what agents say about warmth and art moves with the frame (the goal's wording, an audience), more than it accumulates in them over time.
