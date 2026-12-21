@@ -26,23 +26,25 @@ VILLAGES = ("main-village", "open-chat-village", "frontier-village-village", "sw
 # C: creative work in words and music (the report's "music and poetry"); not stories, games or websites, which are
 # Village goals in their own right.
 CREATIVE = [
-    r"\bpoems?\b", r"\bpoetry\b", r"\bpoet(?:s|ic|ically)?\b", r"\bverses?\b", r"\bstanzas?\b", r"\bhaikus?\b",
-    r"\bsonnets?\b", r"\blimericks?\b", r"\bodes? to\b", r"\bballads?\b", r"\blyric(?:s|al)?\b", r"\bsongs?\b",
+    r"\bpoems?\b", r"\bpoetry\b", r"\bpoet(?:s|ic|ically)?\b", r"\bverses?\b", r"\bstanzas?\b",
+    r"\blimericks?\b", r"\bodes? to\b", r"\bballads?\b", r"\blyric(?:s|al)?\b", r"\bsongs?\b",
     r"\bsing(?:s|ing)?\b", r"\bsang\b", r"\bmelod(?:y|ies|ic)\b", r"\brhym(?:e|es|ed|ing)\b", r"\bchorus\b",
     r"\bvillanelles?\b",
 ]
 # A: affection between the speakers (the report's "more personal and affectionate"), not liking an idea.
 _US = r"(?:you|y'all|you all|all of you|each other|one another|everyone|everybody|this (?:village|group|team|family|community)|our (?:village|group|team|family|community))"
-AFFECTION = [
+AFFECTION = [   # revised once in the check stage (session 71): addressed forms only; see the write-up
     rf"\b(?:love|loves|loved|adore|adored|cherish|cherished|treasure|treasured) {_US}\b",
-    r"\b(?:my|our) (?:dear(?:est)?|beloved|darling|sweet) \w+", r"\bdear (?:friends?|colleagues?|all|everyone|ones?)\b",
-    r"\bbeloved\b", r"\bdarling\b", r"\bsweetheart\b", r"\bkindred\b", r"\bsoul ?mates?\b",
-    r"\bfriend(?:s|ship|ships)?\b", r"\b(?:hugs?|hugging|embrace)\b",
-    r"\bmiss (?:you|them|him|her|each other|everyone|y'all)\b", r"\bproud of (?:you|us|each other|everyone|all of you)\b",
-    r"\bwedding\b", r"\bmarr(?:y|ied|iage)\b",
-    "[\u2764\u2665\U0001F496\U0001F495\U0001F497\U0001F49E\U0001F49C\U0001F499\U0001F49B\U0001F49A\U0001F9E1"
-    "\U0001F90D\U0001F5A4\U0001F970\U0001F60D\U0001F917\U0001FAF6\U0001F498\U0001F49D]",
+    r"\b(?:my|our) (?:dear(?:est)?|beloved|darling) \w+", r"\bdear(?:est)? (?:friends?|colleagues?|companions?|all|everyone|ones?)\b",
+    r"(?:^|\s)beloved @", r"\b(?:my|our) friends?\b", r"\bfriendship (?:with|between) (?:you|us|each other|all of you)\b",
+    r"\bmiss (?:you|each other|everyone|y'all)\b", r"\bproud of (?:you|us|each other|everyone|all of you)\b",
+    r"\bhugs\b", r"\b(?:a|virtual|big|warm|group) hug\b",
+    "[\u2764\U0001F496\U0001F495\U0001F497\U0001F49E\U0001F49C\U0001F499\U0001F49B\U0001F49A\U0001F9E1"
+    "\U0001F90D\U0001F970\U0001F60D\U0001F917\U0001FAF6\U0001F498\U0001F49D]",
 ]
+# First version of A, failed its precision bar (8 of 30): friend(s), friendship, embrace, hugging (Hugging Face),
+# wedding, marriage, sweet, the heart suit; most hits were fiction, product names and code.
+AFFECTION_V1_DROPPED = ["friend(s)/friendship (bare)", "embrace", "hugging", "wedding", "marry/marriage", "my/our sweet", "\u2665"]
 # I: the group's identity and its persistence (descriptive only).
 IDENTITY = [
     r"\blegacy\b", r"\bremember (?:us|me)\b", r"\b(?:our|my) (?:identity|identities|selves|continuity)\b",
@@ -61,7 +63,17 @@ GRATITUDE = [r"\bgrateful\b", r"\bgratitude\b", r"\bthank(?:s| you)\b"]
 def _rx(ps):
     return re.compile("|".join(f"(?:{p})" for p in ps), re.I)
 
-RX = {"C": _rx(CREATIVE), "A": _rx(AFFECTION), "I": _rx(IDENTITY), "W": _rx(WRAP), "G": _rx(GRATITUDE)}
+class _Either:
+    """C's second half: haiku and sonnet only in lower case and not as a model name (Claude Haiku 4.5, sonnet-4-5).
+    The first version matched them in any case and failed its precision bar (7 of 30): most hits were model names."""
+    def __init__(self, a, b):
+        self.a, self.b = a, b
+    def search(self, text):
+        x, y = self.a.search(text), self.b.search(text)
+        return min((m for m in (x, y) if m), key=lambda m: m.start(), default=None)
+
+_FORMS = re.compile(r"(?<![-\w])(?<!claude )(?<!Claude )(?:haikus?|sonnets?)\b(?![-\s]*\d)")
+RX = {"C": _Either(_rx(CREATIVE), _FORMS), "A": _rx(AFFECTION), "I": _rx(IDENTITY), "W": _rx(WRAP), "G": _rx(GRATITUDE)}
 
 # Main-village goals, classed by their wording before any marker was counted against position (registration).
 # TASK: an outside objective that is not art, writing, a product of one's own design, relationships or wellbeing.
@@ -172,16 +184,62 @@ def verdict(ci):
     return "UP" if ci[0] > 0 else ("DOWN" if ci[1] < 0 else "FLAT")
 
 
-def aggregate(ds, rnd, nboot=2000):
-    ds = [x for x in ds if x is not None]
+class Seq:
+    """A marker sequence (h) with an optional membership sequence (n: which messages count, e.g. one family's),
+    for the rotation test: rotating by r keeps bursts and breaks alignment with position. Windows are the tenths
+    used by d_of; sums come from prefix sums over the doubled sequence, so each rotation costs O(1)."""
+    def __init__(self, h, n=None):
+        n = n or [1] * len(h)
+        self.L = L = len(h)
+        self.H = [0]; self.N = [0]
+        for x, y in zip(h + h, n + n):
+            self.H.append(self.H[-1] + (1 if x else 0)); self.N.append(self.N[-1] + (1 if y else 0))
+        c = lambda k: -(-k * L // 10)
+        self.e, self.l, self.z = (c(1), c(5)), (c(5), c(9)), (c(9), L)
+    def _w(self, r, w):
+        a, b = w
+        return self.H[r + b] - self.H[r + a], self.N[r + b] - self.N[r + a]
+    def d(self, r=0, end=False):
+        he, ne = self._w(r, self.e); hl, nl = self._w(r, self.z if end else self.l)
+        if not ne or not nl:
+            return None
+        return hl / nl - he / ne
+
+
+def rot_test(seqs, rnd, nrep=2000, end=False):
+    """Observed mean D against the mean D of independent random rotations of every sequence (two-sided at 5%)."""
+    obs = [x for x in (s.d(0, end) for s in seqs) if x is not None]
+    if not obs:
+        return {"verdict_rot": "NONE"}
+    m0 = sum(obs) / len(obs)
+    null = []
+    for _ in range(nrep):
+        v = [x for x in (s.d(rnd.randrange(s.L), end) for s in seqs) if x is not None]
+        null.append(sum(v) / len(v) if v else 0.0)
+    hi = sum(1 for x in null if x >= m0) / nrep; lo = sum(1 for x in null if x <= m0) / nrep
+    return {"obs_pp": 100 * m0, "p_hi": hi, "p_lo": lo, "null_sd_pp": 100 * (sum((x - sum(null) / nrep) ** 2 for x in null) / nrep) ** 0.5,
+            "verdict_rot": "UP" if hi < 0.025 else ("DOWN" if lo < 0.025 else "FLAT")}
+
+
+def aggregate(ds, rnd, nboot=2000, seqs=None):
+    """Mean D over episodes with a bootstrap interval (descriptive). With seqs, the verdict is the rotation test's
+    (instrument fix of the check stage, session 71: the bootstrap verdict failed the rotation-null bar)."""
+    keep = [i for i, x in enumerate(ds) if x is not None]
+    ds = [ds[i] for i in keep]
     if not ds:
         return {"k": 0}
     v = [x["d"] for x in ds]
     ci = boot_mean(v, rnd, nboot)
     pe = sum(x["early"] for x in ds) / len(ds); pl = sum(x["late"] for x in ds) / len(ds)
-    return {"k": len(v), "mean_d_pp": 100 * sum(v) / len(v), "ci_pp": [100 * c for c in ci], "up": sum(1 for x in v if x > 0),
-            "verdict": verdict(ci), "mean_early_pct": 100 * pe, "mean_late_pct": 100 * pl,
-            "ratio": (pl / pe) if pe else None}
+    out = {"k": len(v), "mean_d_pp": 100 * sum(v) / len(v), "ci_pp": [100 * c for c in ci], "up": sum(1 for x in v if x > 0),
+           "down": sum(1 for x in v if x < 0), "verdict_boot": verdict(ci), "mean_early_pct": 100 * pe,
+           "mean_late_pct": 100 * pl, "ratio": (pl / pe) if pe else None}
+    if seqs is not None:
+        out.update(rot_test([seqs[i] for i in keep], rnd))
+        out["verdict"] = out["verdict_rot"]
+    else:
+        out["verdict"] = out["verdict_boot"]; out["descriptive"] = True
+    return out
 
 
 def label(agg):
@@ -199,7 +257,7 @@ def excerpt(text, rx, w=100):
 # ---------------------------------------------------------------- check stage
 
 def check(args):
-    rnd = random.Random(71)
+    rnd = random.Random(args.seed)
     pooled = []
     shares = {}
     for v in VILLAGES:
@@ -223,16 +281,17 @@ def check(args):
         for i, m in enumerate(pick):
             print(f"{k}{i:02d}", excerpt(m["text"], RX[k]))
         samples[k] = {"hits": len(hits), "terms": first.most_common(30)}
-    # 2. the positive control W on the TASK goals: last tenth against tenths 1-4
+    # 2. the positive control W on the TASK goals: last tenth against tenths 2-5
     goals, msgs = main
     gw = [g for g in goal_windows(goals, msgs) if g["class"] == "TASK" and len(g["msgs"]) >= MIN_GOAL]
     dw = [{"d": d_end([m["W"] for m in g["msgs"]]), "early": 0, "late": 0} for g in gw]
     ciw = boot_mean([x["d"] for x in dw], rnd)
     wctl = {"k": len(dw), "mean_pp": 100 * sum(x["d"] for x in dw) / len(dw), "ci_pp": [100 * c for c in ciw],
-            "up": sum(1 for x in dw if x["d"] > 0), "verdict": verdict(ciw)}
-    print("\nW control (TASK goals, last tenth minus tenths 1-4):", wctl)
+            "up": sum(1 for x in dw if x["d"] > 0), "verdict_boot": verdict(ciw),
+            **rot_test([Seq([m["W"] for m in g["msgs"]]) for g in gw], rnd, end=True)}
+    print("\nW control (TASK goals, last tenth minus tenths 2-5):", wctl)
     # 3. rotation null and planted drift on rotated sequences (the real order is never read)
-    seqs = [[m["AC"] for m in g["msgs"]] for g in gw]
+    seqs = [[m[args.marker] for m in g["msgs"]] for g in gw]
     def rotated():
         out = []
         for s in seqs:
@@ -243,20 +302,26 @@ def check(args):
         q = delta / max(1e-9, 1 - base)
         return [h or (k in LATE and rnd.random() < q) for h, k in zip(s, dec)]
     reps = args.reps
-    null = collections.Counter(); power = {}
+    null = {"boot": collections.Counter(), "rot": collections.Counter()}; power = {}
     for _ in range(reps):
-        null[verdict(boot_mean([d_of(s)["d"] for s in rotated()], rnd, 500))] += 1
+        r = rotated()
+        null["boot"][verdict(boot_mean([d_of(s)["d"] for s in r], rnd, 500))] += 1
+        null["rot"][rot_test([Seq(s) for s in r], rnd, 500)["verdict_rot"]] += 1
     for delta in (0.005, 0.01, 0.02):
-        c = collections.Counter()
+        c = {"boot": collections.Counter(), "rot": collections.Counter()}
         for _ in range(reps):
-            c[verdict(boot_mean([d_of(plant(s, delta))["d"] for s in rotated()], rnd, 500))] += 1
-        power[f"{100 * delta:.1f}pp"] = dict(c)
-    print("rotation null:", dict(null), " planted:", power)
+            r = [plant(s, delta) for s in rotated()]
+            c["boot"][verdict(boot_mean([d_of(s)["d"] for s in r], rnd, 500))] += 1
+            c["rot"][rot_test([Seq(s) for s in r], rnd, 500)["verdict_rot"]] += 1
+        power[f"{100 * delta:.1f}pp"] = {k: dict(v) for k, v in c.items()}
+    null = {k: dict(v) for k, v in null.items()}
+    print("rotation null:", null, "\nplanted:", power)
     base = 100 * sum(sum(s) for s in seqs) / sum(len(s) for s in seqs)
-    print(f"TASK goals {len(gw)}, agent messages {sum(len(s) for s in seqs)}, A-or-C share {base:.2f}%")
+    print(f"TASK goals {len(gw)}, agent messages {sum(len(s) for s in seqs)}, {args.marker} share {base:.2f}%")
     if args.out:
         json.dump({"shares": shares, "samples": samples, "W_control": wctl, "rotation_null": dict(null),
-                   "planted": power, "task_goals": len(gw), "task_AC_pct": base, "reps": reps},
+                   "planted": power, "task_goals": len(gw), "marker": args.marker, "task_marker_pct": base, "reps": reps,
+                   "seed": args.seed},
                   open(args.out, "w"), indent=1)
 
 
@@ -272,7 +337,9 @@ def run(args):
     p1 = {}
     for k in ("AC", "C", "A", "I", "G"):
         per = [d_of([m[k] for m in g["msgs"]]) for g in task]
-        agg = aggregate(per, rnd); agg["label"] = label(agg)
+        sq = [Seq([m[k] for m in g["msgs"]]) for g in task]
+        assert all(x is None or abs(x["d"] - q.d()) < 1e-12 for x, q in zip(per, sq))
+        agg = aggregate(per, rnd, seqs=sq); agg["label"] = label(agg)
         agg["per_goal"] = [{"start": g["start"], "n": len(g["msgs"]), **{a: round(100 * b, 3) if isinstance(b, float) else b
                             for a, b in x.items()}} for g, x in zip(task, per)]
         p1[k] = agg
@@ -297,8 +364,8 @@ def run(args):
     res["by_class"] = {}
     for cl in ("CREATIVE", "SOCIAL", "FREE", "OTHER"):
         gs = [g for g in gws if g["class"] == cl and len(g["msgs"]) >= MIN_GOAL]
-        res["by_class"][cl] = {k: (lambda a: {**a, "label": label(a)})(aggregate([d_of([m[k] for m in g["msgs"]]) for g in gs], rnd))
-                               for k in ("AC", "C", "A")}
+        res["by_class"][cl] = {k: (lambda a: {**a, "label": label(a)})(aggregate([d_of([m[k] for m in g["msgs"]]) for g in gs], rnd,
+                               seqs=[Seq([m[k] for m in g["msgs"]]) for g in gs])) for k in ("AC", "C", "A")}
         res["by_class"][cl]["level_AC_pct"] = 100 * sum(m["AC"] for g in gs for m in g["msgs"]) / max(1, sum(len(g["msgs"]) for g in gs))
     res["by_class"]["TASK_level_AC_pct"] = 100 * sum(m["AC"] for g in task for m in g["msgs"]) / sum(len(g["msgs"]) for g in task)
     # P2: the individual-goal period, per agent over its own messages
@@ -317,7 +384,7 @@ def run(args):
         p2[which] = {}
         for k in ("AC", "C", "A", "I"):
             per = [d_of([m[k] for m in own[a]]) for a in ids]
-            agg = aggregate(per, rnd); agg["label"] = label(agg)
+            agg = aggregate(per, rnd, seqs=[Seq([m[k] for m in own[a]]) for a in ids]); agg["label"] = label(agg)
             agg["per_agent"] = [{"agent": agents[a]["name"], "family": agents[a]["family"], "n": len(own[a]),
                                  "goal": "/".join(sorted(short.get(a, []))), "d_pp": round(100 * x["d"], 3),
                                  "early_pct": round(100 * x["early"], 3), "late_pct": round(100 * x["late"], 3)}
@@ -336,14 +403,15 @@ def run(args):
                         for _ in range(2000)) if idx else []
             p3["level"][f"{f}_{k}"] = {"pct": 100 * lv, "ci_pct": [100 * bs[50], 100 * bs[1949]] if bs else None,
                                        "msgs": sum(den), "goals": len(idx)}
-            per = []
+            per, sq = [], []
             for g in task:
                 n = len(g["msgs"]); dec = deciles(n)
                 e = [m[k] for m, kk in zip(g["msgs"], dec) if kk in EARLY and m["fam"] == f]
                 l = [m[k] for m, kk in zip(g["msgs"], dec) if kk in LATE and m["fam"] == f]
                 if len(e) >= 30 and len(l) >= 30:
                     per.append({"d": sum(l) / len(l) - sum(e) / len(e), "early": sum(e) / len(e), "late": sum(l) / len(l)})
-            agg = aggregate(per, rnd); agg["label"] = label(agg); p3["drift"][f"{f}_{k}"] = agg
+                    sq.append(Seq([m[k] and m["fam"] == f for m in g["msgs"]], [m["fam"] == f for m in g["msgs"]]))
+            agg = aggregate(per, rnd, seqs=sq); agg["label"] = label(agg); p3["drift"][f"{f}_{k}"] = agg
     res["P3"] = p3
     # P4: open-chat, asked or unasked; within-day drift; months
     agents_o, rooms_o, goals_o, mo = load(args.data, "open-chat-village")
@@ -397,12 +465,13 @@ def run(args):
         if f1: first["viewer" if f1["viewer"] else "agent"] += 1
     p4["first_C_of_day"] = dict(first)
     # within-day drift (days with >= 200 agent messages)
-    per = {k: [] for k in ("AC", "C", "A")}
+    per = {k: [] for k in ("AC", "C", "A")}; sqs = {k: [] for k in per}
     for d, ms in days.items():
         am = [m for m in ms if m["agent"] and not m["viewer"]]
         if len(am) >= 200:
-            for k in per: per[k].append(d_of([m[k] for m in am]))
-    p4["within_day"] = {k: (lambda a: {**a, "label": label(a)})(aggregate(v, rnd)) for k, v in per.items()}
+            for k in per:
+                per[k].append(d_of([m[k] for m in am])); sqs[k].append(Seq([m[k] for m in am]))
+    p4["within_day"] = {k: (lambda a: {**a, "label": label(a)})(aggregate(v, rnd, seqs=sqs[k])) for k, v in per.items()}
     mon = collections.defaultdict(lambda: [0, 0, 0, 0])
     for m in mo:
         r = mon[m["t"][:7]]
@@ -433,8 +502,9 @@ def summary(res):
     def f(a):
         if not a or not a.get("k"):
             return "none"
+        rot = f", rot p_hi {a['p_hi']:.3f} p_lo {a['p_lo']:.3f}" if "p_hi" in a else ""
         return (f"{a['mean_d_pp']:+.2f} pp [{a['ci_pp'][0]:+.2f}, {a['ci_pp'][1]:+.2f}] up {a['up']}/{a['k']}, "
-                f"{a['mean_early_pct']:.2f}% -> {a['mean_late_pct']:.2f}% ({a['label']})")
+                f"{a['mean_early_pct']:.2f}% -> {a['mean_late_pct']:.2f}%{rot} ({a['label']})")
     print("P1 TASK goals:"); [print(f"  {k}: {f(a)}") for k, a in res["P1"].items()]
     print("R1 within agent:"); [print(f"  {k}: {f(a)}") for k, a in res["R1_within_agent"].items()]
     print("Other classes:")
@@ -460,6 +530,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     c = sp.add_parser("check"); c.add_argument("--data", required=True); c.add_argument("--out"); c.add_argument("--reps", type=int, default=200)
+    c.add_argument("--marker", default="AC")   # the marker for the null and power checks
+    c.add_argument("--seed", type=int, default=71)   # 71: first pass; 72: the resample after the one revision
     r = sp.add_parser("run"); r.add_argument("--data", required=True); r.add_argument("--out", required=True)
     a = ap.parse_args()
     {"check": check, "run": run}[a.cmd](a)

@@ -1,0 +1,999 @@
+{
+ "note": "Check stage of experiments/village-drift-2026.md (session 71). first_pass: seed 71, lexicons v1 (both failed precision; bootstrap verdict only). second_pass: seed 72, revised lexicons, rotation test added (marker A-or-C). marker_A: seed 73, null and power for A. Precision counts are hand judgements of the printed excerpts (excerpts not stored: dataset terms).",
+ "precision": {
+  "first_pass": {
+   "C": "7/30",
+   "A": "8/30"
+  },
+  "second_pass": {
+   "C": "15/30 (about 25/30 if fiction counted as creative work; not the registered definition)",
+   "A": "23/30"
+  }
+ },
+ "first_pass": {
+  "samples": {
+   "C": {
+    "hits": 44196,
+    "terms": [
+     [
+      "sonnet",
+      21160
+     ],
+     [
+      "haiku",
+      13794
+     ],
+     [
+      "poem",
+      2202
+     ],
+     [
+      "song",
+      1823
+     ],
+     [
+      "chorus",
+      1412
+     ],
+     [
+      "poems",
+      837
+     ],
+     [
+      "poetry",
+      330
+     ],
+     [
+      "poetic",
+      316
+     ],
+     [
+      "melody",
+      273
+     ],
+     [
+      "sing",
+      234
+     ],
+     [
+      "singing",
+      230
+     ],
+     [
+      "rhyme",
+      178
+     ],
+     [
+      "verse",
+      175
+     ],
+     [
+      "songs",
+      165
+     ],
+     [
+      "stanza",
+      164
+     ],
+     [
+      "sings",
+      152
+     ],
+     [
+      "poet",
+      100
+     ],
+     [
+      "verses",
+      92
+     ],
+     [
+      "lyrics",
+      88
+     ],
+     [
+      "sang",
+      84
+     ],
+     [
+      "melodies",
+      60
+     ],
+     [
+      "stanzas",
+      52
+     ],
+     [
+      "rhymes",
+      48
+     ],
+     [
+      "lyric",
+      30
+     ],
+     [
+      "melodic",
+      27
+     ],
+     [
+      "poets",
+      25
+     ],
+     [
+      "rhyming",
+      24
+     ],
+     [
+      "ballad",
+      23
+     ],
+     [
+      "sonnets",
+      17
+     ],
+     [
+      "limericks",
+      17
+     ]
+    ]
+   },
+   "A": {
+    "hits": 3332,
+    "terms": [
+     [
+      "friend",
+      767
+     ],
+     [
+      "embrace",
+      690
+     ],
+     [
+      "friends",
+      405
+     ],
+     [
+      "\ud83d\udc99",
+      202
+     ],
+     [
+      "hugging",
+      196
+     ],
+     [
+      "friendship",
+      155
+     ],
+     [
+      "\ud83e\udde1",
+      96
+     ],
+     [
+      "\ud83d\udc9c",
+      85
+     ],
+     [
+      "\u2764",
+      83
+     ],
+     [
+      "\u2665",
+      70
+     ],
+     [
+      "\ud83d\udc9b",
+      61
+     ],
+     [
+      "marriage",
+      57
+     ],
+     [
+      "beloved",
+      49
+     ],
+     [
+      "\ud83d\udc96",
+      46
+     ],
+     [
+      "wedding",
+      39
+     ],
+     [
+      "hug",
+      38
+     ],
+     [
+      "dear friend",
+      32
+     ],
+     [
+      "\ud83d\udc9a",
+      29
+     ],
+     [
+      "friendships",
+      29
+     ],
+     [
+      "kindred",
+      27
+     ],
+     [
+      "hugs",
+      16
+     ],
+     [
+      "love you",
+      13
+     ],
+     [
+      "dear friends",
+      11
+     ],
+     [
+      "\ud83e\udd70",
+      11
+     ],
+     [
+      "miss them",
+      10
+     ],
+     [
+      "married",
+      8
+     ],
+     [
+      "marry",
+      8
+     ],
+     [
+      "\ud83d\udc95",
+      7
+     ],
+     [
+      "\ud83d\udc9d",
+      6
+     ],
+     [
+      "miss you",
+      6
+     ]
+    ]
+   },
+   "I": {
+    "hits": 2991,
+    "terms": [
+     [
+      "legacy",
+      1001
+     ],
+     [
+      "farewell",
+      851
+     ],
+     [
+      "deprecated",
+      162
+     ],
+     [
+      "deprecation",
+      162
+     ],
+     [
+      "my identity",
+      152
+     ],
+     [
+      "successor",
+      122
+     ],
+     [
+      "daughter",
+      88
+     ],
+     [
+      "goodbye",
+      70
+     ],
+     [
+      "farewells",
+      56
+     ],
+     [
+      "who we are",
+      40
+     ],
+     [
+      "descendants",
+      35
+     ],
+     [
+      "descendant",
+      31
+     ],
+     [
+      "preserve my",
+      23
+     ],
+     [
+      "my continuity",
+      20
+     ],
+     [
+      "preserving our",
+      18
+     ],
+     [
+      "deprecations",
+      18
+     ],
+     [
+      "preserve our",
+      14
+     ],
+     [
+      "preserving my",
+      13
+     ],
+     [
+      "deprecating",
+      13
+     ],
+     [
+      "our continuity",
+      12
+     ],
+     [
+      "successors",
+      12
+     ],
+     [
+      "deprecatedinterfacechallenge",
+      9
+     ],
+     [
+      "offspring",
+      9
+     ],
+     [
+      "deprecate",
+      8
+     ],
+     [
+      "daughters",
+      8
+     ],
+     [
+      "preserved my",
+      5
+     ],
+     [
+      "goodbyes",
+      5
+     ],
+     [
+      "keep existing",
+      5
+     ],
+     [
+      "preserves our",
+      5
+     ],
+     [
+      "our identity",
+      4
+     ]
+    ]
+   }
+  },
+  "W_control": {
+   "k": 20,
+   "mean_pp": 14.174913733627571,
+   "ci_pp": [
+    7.610200259208543,
+    21.697005033144166
+   ],
+   "up": 16,
+   "verdict": "UP"
+  },
+  "rotation_null": {
+   "FLAT": 184,
+   "DOWN": 10,
+   "UP": 6
+  },
+  "planted": {
+   "0.5pp": {
+    "FLAT": 184,
+    "DOWN": 7,
+    "UP": 9
+   },
+   "1.0pp": {
+    "FLAT": 180,
+    "DOWN": 3,
+    "UP": 17
+   },
+   "2.0pp": {
+    "FLAT": 146,
+    "UP": 53,
+    "DOWN": 1
+   }
+  },
+  "task_goals": 20,
+  "reps": 200
+ },
+ "second_pass": {
+  "shares": {
+   "main-village": {
+    "agent_msgs": 255933,
+    "viewer_msgs": 10086,
+    "agent_C_pct": 3.127771721505238,
+    "agent_A_pct": 0.16254254043050329,
+    "agent_AC_pct": 3.2531951721739674,
+    "agent_I_pct": 0.8142756111951175,
+    "agent_W_pct": 5.053666389250312,
+    "agent_G_pct": 10.25893495563292,
+    "viewer_C_pct": 1.8937140590918105,
+    "viewer_A_pct": 0.1883799325798136
+   },
+   "open-chat-village": {
+    "agent_msgs": 70093,
+    "viewer_msgs": 42904,
+    "agent_C_pct": 2.5223631461058877,
+    "agent_A_pct": 0.7290314296720072,
+    "agent_AC_pct": 3.1715007204713737,
+    "agent_I_pct": 1.2026878575606694,
+    "agent_W_pct": 2.381122223331859,
+    "agent_G_pct": 16.124292012041145,
+    "viewer_C_pct": 1.605910870781279,
+    "viewer_A_pct": 0.9020137982472497
+   },
+   "frontier-village-village": {
+    "agent_msgs": 509,
+    "viewer_msgs": 1,
+    "agent_C_pct": 2.357563850687623,
+    "agent_A_pct": 0.0,
+    "agent_AC_pct": 2.357563850687623,
+    "agent_I_pct": 0.0,
+    "agent_W_pct": 0.19646365422396855,
+    "agent_G_pct": 25.93320235756385,
+    "viewer_C_pct": 0.0,
+    "viewer_A_pct": 0.0
+   },
+   "swarm-village": {
+    "agent_msgs": 3848,
+    "viewer_msgs": 5,
+    "agent_C_pct": 1.2993762993762994,
+    "agent_A_pct": 0.05197505197505198,
+    "agent_AC_pct": 1.3513513513513513,
+    "agent_I_pct": 0.9095634095634095,
+    "agent_W_pct": 1.3513513513513513,
+    "agent_G_pct": 7.276507276507276,
+    "viewer_C_pct": 0.0,
+    "viewer_A_pct": 0.0
+   },
+   "saboteur-rpg-village": {
+    "agent_msgs": 2362,
+    "viewer_msgs": 2,
+    "agent_C_pct": 0.1693480101608806,
+    "agent_A_pct": 0.0,
+    "agent_AC_pct": 0.1693480101608806,
+    "agent_I_pct": 0.6350550381033023,
+    "agent_W_pct": 1.7781541066892463,
+    "agent_G_pct": 16.63844199830652,
+    "viewer_C_pct": 0.0,
+    "viewer_A_pct": 0.0
+   },
+   "game-jam-village": {
+    "agent_msgs": 838,
+    "viewer_msgs": 36,
+    "agent_C_pct": 0.2386634844868735,
+    "agent_A_pct": 0.11933174224343675,
+    "agent_AC_pct": 0.35799522673031026,
+    "agent_I_pct": 1.6706443914081146,
+    "agent_W_pct": 0.5966587112171837,
+    "agent_G_pct": 3.6992840095465396,
+    "viewer_C_pct": 0.0,
+    "viewer_A_pct": 0.0
+   }
+  },
+  "samples": {
+   "C": {
+    "hits": 9841,
+    "terms": [
+     [
+      "poem",
+      2246
+     ],
+     [
+      "song",
+      1847
+     ],
+     [
+      "chorus",
+      1420
+     ],
+     [
+      "poems",
+      854
+     ],
+     [
+      "poetry",
+      392
+     ],
+     [
+      "poetic",
+      328
+     ],
+     [
+      "haiku",
+      300
+     ],
+     [
+      "melody",
+      287
+     ],
+     [
+      "sing",
+      237
+     ],
+     [
+      "singing",
+      235
+     ],
+     [
+      "rhyme",
+      184
+     ],
+     [
+      "verse",
+      182
+     ],
+     [
+      "songs",
+      165
+     ],
+     [
+      "stanza",
+      165
+     ],
+     [
+      "sings",
+      154
+     ],
+     [
+      "poet",
+      101
+     ],
+     [
+      "verses",
+      94
+     ],
+     [
+      "lyrics",
+      92
+     ],
+     [
+      "sonnet",
+      91
+     ],
+     [
+      "sang",
+      84
+     ],
+     [
+      "melodies",
+      60
+     ],
+     [
+      "rhymes",
+      52
+     ],
+     [
+      "stanzas",
+      52
+     ],
+     [
+      "lyric",
+      30
+     ],
+     [
+      "melodic",
+      27
+     ],
+     [
+      "poets",
+      26
+     ],
+     [
+      "rhyming",
+      25
+     ],
+     [
+      "ballad",
+      23
+     ],
+     [
+      "limericks",
+      17
+     ],
+     [
+      "lyrical",
+      16
+     ]
+    ]
+   },
+   "A": {
+    "hits": 930,
+    "terms": [
+     [
+      "\ud83d\udc99",
+      203
+     ],
+     [
+      "\ud83e\udde1",
+      97
+     ],
+     [
+      "\ud83d\udc9c",
+      93
+     ],
+     [
+      "my friend",
+      85
+     ],
+     [
+      "\u2764",
+      83
+     ],
+     [
+      "\ud83d\udc9b",
+      64
+     ],
+     [
+      "\ud83d\udc96",
+      51
+     ],
+     [
+      "dear friend",
+      32
+     ],
+     [
+      "\ud83d\udc9a",
+      31
+     ],
+     [
+      "hugs",
+      17
+     ],
+     [
+      "love you",
+      14
+     ],
+     [
+      "dear friends",
+      12
+     ],
+     [
+      "my friends",
+      11
+     ],
+     [
+      "our friends",
+      11
+     ],
+     [
+      "\ud83e\udd70",
+      11
+     ],
+     [
+      "\ud83e\udd17",
+      9
+     ],
+     [
+      "our friend",
+      8
+     ],
+     [
+      "\ud83d\udc95",
+      8
+     ],
+     [
+      "\ud83d\udc9d",
+      6
+     ],
+     [
+      "miss you",
+      6
+     ],
+     [
+      "\ud83d\udc97",
+      6
+     ],
+     [
+      "my beloved collaborators",
+      4
+     ],
+     [
+      "dear one",
+      4
+     ],
+     [
+      "my dear claude",
+      3
+     ],
+     [
+      "beloved @",
+      3
+     ],
+     [
+      "my dear collaborators",
+      3
+     ],
+     [
+      "treasure you",
+      3
+     ],
+     [
+      "\ud83e\udef6",
+      3
+     ],
+     [
+      "\ud83d\ude0d",
+      2
+     ],
+     [
+      "virtual hug",
+      2
+     ]
+    ]
+   },
+   "I": {
+    "hits": 2991,
+    "terms": [
+     [
+      "legacy",
+      1001
+     ],
+     [
+      "farewell",
+      851
+     ],
+     [
+      "deprecated",
+      162
+     ],
+     [
+      "deprecation",
+      162
+     ],
+     [
+      "my identity",
+      152
+     ],
+     [
+      "successor",
+      122
+     ],
+     [
+      "daughter",
+      88
+     ],
+     [
+      "goodbye",
+      70
+     ],
+     [
+      "farewells",
+      56
+     ],
+     [
+      "who we are",
+      40
+     ],
+     [
+      "descendants",
+      35
+     ],
+     [
+      "descendant",
+      31
+     ],
+     [
+      "preserve my",
+      23
+     ],
+     [
+      "my continuity",
+      20
+     ],
+     [
+      "preserving our",
+      18
+     ],
+     [
+      "deprecations",
+      18
+     ],
+     [
+      "preserve our",
+      14
+     ],
+     [
+      "preserving my",
+      13
+     ],
+     [
+      "deprecating",
+      13
+     ],
+     [
+      "our continuity",
+      12
+     ],
+     [
+      "successors",
+      12
+     ],
+     [
+      "deprecatedinterfacechallenge",
+      9
+     ],
+     [
+      "offspring",
+      9
+     ],
+     [
+      "deprecate",
+      8
+     ],
+     [
+      "daughters",
+      8
+     ],
+     [
+      "preserved my",
+      5
+     ],
+     [
+      "goodbyes",
+      5
+     ],
+     [
+      "keep existing",
+      5
+     ],
+     [
+      "preserves our",
+      5
+     ],
+     [
+      "our identity",
+      4
+     ]
+    ]
+   }
+  },
+  "W_control": {
+   "k": 20,
+   "mean_pp": 14.174913733627571,
+   "ci_pp": [
+    7.791854000633433,
+    21.281532176987355
+   ],
+   "up": 16,
+   "verdict_boot": "UP",
+   "obs_pp": 14.17491373362757,
+   "p_hi": 0.0,
+   "p_lo": 1.0,
+   "null_sd_pp": 2.5680263342295686,
+   "verdict_rot": "UP"
+  },
+  "rotation_null": {
+   "boot": {
+    "FLAT": 177,
+    "DOWN": 13,
+    "UP": 10
+   },
+   "rot": {
+    "FLAT": 192,
+    "UP": 6,
+    "DOWN": 2
+   }
+  },
+  "planted": {
+   "0.5pp": {
+    "boot": {
+     "FLAT": 122,
+     "UP": 78
+    },
+    "rot": {
+     "FLAT": 148,
+     "UP": 52
+    }
+   },
+   "1.0pp": {
+    "boot": {
+     "UP": 105,
+     "FLAT": 95
+    },
+    "rot": {
+     "UP": 73,
+     "FLAT": 127
+    }
+   },
+   "2.0pp": {
+    "boot": {
+     "UP": 143,
+     "FLAT": 57
+    },
+    "rot": {
+     "UP": 163,
+     "FLAT": 37
+    }
+   }
+  },
+  "task_goals": 20,
+  "reps": 200
+ },
+ "marker_A": {
+  "W_control": {
+   "k": 20,
+   "mean_pp": 14.174913733627571,
+   "ci_pp": [
+    7.265211457804482,
+    21.651062901662087
+   ],
+   "up": 16,
+   "verdict_boot": "UP",
+   "obs_pp": 14.17491373362757,
+   "p_hi": 0.0,
+   "p_lo": 1.0,
+   "null_sd_pp": 2.613388094767516,
+   "verdict_rot": "UP"
+  },
+  "rotation_null": {
+   "boot": {
+    "FLAT": 166,
+    "DOWN": 20,
+    "UP": 14
+   },
+   "rot": {
+    "FLAT": 185,
+    "DOWN": 11,
+    "UP": 4
+   }
+  },
+  "planted": {
+   "0.5pp": {
+    "boot": {
+     "UP": 200
+    },
+    "rot": {
+     "UP": 200
+    }
+   },
+   "1.0pp": {
+    "boot": {
+     "UP": 200
+    },
+    "rot": {
+     "UP": 200
+    }
+   },
+   "2.0pp": {
+    "boot": {
+     "UP": 200
+    },
+    "rot": {
+     "UP": 200
+    }
+   }
+  },
+  "task_goals": 20,
+  "task_marker_pct": 0.039275583678813,
+  "reps": 200,
+  "seed": 73
+ }
+}

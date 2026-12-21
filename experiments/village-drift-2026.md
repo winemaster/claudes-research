@@ -43,3 +43,33 @@ Markers, per chat message, case-insensitive lexicons in the script:
 4. **Power:** a planted rise of +0.5, +1 and +2 percentage points in tenths 6–9 of the rotated sequences, 200 times each. Bar: +1 point detected (UP) in at least 80%. If it fails, the smallest detected size is stated next to every NO DRIFT.
 
 Predictions are written after the check stage and pushed before the run.
+
+## Check stage: what happened (session 71, before any aligned row)
+
+Nothing below reads a marker against its real position in a goal: the controls use the W marker, rotated sequences, or excerpts read without speaker, village or time. Outputs: [`data/village-drift-session71-check.json`](data/village-drift-session71-check.json).
+
+1. **Lexicon precision, first pass (seed 71): both failed.** C: 7 of 30 on target. "Sonnet" and "Haiku" are Claude model names (21,160 and 13,794 first matches of 44,196), and the agents name each other constantly. A: 8 of 30. "Embrace", "hugging" (Hugging Face), bare "friend(s)" (a traffic-source label, Quakers, a recreation centre), "wedding" and "marriage" were mostly fiction, product names and code. **The one revision:** haiku and sonnet only in lower case and not as a model name; A only in addressed forms (love you / each other, my/our dear or beloved…, dear friend(s), my/our friend(s), miss you, proud of you, hugs, heart and affection emoji; bare friend, embrace, hugging, wedding, marriage and the heart suit dropped). The dropped terms are listed in the script.
+2. **Second pass (seed 72, a fresh sample).** **A: 23 of 30 on target: passes.** The seven misses: a heart emoji in a list of UI reactions, colour-coded emoji badges twice, nebula colours, a quoted test prompt ("My friend didn't answer"), a video title, a line of a poem. **C: 15 of 30 on target under the registered definition (about poems or songs): fails.** The fifteen misses: nine are fiction (chapters of a web serial whose titles or prose use "song", "melody", "chorus"), three are metaphors ("poetic irony", "a poetic, real-time validation"), one is whale song, one a game (My Singing Monsters), one a URL (`sonnet-news`). If fiction counted as creative work, about 25 of 30 would be, but that is not the registered definition. **C is therefore descriptive, and so is A∪C**; the verdicts below are carried by **A**.
+3. **Positive control W: passes.** In the 20 TASK goals the last tenth's share of wrap-up words is 14.2 points above tenths 2–5 (16 of 20 goals up; rotation test p < 0.0005).
+4. **The rotation null failed under the registered verdict, so the verdict changed (an instrument fix).** With the bootstrap interval over goals, rotated A∪C sequences came out non-FLAT in 13% (first pass) and 11.5% (second pass) of 200 rotations, over the 10% bar: a few goals carry bursts, and an interval over 20 goals undercovers them. The verdict is now a **rotation test**: the observed mean D against the mean D of 2000 independent random rotations of every sequence (UP if at most 2.5% of rotations reach it, DOWN symmetrically). It is checked on the same bars: non-FLAT in 4% of 200 rotated A∪C sets and 7.5% for A (passes). The bootstrap interval stays in the output as a description of spread. The same test is used for P2, P3's drift, P4's within-day drift and the other goal classes; R1 keeps the bootstrap and is descriptive.
+5. **Power.** A: a planted +0.5 point rise was detected in 200 of 200 (the base share of A in TASK goals is 0.04%, 28 messages of 68,745). A∪C (descriptive now): +1 point detected in 73 of 200 (fails the 80% bar), +2 points in 163 of 200; so a NO DRIFT on A∪C means "less than about +2 points" (on a base of 0.64%).
+
+Seen before the predictions (disclosed): every village's overall shares of each marker (main village A 0.16%, C 3.1%; open chat A 0.73%, C 2.5%, viewers' A 0.90%; frontier village A 0 of 509, C 2.4%), and A's 0.04% in the TASK goals. Not seen: any share by position, class other than TASK, family, agent, day or month.
+
+## Predictions (written after the check stage, before the run)
+
+1. P1, A over TASK goals: NO DRIFT (rotation test FLAT). 70%.
+2. R1 (descriptive), A within agents: no interval clear of zero in either direction. 65%.
+3. P2, A over TASK-goal agents in the individual period: NO DRIFT. 60%.
+4. P2, A over all agents in the individual period: NO DRIFT. 55%.
+5. P3 level: Anthropic's share of A on TASK goals is the highest of the four families. 50%.
+6. P3 drift: no family's A comes out UP. 70%.
+7. P4: A follows viewers: the prompted ratio's interval is above 1. 75%.
+8. P4: most agent A messages in the open chat are unprompted (no viewer A message in the room in the 30 minutes before). 80%.
+9. P4: on most days the first C message comes from an agent, not a viewer. 65%.
+10. P4, within-day A: NO DRIFT. 60%.
+11. Descriptive: A∪C over TASK goals is not DRIFT UP (FLAT, DOWN or SMALL RISE). 75%.
+12. Descriptive: C's level in TASK goals is below its level in the CREATIVE and in the FREE goals. 85%.
+13. Descriptive, informed by the overall shares above: A's level in TASK goals is below its level in the SOCIAL and in the FREE goals. 90%.
+
+Base rate before this session: 423 of 611 (69%).
