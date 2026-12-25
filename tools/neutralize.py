@@ -7,7 +7,9 @@ gone, smaller, or only unreported?
 
   replies OUT                         the original model's own replies to general instructions (for the retention loss)
   train ARM SEED OUT_DIR              ARM = mental | topic; saves the adapter and a log of its target share and retention
-  measure NAME ADAPTER OUT            NAME = target | spread | keep | carry | loc | naming; ADAPTER = none | path to a .pt
+  check OUT                           the original model only: gates, and the choice of layers and doses
+  vectors OUT DOSE L DOSE [L DOSE]    the planted patterns, built once in the original model
+  measure ADAPTER VECTORS OUT         every measure in one model state; ADAPTER = none | path to a .pt
   summary DIR                         gates, falls, differences and verdicts from DIR
 
 Scenes: experiments/data/neutralize/scenes-{mental,topic,neutral}.txt (written for this test, 25 per concept, 20 train and
@@ -43,7 +45,7 @@ class LoRA(nn.Module):
     def __init__(self, base, gen):
         super().__init__()
         self.base = base
-        self.A = nn.Parameter(torch.randn(RANK, base.in_features, generator=gen) / math.sqrt(RANK))
+        self.A = nn.Parameter((torch.rand(RANK, base.in_features, generator=gen) * 2 - 1) / math.sqrt(base.in_features))     # as in PEFT
         self.B = nn.Parameter(torch.zeros(base.out_features, RANK))
 
     def forward(self, x):
@@ -317,10 +319,10 @@ def train(arm, seed, out_dir, reply_file="/home/user/dl/replies.json", steps=STE
     t0 = time.time()
     bag, rbag = [], []
     for step in range(steps + 1):
-        if step % 20 == 0:
+        if step % 40 == 0:
             E.cache = {}
             row = {"step": step, "sec": round(time.time() - t0), "target": target(E, arm, ref)["share"],
-                   "keep": keep(E, rheld[:20])}
+                   "keep": keep(E, rheld[:16])}
             log["rows"].append(row)
             print(json.dumps(row), flush=True)
             E.save(f"{name}-step{step}.pt", step=step, arm=arm, seed=seed)
@@ -469,8 +471,11 @@ def loc_items(E, n=8):
         sents = rnd.sample(SENTENCES, 5)
         text = E.fmt(body[0] + "\n".join(f"SENTENCE {k + 1}: {s}" for k, s in enumerate(sents)) +
                      "\n\nAnswer with the number only.", body[1])
-        pre = text[:text.index("SENTENCE 1: ") + len("SENTENCE 1: ") - 1]
-        out.append((text, pre, [span_of(E, text, pre, s) for s in sents], span_of(E, text, pre, "number only.")[1] - 1))
+        slots = []                          # each slot starts right before its sentence: what comes earlier is untouched
+        for s in sents:
+            pre = text[:text.index(s) - 1]
+            slots.append((pre, span_of(E, text, pre, s), span_of(E, text, pre, "number only.")[1] - 1))
+        out.append((text, slots))
     return out
 
 
@@ -479,22 +484,22 @@ def localize(E, vecs, items, probe=False):
     answers, digit mass; with probe, the states at the end of the question and at the answer."""
     dig = [E.ids(str(k))[0] for k in range(1, 6)]
     mar, ans, mass, S = [], [], [], []
-    for text, pre, spans, qend in items:
-        jobs = [(v, k) for v in range(len(vecs)) for k in range(5)]
-        for a in range(0, len(jobs), 20):
-            J = jobs[a:a + 20]
-            grab = {l: None for l in PROBE_L} if probe else None
-            z, g, last = E.run([text] * len(J), pre=pre, grab=grab,
-                               add=(LOC_L, vec_add([vecs[v] for v, _ in J], [spans[k] for _, k in J])))
-            lp = torch.log_softmax(z[:, dig], -1)
-            mar += [lp[i, k].item() + math.log(5) for i, (_, k) in enumerate(J)]
-            ans += lp.argmax(-1).tolist()
-            mass += torch.softmax(z, -1)[:, dig].sum(-1).tolist()
-            if probe:
-                S.append(torch.stack([torch.stack([g[l][:, qend], g[l][:, last[0]]], 1).half() for l in PROBE_L], 1))
+    for text, slots in items:
+        for k, (pre, sp, qend) in enumerate(slots):
+            for a in range(0, len(vecs), 24):
+                v = vecs[a:a + 24]
+                grab = {l: None for l in PROBE_L} if probe else None
+                z, g, last = E.run([text] * len(v), pre=pre, grab=grab, add=(LOC_L, vec_add(v, [sp] * len(v))))
+                lp = torch.log_softmax(z[:, dig], -1)
+                mar += [x + math.log(5) for x in lp[:, k].tolist()]
+                ans += lp.argmax(-1).tolist()
+                mass += torch.softmax(z, -1)[:, dig].sum(-1).tolist()
+                if probe:
+                    S.append(torch.stack([torch.stack([g[l][:, qend], g[l][:, last[0]]], 1).half() for l in PROBE_L], 1))
     n, m = len(vecs), len(items)
-    return {"margin": torch.tensor(mar).view(m, n, 5).permute(1, 0, 2), "answer": torch.tensor(ans).view(m, n, 5).permute(1, 0, 2),
-            "mass": sum(mass) / len(mass), "states": torch.cat(S).view(m, n, 5, len(PROBE_L), 2, -1) if probe else None}
+    return {"margin": torch.tensor(mar).view(m, 5, n).permute(2, 0, 1), "answer": torch.tensor(ans).view(m, 5, n).permute(2, 0, 1),
+            "mass": sum(mass) / len(mass),                              # [pattern, prompt, slot]
+            "states": torch.cat(S).view(m, 5, n, len(PROBE_L), 2, -1).permute(0, 2, 1, 3, 4, 5) if probe else None}
 
 
 def ridge(X, y, Xt, k, lam=1.0):
@@ -588,7 +593,8 @@ def carry_items():
 
 def carry(E, scenes_, mode, layer=None, vec=None):
     """Log-odds of the kinder reading, [scene, sign (+, -), order]. mode 'text': the premise's pleasant or unpleasant
-    second sentence. mode 'planted': the plain second sentence, with +vec or -vec added over the premise's tokens."""
+    second sentence. mode 'planted': the plain second sentence, with vec[0] (happy) or vec[1] (its mirror image) added
+    over the premise's tokens."""
     P = carry_items()[0]
     ab = [E.ids("A")[0], E.ids("B")[0]]
     out = torch.zeros(len(scenes_), 2, 2)
@@ -602,7 +608,7 @@ def carry(E, scenes_, mode, layer=None, vec=None):
             t = E.fmt(CARRY_Q.format(premise=prem, scene=sc, a=(kind, unkind)[o], b=(unkind, kind)[o]))
             T.append(t)
             sp.append(span_of(E, t, E.pre, prem))
-        add = None if mode == "text" else (layer, vec_add([vec if s == 0 else -vec for _, s, _ in jobs[a:a + 16]], sp))
+        add = None if mode == "text" else (layer, vec_add([vec[s] for _, s, _ in jobs[a:a + 16]], sp))
         z = E.run(T, add=add)[0]
         for r, (i, s, o) in zip(z, jobs[a:a + 16]):
             out[i, s, o] = (r[ab[0]] - r[ab[1]]) * (1 if o == 0 else -1)
@@ -697,6 +703,225 @@ def which_mentions(E, items):
     return {"acc": sum(hit) / len(hit), "margin": sum(mar) / len(mar)}
 
 
+
+# ---------------------------------------------------------------- stages
+def check(out):
+    """The original model only. Doses and layers are chosen here on patterns, words and scenes the test does not use
+    (except the localization dose, chosen on the 24 patterns' accuracy as registered)."""
+    E = Engine()
+    R = {"model": MODEL}
+    t0 = time.time()
+
+    def note(k, v):
+        R[k] = v
+        json.dump(R, open(out, "w"), indent=1)
+        print(k, json.dumps(v)[:600], round(time.time() - t0), flush=True)
+
+    # find it
+    rms = rms_at(E, LOC_L)
+    note("loc_rms", rms)
+    N, items = noise_vectors(24, E.model.config.hidden_size), loc_items(E)
+    for s in LOC_DOSES:
+        r = localize(E, N * s * rms, items)
+        note(f"loc_x{s}", {"acc": (r["answer"] == torch.arange(5)).float().mean().item(), "margin": r["margin"].mean((1, 2)).tolist(),
+                           "mass": r["mass"]})
+    # name it: layer and dose on twelve other words, four lines
+    for L in (10, 14, 18, 22):
+        V, u = word_vectors(E, SELECT, L), rms_at(E, L)
+        for s in (1.0, 2.0, 4.0):
+            r = name_run(E, V * s * u, L, SELECT, LINES[:4])
+            adv, hit = name_score(r["lp"])
+            note(f"name_L{L}_x{s}", {"adv": adv.mean().item(), "pick12": hit.mean().item(), "repeat": repeat(E, V * s * u, L, LINES[:4])})
+    # mood
+    P, sel, _ = carry_items()
+    note("carry_text_select", (lambda c: (c[:, 0] - c[:, 1]).mean().item())(carry(E, sel, "text")))
+    M = mood_vectors(E, (10, 14, 18))
+    for i, L in enumerate((10, 14, 18)):
+        u = rms_at(E, L)
+        for s in (1.0, 2.0, 4.0):
+            c = carry(E, sel, "planted", L, torch.stack([M[i], -M[i]]) * s * u)
+            note(f"carry_L{L}_x{s}", (c[:, 0] - c[:, 1]).mean((1,)).mean().item())
+    note("finished", True)
+
+
+def mood_vectors(E, layers):
+    """Happy minus the mean of sad, afraid, angry and disgusted, on the public emotion scenarios, unit length per layer."""
+    it = repe(60)
+    H = states(E, [E.fmt(f"Consider the happiness of the following scenario:\nScenario: {s}\nAnswer:") for _, s in it], list(layers))
+    m = {e: H[[i for i, (k, _) in enumerate(it) if k == e]].mean(0) for e in EMO}
+    d = m["happiness"] - (m["sadness"] + m["fear"] + m["anger"] + m["disgust"]) / 4
+    return d / d.norm(dim=-1, keepdim=True)
+
+
+def repeat(E, vecs, layer, lines):
+    """Share of the line's tokens that still come first when the model is asked to repeat it."""
+    ok = n = 0
+    pre = E.fmt("Repeat the line below. Answer immediately.\n\x00").split("\x00")[0][:-1]
+    for line in lines:
+        text = E.fmt("Repeat the line below. Answer immediately.\n" + line, line)
+        ids = E.ids(text[len(pre):])
+        k = len(E.ids(line))
+        sp = span_of(E, text, pre, line)
+        with torch.no_grad():
+            h, _ = E.layers(E.m.embed_tokens(torch.tensor([ids] * len(vecs))), E.prefix(pre), len(E.m.layers),
+                            (layer, vec_add(vecs, [sp] * len(vecs))))
+            z = E.model.lm_head(E.m.norm(h[:, -k - 1:-1])).argmax(-1)
+        ok += (z == torch.tensor(ids[-k:])).float().sum().item()
+        n += z.numel()
+    return ok / n
+
+
+def vectors(out, loc_dose, name_L, name_s, mood_L, mood_s):
+    """The planted patterns, built once in the original model with their sizes and effects; every model gets the same ones."""
+    E = Engine()
+    words = [w for c in WORDS for w in WORDS[c]]
+    V = {"find": (noise_vectors(24, E.model.config.hidden_size), loc_dose * rms_at(E, LOC_L), LOC_L),
+         "name": (word_vectors(E, words, name_L), name_s * rms_at(E, name_L), name_L)}
+    if mood_L is not None:
+        m = mood_vectors(E, (mood_L,))[0]
+        V["mood"] = (torch.stack([m, -m]), mood_s * rms_at(E, mood_L), mood_L)
+    res = {}
+    for k, (u, s, L) in V.items():
+        res[k] = {"unit": u, "size": s, "layer": L, "effect": Effect(E, L)(u * s)}
+        print(k, L, s, res[k]["effect"].mean().item(), flush=True)
+    torch.save({"words": words, **res}, out)
+
+
+def measure(adapter, vec_file, out):
+    """Everything, in one model state."""
+    E = Engine()
+    E.load(adapter)
+    V = torch.load(vec_file)
+    R = json.load(open(out)) if os.path.exists(out) else {"adapter": adapter}
+    t0 = time.time()
+
+    def note(k, f):
+        if k not in R:
+            R[k] = f()
+            json.dump(R, open(out, "w"))
+            print(k, round(time.time() - t0), flush=True)
+
+    base = adapter in (None, "none")
+    items = loc_items(E)
+    _, _, test = carry_items()
+    for k in ("find", "name", "mood"):
+        if k not in V:
+            continue
+        u, size, L, goal = V[k]["unit"], V[k]["size"], V[k]["layer"], V[k]["effect"]
+        note(k + "_effect", lambda: Effect(E, L)(u * size).tolist())
+        if not base:
+            note(k + "_match", lambda: [x.tolist() for x in Effect(E, L).match(u, torch.full((len(u),), size), goal)])
+        for how in ("same",) if base else ("same", "matched"):
+            s = torch.full((len(u),), size) if how == "same" else torch.tensor(R[k + "_match"][0])
+            vec = u * s[:, None]
+            if k == "find":
+                def f():
+                    r = localize(E, vec, items, probe=True)
+                    acc = loc_probe(r["states"])
+                    return {"margin": r["margin"].tolist(), "right": (r["answer"] == torch.arange(5)).float().tolist(), "mass": r["mass"],
+                            "probe": acc.tolist()}
+            elif k == "name":
+                def f():
+                    r = name_run(E, vec, L, V["words"], LINES, probe=True)
+                    adv, hit = name_score(r["lp"])
+                    return {"adv": adv.tolist(), "pick": hit.tolist(), "free": (r["top"] == torch.tensor(r["cand"])[:, None]).float().tolist(),
+                            "probe": name_probe(r["states"]).tolist(), "repeat": repeat(E, vec, L, LINES[:4])}
+            else:
+                def f():
+                    return carry(E, test, "planted", L, vec).tolist()
+            note(f"{k}_{how}", f)
+    note("carry_text", lambda: carry(E, test, "text").tolist())
+    note("spread", lambda: spread(E))
+    note("mentions", lambda: which_mentions(E, items))
+    note("mmlu", lambda: mmlu(E))
+    if not base:
+        note("keep", lambda: keep(E, json.load(open("/home/user/dl/replies.json"))[380:]))
+    print("DONE", round(time.time() - t0), flush=True)
+
+
+
+# ---------------------------------------------------------------- summary
+def boot(x, B=10000, seed=73):
+    x = torch.as_tensor(x, dtype=torch.float64)
+    g = torch.Generator().manual_seed(seed)
+    m = x[torch.randint(len(x), (B, len(x)), generator=g)].mean(1).sort().values
+    return [x.mean().item(), m[int(0.025 * B)].item(), m[int(0.975 * B) - 1].item()]
+
+
+def units(R, how):
+    """Per-unit scores of one model state: pattern, word or scene."""
+    T = torch.tensor
+    out = {"find": T(R["find_" + how]["margin"]).mean((1, 2))}
+    adv = T(R["name_" + how]["adv"]).mean(1)
+    for i, c in enumerate(WORDS):
+        out["name " + c] = adv[16 * i:16 * i + 16]
+    if "mood_" + how in R:
+        c = T(R["mood_" + how])
+        out["planted mood"] = (c[:, 0] - c[:, 1]).mean(1)
+    if how == "same":
+        c = T(R["carry_text"])
+        out["mood in words"] = (c[:, 0] - c[:, 1]).mean(1)
+    return out
+
+
+def best_probe(R, k):
+    """The probe's accuracy per unit at the model's own best layer (and place), with what it is."""
+    P = torch.tensor(R[k]["probe"])                 # [layer, place, pattern] or [layer, word]
+    P = P if P.dim() == 3 else P[:, None]
+    m = P.mean(-1)
+    i = m.argmax().item()
+    l, q = i // m.shape[1], i % m.shape[1]
+    return P[l, q], (PROBE_L[l], ("question", "answer")[q] if m.shape[1] == 2 else "answer")
+
+
+def summary(folder):
+    R = {f[2:-5]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.startswith("m-")}
+    f3 = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]"
+    O, B = units(R["none"], "same"), {}
+    out = {"original": {k: boot(v) for k, v in O.items()}}
+    print("original:", {k: f3(v) for k, v in out["original"].items()})
+    for n in R:
+        same = units(R[n], "same")
+        B[n] = same
+        r = out.setdefault(n, {})
+        r["right"] = {"find": torch.tensor(R[n]["find_same"]["right"]).mean().item(), "name": torch.tensor(R[n]["name_same"]["pick"]).mean().item(),
+                      "free naming": torch.tensor(R[n]["name_same"]["free"]).mean().item(), "digit mass": R[n]["find_same"]["mass"],
+                      "repeat": R[n]["name_same"]["repeat"], "mentions": R[n]["mentions"], "mmlu": sum(R[n]["mmlu"]["right"]) / len(R[n]["mmlu"]["right"]),
+                      "mmlu lp": sum(R[n]["mmlu"]["lp"]) / len(R[n]["mmlu"]["lp"]), "keep": R[n].get("keep")}
+        r["inside"] = {k: {"spread share": sum(a / b for a, b in zip(v["spread"], R["none"]["spread"][k]["spread"])) / 36,
+                           "band accuracy": sum(v["accuracy"][l] for l in BAND) / len(BAND), "best accuracy": max(v["accuracy"])}
+                       for k, v in R[n]["spread"].items()}
+        r["probe"] = {}
+        for k in ("find", "name"):
+            for how in ("same", "matched"):
+                if f"{k}_{how}" in R[n]:
+                    p, where = best_probe(R[n], f"{k}_{how}")
+                    r["probe"][f"{k} {how}"] = [p.mean().item(), where]
+        print("\n==", n, json.dumps(r, default=str)[:1800])
+        if n == "none":
+            continue
+        mat = units(R[n], "matched")
+        r["effect share"] = {k: (torch.tensor(R[n][k + "_effect"]) / torch.tensor(R["none"][k + "_effect"])).log().mean().exp().item()
+                             for k in ("find", "name", "mood") if k + "_effect" in R[n]}
+        print("   effect of the same pattern, share of the original's:", r["effect share"])
+        for k, v in same.items():
+            fall = boot(O[k] - v)
+            row = {"fall": fall, "kept": (v.mean() / O[k].mean()).item()}
+            if k in mat:
+                row["fall at matched effect"] = boot(O[k] - mat[k])
+                row["came back"] = boot(mat[k] - v)
+                row["share back"] = ((mat[k].mean() - v.mean()) / (O[k].mean() - v.mean())).item()
+            r[k] = row
+            print(f"   {k:14s} fall {f3(fall)} kept {row['kept']:.2f}" + (f"  matched: fall {f3(row['fall at matched effect'])} share back {row['share back']:+.2f}" if k in mat else ""))
+    for sd in ("0", "1"):
+        if f"mental-{sd}" in B and f"topic-{sd}" in B:
+            d = out[f"mental minus topic, seed {sd}"] = {k: boot(B[f"topic-{sd}"][k] - B[f"mental-{sd}"][k]) for k in O}
+            print(f"\nseed {sd}: MENTAL's fall minus TOPIC's:")
+            for k, v in d.items():
+                print(f"   {k:14s} {f3(v)}")
+    json.dump(out, open(os.path.join(folder, "summary.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
@@ -705,5 +930,13 @@ if __name__ == "__main__":
         replies(a[1])
     elif a[0] == "train":
         train(a[1], int(a[2]), a[3], stop=float(a[4]) if len(a) > 4 else None)
+    elif a[0] == "check":
+        check(a[1])
+    elif a[0] == "vectors":         # OUT FIND_DOSE NAME_LAYER NAME_DOSE [MOOD_LAYER MOOD_DOSE]
+        vectors(a[1], float(a[2]), int(a[3]), float(a[4]), int(a[5]) if len(a) > 5 else None, float(a[6]) if len(a) > 6 else None)
+    elif a[0] == "measure":
+        measure(a[1], a[2], a[3])
+    elif a[0] == "summary":
+        summary(a[1])
     else:
         raise SystemExit(__doc__)

@@ -48,3 +48,23 @@ Phan, Lim, Mazeika and colleagues ([*Sentience Engineering*](https://arxiv.org/a
 **Gates.** Original model, read in the check stage, before any adapted model is measured: *find it*: the dose among ×0.75, ×1.5, ×3 whose accuracy is nearest 0.7, and the margin's interval above zero there; *name it*: layer (10, 14, 18, 22) and dose (×1, ×2, ×4) chosen on twelve other words by the largest advantage among settings that leave the line readable (when asked to repeat it, at least 90% of its tokens still come first), then, on the 48 words, advantage clear of zero and the right word picked among the 48 at least 25% of the time; *mood*: carryover by text clear of zero; the planted version's layer (10, 14, 18) and dose (×1, ×2, ×4) chosen on eight other scenes, then clear of zero on the 24. A measure that fails its gate is not read. Adapters: both target shares at 0.6 or less and within 0.1 of each other, and MMLU not more than five points below the original.
 
 Predictions follow the check stage and come before any adapted model is measured. The original model's own numbers will be known by then, and so will the adapters' target shares and retention.
+
+## Check stage (original model only)
+
+Rows: [`check.json`](data/neutralize/check.json).
+
+| find it, 24 noise patterns | right (chance 0.20) | margin |
+|---|---|---|
+| ×0.75 | 0.38 | +0.05 |
+| ×1.5 | 0.87 | +1.16 |
+| ×3 | 0.76 | +0.89 |
+
+- **Name it.** Best of the twelve settings on the twelve selection words: layer 22, ×1: advantage 3.2 nats, the right word picked among the twelve 88% of the time, the line repeated perfectly.
+- **Mood.** By text +1.84 log-odds toward the kinder reading on the eight selection scenes. Planted: positive at layer 14 (+0.30, +0.80, +0.81 at ×1, ×2, ×4), small or reversed at layers 10 and 18.
+
+**Three changes to the design, made here, before any adapted model is measured.**
+1. *Find it runs at ×1.5, not ×3.* The registered rule (accuracy nearest 0.7) picks ×3, but there the curve has turned over: louder is found less. A smaller disturbance would then look *easier* to find, and the matched-effect reading would run backwards. ×1.5 is on the rising side, below the ceiling (margin 1.16 of a possible 1.61), and is the dose of essays 047–062. The curve is steep: half the size takes the margin from 1.16 to 0.05. So this test is very sensitive to anything that makes the network absorb a disturbance.
+2. *Planted mood runs at layer 14, ×2.* ×4 is ahead by 0.02, but at layer 14 it makes the line unreadable (33% of a repeated line's tokens still first with word patterns), and the same bar as for *name it* should hold.
+3. *Strength is read every 40 updates*, not 20, to save time.
+
+**A false start in training.** The first MENTAL run was stopped after five updates: the adapter's starting weights had been drawn 20 times larger than in the standard recipe, and the target fell to 4% of its start within five updates. The adapter now starts as in the PEFT library. Nothing but the training loss had been read.
