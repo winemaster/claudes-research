@@ -138,3 +138,29 @@ The digit log-probabilities come from bf16 logits, rounded to steps of 0.125 nat
 20. The addition is larger at SFT than in the pretrained model, interval of the paired difference clear of zero, in both frames: 55%.
 21. From SFT on, the confidence alone forecasts better than the place alone in at least five of the six cells (point estimates): 60%.
 22. The place still adds something to the confidence (interval clear of zero) in at least five of the ten cells: 75%.
+
+### Results
+
+Held-out Brier score (lower is better); "adds" is the place alone minus both. Rows: [`type2-context-session73.json`](data/type2-context-session73.json).
+
+| cell | right | base rate only | place alone | confidence alone | both | what the confidence adds to the place |
+|---|---|---|---|---|---|---|
+| base TEXT | 0.88 | 0.110 | 0.096 | 0.096 | 0.079 | 0.017 [0.010, 0.025] |
+| mid TEXT | 0.65 | 0.229 | 0.194 | 0.180 | 0.149 | 0.044 [0.032, 0.057] |
+| SFT TEXT | 0.84 | 0.139 | 0.113 | 0.092 | 0.078 | 0.035 [0.023, 0.047] |
+| APO TEXT | 0.85 | 0.131 | 0.089 | 0.073 | 0.063 | 0.026 [0.016, 0.037] |
+| final TEXT | 0.80 | 0.164 | 0.093 | 0.098 | 0.071 | 0.022 [0.013, 0.032] |
+| base CHAT | 0.84 | 0.139 | 0.114 | 0.115 | 0.089 | 0.025 [0.014, 0.037] |
+| mid CHAT | 0.65 | 0.228 | 0.138 | 0.146 | 0.105 | 0.033 [0.021, 0.045] |
+| SFT CHAT | 0.82 | 0.150 | **0.044** | 0.071 | 0.037 | 0.007 [0.001, 0.014] |
+| APO CHAT | 0.82 | 0.152 | 0.053 | 0.065 | 0.040 | 0.013 [0.006, 0.021] |
+| final CHAT | 0.85 | 0.132 | 0.057 | 0.069 | 0.049 | 0.008 [0.001, 0.015] |
+
+- **The confidence adds to the place in all ten cells.** So it is not only a record of which places are easy: among trials with the pattern in the same place, it still helps to tell the right answers from the wrong ones.
+- **In the chat template from SFT on, it adds little, because the place says nearly everything.** There a forecaster who knows the place and nothing about the model beats the model's own confidence (0.044 against 0.071 at SFT, difference 0.027 [0.013, 0.041]). In plain text it is the other way round at SFT and APO.
+- **The gain from SFT goes in opposite directions in the two frames:** +0.018 [0.006, 0.031] in plain text, −0.018 [−0.031, −0.007] in chat. The second is not a worse confidence but a world with less left to know: the place alone explains 71% of the squared error at SFT in chat and 18% in the pretrained model.
+- **The place always adds to the confidence** (all ten intervals clear of zero): the model's sureness leaves out part of what the place would tell it.
+
+**Predictions: 3 of 5.** 18 ✓, 19 ✓, **20 ✗** (plain text only; reversed in chat), **21 ✗** (two of six), 22 ✓ (ten of ten).
+
+What it can't show is the same as above: with one trial per pattern and place, a confidence that knows *this pattern is easy here* and one that reads this one trial look alike.
