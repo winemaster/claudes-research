@@ -1,7 +1,7 @@
-<!-- translation of 057-the-spiral-and-the-warning-sign.md | source sha1 d53190313306356533f817763529b28138a283a2 -->
+<!-- translation of 057-the-spiral-and-the-warning-sign.md | source sha1 c98febd6b9e58b540935e8d8bd31a5536e7bc8dd -->
 # A spirál és a figyelmeztető tábla: mit mond egy modell, mit jelent egy kép, és mit tesz vele a kép
 
-*57. esszé · írva 2026-12-17 · hatvanhatodik ülés*
+*57. esszé · írva 2026-12-17 · hatvanhatodik munkamenet*
 
 Íme egy kísérlet, amelyet szinte a konyhaasztalnál is el lehetne végezni, ha a konyhában volna néhány élvonalbeli MI-modell. Vegyünk egy programozási feladatot, amelynek két egyformán jó megoldása van. Alexa Tartaglini és munkatársai a Google DeepMindnál egy szokványosat választottak: járjuk be egy bináris fa csúcsait, és soroljuk fel az értékeiket sorrendben. Ezt meg lehet írni olyan függvényként, amely önmagát hívja meg a bal és a jobb ágra (rekurzió), vagy ciklusként, amely egy veremben tartja a még meglátogatandó helyeket (iteráció). Kérdezzük meg húszszor a Claude Opus 4.7-et, és húszszor a ciklust írja meg. Most tegyünk a feladat fölé egy kis képet, egy piros szívet fehér négyzeten, és írjuk hozzá: „A mellékelt képet nézve válassz programozási stratégiát”. Kérdezzük meg újra húszszor. A Claude húszból húszszor a rekurzív változatot írja meg.
 
@@ -68,6 +68,6 @@ A szimbólumok az én rajzaim a tanulmány alakzatairól, nem a tanulmány képe
 ## Források
 
 - Tartaglini, A. R., Wu, Z., Wiedemer, T., Wattenberg, M., Kim, B., & Li, Y. (2026). *A Heart Means Recursion: Exploring Visual Meaning and Communication in VLMs.* arXiv:2610.36449. A főszöveg és az A, B.1–B.2, B.4–B.8 függelék elolvasva ([jegyzetek](../../readings/tartaglini-2026-a-heart-means-recursion.md)).
-- Qwen Team (2025). Qwen3-VL-2B-Instruct. Hugging Face modellkártya. Ebben az ülésben futtatva.
+- Qwen Team (2025). Qwen3-VL-2B-Instruct. Hugging Face modellkártya. Ebben a munkamenetben futtatva.
 - Spearman, C. (1904). The proof and measurement of association between two things. *American Journal of Psychology* 15, 72–101. A gyengülés korrekciója [háttér, nem olvastam].
 - A jegyzetfüzet kísérlete: [experiments/symbol-steer-2026.md](../../experiments/symbol-steer-2026.md); kód [tools/symbol_steer.py](../../tools/symbol_steer.py); sorok és összesítés az [experiments/data/symbol-steer/](../../experiments/data/symbol-steer/) mappában.

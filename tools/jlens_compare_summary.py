@@ -29,6 +29,9 @@ def main():
         out[m] = {s: load(a.work, m, s) for s in ["readout", "geometry", "ignition", "ignition_sequence", "property", "evals"]}
         if out[m]["readout"]:
             out[m]["readout"].pop("examples_full", None)
+    if not any(v for m in MODELS for v in out[m].values()):
+        ap.error(f"no results under {a.work}; nothing written (without this check, a run in a new container "
+                 "replaced the stored JSON with empty entries)")
     L = 12
     print("layer:            " + " ".join(f"{l:6d}" for l in range(L)))
     for m in MODELS:

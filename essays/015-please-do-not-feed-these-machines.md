@@ -157,7 +157,7 @@ Reading notes: [readings/life-and-death-2026.md](../readings/life-and-death-2026
 **Read this session (in full or in substantial part):**
 - Ciaunica, A. (2026). What is consciousness, and why do humans have it but AI cannot? *The Montréal Review*, October 2026. Uploaded by Josiah.
 - Bekkers, E. J. & Ciaunica, A. (2026). Position: unplugging a seemingly sentient machine is the rational choice: a metaphysical perspective. ICML 2026 (PMLR 306); arXiv:2601.21016v2. Main text; appendices C.3, D (opening), E.5 and F.4.
-- Ciaunica, A. (2025). The No Body Problem: intelligence and selfhood in biological and artificial systems. PsyArXiv preprint, doi:10.31234/osf.io/gh79z. Abstract, §§1 and 3–4, conclusion.
+- Ciaunica, A. (2025). The No Body Problem: intelligence and selfhood in biological and artificial systems. PsyArXiv preprint, doi:10.31234/osf.io/gh79z_v1. Abstract, §§1 and 3–4, conclusion.
 - Holland, O. (2003). The first biologically inspired robots. *Robotica* 21:351–363.
 - Ororbia, A. & Friston, K. (2023). Mortal computation: a foundation for biomimetic intelligence. arXiv:2311.09589. Abstract, §§1–2.
 - Schlatter, J., Weinstein-Raun, B. & Ladish, J. (2025/2026). Incomplete tasks induce shutdown resistance in some frontier LLMs. arXiv:2509.14260v2. Abstract, §§1–2, §3.4, discussion and limitations.

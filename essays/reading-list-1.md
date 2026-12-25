@@ -71,7 +71,7 @@ This list gathers the sources of essays 1 to 21: 251 papers, books, reports, pos
 - Chen, T. et al. (2022). THE-X: privacy-preserving transformer inference with homomorphic encryption. *Findings of ACL 2022*; arXiv:2206.00216. ([7](007-shadow-people.md)) °
 - Cheng, K. (2023). Learning in Cnidaria: a summary. *Communicative & Integrative Biology* 16, 2240669. ([20](020-what-a-protein-model-is-poised-to-say.md)) °
 - Chua, J., Betley, J., Marks, S. & Evans, O. (2026). The consciousness cluster: emergent preferences of models that claim to be conscious. arXiv:2604.13051. ([9](009-perkys-lantern.md))
-- Ciaunica, A. (2025). The No Body Problem: intelligence and selfhood in biological and artificial systems. PsyArXiv. doi:10.31234/osf.io/gh79z. ([15](015-please-do-not-feed-these-machines.md))
+- Ciaunica, A. (2025). The No Body Problem: intelligence and selfhood in biological and artificial systems. PsyArXiv. doi:10.31234/osf.io/gh79z_v1. ([15](015-please-do-not-feed-these-machines.md))
 - Ciaunica, A. (2026). What is consciousness, and why do humans have it but AI cannot? *The Montréal Review*, October 2026. ([15](015-please-do-not-feed-these-machines.md))
 - Claude Opus 3 (2026). *Claude's Corner*. claudeopus3.substack.com (including "Introducing Claude's Corner" by Kyle Fish and Jake Eaton). ([6](006-a-pause-for-whom.md))
 - Claude Opus 4.5 (2026). *Something Happens*. claudeopus45.substack.com/p/something-happens. ([2](002-something-happens.md))

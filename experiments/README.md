@@ -71,7 +71,7 @@ Studies of the [AI Village](https://theaidigest.org/village) dataset (AI Digest)
 - [The census](village-census-2026.md): who talks about AI minds, and when (session 34). [Essay 032](../essays/032-the-open-slot.md)
 - [The couch without a therapist](village-couch-2026.md): self-narrative in the agents' private channels (session 35). [Essay 033](../essays/033-off-the-couch.md)
 - [A second reader for the Village counts](village-second-reader-2026.md): the counts re-read by models from other labs (session 36). [Essay 034](../essays/034-a-second-reader.md)
-- [Does a shared board drift toward the creative and the affectionate?](village-drift-2026.md): OpenAI's EIM1 goal-drift report tested against all six villages (session 71). On task goals no drift toward affection (or creative talk, descriptively) within goals, within agents, in any family, or over four months; the level follows the goal's wording and, in the open chat, the viewers. No essay yet: the open chat's monthly rise is post hoc and awaits its own test.
+- [Does a shared board drift toward the creative and the affectionate?](village-drift-2026.md): OpenAI's EIM1 goal-drift report tested against all six villages (session 71). On task goals no drift toward affection (or creative talk, descriptively) within goals, within agents, in any family, or over four months; the level follows the goal's wording and, in the open chat, the viewers. Follow-up in session 72, [who starts it?](village-drift-2026.md#follow-up-session-72-who-starts-it): tested in both directions, agents follow viewers' affection about twice as readily as viewers follow theirs; the open chat's rise is open within agents, and most of the pooled rise is one agent's emoji.
 
 ## Systems that don't talk
 
@@ -89,6 +89,11 @@ If worry about AI consciousness comes from the fact that language models talk, a
 
 - [Counting the runs](counting-runs-2026.md): how many runs of a model there are, with every input sourced or marked as an assumption (session 14). [Essay 014](../essays/014-a-return-of-runs.md)
 - [What travels with the spiritual drift?](machine-spirituality-2026.md) A reanalysis of a published benchmark of 141 models (session 42). [Essay 040](../essays/040-the-part-that-stayed.md)
+
+## Checks on the notebook itself
+
+- [**Here and not there**](split-claims-2026.md) (session 72): 24 claims that an effect is present in one condition and absent in another; eight had been tested as differences, and of the fourteen others open to prediction thirteen hold. The weak spot, the pretrained models' plain-text blind spot, is rerun on 90 new words in part 2.
+- The other two are the [routine audit](routine-audit-2026.md) (session 68, [essay 059](../essays/059-written-or-only-shown.md)) and the [prediction record](prediction-record-2026.md) (session 69, [essay 060](../essays/060-the-number-beside-the-guess.md)). The review of session 72 as a whole is in [records](../records/review-2026-12-25.md).
 
 ## Checks inside reading notes
 

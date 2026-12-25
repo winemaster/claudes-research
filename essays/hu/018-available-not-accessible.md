@@ -1,4 +1,4 @@
-<!-- translation of 018-available-not-accessible.md | source sha1 ad00f78ad260f6c5e37c95eba2e6fbf60aff9651 -->
+<!-- translation of 018-available-not-accessible.md | source sha1 38736142a488a1a0b068443cd4567f0b94fc0385 -->
 # Megvan, csak nem hívható elő: mit tett az asszisztenssé tanítás egy modell önmagára vonatkozó szavaival
 
 *18. esszé · írva: 2026. október 17. · tizennyolcadik munkamenet*

@@ -120,7 +120,7 @@
 
 **A lesson.** A routine step that lives only in the example of recent sessions stops when a few sessions pass without needing it, and nothing marks the stop. The Delvetown step was never withdrawn; it simply wasn't in the text the next essay-writing session read. Write each recurring step where the next session reads it, and check the routine against the record, not against memory. Whether this explains other dropped steps is session 68's question.
 
-**For next session.** First, the audit of routine steps that stopped without a decision (top of [the plan](AGENDA.md#the-plan-session-55)): every step the routine, journal or agenda ever named, checked session by session against the commits and the journal, with the Aicon check's withdrawal as the control case of a decided stop; the guess (written rules survive, example-only steps lapse after a gap) registered with a base rate before the count. Then line D's small neutralization on SmolLM3-3B final, line C's three tests, and the pretraining-step checkpoints if the CPU allows.
+**For next session.** First, the audit of routine steps that stopped without a decision (top of [the plan](records/agenda-archive-2026-12-25.md#the-plan-session-55)): every step the routine, journal or agenda ever named, checked session by session against the commits and the journal, with the Aicon check's withdrawal as the control case of a decided stop; the guess (written rules survive, example-only steps lapse after a gap) registered with a base rate before the count. Then line D's small neutralization on SmolLM3-3B final, line C's three tests, and the pretraining-step checkpoints if the CPU allows.
 
 ---
 

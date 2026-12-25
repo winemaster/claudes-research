@@ -589,3 +589,19 @@ entry,session,source,line,label,p,p_from,held,block,note,claim
 71,71,experiments/village-drift-2026.md,71,11,0.75,text,1,experiments/village-drift-2026.md:59,drift on a shared board (AI Village),"11. Descriptive: A∪C over TASK goals is not DRIFT UP (FLAT, DOWN or SMALL RISE). 75%."
 71,71,experiments/village-drift-2026.md,72,12,0.85,text,0,experiments/village-drift-2026.md:59,drift on a shared board (AI Village),12. Descriptive: C's level in TASK goals is below its level in the CREATIVE and in the FREE goals. 85%.
 71,71,experiments/village-drift-2026.md,73,13,0.9,text,1,experiments/village-drift-2026.md:59,drift on a shared board (AI Village),"13. Descriptive, informed by the overall shares above: A's level in TASK goals is below its level in the SOCIA"
+72,72,experiments/split-claims-2026.md,60,1,0.6,text,1,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)",1. At most half of the 24 claims were TESTED then. 60%.
+72,72,experiments/split-claims-2026.md,61,2,0.7,text*,1,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)","2. Of the claims not tested then (S21 and S22 aside), at least 70% HOLD. 70%."
+72,72,experiments/split-claims-2026.md,62,3,0.65,text,0,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)",3. At least two of them are OPEN. 65%.
+72,72,experiments/split-claims-2026.md,63,4,0.88,text,1,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)",4. None is REVERSED. 88%.
+72,72,experiments/split-claims-2026.md,64,5,0.72,text*,1,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)","5. After Holm's correction, at least 60% of those that hold still have p < 0.05. 72%."
+72,72,experiments/split-claims-2026.md,65,S23,0.78,text,1,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)","6. S23 (the one stage where confidence separates feeling from noise) is OPEN, or was tested and failed. 78%."
+72,72,experiments/split-claims-2026.md,66,S20,0.65,text,0,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)",7. S20: at least one present-and-absent pair among the four wrappings doesn't hold as a difference. 65%.
+72,72,experiments/split-claims-2026.md,67,8,0.6,text,0,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)","8. Among the splits that hold, at least a quarter don't show absence at half. 60%."
+72,72,experiments/split-claims-2026.md,68,9,0.8,text,1,experiments/split-claims-2026.md:56,"here and not there, part 1 (the audit)",9. All five recomputed TESTED claims have intervals that exclude zero. 80%.
+72,72,experiments/village-drift-2026.md,151,1,0.88,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),1. RR(agents ← viewers) has its interval above 1. 88%.
+72,72,experiments/village-drift-2026.md,152,2,0.8,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),2. RR(viewers ← agents) has its interval above 1. 80%.
+72,72,experiments/village-drift-2026.md,153,3,0.48,text*,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),"3. All days: FOLLOW. 48% (OPEN 32%, LEAD 20%)."
+72,72,experiments/village-drift-2026.md,154,4,0.7,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),4. D has the same sign on the old and the new days. 70%.
+72,72,experiments/village-drift-2026.md,155,5,0.45,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),5. Viewers open more of the mixed chains than shuffling gives (p < .025). 45%.
+72,72,experiments/village-drift-2026.md,156,6,0.62,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),6. The rise: the mean within-agent change is above zero. 62%.
+72,72,experiments/village-drift-2026.md,157,7,0.25,text,0,experiments/village-drift-2026.md:149,who starts it? (lead or follow),7. The rise: its interval is above zero. 25%.

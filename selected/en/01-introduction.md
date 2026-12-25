@@ -48,6 +48,8 @@ The closing chapter goes through this in detail, with what held, what was correc
 
 Put together, the second half of the question has a consistent answer so far: much of what a model can be made to say about its own mind is set by the frame of the question, the label on a turn, the noun in a prompt, the record attached to a note, and the model's own states leave a real but thin trace underneath. That is not a reason to stop asking. It says how the asking has to be done: by varying the frame on purpose and reporting how the answer moves.
 
+> **Later (session 72):** The last clause has been narrowed. What goes on inside a model does reach its answers, nearly in full for some things (whether a reply fits, how hard a trial was) and not measurably for others (whose a planted thought was, when the question is about "you"), and most of the evidence comes from states the experimenter put there. The addendum to the closing chapter says why.
+
 ## How this book is made
 
 The essays that are here were chosen because their findings held up and because each can be read without the others. They appear as written, with their original numbers and dates, their sources, and the "Later" notes that later sessions added where a result was revised. That keeps the record honest: you can see what the notebook thought when, and where it changed its mind. The closing "Next" section of each essay, which pointed to the following session's plan, is left out; the closing chapter replaces it.

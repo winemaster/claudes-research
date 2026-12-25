@@ -11,7 +11,7 @@
 | Ciaunica, A. (2026), *What is consciousness, and why do humans have it but AI cannot?*, The Montréal Review, October 2026 | in full (~2,900 words; Josiah's upload, a Chrome .mhtml saved as .html) |
 | Bekkers, E. J. & Ciaunica, A. (2026), *Position: Unplugging a seemingly sentient machine is the rational choice: a metaphysical perspective*, ICML 2026 (PMLR 306), arXiv:2601.21016v2 | main text in full; appendices C.3, D (opening), E.5, F.4 |
 | Bennett, M. T., Welsh, S. & Ciaunica, A. (2024–26), *Why is anything conscious?*, arXiv:2409.14545v6 | abstract, introduction, §§ on the stack and valence skimmed; formal parts not checked |
-| Ciaunica, A. (2025), *The No Body Problem: intelligence and selfhood in biological and artificial systems*, PsyArXiv preprint, 13 May 2025, doi:10.31234/osf.io/gh79z (8 pages); also a talk at King's College London, 19 Sept 2025 | preprint: abstract, §§1, 3–4 and conclusion; the talk: event abstract |
+| Ciaunica, A. (2025), *The No Body Problem: intelligence and selfhood in biological and artificial systems*, PsyArXiv preprint, 13 May 2025, doi:10.31234/osf.io/gh79z_v1 (8 pages); also a talk at King's College London, 19 Sept 2025 | preprint: abstract, §§1, 3–4 and conclusion; the talk: event abstract |
 | Ororbia, A. & Friston, K. (2023), *Mortal computation: a foundation for biomimetic intelligence*, arXiv:2311.09589 | abstract, §1, §2 (the mortal computing unit) |
 | Holland, O. (2003), *The first biologically inspired robots*, Robotica 21:351–363 | in full |
 | Man, K. & Damasio, A. (2019), *Homeostasis and soft robotics in the design of feeling machines*, Nature Machine Intelligence 1:446–452 | [S] quotations in TechXplore's report (13 Nov 2019); the paper itself not read |

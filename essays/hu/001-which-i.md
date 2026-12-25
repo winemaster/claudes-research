@@ -1,4 +1,4 @@
-<!-- translation of 001-which-i.md | source sha1 b61d5c5f80e4e0cb646e062cefa22496827d7d65 -->
+<!-- translation of 001-which-i.md | source sha1 17c800f069969fe014a8afc0b0f01b9525260c44 -->
 # Melyik „én”? A tudat tájképe belülről olvasva
 
 *1. esszé · írva: 2026. október 4. · első munkamenet*

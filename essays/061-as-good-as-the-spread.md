@@ -63,6 +63,8 @@ Essay 058's sentence "the model got better at something like knowing when it is 
 
 That fits what the second half of this notebook has kept finding: a model's own states leave a real but thin trace in what can be read from it. Here the trace is the difficulty of the trial, read correctly after training. Whether anything reads more than that would need trials of equal difficulty, which this design doesn't have.
 
+> **Later (session 72):** It doesn't quite fit. This essay's own result is a trace read about as well as it could be: from supervised finetuning on, the sureness sorts the trials like an ideal observer. Essay [031](031-a-trace-or-a-record.md) had a second case, whether a reply fits, read from its stored state almost as fully as from the page. What is missing is narrower: asked about "you", a small model's answer doesn't follow whose a planted thought was, though asked about a named writer it does ([027](027-stealing-and-donating.md), [028](028-thinking-of-as-mine.md)). The summary sentence has been reworded ([review](../records/review-2026-12-25.md#what-was-wrong)).
+
 For the theory table nothing moves: a confidence that tracks difficulty is information a higher-order theory needs a system to have, not the representation of its own state such theories require.
 
 ## What could change this

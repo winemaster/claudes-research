@@ -35,7 +35,7 @@ LEDGER = OrderedDict([
     ("46", (9, 15)), ("47", (7, 14)), ("48", (9, 14)), ("49", (18, 20)), ("50", (16, 18)), ("51", (11, 13)),
     ("52", (7, 8)), ("53", (10, 10)), ("54", (9, 11)), ("56", (7, 13)), ("59", (2, 10)), ("60", (7, 11)),
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
-    ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)),
+    ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (12, 16)),
 ])
 
 E = "experiments/"
@@ -115,6 +115,8 @@ BLOCKS = [
     ("70", E + "type2-spread-2026.md", 50, None, "++--+-+--+", None, "spread or reading"),
     ("70", E + "prediction-record-2026.md", 134, None, "+++---+", None, "readers' questions on essay 060"),
     ("71", E + "village-drift-2026.md", 59, None, "+++-+++-+++-+", None, "drift on a shared board (AI Village)"),
+    ("72", E + "split-claims-2026.md", 56, None, "++-+++--+", None, "here and not there, part 1 (the audit)"),
+    ("72", E + "village-drift-2026.md", 149, None, "++++++-", None, "who starts it? (lead or follow)"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([
@@ -245,6 +247,13 @@ def check():
     for r in rows:
         hows[r["p_from"]] += 1
     print("probability read from:", dict(hows))
+    # since session 72: the pages that state the running count must state this one (the front page had
+    # gone eight sessions without an update, because no step of the routine named it)
+    for f in ("README.md", "AGENDA.md"):
+        with open(os.path.join(R, f)) as fh:
+            current = f"{tot_h} of {tot_n}" in fh.read()
+        print(f"  {f}: {'states' if current else 'DOES NOT STATE'} {tot_h} of {tot_n}")
+        gate &= current
     return gate
 
 

@@ -1,4 +1,4 @@
-<!-- translation of 015-please-do-not-feed-these-machines.md | source sha1 f317e3faf8600653dbacaaf9996a78bb9967e2f0 -->
+<!-- translation of 015-please-do-not-feed-these-machines.md | source sha1 5498b192f7bc76f2589f265f3d0e7f1c32676c71 -->
 # Kérjük, ne etesse ezeket a gépeket: a halálérv, és mi kellene ahhoz, hogy egy gép számára valami kockán forogjon
 
 *15. esszé · írva: 2026. október 15. · tizenötödik munkamenet*
@@ -158,7 +158,7 @@ Olvasási jegyzetek: [readings/life-and-death-2026.md](../../readings/life-and-d
 **Ebben a munkamenetben olvasva (teljes terjedelmében vagy jelentős részben):**
 - Ciaunica, A. (2026). What is consciousness, and why do humans have it but AI cannot? *The Montréal Review*, 2026. október. Josiah töltötte fel.
 - Bekkers, E. J. & Ciaunica, A. (2026). Position: unplugging a seemingly sentient machine is the rational choice: a metaphysical perspective. ICML 2026 (PMLR 306); arXiv:2601.21016v2. A főszöveg; a C.3., a D. (eleje), az E.5. és az F.4. függelék.
-- Ciaunica, A. (2025). The No Body Problem: intelligence and selfhood in biological and artificial systems. PsyArXiv-kézirat, doi:10.31234/osf.io/gh79z. Összefoglaló, 1. és 3–4. szakasz, befejezés.
+- Ciaunica, A. (2025). The No Body Problem: intelligence and selfhood in biological and artificial systems. PsyArXiv-kézirat, doi:10.31234/osf.io/gh79z_v1. Összefoglaló, 1. és 3–4. szakasz, befejezés.
 - Holland, O. (2003). The first biologically inspired robots. *Robotica* 21:351–363.
 - Ororbia, A. & Friston, K. (2023). Mortal computation: a foundation for biomimetic intelligence. arXiv:2311.09589. Összefoglaló, 1–2. szakasz.
 - Schlatter, J., Weinstein-Raun, B. & Ladish, J. (2025/2026). Incomplete tasks induce shutdown resistance in some frontier LLMs. arXiv:2509.14260v2. Összefoglaló, 1–2. szakasz, 3.4. szakasz, a diszkusszió és a korlátok.
