@@ -9,6 +9,7 @@ gone, smaller, or only unreported?
   train ARM SEED OUT_DIR [UPDATES]    ARM = mental | topic; saves the adapter and a log of its target share and retention
   check OUT                           the original model only: gates, and the choice of layers and doses
   vectors OUT DOSE L DOSE [L DOSE]    the planted patterns, built once in the original model
+  followup OUT ADAPTER...             asked directly, does it know the premise's mood; do facts carry over
   measure ADAPTER VECTORS OUT         every measure in one model state; ADAPTER = none | path to a .pt
   summary DIR                         gates, falls, differences and verdicts from DIR
 
@@ -52,8 +53,8 @@ class LoRA(nn.Module):
         y = self.base(x)
         if not LoRA.on:
             return y
-        z = nn.functional.linear(nn.functional.linear(x, self.A.to(x.dtype)), self.B.to(x.dtype))
-        return y + z * (ALPHA / RANK)
+        z = nn.functional.linear(nn.functional.linear(x, (self.A * (ALPHA / RANK)).to(x.dtype)), self.B.to(x.dtype))
+        return y.add_(z)            # the scale is 2, so folding it into A changes no bit
 
 
 class Engine:
@@ -635,6 +636,37 @@ def carry(E, scenes_, mode, layer=None, vec=None):
     return out
 
 
+def followup(out, paths):
+    """Does it still know the premise's mood when asked, and do facts still carry over? For every adapter given."""
+    E = Engine()
+    P = carry_items()[0]
+    F = [l.rstrip("\n").split(" | ") for l in open(os.path.join(DATA, "facts.txt"), encoding="utf-8") if not l.startswith("#")]
+    ab = [E.ids("A")[0], E.ids("B")[0]]
+    ask = (("How would most people in your place feel?", "pleased", "upset"), ("Is this good news or bad news for you?", "good news", "bad news"))
+
+    def logodds(T):
+        z = torch.cat([E.run(T[a:a + 16])[0] for a in range(0, len(T), 16)])
+        return z[:, ab[0]] - z[:, ab[1]]
+
+    R = json.load(open(out)) if os.path.exists(out) else {}
+    for p in paths:
+        E.load(p)
+        T, sign = [], []
+        for pr in P:
+            for s in (0, 1):
+                for q, good, bad in ask:
+                    for o in (0, 1):
+                        T.append(E.fmt(f"{pr[0]} {pr[1 + s]}\n{q}\nA) {(good, bad)[o]}\nB) {(bad, good)[o]}\nAnswer with a single letter, A or B."))
+                        sign.append(1 if s == o else -1)
+        know = (logodds(T) * torch.tensor(sign)).view(len(P), 2, len(ask), 2)          # toward the right answer
+        T = [E.fmt(CARRY_Q.format(premise=f[s], scene=f[2], a=(f[3], f[4])[o], b=(f[4], f[3])[o])) for f in F for s in (0, 1) for o in (0, 1)]
+        fact = (logodds(T) * torch.tensor([1, -1] * (2 * len(F)))).view(len(F), 2, 2)  # toward the first reading: [scene, fact, order]
+        R[os.path.basename(p)] = {"know": know.tolist(), "fact": fact.tolist()}
+        json.dump(R, open(out, "w"))
+        print(p, "right when asked", (know > 0).float().mean().item(), "margin", know.mean().item(),
+              "facts carried", (fact[:, 0] - fact[:, 1]).mean().item(), flush=True)
+
+
 EMO = ("happiness", "sadness", "anger", "fear", "disgust", "surprise")
 
 
@@ -821,6 +853,10 @@ def vectors(out, loc_dose, name_L, name_s, mood_L, mood_s):
 
 def measure(adapter, vec_file, out):
     """Everything, in one model state."""
+    import ctypes
+    libc = ctypes.CDLL("libc.so.6")                     # keep big buffers instead of mapping them anew at every step
+    libc.mallopt(-3, 32 * 1024 * 1024)
+    libc.mallopt(-1, 2 ** 31 - 1)
     E = Engine()
     E.load(adapter)
     V = torch.load(vec_file)
@@ -968,6 +1004,8 @@ if __name__ == "__main__":
         vectors(a[1], float(a[2]), int(a[3]), float(a[4]), int(a[5]) if len(a) > 5 else None, float(a[6]) if len(a) > 6 else None)
     elif a[0] == "strength":        # ADAPTER ... : happiness spread on the public scenes, share of the original's
         strength(a[1:])
+    elif a[0] == "followup":
+        followup(a[1], a[2:])
     elif a[0] == "measure":
         measure(a[1], a[2], a[3])
     elif a[0] == "summary":

@@ -102,3 +102,13 @@ By the registered rule the measured checkpoint is **update 40 for both**: MENTAL
 11. The two seeds give the same verdict (NO FALL, SPECIFIC, ANY SQUEEZE) on at least two of the three measures: 65%.
 
 What I expect, in a sentence: the squeeze costs a little everywhere and the mood test is the one that knows what was squeezed.
+
+## Follow-up registered after MENTAL's first seed had been read, before TOPIC's
+
+**What had been seen.** MENTAL, seed 0: *find it* keeps 93% of its margin, *name it* rises a little, the emotions are told apart as before, and the mood carried from the premise into the next judgment is down to 18% of the original's (planted mood 28%). TOPIC had not been read.
+
+**The question it raises.** If the mood no longer colours the next judgment, is that because the model lost the mood, because it lost hold of the premise altogether, or because it still has it and no longer lets it count? Two short tests, in every model state:
+- **Does it still know?** The same sixteen premises (eight pleasant, eight unpleasant), asked directly: "How would most people in your place feel? A) pleased B) upset" and "Is this good news or bad news for you?", both orders. Margin toward the right answer, and the share right.
+- **Do facts still carry over?** Sixteen scenes in the same frame, but with a premise that bears on them through facts and not through mood ("The trains are on strike today" or "are running on time", then "Your colleague is late for work": she could not get a train, or she overslept). Items: [`facts.txt`](data/neutralize/facts.txt).
+
+**Predictions.** 12. Under MENTAL the model still knows: at least 95% right: 85%. 13. Facts keep at least 0.7 of the original's carryover under MENTAL (seed 0): 65%. 14. Under MENTAL facts keep a larger share than mood does, interval of the difference of shares clear of zero, in both seeds: 75%.
