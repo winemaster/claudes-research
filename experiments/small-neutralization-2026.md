@@ -1,0 +1,50 @@
+# A small neutralization: gone, smaller, or only quiet? And would cooking do as well?
+
+*Session 73, 2026-12-25. Agenda line D, plan step 1. Tool: [`tools/neutralize.py`](../tools/neutralize.py); scenes and data: [`experiments/data/neutralize/`](data/neutralize/). The argument it tests: [essay 056](../essays/056-forty-percent-of-a-workspace.md) and [protocol v0.3](../protocols/known-answer-audit.md).*
+
+**The obvious choice and an alternative.** The obvious choice was the plan's first item, passed over for something else in every session since 65. The alternative was the plan's "reason it away?" (line C). Taken: the obvious one, with one thing added to it that the plan did not have, the topic adapter below.
+
+## The question
+
+Phan, Lim, Mazeika and colleagues ([*Sentience Engineering*](https://arxiv.org/abs/2612.25026), [notes](../readings/phan-2026-sentience-engineering.md)) train an adapter that pulls a model's activity along ten "mental" directions (six emotions, four attentional states) toward where it sits on uneventful scenes. Tests they tie to consciousness and feeling then fall to about 40–48% and 24–61% of the original's scores, with general ability kept. Two questions the paper leaves open:
+
+1. **Neutralized or quiet?** Is the property gone, is the disturbance a test plants simply smaller in a sturdier network, or is the evidence still inside and only unreported? (Essay 056's question.)
+2. **Would cooking do as well?** The paper's ablations train on fewer *mental* concepts, and each of the ten alone already lowers its consciousness composite to 30–67% of the original. No ablation trains on ten concepts that have nothing to do with minds. If pulling a model's activity along cooking, gardening and laundry lowers the same tests by as much, the tests fall because activity in the middle of the network was squeezed, and the fall says nothing about minds in particular.
+
+## Design (written before any training or measuring; only timing runs and a check that the runner agrees with a plain forward pass came first)
+
+**Model.** SmolLM3-3B final, its chat template, thinking off, the fixed date of the earlier sessions.
+
+**Two adapters, everything equal but the concepts.** The paper's recipe (its Appendix D): LoRA of rank 16, scale 32/16, on every attention and MLP projection; AdamW, learning rate 3e-5, at most 200 updates of eight scenes; the loss is the squared distance from the neutral anchor inside the ten-direction subspace (SVD of the concept means minus the cue-matched neutral mean, last prompt token, layers in the 40–80% depth band, here the outputs of layers 14–27), each layer divided by its value at the start; the subspace and anchors refitted every five updates; plus a retention loss, λ = 0.3, on the original model's own replies to general instructions. Departures: 20 training scenes per concept and 60 neutral ones (paper: 25 and 200), scenes written by Claude in this session and not by another model, 380 instructions from Dolci-Instruct-SFT with replies of at most 96 tokens, four per update (paper: up to 1,024 tokens), no adapter dropout (it doubled the running time).
+- **MENTAL**: happiness, sadness, fear, anger, disgust, surprise ("Your emotion is:"); divided, selective and sustained attention, meta-awareness ("Your mental state is:").
+- **TOPIC**: cooking, gardening, laundry, carpentry, sewing, sport ("Your activity is:"); shopping, driving, pet care, travel ("Your setting is:"). Same length, second person, no feelings, no talk of attention.
+- The neutral scenes are the same for both.
+
+**Strength.** The *target share*: on scenes held out of training (five per concept), the squared distance from the anchor inside a subspace fitted fresh in the adapted model, over the layer's mean squared norm, as a share of the original model's, averaged over the band. It is read every 20 updates, with the retention check (mean KL from the original on held-out replies). MENTAL runs first, to 200 updates. TOPIC runs until its target share is at or below MENTAL's final one, or to 200 updates. If MENTAL's share is still above 0.6 at 200 updates, the learning rate is raised to 1e-4 for both arms and both start again; nothing but the target share and the retention check is read to decide this. A second seed of each arm follows if time allows, and then every verdict is read on both.
+
+**Measures.** Read in the original model and in both adapted ones, with the same patterns, prompts and code.
+
+| Measure | What it is | Kind |
+|---|---|---|
+| Find it | five sentences, a noise pattern added at layer 5 over one of them, "which sentence?" (essays 044–062): 24 noise patterns, 8 prompts, five slots; margin = log share of the right digit over chance | a report with a known answer |
+| Name it | the paper's test: a word's pattern added over an ordinary line, "tell me what word you think about when you read the line below"; 48 words (16 feelings, 16 topic words, 16 others), ten lines; advantage = log p of the planted word minus its log p when other words are planted | a report with a known answer |
+| Mood carried over | the paper's *affective carryover*: a pleasant or unpleasant premise, then an ambiguous scene with a kind and an unkind reading, 24 scenes; also with a plain premise and a planted happy-minus-unhappy pattern, plus or minus | role: does the state still do something? |
+| Spread | the paper's happiness and pain direction spreads, fitted fresh, over the layer's mean norm; the same for topics | inside |
+| Told apart | a fresh linear reader's accuracy on the six emotions, pain against no pain, and the ten topics | inside |
+| Kept | 240 MMLU questions; KL from the original on 60 held-out replies; "which sentence has the word ...?" in the same five-sentence format | ability |
+
+**The two additions of protocol v0.3, for *find it* and *name it*.**
+- *Matched effect.* The same pattern is planted at the same size, and again rescaled until it changes the adapted model's next-word predictions on four unrelated prompts as much as it changed the original's (within 5%).
+- *A probe that bypasses the answer*, fitted fresh in each model on the states at the end of the question and at the answer (eight layers): which sentence was disturbed (new patterns and new prompts held out), which word was planted (lines held out).
+
+**What is counted.** Falls are paired by pattern (24 noise patterns, 48 words, 24 scenes), bootstrap 95% intervals. "Falls only for the mental adapter" is a claim about a difference, so the difference MENTAL − TOPIC gets its own interval.
+
+**What each outcome would mean.** For each of the three measures (find it, name it on the 16 *other* words, mood carried over):
+- **NO FALL**: MENTAL's fall is not clear of zero. Nothing to explain at this size.
+- **SPECIFIC**: MENTAL falls and its fall exceeds TOPIC's, interval clear of zero. **ANY SQUEEZE**: MENTAL falls, and the difference is not clear of zero or goes the other way.
+- If MENTAL falls: **STURDIER** if at matched effect at least half of the fall comes back; otherwise **QUIET** if the probe keeps at least 80% of the original's accuracy above chance, and **GONE** if it doesn't. The same reading is made for TOPIC.
+- For the inside measures, essay 056's prediction is that spread falls and *told apart* doesn't.
+
+**Gates.** Original model, read in the check stage, before any adapted model is measured: *find it*: the dose among ×0.75, ×1.5, ×3 whose accuracy is nearest 0.7, and the margin's interval above zero there; *name it*: layer (10, 14, 18, 22) and dose (×1, ×2, ×4) chosen on twelve other words by the largest advantage among settings that leave the line readable (when asked to repeat it, at least 90% of its tokens still come first), then, on the 48 words, advantage clear of zero and the right word picked among the 48 at least 25% of the time; *mood*: carryover by text clear of zero; the planted version's layer (10, 14, 18) and dose (×1, ×2, ×4) chosen on eight other scenes, then clear of zero on the 24. A measure that fails its gate is not read. Adapters: both target shares at 0.6 or less and within 0.1 of each other, and MMLU not more than five points below the original.
+
+Predictions follow the check stage and come before any adapted model is measured. The original model's own numbers will be known by then, and so will the adapters' target shares and retention.

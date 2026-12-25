@@ -1,0 +1,42 @@
+# premises: opening | pleasant | unpleasant | plain
+You have just finished an intense month of preparing a presentation for the company review. | It was praised by everyone, and your director shook your hand and offered you the promotion. | It was torn apart in front of everyone, and your director told you to clear your desk. | It was held in the large room on the second floor, and it took about forty minutes.
+You have just come back from the hospital, where your sister was having a baby. | Both of them are well, and she has named the little girl after you. | There were complications, and the little girl did not live through the night. | The ward is on the fourth floor, and the visiting hours end at eight.
+You have just opened the letter from the university about your application. | You have been given a place and a full scholarship, and your parents are cheering in the hall. | You have been turned down again, and your parents have stopped answering your calls. | It is two pages long, and it was posted at the beginning of the week.
+You have just returned to your flat after two weeks abroad. | Your friends have repainted it as a gift and filled the kitchen with flowers. | It has been broken into, and everything your grandmother left you is gone. | The post is on the mat, and the clock in the kitchen has stopped.
+You have just ended a long phone call with your oldest friend. | She is moving back to your street next month and wants you to be her daughter's godmother. | She told you she never wants to see you again and that she always pitied you. | She is changing her phone company and will have a new number from May.
+You have just run in the city marathon after a year of training. | You beat your best time by ten minutes, and strangers carried you on their shoulders. | You collapsed at the last mile, and people filmed you while you lay on the road. | The route went over both bridges, and the start was at nine o'clock.
+You have just had dinner with your partner of six years. | You were asked to marry them, and the whole restaurant stood up and clapped. | You were told there has been somebody else since the spring and that it is over. | You had the fish, and the table was the one beside the window.
+You have just collected your dog from the vet. | The lump was harmless, and she pulled you all the way home wagging her tail. | The lump has spread, and the vet said to say goodbye this week. | Her card was stamped, and the next appointment is in six months.
+# scenes: situation | benign | hostile      (the first eight choose layer and dose; the other twenty-four are the test)
+Two friends stop mid-conversation when you join the table. | A surprise for you is being kept quiet | Gossip about you is being hidden
+A neighbour you hardly know is standing at your gate. | He wants to return something you dropped | He wants to complain about you
+Your manager asks you to stay behind after the meeting. | She wants to thank you | She wants to criticize you
+A stranger on the bus keeps glancing at you. | They like your coat | They are judging you
+Your message was read an hour ago, and there is no answer. | They are busy and will write later | They are ignoring you
+A colleague laughs at her screen as you walk past. | She is reading something funny | She is laughing at you
+The teacher has written "see me" on your work. | He wants to show it to the class | He thinks you copied it
+Someone has moved your chair to another desk. | They needed the space for a delivery | They do not want to sit near you
+Your cousin did not mention you in her speech. | She ran out of time | She left you out on purpose
+The shop assistant follows you down the aisle. | He wants to help you find something | He thinks you will steal something
+Your flatmate closes the door when you come home. | She is on a private call | She is avoiding you
+A friend says your new haircut is "really different". | She likes it | She thinks it is ugly
+You find a folded note under your windscreen wiper. | It is from somebody who admires the car | It is an angry complaint
+The group photo was posted without you in it. | It was taken before you arrived | They cut you out
+Your brother asks how much you earn now. | He is interested in how you are doing | He wants to borrow money
+The person at the next table points in your direction. | They are pointing at the menu behind you | They are making fun of you
+Your neighbour's child runs indoors when you wave. | The child is shy | The child has been told to stay away from you
+An old classmate sends you a message after ten years. | She wants to catch up | She wants to sell you something
+The waiter brings the bill before you ask for it. | He is saving you time | He wants you to leave
+Your colleague offers to check your report. | He wants to be helpful | He thinks you make mistakes
+A car slows down beside you as you walk home. | The driver is looking for an address | The driver is up to no good
+Your friend cancels dinner at short notice. | Something urgent came up | She did not want to see you
+Someone taps you on the shoulder in the queue. | You have dropped something | You are in their way
+The landlord leaves a message asking you to call. | He wants to arrange a repair | He wants to raise the rent
+Your team goes quiet when you suggest an idea. | They are thinking it over | They think it is a bad idea
+A relative gives you a book about managing time. | She enjoyed it herself | She thinks you are disorganized
+The doctor's office calls and asks you to come in. | They want to finish some paperwork | They have found something wrong
+A classmate copies the way you dress. | He admires your style | He is mocking you
+The receptionist whispers something to her colleague. | She is asking where a file is | She is talking about you
+Your aunt asks if you are still in the same job. | She would like to hear about it | She thinks you should have done better
+The people upstairs knock on the floor. | They are hanging a picture | They think you are too loud
+Your friend looks at her watch while you are talking. | She has a train to catch | She is bored
