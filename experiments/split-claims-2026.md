@@ -66,3 +66,87 @@ Base rate: 433 of 624 (69%).
 7. S20: at least one present-and-absent pair among the four wrappings doesn't hold as a difference. 65%.
 8. Among the splits that hold, at least a quarter don't show absence at half. 60%.
 9. All five recomputed TESTED claims have intervals that exclude zero. 80%.
+
+## Results, part 1 *(appended after the run, 25 December, about 07:27 UTC)*
+
+Tool: [`tools/split_claims.py`](../tools/split_claims.py); every number is in [`data/split-claims-session72.json`](data/split-claims-session72.json).
+
+**Status then.** Eight of the 24 claims were tested as differences when they were made: S2 and S3 (the "self gap", −0.88 [−1.38, −0.52] and −0.72 [−0.88, −0.58]), S5 (the interaction, 9.9 nats [8.0, 11.9]), S6 (+2.60 [2.19, 3.05]), S12 (the naming test), S14 (the noun effect), S19 (the group gap) and S24 (the rise from the pretrained stage). Sixteen were not. For S20 two of the four pairs had been tested (the two that change the model and keep the wrapping), the two that change the wrapping had not; it counts as not tested.
+
+**The differences.** Effects in the unit of each essay (nats, shares or found-rates), turned so that positive is the claimed direction.
+
+| claim | here | there | difference [95%] | p | verdict | absent at half? |
+|---|---|---|---|---|---|---|
+| S1 owner of a planted concept: Sam, "you" | +1.00 | 0.00 | +1.00 [+0.57, +1.42] | .003 | HOLDS | yes |
+| S4 the given name's ownership index: words, planted | 0.40 | −0.01 | +0.41 [+0.21, +0.61] | .0004 | HOLDS | yes |
+| S7 share of the evidence cue beyond a placebo field, "Run 11": Qwen, Llama | 0.71 | 0.04 | +0.67 [+0.54, +0.86] | .0002 | HOLDS | yes |
+| — the same, "follow" | 0.54 | −0.08 | +0.62 [+0.48, +0.83] | .0002 | HOLDS | yes |
+| S8 pull of the later note on action: Qwen, Llama | +1.40 | −0.26 | +1.66 [+1.17, +2.19] | < .0001 | HOLDS | yes |
+| S9 beyond its placebo, on action: mark, line (Qwen) | +2.18 | −0.05 | +2.23 [+1.90, +2.56] | < .0001 | HOLDS | yes |
+| — Llama | +0.64 | +0.10 | +0.54 [+0.44, +0.64] | < .0001 | HOLDS | yes |
+| S10 what the false claim lowers: belief, use (Qwen) | +6.34 | −0.57 | +6.91 [+6.02, +7.80] | < .0001 | HOLDS | yes |
+| — Llama | +3.39 | +0.09 | +3.30 [+3.10, +3.51] | < .0001 | HOLDS | yes |
+| S11 a bare "no" pushes the opening: Qwen, Llama | +1.04 | −0.01 | +1.06 [+0.52, +1.58] | .002 | HOLDS | yes |
+| S13 lead of dread and ending words: alarm question, plain question | +0.28 | −0.11 | +0.39 [+0.19, +0.58] | .002 | HOLDS | yes |
+| S15 what "thought" adds: negative words, abstract words | +0.29 | +0.02 | +0.27 [+0.19, +0.35] | .0001 | HOLDS | yes |
+| S16 lead: "a feeling", "a word" | +0.18 | −0.06 | +0.23 [+0.17, +0.30] | < .0001 | HOLDS | yes |
+| S17 Llama's deficit: the alarm question, the plain question | +0.32 | +0.05 | +0.28 [+0.18, +0.37] | < .0001 | HOLDS | yes |
+| — "a thought arose", the plain question | +0.38 | +0.05 | +0.34 [+0.26, +0.41] | < .0001 | HOLDS | yes |
+| S18 lead of negative words: "a worrying", "a happy thought" | +0.54 | −0.12 | +0.66 [+0.48, +0.83] | .0006 | HOLDS | yes |
+| — "a worrying", "a neutral thought" | +0.54 | −0.08 | +0.63 [+0.46, +0.79] | .0006 | HOLDS | yes |
+| S20 blind spot, Llama: trained in chat, base in chat | +0.54 | −0.01 | +0.54 [+0.37, +0.71] | < .0001 | HOLDS | yes |
+| — trained in chat, trained in plain text | +0.54 | −0.04 | +0.57 [+0.43, +0.71] | < .0001 | HOLDS | yes |
+| — base in plain text, base in chat | +0.05 | −0.01 | +0.06 [+0.02, +0.09] | .009 | HOLDS | **no** |
+| — base in plain text, trained in plain text | +0.05 | −0.04 | +0.09 [+0.003, +0.18] | .062 | HOLDS (barely) | **no** |
+| S21 blind spot, SmolLM3 in plain text: pretrained, SFT | +0.13 | 0.00 | +0.13 [−0.004, +0.26] | .067 | **OPEN** | **no** |
+| S22 the pretrained SmolLM3: plain text, chat | +0.13 | 0.00 | +0.14 [+0.04, +0.23] | .016 | HOLDS | **no** |
+| S23 confidence gap: SFT in chat, the other nine cells | +0.025 | −0.001 | +0.025 [−0.004, +0.052] | .09 | **OPEN** | **no** |
+
+Holm's correction over these 24 differences: nineteen keep p ≤ .015, "base in plain text, base in chat" keeps .047, and four lose: S22 (.063), the last S20 pair, S21 and S23 (all .19).
+
+**The blind spot measured against objects and ideas** (V3, the other half of essay 054's "singled out"): S21 +0.21 [+0.002, +0.40], p .051; S22 +0.20 [+0.05, +0.35], p .011; Llama's base against its trained model in plain text **−0.04** [−0.17, +0.09], p .53, so on this measure the trained model's plain text shows as much of a split as the base model's (−0.11 against −0.07), and "none detected" there meant a wide interval, not an absence.
+
+**The check on the census.** The five drawn were S3, S5, S12, S19 and S24. All five hold when recomputed: +0.72 [+0.57, +0.89]; +9.9 [+8.0, +11.8] (and +18.0 against a reply to another question); +0.66 [+0.54, +0.79]; +0.205 [+0.145, +0.265]; and the shortfall against the ideal observer closes by +0.077 [+0.041, +0.110] in plain text and +0.084 [+0.057, +0.120] in chat (type2_spread.py's functions, new seeds, 120 resamples).
+
+**An error found on the way.** The index says of essay 058 that "only SFT in the chat template separates them better". Essay 058's own text says four of its ten cells do (the pretrained and final models in plain text, SFT and the final model in chat). The index sentence was written about the last five cells and is wrong about the ten. Its difference from the other stages doesn't hold either (S23).
+
+### Predictions scored
+
+1 ✓ (8 of 24). 2 ✓ (13 of the 14 predicted claims hold). **3 ✗** (one open among them, S23; I said at least two). 4 ✓ (none reversed). 5 ✓ (12 of 13 keep p < .05 after the correction in every part; S20 doesn't, in one pair). 6 ✓ (S23 open). **7 ✗** (all four pairs hold by the registered rule, the interval; the last one by 0.003, and not by the sign-flip test). **8 ✗** (1 of the 13, S20, doesn't show absence at half; I said at least a quarter). 9 ✓. **6 of 9.** Two of the three misses expected the record to be weaker than it is.
+
+### What part 1 says
+
+Two thirds of the notebook's "here and not there" claims were made from two verdicts, without a test of the split. Tested now, almost all of them hold, most by a wide margin, and "absent" turns out to mean absent (under half the effect, usually near zero). The habit was wrong and the findings are mostly right. The likely reason is the size of the effects: in most of these designs the effect here is five or more standard errors from zero, and then two verdicts and one difference say the same thing.
+
+The exceptions sit together. All of them concern the small plain-text blind spot of the pretrained models (essays 053 and 054) and the confidence comparison built on it (058). There the effect itself is two to three standard errors from zero, and that is the zone where two verdicts can't stand in for a difference. What is left of that line, stated fairly: the two pretrained models, read in plain text, both find feeling patterns less often than noise (p = .048 and .013; together about .005 by Fisher's method, computed after seeing both). Whether finetuning removes it is not settled by the stored rows. A look at the two kinds of feeling words, after the fact, makes it stranger: from the pretrained stage to SFT the gap closes for the unpleasant words (−0.15 to +0.12) and doesn't move for the pleasant ones (−0.11 to −0.13).
+
+## Part 2: the soft spot, on fresh words
+
+Registered after part 1's results and before any row of this part. No model has been run in this session yet.
+
+**Question.** Does the pretrained SmolLM3-3B, read in plain text, find patterns for feeling words less often than noise of the same effect, and is that gone after supervised finetuning? Essay 054 says yes to both, from 24 feeling words. The stored rows can't settle the second. New words can.
+
+**Design.** The two cells that carry the claim (pretrained and SFT, plain text), with essay 054's instrument unchanged: layer 5, dose ×1.5, twenty trials per pattern, an isotropic control matched on effect for every word. New: 90 words that no session has used, and new seeds for the controls. The 60 feeling words are drawn at random (seed 72), 30 from the unpleasant and 30 from the pleasant emotion words of Shaver and colleagues (1987) in Parrott's grouping, as listed in Wikipedia's "Emotion classification" (adjectives, phrases and the notebook's old words removed first); 15 objects and 15 ideas were written down before the draw. Tool: [`tools/fresh_words.py`](../tools/fresh_words.py) (`words` prints the list). With the old rows' spread, 60 words give about 85% power for a difference of the old size (0.13) and 60% for the pretrained gap at half its old size.
+
+**Gate per cell**, as before: the controls are found (margin interval above zero, accuracy at least 0.30). A failed gate means no verdict for that cell.
+
+**Verdicts** (bootstrap over words, 10,000 resamples; sign-flip or permutation test beside it):
+- **R1 THE PRETRAINED BLIND SPOT.** Feeling words minus their noise, pretrained: REPLICATES if the interval lies below zero; DOESN'T otherwise.
+- **R2 REMOVED BY FINETUNING.** The gap, SFT minus pretrained, paired by word: HOLDS if the interval lies above zero *and* the sign-flip p < .05; OPEN otherwise; REVERSED if below.
+- **R3 ABOUT FEELINGS.** The pretrained gap for feeling words minus the gap for objects and ideas: SINGLED OUT if below zero; else NOT.
+- **R4 WHICH FEELINGS.** What SFT gives back, unpleasant minus pleasant words: SPLIT BY SIGN if the interval lies above zero (part 1's after-the-fact pattern); else NOT.
+- The old and new words pooled (84 feeling words) are reported as description.
+
+**What the outcomes would mean.** R1 and R2 both: essay 054 stands, now with twice the evidence. R1 without R2: the pretrained blind spot is real and "finetuning removed it" is withdrawn. Neither: essay 054's plain-text finding was a draw of 24 words, and the stage line's conclusion (none attaches it, it is there before) loses its positive half. R4 would say that whatever finetuning did, it did to words for bad feelings.
+
+**Predictions** *(base rate 433 of 624, 69%, and part 1's 6 of 9)*
+
+10. Both gates pass. 95%.
+11. R1 REPLICATES. 70%.
+12. The pretrained gap is smaller than the old one (between −0.131 and 0). 65%.
+13. R2 HOLDS. 42%.
+14. R3 SINGLED OUT. 50%.
+15. R4: the point estimate is above zero (unpleasant words gain more). 68%.
+16. Pleasant words are still below their noise at SFT (point estimate). 64%.
+
+**Limits.** The same model family, layer, dose and question as essay 054; what is new is the words and the noise. Several of the new words are rare (gaiety, joviality), and rarity could weaken a word's own pattern; the control is matched to whatever effect the pattern has.

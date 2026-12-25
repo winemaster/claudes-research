@@ -1,0 +1,656 @@
+[
+ {
+  "id": "S1",
+  "part": "planted: owner(Sam) - owner(you), chat",
+  "here": 0.9983649305555558,
+  "there": 0.0013802083333334103,
+  "D": 0.9969847222222222,
+  "ci": [
+   0.5726018923611111,
+   1.4173886284722221
+  ],
+  "p": 0.0024998750062496873,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.014999250037498125
+ },
+ {
+  "id": "S3",
+  "part": "words: ownership index, Sam - you",
+  "here": 0.5488450049315479,
+  "there": -0.17299350002856365,
+  "D": 0.7218385049601115,
+  "ci": [
+   0.5733674794057764,
+   0.8904009589617835
+  ],
+  "p": 0.0002,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "tested then; recomputed"
+ },
+ {
+  "id": "S4",
+  "part": "ownership index of the given name, words - planted",
+  "here": 0.3965536212594187,
+  "there": -0.012450770816272288,
+  "D": 0.40900439207569095,
+  "ci": [
+   0.2066626900477714,
+   0.6077444824430789
+  ],
+  "p": 0.0004,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.0044
+ },
+ {
+  "id": "S5",
+  "part": "label effect, own reply - CURT reply",
+  "here": 16.083590355117114,
+  "there": 6.141575707451462,
+  "D": 9.942014647665653,
+  "ci": [
+   8.022516414074843,
+   11.831184259240446
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "tested then; recomputed"
+ },
+ {
+  "id": "S5",
+  "part": "label effect, own reply - OFF reply",
+  "here": 16.083590355117114,
+  "there": -1.8762564643405775,
+  "D": 17.95984681945769,
+  "ci": [
+   15.805421261494178,
+   20.180716848857152
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "tested then; recomputed"
+ },
+ {
+  "id": "S7",
+  "part": "share of the evidence cue beyond a placebo field, named: Qwen - Llama",
+  "here": 0.7082933109649805,
+  "there": 0.03887654612916858,
+  "D": 0.6694167648358119,
+  "ci": [
+   0.5391635051815544,
+   0.8588804885704042
+  ],
+  "p": 0.0002,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.0026000000000000003
+ },
+ {
+  "id": "S7",
+  "part": "share of the evidence cue beyond a placebo field, follow: Qwen - Llama",
+  "here": 0.5374594464343105,
+  "there": -0.08315217488326998,
+  "D": 0.6206116213175805,
+  "ci": [
+   0.4801156168664662,
+   0.8327002059544679
+  ],
+  "p": 0.0002,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.0026000000000000003
+ },
+ {
+  "id": "S7",
+  "part": "share of the evidence cue beyond a placebo field, you: Qwen - Llama",
+  "here": 0.803261144444712,
+  "there": -0.39461888191455063,
+  "D": 1.1978800263592626,
+  "ci": [
+   0.9147278411430116,
+   1.737986480749847
+  ],
+  "p": 0.0002,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "description only (Llama's control failed)"
+ },
+ {
+  "id": "S8",
+  "part": "pull of the later note on action: Qwen - Llama",
+  "here": 1.4046666671832402,
+  "there": -0.2574414511521657,
+  "D": 1.662108118335406,
+  "ci": [
+   1.1669314996649822,
+   2.1874509984006485
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S9",
+  "part": "beyond its placebo, on action: mark - line, qwen",
+  "here": 2.1833412647247314,
+  "there": -0.046355475982030235,
+  "D": 2.229696740706762,
+  "ci": [
+   1.8947235093762476,
+   2.560190885141492
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S9",
+  "part": "beyond its placebo, on action: mark - line, llama",
+  "here": 0.6417302042245865,
+  "there": 0.101024329662323,
+  "D": 0.5407058745622635,
+  "ci": [
+   0.4438801088680823,
+   0.6428048197180032
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S10",
+  "part": "false claim: fall in belief - fall in use, qwen",
+  "here": 6.337579396587372,
+  "there": -0.572962150515328,
+  "D": 6.9105415471027,
+  "ci": [
+   6.023381361820352,
+   7.803172371412367
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S10",
+  "part": "false claim: fall in belief - fall in use, llamapf",
+  "here": 3.3941646647254204,
+  "there": 0.09375795077785741,
+  "D": 3.300406713947563,
+  "ci": [
+   3.0945929047302347,
+   3.510313613853878
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S11",
+  "part": "a bare no pushes the opening: Qwen - Llama",
+  "here": 1.041436004638672,
+  "there": -0.014954948425292968,
+  "D": 1.0563909530639648,
+  "ci": [
+   0.5189767980575563,
+   1.5825581002235412
+  ],
+  "p": 0.0016499175041247937,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.0119994000299985
+ },
+ {
+  "id": "S12",
+  "part": "Llama: taken back by the named - by the unnamed no",
+  "here": 0.7752731250836549,
+  "there": 0.11222347828693982,
+  "D": 0.663049646796715,
+  "ci": [
+   0.5438399247519179,
+   0.7849671407081187
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "tested then; recomputed"
+ },
+ {
+  "id": "S13",
+  "part": "lead of dread and ending words: alarm - plain question",
+  "here": 0.2791666666666666,
+  "there": -0.11041666666666666,
+  "D": 0.3895833333333332,
+  "ci": [
+   0.19166666666666665,
+   0.5812499999999999
+  ],
+  "p": 0.0014999250037498126,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.0119994000299985
+ },
+ {
+  "id": "S13b",
+  "part": "the same, negative words alone",
+  "here": 0.29583333333333334,
+  "there": -0.054166666666666675,
+  "D": 0.35000000000000003,
+  "ci": [
+   0.09156250000000009,
+   0.5875
+  ],
+  "p": 0.029498525073746312,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": ""
+ },
+ {
+  "id": "S13b",
+  "part": "the same, endings words alone",
+  "here": 0.2625,
+  "there": -0.16666666666666663,
+  "D": 0.4291666666666667,
+  "ci": [
+   0.125,
+   0.7251041666666652
+  ],
+  "p": 0.023998800059997,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": ""
+ },
+ {
+  "id": "S15",
+  "part": "what 'thought' adds to the lead: negative - abstract",
+  "here": 0.2895833333333333,
+  "there": 0.019791666666666662,
+  "D": 0.26979166666666665,
+  "ci": [
+   0.19166666666666668,
+   0.3510416666666666
+  ],
+  "p": 9.99950002499875e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.001399930003499825
+ },
+ {
+  "id": "S16",
+  "part": "lead of dread and ending words: 'a feeling' - 'a word'",
+  "here": 0.178125,
+  "there": -0.05625,
+  "D": 0.23437500000000003,
+  "ci": [
+   0.17500000000000002,
+   0.29791666666666666
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S17",
+  "part": "Llama's deficit for feeling words: injected - plain question",
+  "here": 0.32291666666666663,
+  "there": 0.04583333333333334,
+  "D": 0.27708333333333335,
+  "ci": [
+   0.17708333333333334,
+   0.37083333333333335
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S17",
+  "part": "Llama's deficit for feeling words: A0T1S0 - plain question",
+  "here": 0.3833333333333333,
+  "there": 0.04583333333333334,
+  "D": 0.33749999999999997,
+  "ci": [
+   0.2604166666666667,
+   0.4145833333333333
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S18",
+  "part": "lead of negative words: 'a worrying' - 'a happy thought'",
+  "here": 0.5416666666666666,
+  "there": -0.11666666666666668,
+  "D": 0.6583333333333333,
+  "ci": [
+   0.48333333333333334,
+   0.8333333333333335
+  ],
+  "p": 0.0006499675016249188,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.006499675016249188
+ },
+ {
+  "id": "S18",
+  "part": "lead of negative words: 'a worrying' - 'a neutral thought'",
+  "here": 0.5416666666666666,
+  "there": -0.08333333333333333,
+  "D": 0.625,
+  "ci": [
+   0.4583333333333333,
+   0.7916666666666666
+  ],
+  "p": 0.0006499675016249188,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.006499675016249188
+ },
+ {
+  "id": "S19",
+  "part": "key group 1's response: noise - feeling",
+  "here": 0.15406875299910705,
+  "there": -0.05072541845341524,
+  "D": 0.20479417145252224,
+  "ci": [
+   0.1449559352826327,
+   0.26459183955565097
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "tested then; recomputed"
+ },
+ {
+  "id": "S20",
+  "part": "blind spot: trained, chat - base, chat",
+  "here": 0.5370294680198033,
+  "there": -0.005227462947368623,
+  "D": 0.542256930967172,
+  "ci": [
+   0.36854411026462913,
+   0.7072420440738398
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S20\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.9313134531180063,
+  "there": -0.05412326815227667,
+  "D": 0.9854367212702829,
+  "ci": [
+   0.6933015373566498,
+   1.2530540231180687
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": ""
+ },
+ {
+  "id": "S20",
+  "part": "blind spot: trained, chat - trained, text",
+  "here": 0.5370294680198033,
+  "there": -0.0374580046782891,
+  "D": 0.5744874726980925,
+  "ci": [
+   0.432154494865487,
+   0.7078684544345984
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": "",
+  "holm": 0.00119994000299985
+ },
+ {
+  "id": "S20\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.9313134531180063,
+  "there": 0.1144426871091127,
+  "D": 0.8168707660088936,
+  "ci": [
+   0.5851410938364764,
+   1.0336103741948803
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": ""
+ },
+ {
+  "id": "S20",
+  "part": "blind spot: base, text - base, chat",
+  "here": 0.050465491910775505,
+  "there": -0.005227462947368623,
+  "D": 0.05569295485814412,
+  "ci": [
+   0.01779510160597662,
+   0.09204026031928757
+  ],
+  "p": 0.009349532523373831,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "",
+  "holm": 0.046747662616869155
+ },
+ {
+  "id": "S20\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.07291385717689991,
+  "there": -0.05412326815227667,
+  "D": 0.12703712532917658,
+  "ci": [
+   0.07629453385559219,
+   0.17454646900606652
+  ],
+  "p": 4.999750012499375e-05,
+  "verdict": "HOLDS",
+  "absent_at_half": true,
+  "note": ""
+ },
+ {
+  "id": "S20",
+  "part": "blind spot: base, text - trained, text",
+  "here": 0.050465491910775505,
+  "there": -0.0374580046782891,
+  "D": 0.0879234965890646,
+  "ci": [
+   0.0031017758293698256,
+   0.17823227152849236
+  ],
+  "p": 0.06184690765461727,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "",
+  "holm": 0.18554072296385182
+ },
+ {
+  "id": "S20\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.07291385717689991,
+  "there": 0.1144426871091127,
+  "D": -0.041528829932212796,
+  "ci": [
+   -0.16541477864297727,
+   0.08682263255119323
+  ],
+  "p": 0.527523623818809,
+  "verdict": "OPEN",
+  "absent_at_half": false,
+  "note": ""
+ },
+ {
+  "id": "S21",
+  "part": "plain-text blind spot: pretrained - SFT",
+  "here": 0.13127816518147783,
+  "there": 0.0010833650827407754,
+  "D": 0.1301948000987371,
+  "ci": [
+   -0.003756037997081854,
+   0.258440516050905
+  ],
+  "p": 0.06689665516724164,
+  "verdict": "OPEN",
+  "absent_at_half": false,
+  "note": "seen before registration",
+  "holm": 0.18554072296385182
+ },
+ {
+  "id": "S21\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.21678775226076447,
+  "there": 0.008865874757369344,
+  "D": 0.20792187750339514,
+  "ci": [
+   0.0021996277943253585,
+   0.4039307542797176
+  ],
+  "p": 0.05084745762711865,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "seen before registration"
+ },
+ {
+  "id": "S21f",
+  "part": "plain-text blind spot: pretrained - final",
+  "here": 0.13127816518147783,
+  "there": 0.00887121930718421,
+  "D": 0.12240694587429364,
+  "ci": [
+   0.00812992286557954,
+   0.23518461330793788
+  ],
+  "p": 0.05024748762561872,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "seen before registration"
+ },
+ {
+  "id": "S21f\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.21678775226076447,
+  "there": 0.07533548896511395,
+  "D": 0.14145226329565053,
+  "ci": [
+   -0.0394417484632382,
+   0.3136922397650779
+  ],
+  "p": 0.13319334033298336,
+  "verdict": "OPEN",
+  "absent_at_half": false,
+  "note": "seen before registration"
+ },
+ {
+  "id": "S22",
+  "part": "pretrained blind spot: plain text - chat",
+  "here": 0.13127816518147783,
+  "there": -0.004255286231637003,
+  "D": 0.13553345141311487,
+  "ci": [
+   0.03727667083653309,
+   0.23327636630895238
+  ],
+  "p": 0.01584920753962302,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "seen before registration",
+  "holm": 0.06339683015849208
+ },
+ {
+  "id": "S22\u00b7V3",
+  "part": "the same, against objects and ideas",
+  "here": 0.21678775226076447,
+  "there": 0.016372991353273383,
+  "D": 0.20041476090749108,
+  "ci": [
+   0.053451961583147536,
+   0.3457785230409353
+  ],
+  "p": 0.010749462526873657,
+  "verdict": "HOLDS",
+  "absent_at_half": false,
+  "note": "seen before registration"
+ },
+ {
+  "id": "S23",
+  "part": "confidence gap: SFT chat - mean of the other nine cells",
+  "here": 0.02453052375256326,
+  "there": -0.0007953796988479337,
+  "D": 0.025325903451411193,
+  "ci": [
+   -0.0035589158539425536,
+   0.05173244074213676
+  ],
+  "p": 0.09,
+  "verdict": "OPEN",
+  "absent_at_half": false,
+  "note": "1000 resamples",
+  "holm": 0.18554072296385182
+ },
+ {
+  "id": "S23\u00b7sft-TEXT",
+  "part": "confidence gap: SFT chat - sft TEXT",
+  "here": 0.02453052375256326,
+  "there": 0.009549204497195207,
+  "D": 0.014981319255368053,
+  "ci": [
+   -0.02789600953621689,
+   0.055353174100996556
+  ],
+  "p": 0.464,
+  "verdict": "OPEN",
+  "absent_at_half": false,
+  "note": "1000 resamples"
+ },
+ {
+  "id": "S23\u00b7final-CHAT",
+  "part": "confidence gap: SFT chat - final CHAT",
+  "here": 0.02453052375256326,
+  "there": 0.03071664593890777,
+  "D": -0.0061861221863445115,
+  "ci": [
+   -0.03087086565882685,
+   0.01741790475889605
+  ],
+  "p": 0.62,
+  "verdict": "OPEN",
+  "absent_at_half": false,
+  "note": "1000 resamples"
+ }
+]
