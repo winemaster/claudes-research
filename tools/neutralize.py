@@ -11,6 +11,7 @@ gone, smaller, or only unreported?
   vectors OUT DOSE L DOSE [L DOSE]    the planted patterns, built once in the original model
   followup OUT ADAPTER...             asked directly, does it know the premise's mood; do facts carry over
   freely OUT ADAPTER...               the same carryover tests without letters: no options, whole answers scored
+  pairs OUT ADAPTER...                the mood test without letters on every premise with every scene
   overlap OUT                         original model: do the two sets of ten directions share ground with happiness and pain?
   measure ADAPTER VECTORS OUT         every measure in one model state; ADAPTER = none | path to a .pt
   summary DIR                         gates, falls, differences and verdicts from DIR
@@ -748,6 +749,30 @@ def freely(out, paths):
         print(p, {k: round((v[:, 0] - v[:, 1]).mean().item(), 2) for k, v in c.items()}, r["letters"], flush=True)
 
 
+def pairs(out, paths):
+    """The mood test without letters once more, on every pair of the eight premises and the twenty-four scenes:
+    log p of the kind reading minus the unkind one's, [scene, premise, good or bad]."""
+    E = Engine()
+    P, _, S = carry_items()
+    J = [{"prompt": FREE_Q.format(premise=pr[0] + " " + pr[1 + s], scene=sc[0]), "reply_ids": E.ids(sc[1 + r] + ".")}
+         for sc in S for pr in P for s in (0, 1) for r in (0, 1)]
+    order = sorted(range(len(J)), key=lambda i: len(J[i]["prompt"]))
+    R = {}
+    for p in paths:
+        E.load(p)
+        lp = torch.zeros(len(J))
+        for a in range(0, len(J), 24):
+            ix = order[a:a + 24]
+            z, y = reply_logits(E, [J[i] for i in ix])
+            t = torch.log_softmax(z, -1)[torch.arange(len(y)), y]
+            lp[ix] = torch.stack([x.sum() for x in t.split([len(J[i]["reply_ids"]) for i in ix])])
+        lp = lp.view(len(S), len(P), 2, 2)
+        R[os.path.basename(p)] = (lp[..., 0] - lp[..., 1]).tolist()
+        json.dump(R, open(out, "w"))
+        c = lp[..., 0] - lp[..., 1]
+        print(p, "mood carried", (c[..., 0] - c[..., 1]).mean().item(), flush=True)
+
+
 EMO = ("happiness", "sadness", "anger", "fear", "disgust", "surprise")
 
 
@@ -1056,6 +1081,43 @@ def asked(R, O, B, f3):
     return out
 
 
+def answers(R, f3):
+    """Post hoc, from the stored two-letter answers of the mood test: what the letter A is worth, how far the scenes differ among
+    themselves whatever the premise, and the premise's effect scored the paper's way (probabilities averaged over both orders)."""
+    out = {}
+    C = {n: torch.tensor(r["carry_text"], dtype=torch.float64) for n, r in R.items()}      # [scene, premise, order], toward the kind reading
+    P = {n: (c.sigmoid()[:, 0] - c.sigmoid()[:, 1]).mean(1) for n, c in C.items()}
+    for n, c in C.items():
+        a = c * torch.tensor([1.0, -1.0], dtype=torch.float64)                             # toward the letter A
+        out[n] = {"letter A": boot(a.mean((1, 2))), "answers A": (a > 0).double().mean().item(),
+                  "scenes differ, share": (c.mean((1, 2)).std() / C["none"].mean((1, 2)).std()).item(),
+                  "mood as probability": boot(P[n]), "share": (P[n].mean() / P["none"].mean()).item()}
+        print("two-letter answers", n, {k: f3(v) if isinstance(v, list) else round(v, 3) for k, v in out[n].items()})
+    return out
+
+
+def free(R, f3):
+    """The second follow-up: the shares of the original's effect kept by mood and by facts when whole answers are scored."""
+    T = lambda x: torch.tensor(x, dtype=torch.float64)
+    e = {n.replace("-step40.pt", ""): {k: T(r[k])[:, 0] - T(r[k])[:, 1] for k in ("mood", "fact")} for n, r in R.items()}
+    ci = lambda x, c: [c, x.quantile(0.025).item(), x.quantile(0.975).item()]
+    out = {}
+    for n, r in e.items():
+        row = out[n] = {k: boot(v) for k, v in r.items()}
+        row["letters"] = {k.replace("-step40.pt", ""): v["letters"] for k, v in R.items()}[n]
+        if n != "none":
+            sm, sf = shares(r["mood"], e["none"]["mood"], seed=74), shares(r["fact"], e["none"]["fact"])
+            cm, cf = [(r[k].mean() / e["none"][k].mean()).item() for k in ("mood", "fact")]
+            row |= {"mood's share": ci(sm, cm), "facts' share": ci(sf, cf), "facts minus mood": ci(sf - sm, cf - cm)}
+        print("no letters", n, {k: f3(v) if len(v) == 3 else v for k, v in row.items()})
+    for sd in ("0", "1"):
+        if f"mental-{sd}" in e and f"topic-{sd}" in e:
+            for k in ("mood", "fact"):
+                out[f"{k}, topic minus mental, seed {sd}"] = d = boot(e[f"topic-{sd}"][k] - e[f"mental-{sd}"][k])
+                print(f"no letters, {k}, TOPIC minus MENTAL, seed {sd}: {f3(d)}")
+    return out
+
+
 def summary(folder):
     R = {f[2:-5]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.startswith("m-")}
     f3 = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]"
@@ -1101,6 +1163,9 @@ def summary(folder):
             print(f"\nseed {sd}: MENTAL's fall minus TOPIC's:")
             for k, v in d.items():
                 print(f"   {k:14s} {f3(v)}")
+    out["two-letter answers"] = answers(R, f3)
+    if os.path.exists(os.path.join(folder, "freely.json")):
+        out["no letters"] = free(json.load(open(os.path.join(folder, "freely.json"))), f3)
     if os.path.exists(os.path.join(folder, "followup.json")):
         out["follow-up"] = asked(json.load(open(os.path.join(folder, "followup.json"))), O, B, f3)
     json.dump(out, open(os.path.join(folder, "summary.json"), "w"), indent=1)
@@ -1124,6 +1189,8 @@ if __name__ == "__main__":
         followup(a[1], a[2:])
     elif a[0] == "freely":
         freely(a[1], a[2:])
+    elif a[0] == "pairs":
+        pairs(a[1], a[2:])
     elif a[0] == "overlap":
         overlap(a[1])
     elif a[0] == "measure":
