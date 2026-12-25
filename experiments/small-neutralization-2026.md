@@ -62,9 +62,10 @@ Rows: [`check.json`](data/neutralize/check.json).
 - **Name it.** Best of the twelve settings on the twelve selection words: layer 22, ×1: advantage 3.2 nats, the right word picked among the twelve 88% of the time, the line repeated perfectly.
 - **Mood.** By text +1.84 log-odds toward the kinder reading on the eight selection scenes. Planted: positive at layer 14 (+0.30, +0.80, +0.81 at ×1, ×2, ×4), small or reversed at layers 10 and 18.
 
-**Three changes to the design, made here, before any adapted model is measured.**
+**Four changes to the design, made here, before any adapted model is measured.**
 1. *Find it runs at ×1.5, not ×3.* The registered rule (accuracy nearest 0.7) picks ×3, but there the curve has turned over: louder is found less. A smaller disturbance would then look *easier* to find, and the matched-effect reading would run backwards. ×1.5 is on the rising side, below the ceiling (margin 1.16 of a possible 1.61), and is the dose of essays 047–062. The curve is steep: half the size takes the margin from 1.16 to 0.05. So this test is very sensitive to anything that makes the network absorb a disturbance.
 2. *Planted mood runs at layer 14, ×2.* ×4 is ahead by 0.02, but at layer 14 it makes the line unreadable (33% of a repeated line's tokens still first with word patterns), and the same bar as for *name it* should hold.
 3. *Strength is read every 40 updates*, not 20, to save time.
+4. *Training stops at the paper's strength.* The paper's neutralized models keep 36–52% of the original's happiness spread, a standard deviation, so 13–27% of its square. The target share here is a squared distance, so MENTAL stops at the first reading at or below 0.20, or at 200 updates, and TOPIC at the first reading at or below MENTAL's. Written while MENTAL was running, before its first reading.
 
 **A false start in training.** The first MENTAL run was stopped after five updates: the adapter's starting weights had been drawn 20 times larger than in the standard recipe, and the target fell to 4% of its start within five updates. The adapter now starts as in the PEFT library. Nothing but the training loss had been read.

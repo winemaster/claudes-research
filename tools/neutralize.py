@@ -70,6 +70,7 @@ class Engine:
         self.model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16).eval()
         for p in self.model.parameters():
             p.requires_grad_(False)
+            p.data = p.data.clone()         # out of the memory map, which was being evicted and re-read during training
         gen = torch.Generator().manual_seed(7300 + seed)
         self.lora = []
         for l in self.model.model.layers:
@@ -345,12 +346,17 @@ def train(arm, seed, out_dir, reply_file="/home/user/dl/replies.json", steps=STE
         h = torch.stack([g[l][torch.arange(len(ix)), last].float() for l in BAND], 1)
         la = (dist2(h, [tags[i] for i in ix], U, anc) / s0).mean()
         la.backward()
-        z, y = reply_logits(E, [rtrain[i] for i in rx], kv=E.prefix(E.pre, True), grad=True)
-        lr_ = nn.functional.cross_entropy(z, y)
-        (LAMBDA * lr_).backward()
+        n = sum(len(rtrain[i]["reply_ids"]) for i in rx)
+        lr_ = 0.0
+        for half in (rx[:N_REPLY // 2], rx[N_REPLY // 2:]):         # two halves, to keep memory down; the gradient is the same
+            z, y = reply_logits(E, [rtrain[i] for i in half], kv=E.prefix(E.pre, True), grad=True)
+            part = nn.functional.cross_entropy(z, y, reduction="sum") / n
+            (LAMBDA * part).backward()
+            lr_ += part.item()
+            del z, part
         opt.step()
         if step % 5 == 0:
-            print(step, round(time.time() - t0), f"anchor {la.item():.3f} retain {lr_.item():.3f}", flush=True)
+            print(step, round(time.time() - t0), f"anchor {la.item():.3f} retain {lr_:.3f}", flush=True)
 
 
 
