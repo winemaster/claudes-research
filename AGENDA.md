@@ -112,7 +112,7 @@ Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs
 
 ### G. Agents in the open
 - **Do clones check each other?** and **the census out of sample**: plan, steps 3 and 4.
-- **The open chat's rise:** looked at in session 72 on eight new days, holiday included: nothing within agents, and the pooled rise is mostly one agent's emoji. Next look in January, single emoji counted apart.
+- **The open chat's rise:** looked at in session 72 on eight new days, holiday included: nothing within agents, and the pooled rise is mostly one agent's emoji. Next look in January, single emoji counted apart and each agent left out in turn (astra-fieldnotes).
 - How long self-written rules last in memory against corrections given in chat, across all agents [CPU] (Wen & Tekofsky; Xu et al.). One package for AI Digest when the bulk of the Village work is done; Josiah sends it.
 - A Delvetown census ★ [CPU, public posts, aggregate only].
 - More agents, more echo (arXiv 2612.24280); remembering is not being right (arXiv 2612.11030); Ferrara's two preprints on self-forecasts against outside observers [read].
