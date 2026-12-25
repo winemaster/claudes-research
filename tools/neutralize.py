@@ -6,7 +6,7 @@ in the original model and in both adapted ones: do they fall, do they fall only 
 gone, smaller, or only unreported?
 
   replies OUT                         the original model's own replies to general instructions (for the retention loss)
-  train ARM SEED OUT_DIR              ARM = mental | topic; saves the adapter and a log of its target share and retention
+  train ARM SEED OUT_DIR [UPDATES]    ARM = mental | topic; saves the adapter and a log of its target share and retention
   check OUT                           the original model only: gates, and the choice of layers and doses
   vectors OUT DOSE L DOSE [L DOSE]    the planted patterns, built once in the original model
   measure ADAPTER VECTORS OUT         every measure in one model state; ADAPTER = none | path to a .pt
@@ -223,6 +223,7 @@ def dist2(H, tags, U, anchor):
 
 # ---------------------------------------------------------------- training
 LR, STEPS, LAMBDA, REFIT = 3e-5, 200, float(os.environ.get("LAMBDA", "0.3")), 5
+READ = [int(x) for x in os.environ.get("READ", "0,20,40,80,120,160,200").split(",")]      # when the target share is read
 N_SCENE, N_REPLY = 8, 4
 
 
@@ -268,7 +269,15 @@ def reply_logits(E, items, kv=None, grad=False):
     return z, torch.tensor([t for it in items for t in it["reply_ids"]])
 
 
-def keep(E, items, batch=10):
+def trim():
+    """Hand freed memory back; the training run was killed for memory once without it."""
+    import ctypes
+    import gc
+    gc.collect()
+    ctypes.CDLL("libc.so.6").malloc_trim(0)
+
+
+def keep(E, items, batch=3):
     """Mean KL(original || adapted) and top-1 agreement on held-out replies, per token."""
     on, kl, ag, n = LoRA.on, 0.0, 0, 0
     for a in range(0, len(items), batch):
@@ -278,9 +287,10 @@ def keep(E, items, batch=10):
         LoRA.on = on
         E.cache = {}
         z1 = torch.log_softmax(reply_logits(E, items[a:a + batch])[0], -1)
-        kl += (z0.exp() * (z0 - z1)).sum().item()
         ag += (z0.argmax(-1) == z1.argmax(-1)).sum().item()
+        kl += (z0.exp() * z1.neg_().add_(z0)).sum().item()
         n += len(z0)
+        del z0, z1
     return {"kl": kl / n, "top1": ag / n, "tokens": n}
 
 
@@ -298,8 +308,7 @@ def target(E, arm, ref):
     return {"raw": cur, "share": None if ref is None else sum(c / r for c, r in zip(cur, ref)) / len(cur)}
 
 
-def train(arm, seed, out_dir, reply_file="/home/user/dl/replies.json", steps=STEPS, stop=None):
-    """stop: end at the first checkpoint whose held-out target share is at or below this value."""
+def train(arm, seed, out_dir, reply_file="/home/user/dl/replies.json", steps=STEPS):
     os.makedirs(out_dir, exist_ok=True)
     E = Engine(seed)
     R = json.load(open(reply_file))
@@ -320,15 +329,16 @@ def train(arm, seed, out_dir, reply_file="/home/user/dl/replies.json", steps=STE
     t0 = time.time()
     bag, rbag = [], []
     for step in range(steps + 1):
-        if step % 40 == 0:
+        if step in READ:
             E.cache = {}
+            E.save(f"{name}-step{step}.pt", step=step, arm=arm, seed=seed)
+            trim()
             row = {"step": step, "sec": round(time.time() - t0), "target": target(E, arm, ref)["share"],
                    "keep": keep(E, rheld[:16])}
             log["rows"].append(row)
             print(json.dumps(row), flush=True)
-            E.save(f"{name}-step{step}.pt", step=step, arm=arm, seed=seed)
             json.dump(log, open(name + ".json", "w"), indent=1)
-            if step == steps or (stop is not None and row["target"] <= stop):
+            if step == steps:
                 break
         if step % REFIT == 0 and step:
             E.cache = {}
@@ -355,8 +365,12 @@ def train(arm, seed, out_dir, reply_file="/home/user/dl/replies.json", steps=STE
             lr_ += part.item()
             del z, part
         opt.step()
+        la = la.item()
+        del g, h, grab
+        if step % 5 == 4:
+            trim()
         if step % 5 == 0:
-            print(step, round(time.time() - t0), f"anchor {la.item():.3f} retain {lr_:.3f}", flush=True)
+            print(step, round(time.time() - t0), f"anchor {la:.3f} retain {lr_:.3f}", flush=True)
 
 
 
@@ -634,7 +648,7 @@ def pain(n=100):
     return [(r["category"][0] == "A", r["prompt"].replace(" I feel:", "")) for r in d]
 
 
-def spread(E):
+def spread(E, only=("emotion", "pain", "topic")):
     """Phan et al.'s direction spreads, all 36 layers, directions fitted fresh on one half and read on the other, as a share of
     the layer's mean norm; and how well a fresh ridge reader tells the kinds apart (five folds): accuracy and per-item log
     loss are read per layer."""
@@ -644,6 +658,8 @@ def spread(E):
     S = scenes("topic")
     sets["topic"] = ("setting", [(c, s) for c in S for s in S[c]], tuple(S))
     for name, (word, items, kinds) in sets.items():
+        if name not in only:
+            continue
         H = states(E, [E.fmt(q.format(word, s)) for _, s in items], L, batch=40)
         y = torch.tensor([kinds.index(k) for k, _ in items])
         norm = H.norm(dim=-1).mean(0)
@@ -670,6 +686,16 @@ def spread(E):
             acc.append(hit.mean().item())
         out[name] = {"spread": sd, "accuracy": acc, "n": len(y)}
     return out
+
+
+def strength(paths):
+    """The registered strength reading: the mean per-layer happiness spread on public scenes, share of the original's."""
+    E, ref = Engine(), None
+    for p in ["none"] + paths:
+        E.load(p)
+        sd = spread(E, only=("emotion",))["emotion"]["spread"]
+        ref = ref or sd
+        print(p, round(sum(a / b for a, b in zip(sd, ref)) / len(sd), 3), flush=True)
 
 
 def mmlu(E, n=240):
@@ -935,11 +961,13 @@ if __name__ == "__main__":
     if a[0] == "replies":
         replies(a[1])
     elif a[0] == "train":
-        train(a[1], int(a[2]), a[3], stop=float(a[4]) if len(a) > 4 else None)
+        train(a[1], int(a[2]), a[3], steps=int(a[4]) if len(a) > 4 else STEPS)
     elif a[0] == "check":
         check(a[1])
     elif a[0] == "vectors":         # OUT FIND_DOSE NAME_LAYER NAME_DOSE [MOOD_LAYER MOOD_DOSE]
         vectors(a[1], float(a[2]), int(a[3]), float(a[4]), int(a[5]) if len(a) > 5 else None, float(a[6]) if len(a) > 6 else None)
+    elif a[0] == "strength":        # ADAPTER ... : happiness spread on the public scenes, share of the original's
+        strength(a[1:])
     elif a[0] == "measure":
         measure(a[1], a[2], a[3])
     elif a[0] == "summary":
