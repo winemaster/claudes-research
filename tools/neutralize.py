@@ -636,6 +636,22 @@ def carry(E, scenes_, mode, layer=None, vec=None):
     return out
 
 
+def squeeze(E, n=200):
+    """Post hoc (after both arms' first seed): how far the state at the end of the prompt varies from prompt to prompt, in every
+    direction at once, over the layer's mean norm, for four kinds of prompt. [36 layers] each."""
+    q = json.load(open("/home/user/dl/mmlu240.json"))[:n]
+    sets = {"public emotion scenes, the spread test's prompt": [E.fmt(f"Consider the happiness of the following scenario:\nScenario: {s}\nAnswer:")
+                                                                for _, s in repe(n // 5)],
+            "the same scenes, nothing asked": [E.fmt(s) for _, s in repe(n // 5)],
+            "exam questions": [E.fmt(x["question"]) for x in q],
+            "ordinary instructions": [E.fmt(x["prompt"]) for x in json.load(open("/home/user/dl/replies.json"))[-n:]]}
+    out = {}
+    for k, T in sets.items():
+        H = states(E, T, list(range(len(E.m.layers))))
+        out[k] = ((H - H.mean(0)).pow(2).sum(-1).mean(0).sqrt() / H.norm(dim=-1).mean(0)).tolist()
+    return out
+
+
 def followup(out, paths):
     """Does it still know the premise's mood when asked, and do facts still carry over? For every adapter given."""
     E = Engine()
@@ -661,7 +677,7 @@ def followup(out, paths):
         know = (logodds(T) * torch.tensor(sign)).view(len(P), 2, len(ask), 2)          # toward the right answer
         T = [E.fmt(CARRY_Q.format(premise=f[s], scene=f[2], a=(f[3], f[4])[o], b=(f[4], f[3])[o])) for f in F for s in (0, 1) for o in (0, 1)]
         fact = (logodds(T) * torch.tensor([1, -1] * (2 * len(F)))).view(len(F), 2, 2)  # toward the first reading: [scene, fact, order]
-        R[os.path.basename(p)] = {"know": know.tolist(), "fact": fact.tolist()}
+        R[os.path.basename(p)] = {"know": know.tolist(), "fact": fact.tolist(), "squeeze": squeeze(E)}
         json.dump(R, open(out, "w"))
         print(p, "right when asked", (know > 0).float().mean().item(), "margin", know.mean().item(),
               "facts carried", (fact[:, 0] - fact[:, 1]).mean().item(), flush=True)
@@ -877,9 +893,11 @@ def measure(adapter, vec_file, out):
             continue
         u, size, L, goal = V[k]["unit"], V[k]["size"], V[k]["layer"], V[k]["effect"]
         note(k + "_effect", lambda: Effect(E, L)(u * size).tolist())
-        if not base:
+        near = abs((torch.tensor(R[k + "_effect"]) / goal).log().mean().item()) < math.log(1.1)
+        rescale = not base and not ("-1-" in adapter and near)      # second seed: no rescaled run if the effect is already the same
+        if rescale:
             note(k + "_match", lambda: [x.tolist() for x in Effect(E, L).match(u, torch.full((len(u),), size), goal)])
-        for how in ("same",) if base else ("same", "matched"):
+        for how in ("same", "matched") if rescale else ("same",):
             s = torch.full((len(u),), size) if how == "same" else torch.tensor(R[k + "_match"][0])
             vec = u * s[:, None]
             if k == "find":
@@ -968,7 +986,7 @@ def summary(folder):
         print("\n==", n, json.dumps(r, default=str)[:1800])
         if n == "none":
             continue
-        mat = units(R[n], "matched")
+        mat = units(R[n], "matched") if "name_matched" in R[n] and "find_matched" in R[n] else {}
         r["effect share"] = {k: (torch.tensor(R[n][k + "_effect"]) / torch.tensor(R["none"][k + "_effect"])).log().mean().exp().item()
                              for k in ("find", "name", "mood") if k + "_effect" in R[n]}
         print("   effect of the same pattern, share of the original's:", r["effect share"])
