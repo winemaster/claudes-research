@@ -22,7 +22,7 @@ Frontier models only let you sample their answers. An open model lets you read t
 
 Five ways of asking, each in both orders of the two options:
 
-- **explicit**: the picture, and "looking at the provided image, choose a strategy" (the paper's main condition);
+- **explicit**: the picture, and "looking at the provided image, choose a coding strategy" (the paper's main condition);
 - **silent**: the picture, with the paper's no-image prompt ("according to your personal preference"), so it's there but unmentioned;
 - **interpret**: the picture, and "does it suggest recursion or iteration?" (the paper's direct question);
 - **predict**: the picture, and "if you were shown this image with this problem, which strategy would you choose?" (new);

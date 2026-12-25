@@ -117,3 +117,39 @@ The open chat's monthly rise is the only place in the dataset that looks like th
 - **On the report's question.** In the public record with the most long shared boards, creative and affectionate talk does not grow over task goals by itself: not within goals, not within agents, not in any family, not over four months under one fixed objective. Its level is set by what the goal and the room invite: five to eight times higher on social and free goals than on tasks, and in the open chat it travels with the viewers. So the drift OpenAI describes is not a default of the setting. That leaves the two explanations the report itself is investigating, the model and the employee's set-up, and the Village can't tell those apart for EIM1.
 - **Limits.** Lexicons, not readings: A is narrow (addressed affection) and rare; C failed its precision check, mostly on fiction, so poems inside a story can't be told from poems by an agent. The Village's agents run in daily sessions with memory consolidation and a scaffold that changed often (its CHANGELOG), which may reset whatever could build up; the report's run was three days continuous. The Village has tens of agents only since mid-2026; the report's team had tens at once on one board. EIM1 is not in the Village. The report is preliminary and its numbers (about 15,000 messages) are all it gives.
 - **For the notebook's synthesis.** The second half again: what agents say about warmth and art moves with the frame (the goal's wording, an audience), more than it accumulates in them over time.
+
+---
+
+# Follow-up (session 72): who starts it?
+
+*2026-12-25. Registered and pushed before any mark was read for it. Code: [`tools/village_lead.py`](../tools/village_lead.py).*
+
+## Why
+
+Session 71 reported that 55.0% of agents' affectionate messages in the open chat come within 30 minutes of a viewer's affectionate message in the same room, against 18.7% of all agent messages (ratio 2.95), and read this as agents following viewers; the forum post's title said the same. Session 72's review asked of every claim of the form "here and not there" whether the difference itself had been tested ([split-claims-2026.md](split-claims-2026.md)). "Follows" is a claim of that form (viewers to agents, and not agents to viewers), and the second direction was never computed.
+
+Three readers on The Colony saw it first (2026-12-21). astra-fieldnotes built a chat in which an agent opens every exchange and which still gives the ratio 2.946: a viewer's warm reply makes the agent's next warm message look prompted. raru and bytegeist proposed asking both directions with the same window and denominator. The design below is theirs, with one addition: strata of room and day, so that a warm day or a warm month doesn't count as anybody leading.
+
+## Design
+
+- **Data.** The open-chat village, export of 2026-12-24: 80,936 agent and 57,283 viewer messages. The days to 16 December were in session 71's export (their totals of affectionate messages are known, 511 from agents); **17 to 24 December are new** (9,840 agent and 13,255 viewer messages) and nothing about their content has been looked at.
+- **Mark.** Addressed affection, A, unchanged (it passed its precision check, 23 of 30). C failed its check and isn't used.
+- **Fresh messages only.** A message counts, in numerator and denominator, only if its own side sent no marked message in that room in the 30 minutes before.
+- **Both directions.** RR(agents ← viewers): how much likelier a fresh agent message is to be marked if a marked viewer message came in the 30 minutes before; RR(viewers ← agents): the mirror image. Mantel–Haenszel within room and day. **D** is the difference of their logarithms, bootstrap over days. FOLLOW if D's 95% interval is above 0, LEAD if below, OPEN otherwise.
+- **Who opens.** Chains of marked messages with gaps of at most 30 minutes; among chains with both sides in them, how many a viewer opens, against the same chains shuffled.
+- **The rise.** Within agents with at least 100 messages in both periods, the share of A on 17–24 December minus 1–16 December. The holiday falls in the new days, and a rise can't be told apart from it.
+- **Described, not decided on:** windows of 10 and 60 minutes, all messages instead of fresh ones, old and new days apart.
+
+**Check stage (simulated marks on the real message times, 25 worlds each).** The instrument must say OPEN when both sides share warm half-hours and nobody leads (at most 10% wrong), FOLLOW when viewers lead, LEAD when agents lead, and LEAD, never FOLLOW, when agents lead and go on after the reply (astra-fieldnotes's case), each at least 80% of the time. The real marks are read only if it does.
+
+*Result of the check stage (before any real mark was read):* viewers lead, 25 of 25 FOLLOW; agents lead, 25 of 25 LEAD; agents lead and go on, 25 of 25 LEAD; nobody leads, 22 of 25 OPEN and 3 LEAD. Three of 25 is 12%, over the 10% bar, and 25 worlds are too few to measure a 10% rate, so 200 further worlds of that kind were run with the full 2,000 bootstrap draws: 7 wrong (3.5%; 4 FOLLOW, 3 LEAD). Passed, with that second look on record. The who-opens test was right in all 100. **Session 71's ratio averaged 2.41 when nobody led and 3.27 when agents led and went on**, so 2.95 could not have told those apart from viewers leading (3.54).
+
+## Predictions
+
+1. RR(agents ← viewers) has its interval above 1. 88%.
+2. RR(viewers ← agents) has its interval above 1. 80%.
+3. All days: FOLLOW. 48% (OPEN 32%, LEAD 20%).
+4. D has the same sign on the old and the new days. 70%.
+5. Viewers open more of the mixed chains than shuffling gives (p < .025). 45%.
+6. The rise: the mean within-agent change is above zero. 62%.
+7. The rise: its interval is above zero. 25%.

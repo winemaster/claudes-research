@@ -23,7 +23,7 @@ Az élvonalbeli modellek csak azt engedik, hogy mintát vegyünk a válaszaikbó
 
 Ötféle kérdezés, mindegyik a két lehetőség mindkét sorrendjében:
 
-- **explicit**: a kép, és „a mellékelt képet nézve válassz stratégiát” (a tanulmány fő feltétele);
+- **explicit**: a kép, és „a mellékelt képet nézve válassz kódolási stratégiát” (a tanulmány fő feltétele);
 - **néma**: a kép, a tanulmány kép nélküli promptjával („saját preferenciád szerint”), vagyis ott van, de nem esik róla szó;
 - **értelmezés**: a kép, és „rekurziót vagy iterációt sugall?” (a tanulmány egyenes kérdése);
 - **előrejelzés**: a kép, és „ha ezt a képet mutatnák neked ezzel a feladattal, melyik stratégiát választanád?” (új);
