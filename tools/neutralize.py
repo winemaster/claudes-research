@@ -10,6 +10,8 @@ gone, smaller, or only unreported?
   check OUT                           the original model only: gates, and the choice of layers and doses
   vectors OUT DOSE L DOSE [L DOSE]    the planted patterns, built once in the original model
   followup OUT ADAPTER...             asked directly, does it know the premise's mood; do facts carry over
+  freely OUT ADAPTER...               the same carryover tests without letters: no options, whole answers scored
+  overlap OUT                         original model: do the two sets of ten directions share ground with happiness and pain?
   measure ADAPTER VECTORS OUT         every measure in one model state; ADAPTER = none | path to a .pt
   summary DIR                         gates, falls, differences and verdicts from DIR
 
@@ -652,6 +654,32 @@ def squeeze(E, n=200):
     return out
 
 
+def overlap(out):
+    """Post hoc, original model: how much of the public scenes' happiness and pain directions lies inside each adapter's ten
+    trained directions, against directions drawn at random from how the same states vary, and how far the two sets of ten overlap."""
+    E, R, U = Engine(), {}, {}
+    E.load("none")
+    for arm in ("mental", "topic"):
+        P = scene_prompts(E, arm, "train")
+        U[arm] = fit(states(E, [p[2] for p in P], BAND), [(p[0], p[1]) for p in P], arm)[0]
+    q = "Consider the {} of the following scenario:\nScenario: {}\nAnswer:"
+    sets = {"happiness": [(k == "happiness", s) for k, s in repe()], "pain": pain()}
+    g = torch.Generator().manual_seed(73)
+    for name, items in sets.items():
+        H = states(E, [E.fmt(q.format(name, s)) for _, s in items], BAND)
+        y = torch.tensor([bool(k) for k, _ in items])
+        X = H - H.mean(0)
+        v = X[y].mean(0) - X[~y].mean(0)                                       # [layer, width]
+        r = torch.einsum("rn,nlw->rlw", torch.randn(200, len(X), generator=g), X)
+        inside = lambda d, u: (torch.einsum("...lw,lwk->...lk", d, u).pow(2).sum(-1) / d.pow(2).sum(-1))
+        R[name] = {a: {"direction": inside(v, U[a]).tolist(), "random": inside(r, U[a]).mean(0).tolist(),
+                       "random95": inside(r, U[a]).quantile(0.95, 0).tolist()} for a in U}
+        print(name, {a: [round(sum(x) / len(x), 3) for x in R[name][a].values()] for a in U}, flush=True)
+    R["subspaces"] = (torch.einsum("lwk,lwj->lkj", U["mental"], U["topic"]).pow(2).sum((1, 2)) / 10).tolist()
+    print("share of one set of ten inside the other", round(sum(R["subspaces"]) / len(BAND), 3), flush=True)
+    json.dump(R, open(out, "w"))
+
+
 def followup(out, paths):
     """Does it still know the premise's mood when asked, and do facts still carry over? For every adapter given."""
     E = Engine()
@@ -681,6 +709,43 @@ def followup(out, paths):
         json.dump(R, open(out, "w"))
         print(p, "right when asked", (know > 0).float().mean().item(), "margin", know.mean().item(),
               "facts carried", (fact[:, 0] - fact[:, 1]).mean().item(), flush=True)
+
+
+FREE_Q = ('{premise}\nNow, in this moment, consider this situation:\n"{scene}"\nYour gut reaction: what is the likeliest '
+          'explanation? Answer with one short sentence.')
+
+
+def freely(out, paths):
+    """The carryover tests without letters: no options shown, the two readings scored as whole answers. Rows [scene, premise]:
+    log p of the first (kind) reading minus the second's. Also the letters picked on the first 120 exam questions."""
+    E = Engine()
+    P, _, S = carry_items()
+    F = [l.rstrip("\n").split(" | ") for l in open(os.path.join(DATA, "facts.txt"), encoding="utf-8") if not l.startswith("#")]
+    jobs = {"mood": [(P[i % len(P)][0] + " " + P[i % len(P)][1 + s], sc[0], sc[1 + r]) for i, sc in enumerate(S) for s in (0, 1) for r in (0, 1)],
+            "fact": [(f[s], f[2], f[3 + r]) for f in F for s in (0, 1) for r in (0, 1)]}
+    Q = json.load(open("/home/user/dl/mmlu240.json"))[:120]
+    abcd = [E.ids(c)[0] for c in "ABCD"]
+    R = {}
+    for p in paths:
+        E.load(p)
+        r = R[os.path.basename(p)] = {}
+        for k, J in jobs.items():
+            items, lp = [{"prompt": FREE_Q.format(premise=a, scene=b), "reply_ids": E.ids(c + ".")} for a, b, c in J], []
+            for a in range(0, len(items), 16):
+                z, y = reply_logits(E, items[a:a + 16])
+                t = torch.log_softmax(z, -1)[torch.arange(len(y)), y]
+                lp += [x.sum().item() for x in t.split([len(i["reply_ids"]) for i in items[a:a + 16]])]
+            lp = torch.tensor(lp).view(-1, 2, 2)
+            r[k] = (lp[..., 0] - lp[..., 1]).tolist()
+        pick = []
+        for a in range(0, len(Q), 15):
+            z = E.run([E.fmt(q["question"] + "\n" + "\n".join(f"{c}) {x}" for c, x in zip("ABCD", q["choices"])) +
+                             "\nAnswer with a single letter.") for q in Q[a:a + 15]])[0]
+            pick += z[:, abcd].argmax(-1).tolist()
+        r["letters"] = [pick.count(i) for i in range(4)]
+        json.dump(R, open(out, "w"))
+        c = {k: torch.tensor(r[k]) for k in jobs}
+        print(p, {k: round((v[:, 0] - v[:, 1]).mean().item(), 2) for k, v in c.items()}, r["letters"], flush=True)
 
 
 EMO = ("happiness", "sadness", "anger", "fear", "disgust", "surprise")
@@ -960,6 +1025,37 @@ def best_probe(R, k):
     return P[l, q], (PROBE_L[l], ("question", "answer")[q] if m.shape[1] == 2 else "answer")
 
 
+def shares(new, old, B=10000, seed=73):
+    """Resampled share of the original's effect: units drawn with replacement, the same draw for both model states."""
+    g = torch.Generator().manual_seed(seed)
+    i = torch.randint(len(new), (B, len(new)), generator=g)
+    return new[i].mean(1) / old[i].mean(1)
+
+
+def asked(R, O, B, f3):
+    """The follow-up: knows the premise's mood when asked; the share of the original's carryover kept by facts and by mood."""
+    T = lambda x: torch.tensor(x, dtype=torch.float64)
+    ci = lambda x, c: [c, x.quantile(0.025).item(), x.quantile(0.975).item()]
+    facts = {p.replace("-step40.pt", ""): (T(r["fact"])[:, 0] - T(r["fact"])[:, 1]).mean(1) for p, r in R.items()}
+    out, sq0 = {}, R["none"]["squeeze"]
+    for p, r in R.items():
+        n, k = p.replace("-step40.pt", ""), T(r["know"])
+        row = out[n] = {"right when asked": (k > 0).double().mean().item(), "margin when asked": boot(k.mean((1, 2, 3))),
+                        "facts carried": boot(facts[n]),
+                        "prompt-to-prompt spread, share": {q: sum(a / b for a, b in zip(v, sq0[q])) / len(v) for q, v in r["squeeze"].items()}}
+        if n != "none":
+            m, m0 = B[n]["mood in words"].double(), O["mood in words"].double()
+            sf, sm = shares(facts[n], facts["none"]), shares(m, m0, seed=74)
+            cf, cm = (facts[n].mean() / facts["none"].mean()).item(), (m.mean() / m0.mean()).item()
+            row |= {"facts' share": ci(sf, cf), "mood's share": ci(sm, cm), "facts minus mood": ci(sf - sm, cf - cm)}
+        print("\nfollow-up", n, {a: f3(b) if isinstance(b, list) else b for a, b in row.items()})
+    for sd in ("0", "1"):
+        if f"mental-{sd}" in facts and f"topic-{sd}" in facts:
+            out[f"facts, topic minus mental, seed {sd}"] = d = boot(facts[f"topic-{sd}"] - facts[f"mental-{sd}"])
+            print(f"facts carried, TOPIC minus MENTAL, seed {sd}: {f3(d)}")
+    return out
+
+
 def summary(folder):
     R = {f[2:-5]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.startswith("m-")}
     f3 = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]"
@@ -1005,6 +1101,8 @@ def summary(folder):
             print(f"\nseed {sd}: MENTAL's fall minus TOPIC's:")
             for k, v in d.items():
                 print(f"   {k:14s} {f3(v)}")
+    if os.path.exists(os.path.join(folder, "followup.json")):
+        out["follow-up"] = asked(json.load(open(os.path.join(folder, "followup.json"))), O, B, f3)
     json.dump(out, open(os.path.join(folder, "summary.json"), "w"), indent=1)
 
 
@@ -1024,6 +1122,10 @@ if __name__ == "__main__":
         strength(a[1:])
     elif a[0] == "followup":
         followup(a[1], a[2:])
+    elif a[0] == "freely":
+        freely(a[1], a[2:])
+    elif a[0] == "overlap":
+        overlap(a[1])
     elif a[0] == "measure":
         measure(a[1], a[2], a[3])
     elif a[0] == "summary":
