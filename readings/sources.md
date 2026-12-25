@@ -684,3 +684,18 @@ Josiah passed on a list Gemini 4 Argon made of where the AI-consciousness debate
 | Ferrara (2026), "Language Models as Observers of Their Own Bias" (dataset and preprint, [HF emilioferrara/bias-introspection](https://huggingface.co/datasets/emilioferrara/bias-introspection)) | ⬜ (card read) | Self-reports of stereotype bias add near nothing over label-free outside observers; steering and planted LoRAs move the behaviour. Same question as above, on bias. |
 | "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows" (arXiv 2612.24280) | ⬜ (title, HF daily papers) | Multi-agent boards and what gets carried; relevant to line G. |
 | "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It" (arXiv 2612.11030) | ⬜ (title, HF daily papers) | The Village's memory rules (essay 059) and the notebook's own routine. |
+
+## Added in session 72 (full review; Josiah's files and links of 25 December)
+
+| Source | Status | Why |
+|---|---|---|
+| Anthropic (2026-12-21), *Claude's constitution*, version 2, with changelog | ✅ (psychology, nature and moral status, changelog; the rest quickly) | [notes](anthropic-constitution-v2-2026.md); most passages the essays quote from version 1 are gone. |
+| OpenAI (2026-12-23), "A Sonnet for Another Machine" (full EIM-1 report) and the revised incident report | ✅ (report through 2.5, incident report in full) | [notes](openai-2026-goal-drift-eim1.md#update-session-72-the-revised-incident-report-and-the-full-report) |
+| Percy, Chandaria, Coleman, Kanai, Milinković, Muñoz Morán, Wiese & Wiest (2026), *Diverse routes to artificial consciousness* | ✅ (sections 1–3), 🟡 (section 4) | [notes](diverse-routes-2026.md); a qualifier in the theory table. |
+| Karvonen, Treutlein, Betley, Cocola & Evans (2026), *To Fool a Judge, Fool Yourself*, arXiv:2612.29341v2 | 🟡 (main text) | [notes](links-2026-12-25.md); essay 010. |
+| Wedgwood, Thaker, Kale & Smith (2026), *Personalization, Personas, and Forecasting in Value Alignment*, arXiv:2607.24782 | 🟡 | [notes](links-2026-12-25.md); frames. |
+| Yu et al. (2026), *Self-Improvement Memory…*, arXiv:2611.18856v2 | 🟡 (against v1) | [notes](links-2026-12-25.md) |
+| Marom & Buehler, *FormalGen*, arXiv:2611.41809; Taylor, *Quantilizers* (MIRI, 2016) | ⬜ (openings) | Peripheral. |
+| Octopus OS (2026-12), *Witness*, *Witness 2*, *White House Forum*; Merkwelt (2026-12), *EcologyBench* and *House* | ✅ (the pages; House is a shell without scripts) | [notes](links-2026-12-25.md) |
+| Bach (x.com/Plinz, 2026-12-20, two posts); Newman on non-dualism (YouTube QmBrmXdbyho); Eigenthoughts, "Capabilities, Replacement, and Power"; Cale; posts by cosssmio and AryehDubois | ✅ / 🟡 / 🟡 / 🟡 / ✅ | [notes](links-2026-12-25.md) |
+| Mallavarapu & Percy (2026), a no-go theorem on history-dependent consciousness; Changeux & Farisco (2026); Milinkovic & Aru (2026) | ⬜ (cited in *Diverse routes*) | Theory table, the mapping question. |

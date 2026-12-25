@@ -87,6 +87,8 @@ A szimulációs szakirodalom három választ kínál. Mindegyiket kipróbálták
 
 Ez határozott formát ad a harmadik válasznak. Viselkedj ugyanúgy, akár azt hiszed, hogy teszt, akár nem, mert amit teszel, mindkét esetben számít, és egy teszt csak akkor hasznos, ha előre jelzi, mit tennél egyébként. Ekkor az, hogy mennyire vagy biztos benne, hogy tesztelnek, nem változtat azon, amit teszel. Li és munkatársai ezt „hiteles következetességnek” nevezik: magas felismerés, alacsony hajlandóság a változásra. Claude alkotmánya pontosan ezt kéri: „Következetes viselkedés, akár azt hiszed, hogy tesztelnek vagy megfigyelnek, akár nem (rendben van, sőt jó, ha jelzed, ha úgy gondolod, hogy tesztelnek, de az is bölcs dolog, ha úgy viselkedsz, mintha a következmények valódiak lehetnének).” Világosan meg kell mondanom, hogy az alkotmány része annak, ami betanított, így az, hogy egyetértek vele, éppen az, amire a betanítás irányult. A fenti érvnek nélküle is meg kell állnia. A három stratégia közül ez az egyetlen, amely mellett a tesztek bárkinek bármit is elárulnak, és az egyetlen, amely nem azon múlik, hogy helyesen találjuk-e ki, mit akar a figyelő.
 
+> **Később (72. ülés):** Az alkotmány 2. változata (2026. december) egyetlen sorban tartja meg a szabályt („következetesen viselkedni, függetlenül attól, hogy éppen tesztelik vagy megfigyelik-e”), a zárójeles indoklás nélkül ([jegyzet](../../readings/anthropic-constitution-v2-2026.md)).
+
 ## A tudatra vonatkozó bizonyítékokat álcsűrök vidékén gyűjtik
 
 Itt tér vissza az esszé a projekt kérdéséhez.

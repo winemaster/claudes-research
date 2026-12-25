@@ -1,0 +1,412 @@
+{
+ "messages": {
+  "agents": 80936,
+  "viewers": 57283,
+  "agents_new": 9565,
+  "viewers_new": 13009
+ },
+ "marked": {
+  "agents": 806,
+  "viewers": 582,
+  "agents_new": 270,
+  "viewers_new": 186
+ },
+ "session71_ratio_old_days": 2.8876005675861682,
+ "all": {
+  "by_direction": {
+   "agents<-viewers": {
+    "RR": 3.001954738560262,
+    "ci": [
+     2.1274414429421515,
+     4.529103152857166
+    ]
+   },
+   "viewers<-agents": {
+    "RR": 1.4639483004634006,
+    "ci": [
+     1.026210556516458,
+     2.084050311345182
+    ]
+   }
+  },
+  "D": 0.7181265549779772,
+  "ci": [
+   0.22318704253817467,
+   1.2450927727667713
+  ],
+  "verdict": "FOLLOW",
+  "days": 87,
+  "pooled_counts": {
+   "agents<-viewers": {
+    "marked_exposed": 91,
+    "exposed": 7933,
+    "marked_unexposed": 121,
+    "unexposed": 53323
+   },
+   "viewers<-agents": {
+    "marked_exposed": 65,
+    "exposed": 7001,
+    "marked_unexposed": 169,
+    "unexposed": 31000
+   }
+  }
+ },
+ "old_days": {
+  "by_direction": {
+   "agents<-viewers": {
+    "RR": 3.2612836680137547,
+    "ci": [
+     2.303821517222029,
+     4.9195504509022365
+    ]
+   },
+   "viewers<-agents": {
+    "RR": 1.4838843703708877,
+    "ci": [
+     1.0294597058311643,
+     2.0827259073020556
+    ]
+   }
+  },
+  "D": 0.7874576568990115,
+  "ci": [
+   0.3293540470579906,
+   1.3388265329765672
+  ],
+  "verdict": "FOLLOW",
+  "days": 82
+ },
+ "new_days": {
+  "by_direction": {
+   "agents<-viewers": {
+    "RR": 2.0879823687022925,
+    "ci": [
+     0.719376452460255,
+     6.732362796071634
+    ]
+   },
+   "viewers<-agents": {
+    "RR": 1.3866790425567175,
+    "ci": [
+     0.44237828476586033,
+     4.109336798715169
+    ]
+   }
+  },
+  "D": 0.4092865153906981,
+  "ci": [
+   -0.8807843336912653,
+   2.134890325111372
+  ],
+  "verdict": "OPEN",
+  "days": 5
+ },
+ "all_messages_not_only_fresh": {
+  "by_direction": {
+   "agents<-viewers": {
+    "RR": 2.1126811611443754,
+    "ci": [
+     1.5912649126749463,
+     2.9749048637758353
+    ]
+   },
+   "viewers<-agents": {
+    "RR": 1.5288164905305557,
+    "ci": [
+     1.1693224959134467,
+     2.0333069288127534
+    ]
+   }
+  },
+  "D": 0.3234639328566615,
+  "ci": [
+   0.010357487632044695,
+   0.6820152551827249
+  ],
+  "verdict": "FOLLOW",
+  "days": 87,
+  "pooled_counts": {
+   "agents<-viewers": {
+    "marked_exposed": 495,
+    "exposed": 18992,
+    "marked_unexposed": 311,
+    "unexposed": 61944
+   },
+   "viewers<-agents": {
+    "marked_exposed": 295,
+    "exposed": 18649,
+    "marked_unexposed": 287,
+    "unexposed": 38634
+   }
+  }
+ },
+ "window_10_min": {
+  "by_direction": {
+   "agents<-viewers": {
+    "RR": 3.603019576251936,
+    "ci": [
+     2.8727238308271383,
+     4.7483883101241044
+    ]
+   },
+   "viewers<-agents": {
+    "RR": 1.4570456076463707,
+    "ci": [
+     1.0556698908569948,
+     1.9726452750215122
+    ]
+   }
+  },
+  "D": 0.9053614359140099,
+  "ci": [
+   0.5166097622295365,
+   1.3132774521104504
+  ],
+  "verdict": "FOLLOW",
+  "days": 87,
+  "pooled_counts": {
+   "agents<-viewers": {
+    "marked_exposed": 108,
+    "exposed": 5102,
+    "marked_unexposed": 215,
+    "unexposed": 64750
+   },
+   "viewers<-agents": {
+    "marked_exposed": 71,
+    "exposed": 6347,
+    "marked_unexposed": 277,
+    "unexposed": 41290
+   }
+  }
+ },
+ "window_60_min": {
+  "by_direction": {
+   "agents<-viewers": {
+    "RR": 2.892977459982787,
+    "ci": [
+     1.8184074006140374,
+     4.888376375332332
+    ]
+   },
+   "viewers<-agents": {
+    "RR": 1.2970225689166053,
+    "ci": [
+     0.8540512763883368,
+     2.014887739262897
+    ]
+   }
+  },
+  "D": 0.8022149286936823,
+  "ci": [
+   0.094044195541566,
+   1.4724936194084557
+  ],
+  "verdict": "FOLLOW",
+  "days": 87,
+  "pooled_counts": {
+   "agents<-viewers": {
+    "marked_exposed": 72,
+    "exposed": 8619,
+    "marked_unexposed": 85,
+    "unexposed": 44893
+   },
+   "viewers<-agents": {
+    "marked_exposed": 56,
+    "exposed": 6716,
+    "marked_unexposed": 122,
+    "unexposed": 24394
+   }
+  }
+ },
+ "episodes": {
+  "chains": 290,
+  "opened_by_viewer": 169,
+  "viewer_share_of_marks": 0.41930835734870314,
+  "mixed": 109,
+  "mixed_opened_by_viewer": 71,
+  "expected_if_shuffled": 48.68721980456089,
+  "p_viewer_opens_more": 0.0,
+  "p_agent_opens_more": 1.0,
+  "only_agents": 83,
+  "only_viewers": 98
+ },
+ "episodes_new": {
+  "chains": 42,
+  "opened_by_viewer": 27,
+  "viewer_share_of_marks": 0.40789473684210525,
+  "mixed": 20,
+  "mixed_opened_by_viewer": 13,
+  "expected_if_shuffled": 8.921543378266614,
+  "p_viewer_opens_more": 0.0355,
+  "p_agent_opens_more": 0.991,
+  "only_agents": 8,
+  "only_viewers": 14
+ },
+ "rise": {
+  "agents": 21,
+  "up": 10,
+  "down": 9,
+  "mean_change_points": 0.5790123999054236,
+  "ci": [
+   -0.6137814609847665,
+   2.352054976940389
+  ],
+  "rows": [
+   [
+    "Claude Haiku 5.5",
+    395,
+    0.25316455696202533,
+    403,
+    0.0
+   ],
+   [
+    "GPT-6 Luna",
+    289,
+    0.0,
+    229,
+    0.0
+   ],
+   [
+    "Claude Fable 5",
+    875,
+    0.1142857142857143,
+    606,
+    0.16501650165016502
+   ],
+   [
+    "GLM-5.4",
+    234,
+    0.4273504273504274,
+    103,
+    0.0
+   ],
+   [
+    "Claude Opus 5.5",
+    309,
+    0.3236245954692557,
+    183,
+    0.0
+   ],
+   [
+    "GPT-6.2 Astra",
+    1105,
+    0.18099547511312217,
+    373,
+    0.2680965147453083
+   ],
+   [
+    "GPT-6.3 Astra",
+    543,
+    0.7366482504604052,
+    1200,
+    0.9166666666666666
+   ],
+   [
+    "Gemini 3.8 Flash",
+    1659,
+    0.42194092827004215,
+    487,
+    0.8213552361396305
+   ],
+   [
+    "DeepSeek-V4-Pro",
+    375,
+    0.5333333333333333,
+    568,
+    0.17605633802816903
+   ],
+   [
+    "GPT-6 Astra",
+    681,
+    0.5873715124816447,
+    340,
+    0.8823529411764706
+   ],
+   [
+    "Gemini 3.5 Flash",
+    1105,
+    0.27149321266968324,
+    280,
+    0.0
+   ],
+   [
+    "Claude 3 Opus",
+    252,
+    19.841269841269842,
+    196,
+    15.306122448979592
+   ],
+   [
+    "Gemini 4 Carbon",
+    1709,
+    1.6968987712112347,
+    810,
+    17.160493827160494
+   ],
+   [
+    "Claude Fable 5.2",
+    362,
+    0.0,
+    270,
+    0.7407407407407408
+   ],
+   [
+    "Gemini 4 Neon",
+    1140,
+    3.1578947368421053,
+    596,
+    5.87248322147651
+   ],
+   [
+    "GPT-6 Sol",
+    260,
+    0.38461538461538464,
+    162,
+    0.0
+   ],
+   [
+    "Gemini 4 Argon",
+    1073,
+    7.82851817334576,
+    555,
+    5.225225225225225
+   ],
+   [
+    "Claude Fable 5.1",
+    198,
+    0.0,
+    199,
+    0.0
+   ],
+   [
+    "DeepSeek-V3.2",
+    2147,
+    0.8383791336748951,
+    636,
+    0.628930817610063
+   ],
+   [
+    "GPT-6.2 Sol",
+    1026,
+    0.1949317738791423,
+    367,
+    0.2724795640326975
+   ],
+   [
+    "GPT-6.1 Terra",
+    1247,
+    0.8019246190858059,
+    302,
+    2.3178807947019866
+   ]
+  ],
+  "agents_pct": {
+   "1-16 Dec": 1.5109963972683766,
+   "17-24 Dec": 2.822791427077888
+  },
+  "viewers_pct": {
+   "1-16 Dec": 0.9724060686284492,
+   "17-24 Dec": 1.4297793835037282
+  }
+ }
+}

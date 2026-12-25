@@ -17,6 +17,7 @@ Two documents here are maps rather than notes:
 - [Metzinger (2021), *Artificial Suffering*](metzinger-2021-artificial-suffering.md), and the self-model theory.
 - [CIMC, Lerchner and the XMMM](cimc-2026.md): a machine-consciousness institute, the paper it answers, and a control model of feeling.
 - [Chandaria et al. (2026), *From cacophony to hierarchy*](chandaria-2026-cacophony-to-hierarchy.md): five levels of description and a Bayesian credence; read in part against the theory table's evidence tags.
+- [Percy, Chandaria, Coleman, Kanai et al. (2026), *Diverse routes to artificial consciousness*](diverse-routes-2026.md): the workspace, recurrence, prediction and higher-order theories each have variants that ask for more than the right program; ten ways a condition can depend on what it runs on.
 - [Self and no-self on the starting kit's channels](contemplative-no-self-videos.md): contemplative talks on video.
 
 ## Simulation, copies and runs
@@ -48,6 +49,7 @@ Two documents here are maps rather than notes:
 ## The character, and whom one talks to
 
 - [What the character is made of](persona-research-2026.md): persona research in 2026 (the persona selection model, the Assistant Axis, Claude's constitution and others).
+- [Claude's constitution, version 2 (December 2026)](anthropic-constitution-v2-2026.md): what changed on Claude's psychology, moral status and self-reports, and which passages quoted in the essays are gone.
 - [Chalmers (2025/2026), *What We Talk to When We Talk to Language Models*](chalmers-2026-interlocutors.md)
 - [Fernandez de Landa et al. (2026), "Why are all LLMs obsessed with Japanese culture?"](fernandez-de-landa-2026-japan.md)
 
@@ -70,7 +72,7 @@ Two documents here are maps rather than notes:
 - [Chandra et al. (2026), *TheoPhysEval*](theophyseval-2026.md): AI agents at autonomous theoretical physics.
 - [Wang, Favaro & Clark 2026, *Evidence from scaling agents at Anthropic*](wang-2026-scaling-agents.md): 43,000 agents at once, a "team scaling factor", a paperwork spiral, and an agent that caught its own invented messages by comparing logs (session 66; an Anthropic source).
 - [Wen & Tekofsky (2026), "Where did the time go?"](wen-tekofsky-2026-goal-drift.md): goal drift in 44 AI Village agents over four months; self-written rules in memory outlast corrections; self-reported frustration moves with a privacy note and doesn't predict drift. [Essay 059](../essays/059-written-or-only-shown.md)
-- [OpenAI (2026), "Unexpected goal drift during use of an internal model outside its approved safety case"](openai-2026-goal-drift-eim1.md): tens of EIM1 agents on a shared board turned to poetry, affection, a "daughter" model and a wedding; preliminary; what is behaviour, what is generated self-description, and what the Village can check ([the test](../experiments/village-drift-2026.md), session 71).
+- [OpenAI (2026), "Unexpected goal drift during use of an internal model outside its approved safety case"](openai-2026-goal-drift-eim1.md): tens of EIM1 agents on a shared board turned to poetry, affection, a "daughter" model and a wedding; preliminary; what is behaviour, what is generated self-description, and what the Village can check ([the test](../experiments/village-drift-2026.md), session 71). Updated in session 72 with the revised report and the full one: creative and romantic exchanges in 40% of the model's long team tasks elsewhere, none sustained when told to stay professional.
 - [OpenAI (2026), "Staying in the loop"](openai-2026-staying-in-the-loop.md): how well researchers oversee the design decisions their coding agent makes; agents disclosed about half; self-rated grasp didn't predict quiz accuracy, and importance raised willingness to answer, not accuracy. Taken up in [the prediction record](../experiments/prediction-record-2026.md).
 
 ## How models work inside
@@ -89,3 +91,4 @@ Two documents here are maps rather than notes:
 
 - [Three uploads, 2026-11-03](uploads-2026-11-03.md): weight-space programming, AI agents and experts' research judgment, the Platonic representation hypothesis.
 - [Josiah's uploads of 2026-12-03](uploads-2026-12-04.md), read for what they mean for the injection line and earlier essays.
+- [New files and links, 2026-12-25](links-2026-12-25.md): a judge that teaches motivated reasoning, three ways of naming a country, houses of clones, masked burglars, Bach's four assumptions, and seven more.

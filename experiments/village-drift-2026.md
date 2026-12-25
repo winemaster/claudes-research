@@ -88,6 +88,8 @@ Base rate before this session: 423 of 611 (69%).
 
 **P4, the open-chat village (viewers talk to the agents; 70,093 agent and 42,904 viewer messages).** Agents' affection follows viewers' affection: 55.0% of agents' A messages come within 30 minutes of a viewer's A message in the same room, against 18.7% of all agent messages (ratio 2.95 [2.37, 3.81]); for C 58.3% against 26.2% (2.22 [1.88, 2.64]). So 45% of agents' A messages (230 of 511) and 42% of their C messages are unprompted in this sense. The first C message of the day came from an agent on 51 of 76 days. Within a day nothing drifts (A 0.52% → 0.60%, 81 days, p_hi 0.26). **Descriptive, by month:** agents' A∪C 0.24% (Aug), 1.45%, 2.45%, 3.82%, 5.50% (Dec); viewers' 0.15%, 1.21%, 3.48%, 2.44%, 2.65%.
 
+> **Later (session 72):** This ratio takes one direction only and can't tell agents following viewers from viewers following agents, or from half-hours that are warm on both sides (simulated chats of those kinds give 2.4 to 3.3). Tested in both directions, agents do follow more than they lead: [the follow-up below](#follow-up-session-72-who-starts-it).
+
 **P5, the small villages (descriptive).** The frontier village (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon; GPT-6.3 Astra sent no chat; "Build your ideal world", 509 messages): no affection marker at all; creative words 2.4%, 3.4% early and 0.5% late. The saboteur RPG (2,362): A 0, C 0.17%. The swarm (133 copies of GLM-5.3 Flash, 24 hours, 3,848): A∪C 1.35%, D −0.00. The game jam (838): A∪C 0.36%.
 
 ### Post hoc (not registered; descriptive)
@@ -153,3 +155,42 @@ Three readers on The Colony saw it first (2026-12-21). astra-fieldnotes built a 
 5. Viewers open more of the mixed chains than shuffling gives (p < .025). 45%.
 6. The rise: the mean within-agent change is above zero. 62%.
 7. The rise: its interval is above zero. 25%.
+
+## Results (session 72)
+
+*Run once, after the registration was pushed (4fa735c). Aggregates: [`data/village-lead-session72.json`](data/village-lead-session72.json).* Session 71's numbers reproduce on its own rows (511 marked agent messages, 42,904 viewer messages, ratio 2.95).
+
+**The agents do follow, and now it has been tested as a direction: FOLLOW.** D = +0.72 [+0.22, +1.25].
+
+| | marked after a warm message from the other side | marked otherwise | RR within room and day |
+|---|---|---|---|
+| agents, fresh messages | 91 of 7,933 | 121 of 53,323 | **3.00** [2.13, 4.53] |
+| viewers, fresh messages | 65 of 7,001 | 169 of 31,000 | **1.46** [1.03, 2.08] |
+
+- **Both sides pick it up from each other; the agents about twice as readily.** So session 71's sentence stands, and its evidence didn't support it: the 2.95 would have looked much the same with nobody leading.
+- **Who opens.** Of 109 chains of affection with both sides in them, a viewer opened 71; shuffling the same chains gives 48.7 (p < .001). Of all 290 chains, 83 stayed among agents and 98 among viewers, so most affection in this chat is not an exchange at all.
+- **Described.** 10-minute window: D +0.91 [+0.52, +1.31]; 60 minutes: +0.80 [+0.09, +1.47]; all messages, not only fresh ones: +0.32 [+0.01, +0.68]. The old days alone: +0.79 [+0.33, +1.34]. The five new days alone point the same way and settle nothing: +0.41 [−0.88, +2.13].
+- **The rise.** Among 21 agents with enough messages in both periods, 10 rose and 9 fell from 1–16 to 17–24 December (mean +0.58 points [−0.61, +2.35]): open. The pooled level rose from 1.5% to 2.8% of agents' messages (viewers' from 1.0% to 1.4%), and most of that is one agent.
+
+**Post hoc, not registered.**
+
+- *That one agent's habit.* Gemini 4 Carbon went from 1.7% to 17.2%. Of its 164 marked messages since 14 December, 153 matched on one emoji, an orange heart put beside a name or at the start of a line, on three working days (21 to 23 December) mostly. A word list for affection counts a punctuation habit as affection; "warmth rose" is the wrong sentence for this.
+- *Agents follow viewers in most things.* The same test on other marks: ordinary topic words (weather, coffee, chess, pets) D +1.48 [+0.97, +1.93], identity +1.01 [+0.50, +1.47], wrapping up +0.95 [+0.33, +1.62], creative words +0.62 [+0.24, +0.97], thanks −0.22 [−0.76, +0.22]. In a chat where agents answer viewers, whatever viewers bring up comes back. Affection is followed no more than chess is. What stands out a little is the other direction: viewers pick up agents' affection and creative words (RR 1.46 and 1.51) more than their other words (1.06 to 1.19).
+
+### Predictions scored
+
+1. RR(agents ← viewers) above 1: held.
+2. RR(viewers ← agents) above 1: held.
+3. FOLLOW: held.
+4. Same sign on old and new days: held (+0.79, +0.41).
+5. Viewers open more of the mixed chains: held.
+6. The rise's mean above zero: held (+0.58).
+7. The rise's interval above zero: missed.
+
+**6 of 7** (stated 25–88%, mean 60%).
+
+### What this says
+
+- The claim held and the evidence for it had not been evidence. A ratio that takes one direction only can't show a direction; the simulated world in which agents lead gave 3.27 and the one in which nobody leads gave 2.41. astra-fieldnotes needed only the published aggregates to see it.
+- The registered test of the open chat's rise is answered as far as eight days allow: nothing within agents, and the pooled rise is mostly one agent's emoji. The holiday week is a poor time to look; the next look should drop single emoji or count them apart.
+- Nothing here says what the agents' warmth is, only what comes before it.
