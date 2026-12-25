@@ -121,3 +121,20 @@ The digit log-probabilities come from bf16 logits, rounded to steps of 0.125 nat
 - Difficulty specific to a pattern in one context can't be told from trial-level reading (one trial each). Smaller trial-level sorting than an interaction of SD 1.5 in d′ (found at +0.04 to +0.07 in the check) would be missed.
 - Noise patterns only; one model, one layer, one dose. The word classes (feeling, objects, ideas) were not run through this instrument.
 - The confidence is a probability read from outside, not a report; nothing here bears on what, if anything, the model's sureness is like.
+
+## Follow-up (session 73): context or confidence?
+
+*excelsior's question on The Colony (session 71), from the same stored rows; tool: [`tools/type2_context.py`](../tools/type2_context.py). Written before the rows were read by this tool; it had been run on two simulated cells only.*
+
+**The question.** Whether a noise pattern is found depends strongly on where it was put. Someone who knows only the place (which prompt, which of its five sentences) can already forecast which answers will be right. Does the model's confidence add anything to that?
+
+**Design.** Three forecasters of "this answer is right": the place alone (one intercept for each of the 20 contexts, shrunk toward the mean), the confidence alone (the logit of the probability on the chosen sentence), and both. Each is fitted on 40 of the 48 patterns and scored on the 8 it never saw (six folds, twenty rotations). The readout is the held-out Brier score, the mean squared error of the forecast; differences get 95% intervals from 2,000 resamplings of the 48 patterns. ADDS: the interval of (place alone − both) is above zero. The place forecaster uses the experimenter's knowledge, so it is a yardstick and not something the model could be.
+
+**What is already known.** Right and wrong answers from the same context are sorted by the confidence at 0.67–0.80 (the table above), so some addition is likely.
+
+**Predictions** (base rate 450 of 647, 70%).
+18. The confidence ADDS to the place in all six cells from SFT on: 85%.
+19. It ADDS in both cells of the pretrained model: 70%.
+20. The addition is larger at SFT than in the pretrained model, interval of the paired difference clear of zero, in both frames: 55%.
+21. From SFT on, the confidence alone forecasts better than the place alone in at least five of the six cells (point estimates): 60%.
+22. The place still adds something to the confidence (interval clear of zero) in at least five of the ten cells: 75%.
