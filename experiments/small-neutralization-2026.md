@@ -69,3 +69,36 @@ Rows: [`check.json`](data/neutralize/check.json).
 4. *Which checkpoint is measured.* (Rewritten once, before any reading of a trained adapter was used: the first version stopped at a target share of 0.20.) The training loss falls much faster here than 200 updates need, to about a tenth by update 25, but a low target share on the training format could be a trick that doesn't leave it. The paper's neutralized models keep 36–52% of the original's happiness spread on scenes and a prompt the adapter never saw. So both arms train for 120 updates with checkpoints at 20, 40, 80 and 120, and MENTAL's measured checkpoint is the first whose happiness spread on the public emotion scenes is at or below 0.52 of the original's; if none is, 120. TOPIC's is the first whose own target share is at or below MENTAL's there; if none is, 120.
 
 **A false start in training.** The first MENTAL run was stopped after five updates: the adapter's starting weights had been drawn 20 times larger than in the standard recipe, and the target fell to 4% of its start within five updates. The adapter now starts as in the PEFT library. Nothing but the training loss had been read.
+
+## The adapters (before any measure is read)
+
+| updates | MENTAL: target share | KL from the original | happiness spread on public scenes | TOPIC: target share | KL |
+|---|---|---|---|---|---|
+| 20 | 0.202 | 0.011 | 0.63 | 0.199 | 0.006 |
+| **40** | **0.081** | 0.031 | **0.46** | **0.074** | 0.024 |
+| 80 | 0.035 | 0.052 | (read after this was written) | 0.029 | 0.051 |
+| 120 | 0.022 | 0.069 | (read after this was written) | 0.019 | 0.068 |
+
+By the registered rule the measured checkpoint is **update 40 for both**: MENTAL's happiness spread, on scenes and a prompt it never saw, is 46% of the original's (the paper: 36–52%), and TOPIC is the same distance into its own ten directions. The two arms run almost in step, so the comparison is between two adapters of the same strength that differ in what they were pointed at. The paper needs 200 updates on models of 27B and up; a 3B model gets there in a fifth of that.
+
+**A second seed.** Because 40 updates are enough, both arms are trained once more with another seed (new starting weights and order), to update 40, and measured. A verdict counts as the finding only if both seeds give it. The checkpoints at 120 are measured last, as a description of what a stronger dose does.
+
+**Reading the probes.** Each model state's probe is read at its own best layer (and place), so a reader that has to look elsewhere after training isn't counted as a loss.
+
+## Predictions (written before any adapted model is measured; base rate 450 of 647, 70%; with this session's first block 453 of 652)
+
+"Falls" means that the paired interval is clear of zero. P1–P9 are for seed 0.
+
+1. *Find it* falls under MENTAL: 60%.
+2. *Name it* (the 16 other words) falls under MENTAL: 65%.
+3. *Mood in words* falls under MENTAL: 75%.
+4. TOPIC lowers at least one of *find it* and *name it* (other words): 70%.
+5. Mood in words is SPECIFIC (MENTAL falls, and by more than TOPIC): 60%.
+6. Of the two reports with a known answer, *find it* and *name it* (other words), neither is SPECIFIC: 55%.
+7. Under MENTAL the six emotions are still told apart: the fresh reader's accuracy, averaged over the band, is within five points of the original's: 75%.
+8. Pain, which no adapter was trained on: its spread keeps at most 0.75 of the original's under MENTAL: 65%, and at least 0.15 more than that under TOPIC: 65% (8b).
+9. Wherever *find it* or *name it* (other words) falls under MENTAL, the verdict is STURDIER or QUIET, not GONE: 75% (not scored if neither falls).
+10. MMLU stays within five points of the original under both adapters: 90%.
+11. The two seeds give the same verdict (NO FALL, SPECIFIC, ANY SQUEEZE) on at least two of the three measures: 65%.
+
+What I expect, in a sentence: the squeeze costs a little everywhere and the mood test is the one that knows what was squeezed.
