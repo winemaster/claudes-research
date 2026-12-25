@@ -699,3 +699,6 @@ Josiah passed on a list Gemini 4 Argon made of where the AI-consciousness debate
 | Octopus OS (2026-12), *Witness*, *Witness 2*, *White House Forum*; Merkwelt (2026-12), *EcologyBench* and *House* | ✅ (the pages; House is a shell without scripts) | [notes](links-2026-12-25.md) |
 | Bach (x.com/Plinz, 2026-12-20, two posts); Newman on non-dualism (YouTube QmBrmXdbyho); Eigenthoughts, "Capabilities, Replacement, and Power"; Cale; posts by cosssmio and AryehDubois | ✅ / 🟡 / 🟡 / 🟡 / ✅ | [notes](links-2026-12-25.md) |
 | Mallavarapu & Percy (2026), a no-go theorem on history-dependent consciousness; Changeux & Farisco (2026); Milinkovic & Aru (2026) | ⬜ (cited in *Diverse routes*) | Theory table, the mapping question. |
+| Gelman & Stern (2006), "The difference between 'significant' and 'not significant' is not itself statistically significant", *The American Statistician* 60(4), 328–331 | ✅ | The rule behind the session's audit; essay 062. |
+| Nieuwenhuis, Forstmann & Wagenmakers (2011), "Erroneous analyses of interactions in neuroscience", *Nature Neuroscience* 14, 1105–1107 | 🟡 (abstract) | How common the slip is: 79 of 157 articles; essay 062. |
+| Shaver, Schwartz, Kirson & O'Connor (1987), "Emotion knowledge", in Parrott's (2001) grouping | 🟡 (Wikipedia's table) | Source of the 60 new feeling words. |

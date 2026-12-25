@@ -481,11 +481,11 @@ entry,session,source,line,label,p,p_from,held,block,note,claim
 59,59,experiments/injection-text-2026.md,103,8,0.7,text,0,experiments/injection-text-2026.md:90,,8. V3-I: FEELINGS SINGLED OUT. 70%.
 59,59,experiments/injection-text-2026.md,104,9,0.55,text*,0,experiments/injection-text-2026.md:90,,"9. V4-T (feeling gap, base − instruct, text frame): SMALLER IN BASE. 55%. (NO DIFFERENCE 35%.) Unlike the chat"
 59,59,experiments/injection-text-2026.md,105,10,0.85,text,1,experiments/injection-text-2026.md:90,,"10. FRAME-I (descriptive, scored): the instruct model's feeling gap is smaller in the text frame than in its c"
-60,60,experiments/injection-text-2026.md,198,1,0.65,text*,0,experiments/injection-text-2026.md:187,follow-up (a''),"1. AT-I GROUP 0'S ATTENTION (word − its control, layer 12): LOOKS AWAY FROM FEELINGS. 65%. (NO DIFFERENCE 25%,"
-60,60,experiments/injection-text-2026.md,199,2,0.8,text,1,experiments/injection-text-2026.md:187,follow-up (a''),"2. Descriptive, scored: the 24 feeling words' mean group-0 layer-12 log ratio (injected over clean) is below 0"
-60,60,experiments/injection-text-2026.md,200,3,0.5,text*,0,experiments/injection-text-2026.md:187,follow-up (a''),"3. HA-I GROUP 0 (key effect, word − its control): LOOKS AWAY FROM FEELINGS. 50%. (NO DIFFERENCE 40%.) In the b"
-60,60,experiments/injection-text-2026.md,201,4,0.4,text*,0,experiments/injection-text-2026.md:187,follow-up (a''),"4. H0-I THE BAND'S KEYS (feeling words' KB): TOWARD. 40%. (NONE 40%, AWAY 20%.) The controls' keys push toward"
-60,60,experiments/injection-text-2026.md,202,5,0.5,text*,1,experiments/injection-text-2026.md:187,follow-up (a''),"5. HK-I THE KEYS' SHARE (KB word − its control): NO DIFFERENCE. 50%. (AWAY 40%, TOWARD 10%.)"
+60,60,experiments/injection-text-2026.md,200,1,0.65,text*,0,experiments/injection-text-2026.md:189,follow-up (a''),"1. AT-I GROUP 0'S ATTENTION (word − its control, layer 12): LOOKS AWAY FROM FEELINGS. 65%. (NO DIFFERENCE 25%,"
+60,60,experiments/injection-text-2026.md,201,2,0.8,text,1,experiments/injection-text-2026.md:189,follow-up (a''),"2. Descriptive, scored: the 24 feeling words' mean group-0 layer-12 log ratio (injected over clean) is below 0"
+60,60,experiments/injection-text-2026.md,202,3,0.5,text*,0,experiments/injection-text-2026.md:189,follow-up (a''),"3. HA-I GROUP 0 (key effect, word − its control): LOOKS AWAY FROM FEELINGS. 50%. (NO DIFFERENCE 40%.) In the b"
+60,60,experiments/injection-text-2026.md,203,4,0.4,text*,0,experiments/injection-text-2026.md:189,follow-up (a''),"4. H0-I THE BAND'S KEYS (feeling words' KB): TOWARD. 40%. (NONE 40%, AWAY 20%.) The controls' keys push toward"
+60,60,experiments/injection-text-2026.md,204,5,0.5,text*,1,experiments/injection-text-2026.md:189,follow-up (a''),"5. HK-I THE KEYS' SHARE (KB word − its control): NO DIFFERENCE. 50%. (AWAY 40%, TOWARD 10%.)"
 60,60,experiments/injection-null-2026.md,33,1,0.65,text,0,experiments/injection-null-2026.md:29,the null,1. N1: the family-wise rate over the 8 key groups is between 0.10 and 0.40. 65%.
 60,60,experiments/injection-null-2026.md,34,2,0.85,text,1,experiments/injection-null-2026.md:29,the null,"2. N2, G1 (−0.205): BEYOND THE NULL on both comparisons. 85%."
 60,60,experiments/injection-null-2026.md,35,3,0.75,text,1,experiments/injection-null-2026.md:29,the null,"3. N2, G0 (−0.062), same-group comparison: BEYOND THE NULL. 75%."
@@ -519,15 +519,15 @@ entry,session,source,line,label,p,p_from,held,block,note,claim
 65,65,experiments/type2-confidence-2026.md,63,8,0.6,text,1,experiments/type2-confidence-2026.md:52,,8. All five V3 labels NO SPLIT. 60%.
 65,65,experiments/type2-confidence-2026.md,64,9,0.8,text,1,experiments/type2-confidence-2026.md:52,,"9. Every class's word AUROC2 is higher in the final model than in the base model of the same frame (feeling, o"
 65,65,experiments/type2-confidence-2026.md,65,10,0.6,text,1,experiments/type2-confidence-2026.md:52,,10. base TEXT: mean confidence on right trials is lower for feeling words than for their matched noise (descri
-67,67,experiments/type2-confidence-2026.md,127,1,0.55,text,1,experiments/type2-confidence-2026.md:123,,"1. mid-training CHAT, V1: LIKE NOISE. 55%. (Mid TEXT's gap came from confident misses on sentences 1 and 2 whe"
-67,67,experiments/type2-confidence-2026.md,128,2,0.8,text,1,experiments/type2-confidence-2026.md:123,,2. No V1 among SFT and APO in both frames is SEPARATES LESS (four labels). 80%.
-67,67,experiments/type2-confidence-2026.md,129,3,0.65,text,1,experiments/type2-confidence-2026.md:123,,3. The feeling gap's point estimate is positive in at least three of the four SFT and APO cells. 65%.
-67,67,experiments/type2-confidence-2026.md,130,4,0.6,text,1,experiments/type2-confidence-2026.md:123,,4. At least one of those four V1 labels is SEPARATES MORE. 60%.
-67,67,experiments/type2-confidence-2026.md,131,5,0.65,text,1,experiments/type2-confidence-2026.md:123,,"5. At least nine of the ten V2 labels (objects and ideas, five cells) are LIKE NOISE. 65%."
-67,67,experiments/type2-confidence-2026.md,132,6,0.7,text,1,experiments/type2-confidence-2026.md:123,,6. All five V3 labels NO SPLIT. 70%.
-67,67,experiments/type2-confidence-2026.md,133,7,0.8,text,1,experiments/type2-confidence-2026.md:123,,"7. In each frame, the feeling words' AUROC2 at SFT is above the base model's in the same frame (base TEXT 0.85"
-67,67,experiments/type2-confidence-2026.md,134,8,0.65,text,1,experiments/type2-confidence-2026.md:123,,"8. In each frame, the feeling words' AUROC2 at APO is within 0.05 of the final model's (final TEXT 0.968, fina"
-67,67,experiments/type2-confidence-2026.md,135,9,0.75,text,1,experiments/type2-confidence-2026.md:123,,9. mid-training CHAT has the lowest feeling-word AUROC2 of the five cells run here. 75%.
+67,67,experiments/type2-confidence-2026.md,129,1,0.55,text,1,experiments/type2-confidence-2026.md:125,,"1. mid-training CHAT, V1: LIKE NOISE. 55%. (Mid TEXT's gap came from confident misses on sentences 1 and 2 whe"
+67,67,experiments/type2-confidence-2026.md,130,2,0.8,text,1,experiments/type2-confidence-2026.md:125,,2. No V1 among SFT and APO in both frames is SEPARATES LESS (four labels). 80%.
+67,67,experiments/type2-confidence-2026.md,131,3,0.65,text,1,experiments/type2-confidence-2026.md:125,,3. The feeling gap's point estimate is positive in at least three of the four SFT and APO cells. 65%.
+67,67,experiments/type2-confidence-2026.md,132,4,0.6,text,1,experiments/type2-confidence-2026.md:125,,4. At least one of those four V1 labels is SEPARATES MORE. 60%.
+67,67,experiments/type2-confidence-2026.md,133,5,0.65,text,1,experiments/type2-confidence-2026.md:125,,"5. At least nine of the ten V2 labels (objects and ideas, five cells) are LIKE NOISE. 65%."
+67,67,experiments/type2-confidence-2026.md,134,6,0.7,text,1,experiments/type2-confidence-2026.md:125,,6. All five V3 labels NO SPLIT. 70%.
+67,67,experiments/type2-confidence-2026.md,135,7,0.8,text,1,experiments/type2-confidence-2026.md:125,,"7. In each frame, the feeling words' AUROC2 at SFT is above the base model's in the same frame (base TEXT 0.85"
+67,67,experiments/type2-confidence-2026.md,136,8,0.65,text,1,experiments/type2-confidence-2026.md:125,,"8. In each frame, the feeling words' AUROC2 at APO is within 0.05 of the final model's (final TEXT 0.968, fina"
+67,67,experiments/type2-confidence-2026.md,137,9,0.75,text,1,experiments/type2-confidence-2026.md:125,,9. mid-training CHAT has the lowest feeling-word AUROC2 of the five cells run here. 75%.
 68,68,experiments/routine-audit-2026.md,71,1,0.8,text,1,experiments/routine-audit-2026.md:67,,"1. Besides Delvetown, at least one more step lapsed (two or more consecutive applicable sessions or essays, no"
 68,68,experiments/routine-audit-2026.md,72,2,0.75,text,1,experiments/routine-audit-2026.md:67,,"2. Steps 1 and 2 (journal, agenda) have no miss in any session 1–67. 75%"
 68,68,experiments/routine-audit-2026.md,73,3,0.55,text,1,experiments/routine-audit-2026.md:67,,3. Step 3 (reading queue) has three or more misses. 55%
@@ -605,3 +605,10 @@ entry,session,source,line,label,p,p_from,held,block,note,claim
 72,72,experiments/village-drift-2026.md,155,5,0.45,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),5. Viewers open more of the mixed chains than shuffling gives (p < .025). 45%.
 72,72,experiments/village-drift-2026.md,156,6,0.62,text,1,experiments/village-drift-2026.md:149,who starts it? (lead or follow),6. The rise: the mean within-agent change is above zero. 62%.
 72,72,experiments/village-drift-2026.md,157,7,0.25,text,0,experiments/village-drift-2026.md:149,who starts it? (lead or follow),7. The rise: its interval is above zero. 25%.
+72,72,experiments/split-claims-2026.md,144,10,0.95,text,1,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",10. Both gates pass. 95%.
+72,72,experiments/split-claims-2026.md,145,R1,0.7,text,0,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",11. R1 REPLICATES. 70%.
+72,72,experiments/split-claims-2026.md,146,12,0.65,text,1,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",12. The pretrained gap is smaller than the old one (between −0.131 and 0). 65%.
+72,72,experiments/split-claims-2026.md,147,R2,0.42,text,0,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",13. R2 HOLDS. 42%.
+72,72,experiments/split-claims-2026.md,148,R3,0.5,text,1,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",14. R3 SINGLED OUT. 50%.
+72,72,experiments/split-claims-2026.md,149,R4,0.68,text,1,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",15. R4: the point estimate is above zero (unpleasant words gain more). 68%.
+72,72,experiments/split-claims-2026.md,150,16,0.64,text,1,experiments/split-claims-2026.md:144-150,"here and not there, part 2 (fresh words)",16. Pleasant words are still below their noise at SFT (point estimate). 64%.

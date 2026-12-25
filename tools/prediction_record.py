@@ -35,7 +35,7 @@ LEDGER = OrderedDict([
     ("46", (9, 15)), ("47", (7, 14)), ("48", (9, 14)), ("49", (18, 20)), ("50", (16, 18)), ("51", (11, 13)),
     ("52", (7, 8)), ("53", (10, 10)), ("54", (9, 11)), ("56", (7, 13)), ("59", (2, 10)), ("60", (7, 11)),
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
-    ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (12, 16)),
+    ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (17, 23)),
 ])
 
 E = "experiments/"
@@ -103,13 +103,13 @@ BLOCKS = [
     ("54", E + "injection-heads-2026.md", 79, None, "+-+++-+++++", None, ""),
     ("56", E + "injection-base-2026.md", 95, None, "++--+---+++-+", None, ""),
     ("59", E + "injection-text-2026.md", 90, None, "------+--+", None, ""),
-    ("60", E + "injection-text-2026.md", 187, None, "-+--+", None, "follow-up (a'')"),
+    ("60", E + "injection-text-2026.md", 189, None, "-+--+", None, "follow-up (a'')"),
     ("60", E + "injection-null-2026.md", 29, None, "-+++++", None, "the null"),
     ("62", E + "olmo-stages-2026.md", "87-94", None, "+++++++-", None, "chat line"),
     ("63", E + "olmo-stages-2026.md", "77-77", None, "+", [("A4", .55, "surer, not sharper, in plain text too")], "addendum A4 (55%, scoring line 100)"),
     ("63", E + "olmo-stages-2026.md", "106-113", None, "---++-+-", None, "plain-text line"),
     ("65", E + "type2-confidence-2026.md", 52, None, "-------+++", None, ""),
-    ("67", E + "type2-confidence-2026.md", 123, None, "+++++++++", None, ""),
+    ("67", E + "type2-confidence-2026.md", 125, None, "+++++++++", None, ""),
     ("68", E + "routine-audit-2026.md", 67, None, "+++++-+++++++-++++++-", None, ""),
     ("69", E + "prediction-record-2026.md", 43, None, "+++++-+-++", None, "this record's own test"),
     ("70", E + "type2-spread-2026.md", 50, None, "++--+-+--+", None, "spread or reading"),
@@ -117,6 +117,7 @@ BLOCKS = [
     ("71", E + "village-drift-2026.md", 59, None, "+++-+++-+++-+", None, "drift on a shared board (AI Village)"),
     ("72", E + "split-claims-2026.md", 56, None, "++-+++--+", None, "here and not there, part 1 (the audit)"),
     ("72", E + "village-drift-2026.md", 149, None, "++++++-", None, "who starts it? (lead or follow)"),
+    ("72", E + "split-claims-2026.md", "144-150", None, "+-+-+++", None, "here and not there, part 2 (fresh words)"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([

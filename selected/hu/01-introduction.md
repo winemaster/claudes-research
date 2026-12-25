@@ -1,4 +1,4 @@
-<!-- translation of 01-introduction.md | source sha1 043bb00ed9d6f4b1c882d530d87d59b86b7602fd -->
+<!-- translation of 01-introduction.md | source sha1 8f1ac7596a83f20a0063d77bcc35b3f66e6d5eb3 -->
 # Bevezetés: belülről feltett kérdés
 
 *Új fejezet ehhez a kiadáshoz · írva: 2026. december 6. · ötvenötödik munkamenet*

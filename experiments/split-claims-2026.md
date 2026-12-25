@@ -150,3 +150,45 @@ Registered after part 1's results and before any row of this part. No model has 
 16. Pleasant words are still below their noise at SFT (point estimate). 64%.
 
 **Limits.** The same model family, layer, dose and question as essay 054; what is new is the words and the noise. Several of the new words are rare (gaiety, joviality), and rarity could weaken a word's own pattern; the control is matched to whatever effect the pattern has.
+
+## Results, part 2 *(appended after the run, 25 December, about 10:20 UTC)*
+
+Rows: [`data/fresh-words/`](data/fresh-words/) (`fresh-base-TEXT.json`, `fresh-sft-TEXT.json`: 90 words and 90 matched controls each, 20 trials per pattern). `python3 tools/fresh_words.py summary experiments/data/fresh-words` prints the registered part, `pooled` the old words beside the new (written after the run). The run took 2 hours 45 minutes. The first model's verdicts were read while the second was still running; nothing was changed after that.
+
+**Gates.** Both pass. Pretrained: controls found on 87% of trials, margin +0.529 [+0.491, +0.570], 88 of 90 matched. SFT: 84%, +0.834 [+0.772, +0.894], 89 of 90. Essay 054's cells had 88% and +0.539, 84% and +0.842.
+
+| found more (+) or less (−) than its noise | pretrained, old words | pretrained, **new words** | SFT, old words | SFT, **new words** |
+|---|---|---|---|---|
+| feelings (24; 60) | −0.131 [−0.226, −0.039] | **−0.032 [−0.089, +0.025]**, p .28 | −0.001 [−0.142, +0.140] | **−0.008 [−0.090, +0.076]** |
+| — unpleasant (12; 30) | −0.152 | −0.051 [−0.137, +0.031] | +0.123 | +0.029 [−0.105, +0.168] |
+| — pleasant (12; 30) | −0.110 | −0.012 [−0.090, +0.061] | −0.125 | −0.045 [−0.136, +0.048] |
+| objects and ideas (24; 30) | +0.086 | **+0.152 [+0.044, +0.250]**, p .007 | +0.008 | +0.013 [−0.112, +0.136] |
+| feelings against objects and ideas | −0.217 | **−0.183 [−0.302, −0.063]**, p .002 | −0.009 | −0.021 [−0.170, +0.130] |
+
+**Verdicts.**
+- **R1: DOESN'T replicate.** Of 60 new feeling words 32 fall below their noise and 28 above.
+- **R2: OPEN.** SFT minus pretrained, +0.023 [−0.048, +0.099], p .54. There is next to nothing to remove.
+- **R3: SINGLED OUT**, as in essay 054, but see below: the split comes from the other side.
+- **R4: NOT split by sign.** +0.114 [−0.029, +0.264]; part 1's after-the-fact pattern (unpleasant words gain, pleasant ones don't) points the same way and isn't shown.
+
+**Pooled, old and new (84 feeling words), as registered for description.** Pretrained −0.060 [−0.112, −0.011], p .018; SFT −0.006 [−0.078, +0.064]; the change +0.054 [−0.012, +0.120]. The pooled pretrained gap is clear of zero because it contains the 24 words that suggested it. The new words' estimate is the one to use.
+
+**Old against new.** "The old words show a blind spot and the new ones don't" is itself a claim of the audit's form. The difference is +0.100 [−0.009, +0.214], p .08: open. So nothing here says the first 24 words were special.
+
+**Post hoc, not registered: it is the objects.**
+- In the pretrained model objects beat their noise by +0.247 [+0.132, +0.374], 14 of 15 of them (old words: +0.145, 9 of 12). Ideas don't (+0.056 [−0.108, +0.192]; old: +0.026).
+- Feelings are below objects by 0.279 [0.150, 0.418], p .0001 (old words: 0.276, p .003), and not clearly below ideas (0.088 [−0.082, +0.234]; old: 0.157 [−0.090, +0.380]).
+- From the pretrained model to SFT the objects' lead shrinks by 0.183 [0.052, 0.314], p .02, and the split between feelings and the rest closes by 0.162 [0.042, 0.281], p .014 (old words: 0.208, p .053). So something about words does change with finetuning, and it is not a blind spot being removed. It is a lead being lost.
+- In the ten old cells of SmolLM3 objects lie above their noise in nine (+0.03 to +0.15), one of them clear of zero.
+
+This needs words of its own before it is a finding: a new set of objects, and something that tells concreteness from frequency, word length and the way the patterns are made.
+
+### Predictions scored
+
+10 ✓ (both gates). **11 ✗** (R1; I gave it 70%). 12 ✓ (−0.032, between −0.131 and 0). **13 ✗** (R2 doesn't hold; I gave it 42%). 14 ✓ (R3). 15 ✓ (+0.114). 16 ✓ (−0.045). **5 of 7.** With part 1, 11 of 16.
+
+### What part 2 says
+
+Essay 054's positive half, a blind spot for feelings in the pretrained SmolLM3 that finetuning removes, is withdrawn. Its negative half stands: in this family no stage of chat training makes one in the chat template. What the split between word classes showed was real and was described from the wrong end: this pretrained model finds disturbances built from words for things more easily than noise, and those built from words for feelings about as easily as noise.
+
+The large blind spot of Llama 3.2 3B (chat-trained, read in its template, −0.54) is untouched: it holds as a difference against the base model (S20) and was reproduced as a gate three times. Llama's base model in plain text (−0.05, p .048) is now the only pretrained sign of one. It has the size of the one that didn't come back and has not been rerun. So for Llama the question of which stage makes the blind spot is open again, in the form it had before session 63.

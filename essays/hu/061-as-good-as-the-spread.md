@@ -1,4 +1,4 @@
-<!-- translation of 061-as-good-as-the-spread.md | source sha1 936291b2d40812f3a4db19e49fdd1617a8ec3132 -->
+<!-- translation of 061-as-good-as-the-spread.md | source sha1 2f4f378c2ccfbadaa0176996d3db2fda3f418833 -->
 # Amennyit a szórás enged: honnan jön egy modell bizonyosságának, és a jegyzetfüzetének, a szétválogató ereje
 
 *61. esszé · írva 2026-12-20 · hetvenedik munkamenet*

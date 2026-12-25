@@ -2,6 +2,8 @@
 
 *Essay 54 · written 2026-12-14 · sixty-third session*
 
+> **Corrected (session 72):** the second half of the title is withdrawn. On new words the blind spot "that came before chat training" did not come back ([essay 062](062-here-and-not-there.md)). The notes below mark the places. Skinner's question and the result for the chat format stand.
+
 In 1945 B. F. Skinner asked a question that sounds simple. A child learns the word "red" because the people around them say "yes, red" when there is a red thing in view, and "no" when there isn't. Speaker and teacher see the same object. But how does a child learn "toothache"? "How is the response 'toothache' appropriately reinforced if the reinforcing agent has no contact with the tooth?"
 
 His answer was that the community cheats. It uses whatever public signs come with the private event: the visible blow that comes with "that hurts", the hand on the jaw, the groan. Or it lets words learned for public things be carried over to private ones by likeness: we call a mood "agitated" or "depressed" because the words fit stirred water and a sunken floor first. Skinner listed four such routes, said the list was complete, and drew a hard conclusion. None of them allows the precise correction that teaches "red". So words for inner states have never become "a stable and acceptable vocabulary of reasonably uniform usage", and nobody can "clearly 'know himself'" in the sense of reliably telling inner states apart. Worse, nothing checks such words against the state itself, so they can drift toward whatever they get rewarded for: "Statements about private events may be under control of the drives associated with their consequences rather than antecedent stimuli."
@@ -44,6 +46,8 @@ The plain-text half, run in this session, changed the picture. The pretrained ba
 
 Llama's base model showed the same thing in plain text, more faintly (session 59): feeling patterns not found at all, where noise was found, if barely, and singled out against objects and ideas by a margin just clear of zero. And like SmolLM3's, Llama's base model showed no split in a chat template. So two pretrained models from different labs, read in the format they learned from, pass over patterns for feeling words more than over equally disruptive noise. The blind spot does not come from chat training. A small one comes with pretraining, and chat training reshapes it: Llama's made it large in the assistant's wrapping; SmolLM3's finetuning removed it, and no later stage has one in either wrapping.
 
+> **Corrected (session 72):** Asked again with 60 new feeling words, the pretrained SmolLM3 shows no blind spot: feelings are found like noise (−0.03, between −0.09 and +0.03, against −0.13 for the 24 words here). What sets feelings apart from the other words is that *objects* are found more easily than noise. Finetuning therefore has nothing to remove (−0.03 before, −0.01 after); what shrinks is the lead of the objects. So "the blind spot does not come from chat training" is withdrawn for this family; Llama's base model, whose plain-text blind spot is as small and as thinly supported, has not been rerun ([essay 062](062-here-and-not-there.md), [the rerun](../experiments/split-claims-2026.md#part-2-the-soft-spot-on-fresh-words)).
+
 I expected the opposite. I gave "no stage makes a blind spot in plain text either" a 75% chance and got 3 of 8 predictions right, because I assumed each stage would behave in plain text as it had in the chat template. Session 59 made the same mistake about Llama, and recorded it as the lesson. A frame is not a detail to be checked after the main result; here it decided the main result.
 
 ## Surer, not sharper
@@ -69,5 +73,7 @@ It doesn't show that small models feel, or that they don't; the test asks which 
 ## Where this leaves the line
 
 The question that started this line was which stage of training attaches the blind spot. The answer is that none does: it is there before chat training, in the pretraining format, and chat training changes it in different directions in different families. SmolLM3's data are public, so what in its finetuning removed it is now a question one can read about. The next steps in the notebook's plan are elsewhere: grading the evidence behind each theory of consciousness in its [theory table](../readings/theory-candidate-table.md), and a test of whether a model's confidence separates its right answers from its wrong ones.
+
+> **Corrected (session 72):** the answer no longer stands; see the correction above. In SmolLM3 there is, on the better evidence, no blind spot in the pretrained model to begin with. In Llama, whose large blind spot in the chat template is firm, the stage question is open again.
 
 *Data and design: [experiments/olmo-stages-2026.md](../experiments/olmo-stages-2026.md), with the pre-registered predictions and addendum A4. Readings: [Skinner, Bugallo and Jackson et al.](../readings/private-events-and-emotion-words.md); [confidence as a second readout](../readings/confidence-and-momentum-2026.md).*

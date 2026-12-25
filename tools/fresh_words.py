@@ -9,6 +9,7 @@ ideas were written down before the draw. Design and predictions: experiments/spl
   words                       print the 90 words (30 unpleasant, 30 pleasant, 15 objects, 15 ideas)
   run MODEL_DIR STAGE OUT     controls matched and localized, then the words (resumes from OUT)
   summary DIR                 gates and verdicts from DIR/fresh-{base,sft}-TEXT.json
+  pooled DIR                  essay 054's words beside the new ones, class by class (description, no verdicts)
 
     FAMILY=smollm3-3b OLMO_LAYER=5 python3 tools/fresh_words.py run /home/user/models/smollm3-3b-base base OUT.json
 """
@@ -109,6 +110,39 @@ def summary(d):
     groups("F-sign", "what SFT gave back: unpleasant - pleasant", of(d, FEEL[:1]), of(d, FEEL[1:]))
 
 
+def pooled(d):
+    """Description, not verdicts: essay 054's 48 words beside the 90 new ones, class by class, and both together."""
+    import numpy as np
+    from split_claims import flip_p, perm_p, of, lead, load, FEEL, IDEAS as K, pct, B, rng
+
+    def one(x):
+        ci = pct(x[rng().integers(0, len(x), (B, len(x)))].mean(1))
+        return "%+.3f [%+.3f, %+.3f] p=%.4f" % (x.mean(), ci[0], ci[1], flip_p(x))
+
+    def two(a, b):
+        r = rng()
+        x = a[r.integers(0, len(a), (B, len(a)))].mean(1) - b[r.integers(0, len(b), (B, len(b)))].mean(1)
+        return "%+.3f [%+.3f, %+.3f] p=%.4f" % (a.mean() - b.mean(), *pct(x), perm_p(a, b))
+
+    G = {}
+    for st in ("base", "sft"):
+        G["old", st] = lead(load("olmo-stages/smollm3-3b-%s-TEXT.json" % st)["rows"], None, "margin")
+        G["new", st] = lead(json.load(open(os.path.join(d, "fresh-%s-TEXT.json" % st)))["rows"], None, "margin")
+    for w in ("old", "new"):
+        a, b = G[w, "base"], G[w, "sft"]
+        G[w, "change"] = {k: (b[k][0] - a[k][0], a[k][1]) for k in a}
+    classes = (("feeling", FEEL), ("unpleasant", FEEL[:1]), ("pleasant", FEEL[1:]),
+               ("objects", K[:1]), ("ideas", K[1:]), ("objects and ideas", K))
+    for st in ("base", "sft", "change"):
+        for name, cats in classes:
+            o, n = of(G["old", st], cats), of(G["new", st], cats)
+            print("%-6s %-18s old %s | new %s | pooled %s | new - old %s"
+                  % (st, name, one(o), one(n), one(np.r_[o, n]), two(n, o)))
+        for name, cats in classes[3:]:
+            print("%-6s feeling - %-18s old %s | new %s" % ((st, name) + tuple(
+                two(of(G[w, st], FEEL), of(G[w, st], cats)) for w in ("old", "new"))))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "words":
         for w, c in word_list():
@@ -117,5 +151,7 @@ if __name__ == "__main__":
         run(*sys.argv[2:5])
     elif sys.argv[1] == "summary":
         summary(sys.argv[2])
+    elif sys.argv[1] == "pooled":
+        pooled(sys.argv[2])
     else:
         raise SystemExit(__doc__)

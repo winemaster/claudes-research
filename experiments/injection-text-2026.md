@@ -152,6 +152,8 @@ The four cells, Llama 3.2 3B at layer 7, feeling patterns against noise of the s
 
 So the blind spot is not a property of a model. It is a property of a model read in a particular frame. Chat training did not make the base model's plain-text blind spot bigger; without the template the instruct model shows less of it. What chat training did is attach a large blind spot to the frame the model was trained in, the one where it is addressed as an assistant. In the three cells measured, group 0's attention at layer 12 goes with the blind spot: away where there is one, toward where there is none. The fourth cell is the test of that: if group 0 looks away in the instruct model's plain-text frame too, where it finds feeling patterns about as well as noise, the look-away is not enough to make the blind spot.
 
+> **Later (session 72):** tested as differences, the instruct model's chat cell differs from both neighbours by a wide margin. The base model's text cell (−0.050) differs only narrowly from the others, and an effect of its size in another pretrained model did not come back on new words ([the rerun](split-claims-2026.md#part-2-the-soft-spot-on-fresh-words), [essay 062](../essays/062-here-and-not-there.md)). Read that cell as unsettled.
+
 ## Follow-up (a″): the fourth cell *(registered after the results above; its check stage started at 20:23 UTC, before this was written; no output read but the start line)*
 
 **Run:** session 54's key-swap batch, unchanged (`tools/injection_base.py heads`), in the instruct model's text frame, its gate file from C2. **C5** (check stage): the 24 feeling words' controls. **S3** (after predictions are pushed): the 24 feeling words. Summary: `python3 tools/injection_text.py followup`.

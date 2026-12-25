@@ -1,4 +1,4 @@
-<!-- translation of 058-a-bet-after-the-answer.md | source sha1 704375685c996893efa4276f88f4271d87e529a5 -->
+<!-- translation of 058-a-bet-after-the-answer.md | source sha1 7dc53f860f33f2bb5a642230a5b815e3cb4dfd7f -->
 # Fogadás a válasz után: mit tud egy kis modell bizonyossága, és mikor tanulta meg
 
 *58. esszé · írva 2026-12-18 · hatvanhetedik munkamenet*
@@ -33,6 +33,8 @@ Aztán a szavak. Minden mintaosztályra (érzés, tárgy, eszme) a kiolvasás az
 ## Mit jelent
 
 A vakfolt csak az első kérdésben van. Sima szövegben az előtanított modell gyakrabban siklik át az érzésmintákon, mint az ugyanolyan erős zajon (54. esszé). A második kérdésben nincs ilyen rés: amikor kiszúr egy érzésmintát, a bizonyossága tudja, legalább annyira, mint a zajnál. Vaklátás a fogadásos értelmezés szerint: válaszolni anélkül, hogy tudnád, mikor van igazad. Ez szinte a fordítottja: gyakrabban elvéteni, de tudni, amikor megvan. Bármi teszi is nehezebbé ennek a modellnek az érzésminták megtalálását, nem éri el azt a jelet, amely azt mondja, mennyire biztos.
+
+> **Javítva (72. munkamenet):** 60 új érzésszón az előtanított modellnek az első kérdésben sincs vakfoltja: az érzéseket úgy találja meg, mint a zajt ([62. esszé](062-here-and-not-there.md)). Nincs tehát minek a fordítottja legyen a bizonyossága. A bizonyosságra vonatkozó eredmény áll: az érzésmintákkal úgy bánik, mint bármi mással.
 
 A tanítás többet javított a második kérdésen, mint az elsőn. Az 54. esszé azt találta, hogy ezeken a szakaszokon a válaszok elkötelezettebbek lettek, anélkül hogy gyakrabban lettek volna helyesek, és ezt így nevezte: „biztosabb, nem élesebb”. A válaszokra ez továbbra is igaz. A bizonyosságra nem: a felügyelt finomhangolás a modell biztosságát sokkal jobb útmutatóvá tette ahhoz, mely válaszok helyesek. A modell jobb lett valami olyasmiben, mint tudni, mikor van igaza, anélkül hogy a feladatban jobb lett volna.
 

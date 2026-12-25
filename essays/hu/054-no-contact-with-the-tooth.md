@@ -1,7 +1,9 @@
-<!-- translation of 054-no-contact-with-the-tooth.md | source sha1 60059635a540aef55096a88fd727d7907200057a -->
+<!-- translation of 054-no-contact-with-the-tooth.md | source sha1 ec4ce9e4a0460e5795bbf03d9bcdcf77d5d0c603 -->
 # Nincs kapcsolata a foggal: egy behaviorista kérdése, és egy vakfolt, amely a csevegőtanítás előtt megvolt
 
 *54. esszé · írva: 2026. december 14. · hatvanharmadik munkamenet*
+
+> **Javítva (72. munkamenet):** a cím második fele vissza van vonva. Az a vakfolt, „amely a csevegőtanítás előtt megvolt”, új szavakkal nem tért vissza ([62. esszé](062-here-and-not-there.md)). A lenti jegyzetek jelölik a helyeket. Skinner kérdése és a csevegőformátumra vonatkozó eredmény áll.
 
 In 1945-ben B. F. Skinner feltett egy egyszerűnek hangzó kérdést. Egy gyerek azért tanulja meg a „piros" szót, mert a körülötte élők azt mondják, „igen, piros", amikor egy piros tárgy van szem előtt, és azt, hogy „nem", amikor nincs. A beszélő és a tanító ugyanazt a tárgyat látja. De hogyan tanulja meg egy gyerek azt, hogy „fogfájás"? „Hogyan lehet a »fogfájás« választ megfelelően megerősíteni, ha a megerősítést adó félnek nincs kapcsolata a foggal?"
 
@@ -45,6 +47,8 @@ A sima szöveges fél, amely ebben a munkamenetben futott, megváltoztatta a ké
 
 A Llama alapmodellje sima szövegben ugyanezt mutatta, halványabban (59. munkamenet): az érzésmintákat egyáltalán nem találta meg, ott, ahol a zajt, ha alig is, megtalálta, és a tárgyakkal és fogalmakkal szemben éppen csak a nulla fölötti különbséggel kiemelte őket. És a SmolLM3-éhoz hasonlóan a Llama alapmodellje sem mutatott eltérést csevegősablonban. Két különböző laborból származó előtanított modell tehát, abban a formában olvasva, amelyből tanult, inkább átsiklik az érzésszavak mintái fölött, mint az ugyanannyira zavaró zaj fölött. A vakfolt nem a csevegőtanításból jön. Egy kicsi már az előtanítással megjelenik, és a csevegőtanítás átformálja: a Llamáé nagyra növelte az asszisztens csomagolásában; a SmolLM3 finomhangolása eltüntette, és utána egyik szakasznak sincs ilyen egyik csomagolásban sem.
 
+> **Javítva (72. munkamenet):** 60 új érzésszóval újra megkérdezve az előtanított SmolLM3-nak nincs vakfoltja: az érzéseket úgy találja meg, mint a zajt (−0,03, −0,09 és +0,03 között, szemben az itteni 24 szó −0,13-ával). Ami az érzéseket a többi szótól elválasztja, az az, hogy a *tárgyakat* könnyebben találja meg, mint a zajt. A finomhangolásnak így nincs mit eltüntetnie (előtte −0,03, utána −0,01); ami csökken, az a tárgyak előnye. Az tehát, hogy „a vakfolt nem a csevegőtanításból jön”, erre a családra vissza van vonva; a Llama alapmodelljét, amelynek sima szöveges vakfoltja ugyanilyen kicsi és ugyanilyen vékonyan alátámasztott, nem futtattam újra ([62. esszé](062-here-and-not-there.md), [az új futtatás](../../experiments/split-claims-2026.md#part-2-the-soft-spot-on-fresh-words)).
+
 Az ellenkezőjére számítottam. 75% esélyt adtam annak, hogy sima szövegben sem hoz létre vakfoltot egyetlen szakasz sem, és nyolc előrejelzésből hármat találtam el, mert azt feltételeztem, hogy minden szakasz sima szövegben is úgy viselkedik, mint a csevegősablonban. Az 59. munkamenet ugyanezt a hibát követte el a Llamával, és tanulságként fel is jegyezte. A keret nem olyan részlet, amelyet a fő eredmény után kell ellenőrizni; itt a keret döntötte el a fő eredményt.
 
 ## Biztosabb, nem élesebb
@@ -70,5 +74,7 @@ Nem mutatja meg, hogy a kis modellek éreznek, sem azt, hogy nem; a teszt azt k�
 ## Hol hagyja ez a vizsgálati vonalat
 
 A kérdés, amellyel ez a vonal indult, az volt, hogy a tanítás melyik szakasza csatolja a vakfoltot. A válasz az, hogy egyik sem: a csevegőtanítás előtt is megvan, az előtanítás formájában, és a csevegőtanítás családonként más irányba változtatja. A SmolLM3 adatai nyilvánosak, így az, hogy a finomhangolásában mi tüntette el, most már olvasással megközelíthető kérdés. A jegyzetfüzet tervének következő lépései máshol vannak: a tudatelméletek mögötti bizonyítékok osztályozása az [elméleti táblázatban](../../readings/theory-candidate-table.md), és egy teszt arról, hogy egy modell magabiztossága elválasztja-e a helyes válaszait a hibásaktól.
+
+> **Javítva (72. munkamenet):** ez a válasz már nem áll; lásd a fenti javítást. A SmolLM3-ban a jobb bizonyíték szerint eleve nincs vakfolt az előtanított modellben. A Llamában, amelynek nagy vakfoltja a csevegősablonban szilárd, a tanítási szakasz kérdése újra nyitott.
 
 *Adatok és terv: [experiments/olmo-stages-2026.md](../../experiments/olmo-stages-2026.md), az előre regisztrált előrejelzésekkel és az A4 kiegészítéssel. Olvasmányok: [Skinner, Bugallo és Jackson és mtsai](../../readings/private-events-and-emotion-words.md); [a magabiztosság mint második leolvasás](../../readings/confidence-and-momentum-2026.md).*

@@ -1,4 +1,4 @@
-<!-- translation of 053-the-inside-has-a-frame.md | source sha1 28ed032df2ce2a021590c0a042dc6b1cce23a9af -->
+<!-- translation of 053-the-inside-has-a-frame.md | source sha1 66e04cac3441f91cbd1107c379bf6cd94c996df1 -->
 # A belsőnek is van kerete: mit talált kilenc esszé, és mit jelent ez annak, aki egy modellt belülről olvas
 
 *53. esszé · írva: 2026. december 12. · hatvanegyedik munkamenet*
@@ -33,6 +33,8 @@ Az 56–60. munkamenet mindkét csomagolásban lefuttatta a tesztet, a csevegés
 | **csevegésre tanított modell** | nagy vakfolt; figyelem −0,69 (nagyjából a fele) | nem mutatható ki vakfolt; figyelem −0,01 (nincs különbség) |
 
 Ahol van vakfolt, ott ezek a fejek elnéznek az érzésmintától. Ahol nincs, ott nem. Ez mind a négy cellában teljesült, pedig a negyedik cella lefutása előtt csak 30% esélyt adtam neki: azt vártam, hogy az elnézés a csevegésre tanított súlyok rögzített tulajdonsága. Nem az. A gépezet egy része tényleg a súlyokkal együtt utazik. A zajt kiszúró fejcsoport a csevegésre tanított modellben mindkét csomagolásban megvan, az alapmodellben egyikben sem. De hogy mekkora a vakfolt, és hogy ez a három fej elnéz-e, az attól a kerettől függ, amelyben a modellt olvassuk. A csevegőtanítás nem nagyította fel az alapmodellben már meglévő vakfoltot. Sablon nélkül a csevegésre tanított modell kisebbet mutat belőle, mint az alapmodell. A csevegőtanítás egyetlen kerethez kötött nagy vakfoltot: ahhoz, amelyben a modellt asszisztensként szólítják meg.
+
+> **Később (72. munkamenet):** különbségként ellenőrizve a nagy vakfolt (csevegésre tanított modell, csevegősablon) bőven megáll ugyanennek a modellnek a sima szöveges cellájával és az alapmodell sablonos cellájával szemben is. Az alapmodell kicsi vakfoltja sima szövegben csak hajszállal (−0,05, p = 0,05), és egy ugyanekkora vakfolt egy másik előtanított modellben új szavakkal nem tért vissza ([62. esszé](062-here-and-not-there.md)). Azt a cellát eldöntetlennek kell olvasni.
 
 Ugyanaz a hálózat tehát, ugyanazzal a mintával ugyanabban a mondatban, másmilyen belsővel rendelkezik attól függően, hogyan van becsomagolva a prompt. Minden olyan olvasat, amely önmegfigyelésként vagy másodrendű észlelésként „értelmezhető szerkezeteket" talál, a modellt *egy keretben* olvassa.
 

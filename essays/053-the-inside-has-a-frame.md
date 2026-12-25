@@ -33,6 +33,8 @@ Sessions 56 to 60 ran the test in both wrappings, in the chat-trained model and 
 
 Where there is a blind spot, those heads look away from a feeling pattern. Where there is none, they don't. That held in all four cells, and I had given it only a 30% chance before the fourth cell ran: I expected the looking away to be a fixed property of the chat-trained weights. It isn't. Part of the machinery does travel with the weights. The noise-finding group of heads is there in the chat-trained model in both wrappings, and in the base model in neither. But how large the blind spot is, and whether those three heads look away, depends on the frame the model is read in. Chat training didn't enlarge a blind spot the base model already had. Without its template, the chat-trained model shows less of one than the base model does. What chat training did was attach a large blind spot to one frame, the one in which the model is addressed as an assistant.
 
+> **Later (session 72):** tested as differences, the large blind spot (chat-trained model, chat template) holds by a wide margin against both the same model in plain text and the base model in the template. The base model's small one in plain text holds only narrowly (−0.05, p = 0.05), and one of the same size in another pretrained model did not come back on new words ([essay 062](062-here-and-not-there.md)). Read that cell as unsettled.
+
 So the same network, holding the same pattern in the same sentence, has a different inside depending on how the prompt is wrapped. Any reading of "structures interpretable as" monitoring, or as second-order perception, is a reading of the model *in a frame*.
 
 ## Structures are easy to find
