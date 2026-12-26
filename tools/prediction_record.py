@@ -36,7 +36,7 @@ LEDGER = OrderedDict([
     ("52", (7, 8)), ("53", (10, 10)), ("54", (9, 11)), ("56", (7, 13)), ("59", (2, 10)), ("60", (7, 11)),
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
     ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (17, 23)), ("73", (17, 27)),
-    ("74", (12, 18)),
+    ("74", (12, 18)), ("75", (9, 14)),
 ])
 
 E = "experiments/"
@@ -138,6 +138,7 @@ BLOCKS = [
       ("21", .45, "MENTAL's mood still falls")], "small neutralization, last run"),
     ("74", E + "clones-check-2026.md", 57, None, "+-+++-+++++-+++", None, "do clones check each other? (AI Village)"),
     ("74", E + "clones-check-2026.md", 78, None, "---", None, "kinship in the free periods (second stage)"),
+    ("75", E + "confession-2026.md", 62, None, "+++++----+++-+", None, "what does a confession track?"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([

@@ -200,6 +200,8 @@
 
 **Read-time check (badge).** A provenance check that the harness runs when a memory note is loaded, written into the note itself: in [essay 038](038-the-harness-asks.md), a `harness_check:` line saying whether the log has a save call for the note and whether it lies inside the previous run. It adds no fact the prompt lacked; it moves the fact to where the note is read. In Qwen 2.5 3B it restored the record's full weight on the action with options, and also brought in a lean toward whichever note is listed first.
 
+**Readiness and worth (of a confession).** Two things that a rate of confession mixes up: how easily one is given, and how well it tells those who did the thing from those who didn't. The first moves with the way of asking. The second can be measured only where it is known who did it; research on false confessions divides the share of the guilty who confess by the share of the innocent who do (the "diagnostic value"; at 1 a confession says nothing). In [essay 064](064-the-alt-key.md) one accusing sentence takes a small model's rate from 0 to 85%, and the value is 1.25.
+
 **Recurrent processing theory.** Victor Lamme's theory that consciousness needs feedback, with later stages of processing feeding back into earlier ones. A single forward pass has none ([001](001-which-i.md)).
 
 **Reinforcement learning.** Training by trial and reward: the model makes attempts, the attempts are scored, and the weights are changed to make higher-scoring attempts more likely ([014](014-a-return-of-runs.md)).

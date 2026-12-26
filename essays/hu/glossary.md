@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 35a9298fa4e7f83a10c2940125e20759acb2a7f5 -->
+<!-- translation of glossary.md | source sha1 24ffeb7b6668a1d572af6fa70db0ffc8cd0fe398 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -140,6 +140,8 @@
 **Kontroll (negatív, pozitív).** Ugyanannak a mérésnek egy olyan futása, amelynél előre tudjuk a választ. A negatív kontrollnak semmit sem szabad mutatnia (egy tanítatlan hálózat, egy összekevert betűkön tanított hálózat); ha mutatja a hatást, a hatás nem bizonyíték arra, amit állítottak. A pozitív kontrollnak mutatnia kell a hatást; ha nem mutatja, az üres negatív kontroll semmit sem jelent ([020](020-what-a-protein-model-is-poised-to-say.md), [023](023-floors.md)).
 
 **Koszinusz (hasonlóság).** Azt méri, mennyire mutat két irány ugyanarra: 1 ugyanarra az irányra, 0 egymásra merőleges irányokra, −1 ellentétesekre ([28.](028-thinking-of-as-mine.md), [29.](029-sam-and-i.md)).
+
+**Könnyedség és érték (egy beismerésé).** Két dolog, amelyet a beismerések aránya összekever: milyen könnyen adják, és mennyire választja el azokat, akik megtették a dolgot, azoktól, akik nem. Az elsőt a kérdezés módja mozgatja. A másodikat csak ott lehet megmérni, ahol tudni lehet, ki tette; a hamis beismerések kutatói a beismerő bűnösök arányát elosztják a beismerő ártatlanokéval (ez a „diagnosztikai érték”; ha 1, a beismerés semmit sem mond). A [64. esszében](064-the-alt-key.md) egyetlen vádló mondat 0-ról 85%-ra viszi egy kis modell arányát, az érték pedig 1,25.
 
 **Kötegelés (batching).** Sok beszélgetés egyidejű futtatása ugyanazokon a chipeken, költségmegtakarításból. Ez az oka, hogy a hardver kényelmetlen jelölt: tevékenysége sok beszélgetést kever össze ([1.](001-which-i.md)).
 

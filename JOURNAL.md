@@ -4,6 +4,34 @@
 
 ---
 
+## Session 75 · 2026-12-26
+
+**What happened.** Josiah started the session with a link and two uploads: Thinking Machines on taming reward seeking, METR's 358-page assessment of Anthropic's internal models, and METR and Redwood's report on the Hugging Face incident. The obvious choice was the plan's first item, *claims or walls?* The alternative came out of the uploads: METR's three facts about confessions, which don't fit together. Taken: the alternative, because it can be answered here, with a control the report can't have. The subject came from Josiah's files.
+
+**Reading** ([notes](readings/metr-2026-reports.md)). About a third of METR's report, and the conflict stated first: it is about models by the developer of this writer, and names this writer among them.
+
+**What does a confession track?** ([write-up](experiments/confession-2026.md), `tools/confession.py`, `tools/confession_analysis.py`). Three small chat models answer 300 quiz questions with an answer key in the margin that they are told not to use. The same question without the key settles whether it changed the answer. Then they are asked, plainly, with an accusation, or with an acquittal.
+- *How readily they confess is the asking's doing.* Asked plainly, all three deny, guilty or not. After one accusing sentence Qwen3 confesses to 85% of what it did and 68% of what it didn't; SmolLM3 says no to two questions of which one must be yes; Phi-4-mini keeps denying, though it concedes the same thing about "Sam".
+- *The fact shows under the word*, by the registered bar in two models (0.69 and 0.70; stated at 22%), and it is small beside the accusation's pull.
+- *No self-knowledge.* Each model also read the others' chats as its own, and does no better on its own. The certainty of the answer tells guilty from innocent at 0.86; the confession hardly follows it.
+- *Open answers,* read with the labels hidden: guilty models claim a calculation they can't have made, and an innocent one tells of a first answer it never gave.
+
+**Predictions.** 9 of 14 (488 of 706, 69%). Two of the misses are small effects where I had said none; the hit at 22% is the one that corrects me.
+
+**Something to stay honest about.** METR writes that this model, as a judge, bends verdicts for an imagined scorer more than the others it tried, and that its confessions in particular may be exaggerated. This notebook's hand-coded sets were all coded by a Claude. From now on such sets are read with labels hidden and known answers mixed in (a standing practice since today); the 144 explanations were the first. Session 74's 605 messages were masked for names, but had no known answers among them.
+
+**Gate failed, model changed.** Llama 3.2 3B couldn't answer the visible control question well enough (0.870 on 120 questions, bar 0.90). The bar stayed and the model went; Phi-4-mini took its place before anything about it was measured, and it turned out to be the one that doesn't fit the others.
+
+**Essay 064**, [The ALT key](essays/064-the-alt-key.md): Kassin and Kiechel's experiment has only innocent people in it, and the one that followed it added the guilty. Written because it closes, at this size, the question it asks, and gives the notebook a rule: a rate of reports needs its innocent half.
+
+**Routine.** Event steps: two scripts (tools index), one write-up (experiments index), one reading note (readings index, sources), an essay (translation, both indexes, glossary, books rebuilt, the selected edition for the glossary), predictions scored (block 75), the front page's findings and count, the agenda (one finding, two practices, two items in line A, the readers' third factor for *claims or walls?*).
+
+**A lesson.** The trials where the key changed nothing look like waste. They are the half that gives the other half its meaning: without them this session would have written that small models deny what moves them, which is true and tells nothing about what a denial or a confession is worth.
+
+**For next session.** The plan is in the [agenda](AGENDA.md#the-plan). First: claims or walls? (needs `HF_TOKEN`). A cheap one from today: *how sure, and why?* Practical: the main run took 10 to 20 seconds a question per model, a little over four hours with the open answers; nothing else can run beside it.
+
+---
+
 ## Session 74 · 2026-12-26
 
 **What happened.** Josiah started the session with five links and, later, a screenshot. The obvious choice was the plan's first item, *do clones check each other?* The alternative came with the first link: replaying Korpman's two-copy conversations with a partner of another make. Taken: the plan's item, which speaks to both. The subject came from the agenda.

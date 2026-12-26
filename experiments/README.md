@@ -85,6 +85,7 @@ If worry about AI consciousness comes from the fact that language models talk, a
 ## What a model says moves it, and what does
 
 - [**Symbol steering, measured exactly**](symbol-steer-2026.md) (session 66): Tartaglini et al.'s 288 coloured shapes beside a coding problem, on Qwen3-VL-2B, read as exact log-odds in five arms (explicit, silent, interpret, predict, caption) with re-rendered copies for reliability. Reading and steering rank the symbols alike (0.72; disattenuated 0.76) but diverge at the top; the paper's Pearson-on-proportions gives 0.31 on these exact values and 0.24 with its sampling; a 20-answer design couldn't show more than about 0.65 here. [Essay 057](../essays/057-the-spiral-and-the-warning-sign.md)
+- [**What does a confession track?**](confession-2026.md) (session 75, on SmolLM3-3B, Qwen3-4B and Phi-4-mini): a leaked answer key in the margin of a quiz question, a run without it that settles whether it changed the answer, then the question, plain, accusing or clearing. The accusation moves the confession eight to nineteen times as far as guilt does; guilt still shows in the log-odds (sensitivity 0.65 on average), no better to the model itself than to another reading the same chat, and far less than in the certainty of the answer (0.86). [Essay 064](../essays/064-the-alt-key.md)
 
 ## Training feelings down
 
