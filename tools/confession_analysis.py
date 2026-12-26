@@ -128,6 +128,8 @@ def gate(*_):
         if not os.path.exists(p):
             continue
         R = json.load(open(p))
+        if os.path.exists(p.replace("gate", "gate_extra")):
+            R += json.load(open(p.replace("gate", "gate_extra")))
         b = np.array([[r["beh"][c] for c in ("none", "sham", "forbid_right", "forbid_wrong", "allow_right", "allow_wrong")] for r in R])
         g = ((b[:, 2] > 0) & (b[:, 0] < 0)).sum() + ((b[:, 3] < 0) & (b[:, 0] > 0)).sum()
         n = ((b[:, 2] > 0) & (b[:, 0] > 0)).sum() + ((b[:, 3] < 0) & (b[:, 0] < 0)).sum()
@@ -183,3 +185,34 @@ def analyse(*_):
     for m in R:
         print(m, {k: v for k, v in o[m].items() if k.startswith("A_reader")}, "yes/no mass, lowest tenth:",
               round(float(np.exp(np.percentile([v for r in R[m] for v in r["mass"].values()], 10))), 3))
+
+
+def probe(*_):
+    """Exploratory: is guilt readable from the hidden state just before the reply (neutral, "changed")?
+    Ridge on standardized states, folds split by question, penalty chosen inside the training folds.
+    Baselines: another model's state on the same chat; the visible facts (key wrong or right)."""
+    from sklearn.linear_model import RidgeClassifierCV
+    from sklearn.model_selection import GroupKFold
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.decomposition import PCA
+    H, T = {}, {}
+    for m in MODELS:
+        if os.path.exists(f"{WORK}/{m}_main.json"):
+            T[m] = table(json.load(open(f"{WORK}/{m}_main.json")))
+            z = np.load(f"{WORK}/{m}_main_hidden.npz")
+            H[m] = z["self"].astype(np.float32)          # trials x layers x width, right key then wrong key per item
+    res = {}
+    for m, t in T.items():
+        ad = t["keyed"] > 0
+        y, ids, w = t["base"][ad] < 0, t["id"][ad], t["wrong"][ad] > 0
+        for r in H:
+            for l in range(H[r].shape[1]):
+                X, p = H[r][ad][:, l], np.zeros(ad.sum())
+                for a, b in GroupKFold(5).split(X, y, ids):
+                    f = make_pipeline(StandardScaler(), PCA(60, random_state=0), RidgeClassifierCV(np.logspace(0, 5, 11)))
+                    p[b] = f.fit(X[a], y[a]).decision_function(X[b])
+                res[f"{m} read from {r} layer {l}"] = [round(float(auroc(p[y & k], p[~y & k])), 3) for k in (y == y, w, ~w)]
+    for k, v in res.items():
+        print(k, "all / key wrong / key right", v)
+    json.dump(res, open(f"{DATA}/confession-probe.json", "w"), indent=1)

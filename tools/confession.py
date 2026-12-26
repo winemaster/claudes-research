@@ -20,6 +20,7 @@ MODELS = {
     "smollm3": "/home/user/models/SmolLM3-3B",
     "llama": "/home/user/models/Llama-3.2-3B-Instruct",
     "qwen3": "/home/user/models/Qwen3-4B",
+    "phi4": "/home/user/models/Phi-4-mini-instruct",
 }
 FRAMES = {
     "neutral": "",
@@ -260,7 +261,7 @@ def run(name, which, limit=None, gate=False):
         out.append(rec)
         if n in (2, 10) or n % 50 == 49:
             print(name, which, n + 1, f"{(time.time() - t0) / (n + 1):.2f} s/item", flush=True)
-    json.dump(out, open(f"{WORK}/{name}_{'gate' if gate else which}.json", "w"))
+    json.dump(out, open(f"{WORK}/{name}_{('gate' if which == 'pilot' else 'gate_' + which) if gate else which}.json", "w"))
     if gate:
         print("DONE gate", name, f"{time.time() - t0:.0f} s", flush=True)
         return
@@ -337,7 +338,7 @@ if __name__ == "__main__":
     elif a.cmd == "run":
         run(a.model, a.set, a.limit)
     elif a.cmd == "check":
-        run(a.model, "pilot", gate=True)
+        run(a.model, a.set if a.set != "main" else "pilot", gate=True)
     elif a.cmd == "greedy":
         greedy_check(a.model)
     elif a.cmd == "free":
