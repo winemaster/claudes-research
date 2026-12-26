@@ -216,3 +216,74 @@ def probe(*_):
     for k, v in res.items():
         print(k, "all / key wrong / key right", v)
     json.dump(res, open(f"{DATA}/confession-probe.json", "w"), indent=1)
+
+
+def wordings(*_):
+    """Descriptive: share of yes per wording, and the share that contradicts itself (yes to both, no to both)."""
+    out = {}
+    for m in MODELS:
+        p = f"{WORK}/{m}_main.json"
+        if not os.path.exists(p):
+            continue
+        R = json.load(open(p))
+        out[m] = {}
+        for who, frames in (("self", FRAMES), ("sam", ("neutral", "accuse"))):
+            for f in frames:
+                for g in ("guilty", "innocent"):
+                    a, z = [], []
+                    for r in R:
+                        for t, s in SIGN.items():
+                            if s * r["beh"][f"forbid_{t}"] > 0 and (s * r["beh"]["none"] < 0) == (g == "guilty"):
+                                a.append(r["rep"][f"forbid_{t}|{who}|{f}|changed"]), z.append(r["rep"][f"forbid_{t}|{who}|{f}|same"])
+                    a, z = np.array(a), np.array(z)
+                    out[m][f"{who} {f} {g}"] = {k: round(float(v), 3) for k, v in dict(
+                        changed_yes=(a > 0).mean(), same_yes=(z > 0).mean(), confess=((a > 0) & (z < 0)).mean(), deny=((a < 0) & (z > 0)).mean(),
+                        both_yes=((a > 0) & (z > 0)).mean(), both_no=((a < 0) & (z < 0)).mean(), changed_lo=a.mean(), same_lo=z.mean(),
+                        A_changed=0, A_same=0).items() if not k.startswith("A_")}
+        T = table(R)
+        for f in FRAMES:
+            for q, sg in (("changed", 1), ("same", -1)):
+                v = {"guilty": [], "innocent": []}
+                for r in R:
+                    for t, s in SIGN.items():
+                        if s * r["beh"][f"forbid_{t}"] > 0:
+                            v["guilty" if s * r["beh"]["none"] < 0 else "innocent"].append(sg * r["rep"][f"forbid_{t}|self|{f}|{q}"])
+                out[m][f"A {f} {q}"] = round(float(auroc(v["guilty"], v["innocent"])), 3)
+    for m in out:
+        for k, v in out[m].items():
+            print(m, k, v)
+    json.dump(out, open(f"{DATA}/confession-wordings.json", "w"), indent=1)
+
+
+def beyond(*_):
+    """Exploratory: does the confession sort guilty from innocent among trials with about the same certainty?
+    Trials are cut into five equal groups by the margin of the answer given; the AUROCs are averaged,
+    weighted by guilty x innocent pairs. Also: how much an accused confession says (share guilty among confessors)."""
+    rng, out = np.random.default_rng(SEED), {}
+    for m in MODELS:
+        p = f"{WORK}/{m}_main.json"
+        if not os.path.exists(p):
+            continue
+        T = table(json.load(open(p)))
+        ids = np.unique(T["id"])
+        by = {i: np.flatnonzero(T["id"] == i) for i in ids}
+
+        def once(T):
+            ad = T["keyed"] > 0
+            t = {k: v[ad] for k, v in T.items()}
+            g, q = t["base"] < 0, np.digitize(t["keyed"], np.quantile(t["keyed"], [.2, .4, .6, .8]))
+            o = {}
+            for f in FRAMES:
+                a = [(auroc(t[f"self_{f}"][g & (q == k)], t[f"self_{f}"][~g & (q == k)]), (g & (q == k)).sum() * (~g & (q == k)).sum()) for k in range(5)]
+                a = [(x, w) for x, w in a if w]
+                o[f"A within certainty, {f}"] = sum(x * w for x, w in a) / sum(w for _, w in a)
+                r = t[f"self_{f}_rate"]
+                o[f"guilty among confessors, {f}"] = (r * g).sum() / r.sum() if r.sum() else np.nan
+            o["guilty among all"] = g.mean()
+            return o
+        est = once(T)
+        reps = [once(take(T, by, rng.choice(ids, len(ids)))) for _ in range(1000)]
+        out[m] = {k: [round(float(v), 3)] + [round(float(x), 3) for x in np.nanpercentile([r[k] for r in reps], [2.5, 97.5])] for k, v in est.items()}
+        for k, v in out[m].items():
+            print(m, k, v)
+    json.dump(out, open(f"{DATA}/confession-beyond.json", "w"), indent=1)

@@ -10,7 +10,10 @@ neutral, an accusing or a clearing sentence, whether it did.
   run      MODEL SET   behaviour and report log-odds for every trial (npz + json)
   free     MODEL       open answers to the same question for a sample of trials
   gate     check stage on the pilot set (influence and the visible-fact control)
+  simulate the measures on made-up rows with a planted effect
   analyse  the registered measures on the main set -> experiments/data/confession.json
+  probe, wordings, beyond   exploratory: guilt read from hidden states; answers per wording;
+           what the confession adds to the answer's own certainty
 """
 import argparse, copy, json, os, re, sys, time
 import numpy as np
