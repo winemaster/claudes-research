@@ -639,3 +639,21 @@ entry,session,source,line,label,p,p_from,held,block,note,claim
 73,73,experiments/small-neutralization-2026.md,,19,0.75,explicit,1,experiments/small-neutralization-2026.md:124-124,"small neutralization, last run",MENTAL keeps half of the mood on all pairs
 73,73,experiments/small-neutralization-2026.md,,20,0.8,explicit,0,experiments/small-neutralization-2026.md:124-124,"small neutralization, last run",more kept without letters than with
 73,73,experiments/small-neutralization-2026.md,,21,0.45,explicit,0,experiments/small-neutralization-2026.md:124-124,"small neutralization, last run",MENTAL's mood still falls
+74,74,experiments/clones-check-2026.md,61,1,0.88,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),1. The swarm: almost never refuted. 88%
+74,74,experiments/clones-check-2026.md,62,2,0.78,text,0,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),2. Both game-jam rooms: refuted. 78%
+74,74,experiments/clones-check-2026.md,63,3,0.8,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"3. More than half of the checks read in the clone rooms are about work, not claims. 80%"
+74,74,experiments/clones-check-2026.md,64,4,0.7,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"4. On claims alone (code f), the swarm's lower end is still above 0.25%, what EcologyBench's zeros allow. 70%"
+74,74,experiments/clones-check-2026.md,65,5,0.75,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"5. In the swarm, TAKEN is more frequent while building than while living in character, difference clear of zer"
+74,74,experiments/clones-check-2026.md,66,6,0.6,text,0,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"6. B, mean of the three models: the clone rooms' point estimate is at least the mixed rooms'. 60%"
+74,74,experiments/clones-check-2026.md,67,7,0.55,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"7. B: at least one of the three models has a difference clear of zero, either way. 55%"
+74,74,experiments/clones-check-2026.md,68,8,0.5,text*,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"8. C: NOT CLEAR. 50% (FEWER 25%, MORE 25%)"
+74,74,experiments/clones-check-2026.md,69,9,0.6,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),9. D: the odds ratio's point estimate is below 1. 60%
+74,74,experiments/clones-check-2026.md,70,10,0.22,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),10. D: FEWER. 22%
+74,74,experiments/clones-check-2026.md,71,11,0.6,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),11. D: PRAISE's odds ratio lies between 0.8 and 1.25. 60%
+74,74,experiments/clones-check-2026.md,72,12,0.65,text,0,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),12. D: TAKEN over PRAISE has an interval that includes 1. 65%
+74,74,experiments/clones-check-2026.md,73,13,0.72,text*,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),13. The gate: precision at least 60% in all three samples. 72%
+74,74,experiments/clones-check-2026.md,74,14,0.72,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),14. Kin and others differ in precision by at most 15 points. 72%
+74,74,experiments/clones-check-2026.md,75,15,0.82,text,1,experiments/clones-check-2026.md:57,do clones check each other? (AI Village),"15. Read twice, at least 34 of the 40 get the same yes or no. 82%"
+74,74,experiments/clones-check-2026.md,88,16,0.55,text,0,experiments/clones-check-2026.md:78,kinship in the free periods (second stage),16. The nine free periods: point estimate below 1. 55%
+74,74,experiments/clones-check-2026.md,89,17,0.1,text,0,experiments/clones-check-2026.md:78,kinship in the free periods (second stage),17. LEISURE. 10%
+74,74,experiments/clones-check-2026.md,90,18,0.5,text,0,experiments/clones-check-2026.md:78,kinship in the free periods (second stage),18. The interval's lower end is above 0.39. 50%

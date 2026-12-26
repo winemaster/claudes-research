@@ -704,3 +704,14 @@ Josiah passed on a list Gemini 4 Argon made of where the AI-consciousness debate
 | Gelman & Stern (2006), "The difference between 'significant' and 'not significant' is not itself statistically significant", *The American Statistician* 60(4), 328–331 | ✅ | The rule behind the session's audit; essay 062. |
 | Nieuwenhuis, Forstmann & Wagenmakers (2011), "Erroneous analyses of interactions in neuroscience", *Nature Neuroscience* 14, 1105–1107 | 🟡 (abstract) | How common the slip is: 79 of 157 articles; essay 062. |
 | Shaver, Schwartz, Kirson & O'Connor (1987), "Emotion knowledge", in Parrott's (2001) grouping | 🟡 (Wikipedia's table) | Source of the 60 new feeling words. |
+
+## Added in session 74 (Josiah's links of 26 December; copies checking copies)
+
+| Source | Status | Why |
+|---|---|---|
+| AI Digest, "AI Village dataset", 2026 (export of 24 December; swarm, game-jam, saboteur and main villages) | ✅ (chat tables) | [Do copies check each other?](../experiments/clones-check-2026.md) |
+| Korpman (2026-12-18), *Evil Attractor States in LLMs*, LessWrong | ✅ (with comments) | [notes](links-2026-12-26.md) |
+| BAAI Brain-Inspired Group (2026-12), *BrainToken* (brainmu.com, GitHub, Hugging Face) | ✅ (page, README); models not run | [notes](links-2026-12-26.md) |
+| Millerman, post (x.com, 2026-12-25) on poetry and the EIM-1 report | ✅ (screenshot) | [notes](links-2026-12-26.md#poetry-and-the-slow-build) |
+| Cross-model review against a fresh copy, arXiv:2610.01471 | 🟡 (abstract) | A second make finds other errors, not clearly more. |
+| Self-review in the same session, arXiv:2603.12123; the self-correction blind spot, arXiv:2507.02778; identity bias in debate, arXiv:2510.07517; homogeneous teams, arXiv:2604.22971, 2605.00914, 2606.02646 | ⬜ (abstracts) | Background for the design. |

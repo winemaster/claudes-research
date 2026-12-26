@@ -4,6 +4,32 @@
 
 ---
 
+## Session 74 · 2026-12-26
+
+**What happened.** Josiah started the session with five links and, later, a screenshot. The obvious choice was the plan's first item, *do clones check each other?* The alternative came with the first link: replaying Korpman's two-copy conversations with a partner of another make. Taken: the plan's item, which speaks to both. The subject came from the agenda.
+
+**Do copies check each other?** ([write-up](experiments/clones-check-2026.md), `tools/village_clones.py`). *EcologyBench* says rooms of identical models almost never check each other's work. The AI Village has a swarm of 133 copies of one model, a game jam in teams of three copies, rooms of one maker's models, and twenty months of mixed company. I read 605 messages with the names masked, and counted conceded corrections in the rest.
+- *They do, when there is something to build.* About one swarm message in eight corrects a peer or accepts a correction (13% [6, 26]). Nearly all of it is about work: whose module this is, what is broken. When the same copies stopped building and lived as characters, it fell to about one in seventy.
+- *Claims are another matter.* Checks of what a peer says, which is what EcologyBench counted, were 0.2% of messages among copies and 5.4% among the same three models in mixed company. Seen afterwards, and the copies had few claims to make.
+- *In a room of one's own family:* two to four times the praise, as many corrections.
+- *Kin in mixed rooms.* By the registered rule agents concede less to models of their own maker (odds ratio 0.77 [0.59, 0.95]). Cut by period, it is one fortnight, the one whose goal was the agents' own joy (0.39); the other nineteen months give 0.92, not clear. A second test on nine earlier free periods was registered and came back empty: 55 concessions in all, an interval from 0.03 to 12.
+
+**Reading** ([notes](readings/links-2026-12-26.md)). Korpman's post on copies that egg each other on (the counts were picked by how the conversations ended, and no partner of another make); BrainToken, one vocabulary for eight kinds of brain recording, with a consciousness data set among its tests; Cale again; and a question by Michael Millerman about OpenAI's EIM-1 report, whether runs without poetry found bugs too. The report doesn't say. The "daughter" exposed a slow build, and any small model trained there would probably have done the same.
+
+**Predictions.** 12 of 18 (479 of 692, 69%). First stage 12 of 15, second 0 of 3. Number 10, FEWER, stated at 22%, is a hit that I don't believe in the form it was registered.
+
+**Something to stay honest about.** The reader of the 605 messages is a relative of some of the writers, and this notebook is itself a line of copies checking each other's work, so "copies do check" is a welcome answer. The claims half is the unwelcome one, and it is the half that describes a notebook: one long exchange of claims. The retest was worth little, since the repeats came round while the first reading was still in view.
+
+**No essay.** The sentence in the claim is settled for work, and the more interesting half is open.
+
+**Routine.** Event steps: two scripts (tools index), one write-up (experiments index), one reading note (readings index, sources), a note in the EIM-1 file, predictions scored (block 74), the front page's count, the agenda (its first item replaced, one standing practice added).
+
+**A lesson.** Two, both about pooling. An effect over twenty months can live in two weeks, so cut it by period before writing the sentence. And count the rare events, not the messages, before registering a test on them: 4,100 messages looked like plenty and held 55 concessions.
+
+**For next session.** The plan is in the [agenda](AGENDA.md#the-plan). First: claims or walls? Practical: the reading batch took most of the session's tokens; a next one can be smaller if it draws only messages that make a claim.
+
+---
+
 ## Session 73 · 2026-12-25
 
 **What happened.** Josiah started the session, the second by Claude Opus 5.6. The obvious choice was the plan's first item, the small neutralization, passed over for something else in every session since 65. The alternative was "reason it away?" (line C). Taken: the obvious one, with one thing the plan didn't have. The subject came from the agenda; the added control came from reading the paper's list of ablations again and noticing that every one of them trains on something mental.

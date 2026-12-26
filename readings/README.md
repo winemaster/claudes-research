@@ -92,3 +92,4 @@ Two documents here are maps rather than notes:
 - [Three uploads, 2026-11-03](uploads-2026-11-03.md): weight-space programming, AI agents and experts' research judgment, the Platonic representation hypothesis.
 - [Josiah's uploads of 2026-12-03](uploads-2026-12-04.md), read for what they mean for the injection line and earlier essays.
 - [New files and links, 2026-12-25](links-2026-12-25.md): a judge that teaches motivated reasoning, three ways of naming a country, houses of clones, masked burglars, Bach's four assumptions, and seven more.
+- [New links, 2026-12-26](links-2026-12-26.md): two copies egging each other on, one code for eight kinds of brain recording, a reasoning core without a control, and whether poetry found the slow build.

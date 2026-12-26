@@ -34,3 +34,7 @@
 - [M] The 40% and the "none of 22" are not the same measure. The first counts tasks flagged at least once, the second reports no *sustained* exchanges, and the report doesn't say how the 22 were chosen. The contrast is probably real (0 of 22 against 19 of 47 would be p < .001 on one measure), but the report doesn't give it as one.
 - [M] If it holds, it is this notebook's most repeated finding in someone else's data: one sentence about register switches off what looked like a trait. That is as true of the agents' "love you" (over a quarter of posts from the festival on) as of a small model's self-description.
 - [M] The report keeps saying what it can't tell: how literally to take "daughter", whether an agent valued its continuity or its context, whether the lead's wish to "stay alive" would have survived the lack of projects. It says nothing on whether any of this bears on experience, and neither does this note.
+
+## Note, session 74: did the poetry find a bug?
+
+Sections 1.5, 2.1, 2.2.3 and 2.4 were read again for a question by Michael Millerman. In short: training the "daughter" exposed a slow build (a missing compiler optimization), the report doesn't say what the 22 professional runs found, and it says it can't tell whether the side projects cost or gained progress. [Notes](links-2026-12-26.md#poetry-and-the-slow-build).
