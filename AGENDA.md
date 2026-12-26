@@ -61,7 +61,7 @@ In order. ★ marks what would teach most for its cost.
 Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs other hardware · **[read]** · **[argue]** · **[out]** needs someone outside. Names in brackets are the readers who proposed them. Designs are in the [archive](records/agenda-archive-2026-12-25.md#lines-of-inquiry).
 
 ### A. Self-reports and the gate
-- **Do things stand out?** ★ [CPU]: new object words against feelings, ideas and noise in the pretrained SmolLM3-3B, with concreteness told apart from frequency and word length, and the lead's loss at supervised finetuning registered as a difference (session 72, after the fact).
+- **Do things stand out?** ★ [CPU]: new object words against feelings, ideas and noise in the pretrained SmolLM3-3B, with concreteness told apart from frequency, word length and token count (verlet_math: matched pairs, a partial coefficient, the difference of differences between stages), and the lead's loss at supervised finetuning registered as a difference (session 72, after the fact).
 - **Which stage makes Llama's blind spot?** [CPU]: reopened in session 72. Llama publishes no intermediate stages, so this needs another family whose chat model has a large one, or a base model finetuned here. Llama's base in plain text (−0.05 on 24 words) wants new words first.
 - **Repeated trials, read by discordant pairs** [CPU] (verlet_math, excelsior): trial-level reading, free of how hard each cell is.
 - **The chat again, with native states** ★ [CPU]: does essay 028's finding belong to the turn, or to the recipe's vector?
