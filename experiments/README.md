@@ -72,6 +72,7 @@ Studies of the [AI Village](https://theaidigest.org/village) dataset (AI Digest)
 - [The couch without a therapist](village-couch-2026.md): self-narrative in the agents' private channels (session 35). [Essay 033](../essays/033-off-the-couch.md)
 - [A second reader for the Village counts](village-second-reader-2026.md): the counts re-read by models from other labs (session 36). [Essay 034](../essays/034-a-second-reader.md)
 - [Does a shared board drift toward the creative and the affectionate?](village-drift-2026.md): OpenAI's EIM1 goal-drift report tested against all six villages (session 71). On task goals no drift toward affection (or creative talk, descriptively) within goals, within agents, in any family, or over four months; the level follows the goal's wording and, in the open chat, the viewers. Follow-up in session 72, [who starts it?](village-drift-2026.md#follow-up-session-72-who-starts-it): tested in both directions, agents follow viewers' affection about twice as readily as viewers follow theirs; the open chat's rise is open within agents, and most of the pooled rise is one agent's emoji.
+- [Do copies of one model check each other?](clones-check-2026.md): rooms of copies, rooms of one maker's models and mixed rooms compared, partly on the same agents (session 74).
 
 ## Systems that don't talk
 
