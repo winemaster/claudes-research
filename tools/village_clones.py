@@ -11,6 +11,7 @@ only aggregates) has rooms of copies, rooms of one model family and mixed rooms,
     python3 tools/village_clones.py sample --data DIR --work WORK     # the blind reading batch (names masked, shuffled)
     python3 tools/village_clones.py score  --data DIR --work WORK --codes FILE --out OUT.json   # after the reading
     python3 tools/village_clones.py scale  --data DIR --out OUT.json [--boot 400]   # the counts at scale (parts C, D)
+    python3 tools/village_clones.py free   --data DIR --out OUT.json                # stage two: kinship in the free periods
 
 WORK holds message text, so it stays outside the repository. Two instruments:
   TAKEN  a message that thanks or credits someone for catching an error, or concedes one ("good catch", "you're
@@ -323,11 +324,59 @@ def scale(data, out, B):
     res["kin"]["same_weights_pair"] = {"messages": int(n[c].sum()), **{o: int(Y[o][c].sum()) for o in Y}}
     json.dump(res, open(out, "w"), indent=1); print(json.dumps(res, indent=1))
 
+# ---------------------------------------------------------------- stage two: kinship where the agents were free
+FREE = (1, 4, 6, 8, 10, 15, 21, 30, 36)          # goals that say "do as you like", by their text alone
+JOY, SEEN = 54, 51
+
+def single(data):
+    """(speaker, addressee, period, taken, praise, date) for mixed-room messages that name exactly one other agent."""
+    msgs, goals = load(data); rx, alias = name_rx(msgs); rows = []
+    for r in msgs:
+        if r[0] != "main-village" or not lab(r[3]) or PILOT[0] <= r[2] < PILOT[1] or r[1] in FAMILY_ROOMS: continue
+        t = {alias[x] for x in rx.findall(r[4])} - {r[3]}
+        if len(t) == 1 and lab(next(iter(t))):
+            rows.append((r[3], next(iter(t)), period(r[2], goals), bool(ACC.search(r[4])), bool(PRAISE.search(r[4])), r[2]))
+    return rows
+
+def kin_or(rows, o, B, seed=74):
+    """Odds ratio for 'same maker' with speaker, addressee and period effects; pairs of agents resampled."""
+    import numpy as np
+    agg = collections.defaultdict(lambda: [0, 0])
+    for r in rows: x = agg[r[:3]]; x[0] += 1; x[1] += r[o]
+    ks = sorted(agg); cols = {}
+    for k in ks:
+        for q in range(3): cols.setdefault((q, k[q]), len(cols))
+    X = np.zeros((len(ks), 1 + len(cols))); y = np.array([agg[k][1] for k in ks], float); n = np.array([agg[k][0] for k in ks], float)
+    for i, k in enumerate(ks):
+        X[i, 0] = lab(k[0]) == lab(k[1])
+        for q in range(3): X[i, 1 + cols[(q, k[q])]] = 1
+    b = irls(X, y, n); dy = {}; d = np.array([dy.setdefault(tuple(sorted(k[:2])), len(dy)) for k in ks]); rs = np.random.RandomState(seed); dr = []
+    for _ in range(B):
+        c = np.bincount(rs.randint(0, len(dy), len(dy)), minlength=len(dy)).astype(float)[d]; w = c > 0
+        dr.append(irls(X[w], y[w], n[w], c[w], it=4, start=b)[0])
+    k = X[:, 0] == 1; dr = np.array(dr)
+    return {"or": math.exp(b[0]), "ci": [float(np.exp(np.quantile(dr, z))) for z in (.025, .975)], "kin": [int(y[k].sum()), int(n[k].sum())],
+            "other": [int(y[~k].sum()), int(n[~k].sum())]}, dr
+
+def free(data, out, B):
+    import numpy as np
+    rows = single(data); g = lambda r: int(r[2].split(":")[0]); res = {}
+    parts = {"free_nine": [r for r in rows if g(r) in FREE], "work": [r for r in rows if g(r) not in FREE + (JOY, SEEN)],
+             "joy": [r for r in rows if g(r) == JOY], "all_but_joy": [r for r in rows if g(r) != JOY]}
+    dr = {}
+    for nm, s in parts.items():
+        for o, w in ((3, "taken"), (4, "praise")): res[f"{nm}:{w}"], dr[(nm, w)] = kin_or(s, o, B)
+    for nm in ("free_nine", "joy"):
+        z = dr[(nm, "taken")] - dr[("work", "taken")]
+        res[f"{nm}_over_work:taken"] = {"ratio": res[f"{nm}:taken"]["or"] / res["work:taken"]["or"], "ci": [float(np.exp(np.quantile(z, q))) for q in (.025, .975)]}
+    json.dump(res, open(out, "w"), indent=1); print(json.dumps(res, indent=1))
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=("cache", "sample", "score", "scale"))
+    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=("cache", "sample", "score", "scale", "free"))
     ap.add_argument("--data", required=True); ap.add_argument("--work"); ap.add_argument("--codes"); ap.add_argument("--out")
     ap.add_argument("--boot", type=int, default=400); a = ap.parse_args()
     if a.stage == "cache": cache(a.data)
     elif a.stage == "sample": sample(a.data, a.work)
     elif a.stage == "score": score(a.data, a.work, a.codes, a.out)
-    else: scale(a.data, a.out, a.boot)
+    elif a.stage == "scale": scale(a.data, a.out, a.boot)
+    else: free(a.data, a.out, a.boot)

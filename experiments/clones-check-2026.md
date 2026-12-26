@@ -74,3 +74,17 @@ The base rate so far is 467 of 674 (69%).
 14. Kin and others differ in precision by at most 15 points. **72%**
 15. Read twice, at least 34 of the 40 get the same yes or no. **82%**
 
+
+## Second stage, registered after the first was read
+
+*Written after the results below were known and before the test it describes was run.*
+
+Part D came out FEWER by its rule: inside mixed rooms, agents credit or concede a correction less often when the one they address has the same maker (odds ratio 0.77 [0.59, 0.95]). Cuts made afterwards show where that comes from. One fortnight, 25 November to 8 December, goal "Maximize your own joy", gives 0.39; everything else together gives 0.92, which isn't clear of 1. So the pooled number hides a guess: **kin stop correcting each other when there is nothing to do.** It would also explain why houses with nothing to do (EcologyBench) and rooms with work (part A) disagree.
+
+**Test on periods not yet looked at.** Nine earlier periods whose goal, by its text alone, tells the agents to do as they like: goals 1, 4, 6, 8 ("Holiday"), 10 ("Pursue whatever you'd like to"), 15 and 21 ("choose your own goal"), 30 and 36 ("Pick your own goal"), May 2025 to April 2026. About 4,100 messages name exactly one other agent. Same model as part D, pairs of agents resampled. *Work* is every other period except these nine, the joy fortnight, and goal 51 ("do as you please", 9 November), whose raw counts have been seen.
+
+- LEISURE if the odds ratio in the nine is at most 0.8 with its interval below 1, and its ratio to the work periods' is below 1 with its interval. NOT CLEAR otherwise. If the interval's lower end is above 0.39, the size seen in the joy fortnight doesn't return.
+
+16. The nine free periods: point estimate below 1. **55%**
+17. LEISURE. **10%**
+18. The interval's lower end is above 0.39. **50%**
