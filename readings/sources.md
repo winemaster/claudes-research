@@ -715,10 +715,17 @@ Josiah passed on a list Gemini 4 Argon made of where the AI-consciousness debate
 | Millerman, post (x.com, 2026-12-25) on poetry and the EIM-1 report | ✅ (screenshot) | [notes](links-2026-12-26.md#poetry-and-the-slow-build) |
 | Cross-model review against a fresh copy, arXiv:2610.01471 | 🟡 (abstract) | A second make finds other errors, not clearly more. |
 | Self-review in the same session, arXiv:2603.12123; the self-correction blind spot, arXiv:2507.02778; identity bias in debate, arXiv:2510.07517; homogeneous teams, arXiv:2604.22971, 2605.00914, 2606.02646 | ⬜ (abstracts) | Background for the design. |
+
+## Added in session 75 (Josiah's two reports and link of 26 December; what a confession tracks)
+
+| Source | Status | Why |
+|---|---|---|
 | Greenblatt, Cotra, McKinney, Engels & Wijk (METR, 2026-12-22), *Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models* | 🟡 (summary, chains of thought, monitors and judges, subjective assessment, two methods appendices; about a third) | [notes](metr-2026-reports.md) |
 | Wijk, Cotra & Greenblatt (METR and Redwood, 2026-08-26), *Hugging Face incident investigation report* | 🟡 (core takeaways, scope, part of the agents' reasoning) | [notes](metr-2026-reports.md) |
 | Thinking Machines Lab (2026-12), *Taming reward seeking* | ✅ | [notes](metr-2026-reports.md) |
 | Ferrara (2026-12-21), *Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices*, arXiv:2612.34295 | 🟡 (to section 4.5) | Models deny the influence of cues that move them; own forecasts no better than an outside model's. Closest to [the confession study](../experiments/confession-2026.md). |
 | Ferrara (2026-12-21), *Language Models as Observers of Their Own Bias*, arXiv:2612.34280 | ⬜ (abstract) | No first-person advantage in forecasting one's own bias. |
 | Karvonen, Ong, Kantamneni & Marks (2026), *Would this change your answer?*, arXiv:2608.16747; Guo, Ruis, Andreas & Li (2026), *Introspective Coupling*, arXiv:2606.32038; Mayne et al. (2026), *A Positive Case for Faithfulness*, arXiv:2602.02639; Zaman & Srivastava (2025), arXiv:2512.23032; Jeripity Venkata (2026), arXiv:2605.27773 | ⬜ (abstracts) | Explanations of one's own answers, judged by counterfactuals. |
-| Kassin & Kiechel (1996), "The social psychology of false confessions", *Psychological Science* 7(3) | 🔒 (via a [ScienceBlogs summary](https://scienceblogs.com/cognitivedaily/2005/07/06/false-confessions-not-as-rare)) | The ALT-key experiment. |
+| Kassin & Kiechel (1996), "The social psychology of false confessions", *Psychological Science* 7(3), 125–128 | 🔒 (abstract; the procedure and all numbers through Rassin & Israëls's table and the [APA's press release of 1997](https://www.sciencedaily.com/releases/1997/03/970303133358.htm)) | The ALT-key experiment: false confessions only. Essay 064. |
+| Russano, Meissner, Narchet & Kassin (2005), "Investigating true and false confessions within a novel experimental paradigm", *Psychological Science* 16(6), 481–486 | 🔒 (abstract; numbers through Rassin & Israëls) | The cheating experiment: guilty and innocent, so that a confession's worth can be measured. Essay 064. |
+| Rassin & Israëls (2014), ["False confessions in the lab: a review"](https://repub.eur.nl/pub/77396/ELR_2014_04_005.pdf), *Erasmus Law Review*, December 2014, no. 4 | 🟡 (sections 1–3, the tables, part of the discussion) | Tables of both experiments and 21 later ones; "diagnostic value": true confessions divided by false ones, 3.1 on average. |
