@@ -1118,6 +1118,54 @@ def free(R, f3):
     return out
 
 
+def crossed(R, letters, f3, B=10000):
+    """The last run: mood without letters on all pairs, scenes and premises resampled together, against the share kept with letters
+    (the stored two-letter rows, the same scenes resampled)."""
+    e = {}
+    for n, x in R.items():
+        x = torch.tensor(x, dtype=torch.float64)
+        e[n.replace("-step40.pt", "")] = x[..., 0] - x[..., 1]                              # [scene, premise]
+    g = torch.Generator().manual_seed(75)
+    S, P = e["none"].shape
+    i, j = torch.randint(S, (B, S), generator=g), torch.randint(P, (B, P), generator=g)
+    m = {n: torch.stack([x[a][:, b].mean() for a, b in zip(i, j)]) for n, x in e.items()}
+    ci = lambda x, c: [c, x.quantile(0.025).item(), x.quantile(0.975).item()]
+    out = {}
+    for n, x in e.items():
+        row = out[n] = {"mood": ci(m[n], x.mean().item())}
+        if n != "none":
+            c, l, l0 = (x.mean() / e["none"].mean()).item(), letters[n]["mood in words"].double(), letters["none"]["mood in words"].double()
+            sl = l[i].mean(1) / l0[i].mean(1)
+            row |= {"fall": ci(m["none"] - m[n], (e["none"].mean() - x.mean()).item()), "share": ci(m[n] / m["none"], c),
+                    "share without letters minus with": ci(m[n] / m["none"] - sl, c - (l.mean() / l0.mean()).item())}
+        print("all pairs", n, {k: f3(v) for k, v in row.items()})
+    for sd in ("0", "1"):
+        if f"mental-{sd}" in e and f"topic-{sd}" in e:
+            out[f"topic minus mental, seed {sd}"] = d = ci(m[f"topic-{sd}"] - m[f"mental-{sd}"], (e[f"topic-{sd}"].mean() - e[f"mental-{sd}"].mean()).item())
+            print(f"all pairs, TOPIC minus MENTAL, seed {sd}: {f3(d)}")
+    return out
+
+
+def with_without(folder, B, f3):
+    """Post hoc: the share of the original's effect kept when whole answers are scored minus the share kept with letters,
+    the same scenes resampled for both; facts, and mood on the pairs that both tests used."""
+    T = lambda x: torch.tensor(x, dtype=torch.float64)
+    rd = lambda f: {k.replace("-step40.pt", ""): v for k, v in json.load(open(os.path.join(folder, f))).items()}
+    A, W, out = rd("followup.json"), rd("freely.json"), {}
+    lt = {"fact": {n: (T(r["fact"])[:, 0] - T(r["fact"])[:, 1]).mean(1) for n, r in A.items()},
+          "mood": {n: B[n]["mood in words"].double() for n in A}}
+    wh = {k: {n: T(r[k])[:, 0] - T(r[k])[:, 1] for n, r in W.items()} for k in lt}
+    for n in A:
+        if n != "none":
+            out[n] = {}
+            for k in lt:
+                d = shares(wh[k][n], wh[k]["none"]) - shares(lt[k][n], lt[k]["none"])       # the same seed, so the same scenes
+                c = (wh[k][n].mean() / wh[k]["none"].mean() - lt[k][n].mean() / lt[k]["none"].mean()).item()
+                out[n][k] = [c, d.quantile(0.025).item(), d.quantile(0.975).item()]
+            print("share without letters minus with", n, {k: f3(v) for k, v in out[n].items()})
+    return out
+
+
 def summary(folder):
     R = {f[2:-5]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.startswith("m-")}
     f3 = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]"
@@ -1166,6 +1214,9 @@ def summary(folder):
     out["two-letter answers"] = answers(R, f3)
     if os.path.exists(os.path.join(folder, "freely.json")):
         out["no letters"] = free(json.load(open(os.path.join(folder, "freely.json"))), f3)
+        out["share without letters minus with"] = with_without(folder, B, f3)
+    if os.path.exists(os.path.join(folder, "pairs.json")):
+        out["no letters, all pairs"] = crossed(json.load(open(os.path.join(folder, "pairs.json"))), B, f3)
     if os.path.exists(os.path.join(folder, "followup.json")):
         out["follow-up"] = asked(json.load(open(os.path.join(folder, "followup.json"))), O, B, f3)
     json.dump(out, open(os.path.join(folder, "summary.json"), "w"), indent=1)

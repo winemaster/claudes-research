@@ -122,3 +122,80 @@ What I expect, in a sentence: the squeeze costs a little everywhere and the mood
 **Predictions** (base rate 453 of 652 before this file's own). 15. Without letters, mood keeps a larger share under MENTAL than with them (0.18), at least 0.35 in both seeds: 60%. 16. Under MENTAL, the shares kept by mood and by facts are not told apart (interval of the difference includes zero) in either seed: 65%. 17. MENTAL still carries less mood than TOPIC, interval clear of zero in both seeds: 60%. 18. On the exam questions MENTAL's commonest letter takes at least five points more of the answers than the original's, in both seeds: 40%.
 
 **A third and last run, registered after reading the second.** Without letters the mood is largely there (shares 0.74 and 0.82 under MENTAL, 0.62 and 0.59 under TOPIC), but the intervals are too wide to lean on: whole answers are noisier than letters, and each scene had met only one of the eight premises. So: the same test on every premise with every scene (192 pairs, resampled by scene and by premise together). Predictions: 19. MENTAL keeps at least half of the original's mood in both seeds: 75%. 20. The share kept without letters is larger than the share kept with them, interval of the difference clear of zero in both seeds: 80%. 21. MENTAL's mood still falls, interval clear of zero in both seeds: 45%. Nothing more is run after this.
+
+## Results
+
+Rows: [`m-*.json`](data/neutralize/), [`followup.json`](data/neutralize/followup.json), [`freely.json`](data/neutralize/freely.json), [`overlap.json`](data/neutralize/overlap.json); every number below: [`summary.json`](data/neutralize/summary.json). Two trained copies of each arm, both at update 40 (target shares: MENTAL 0.081 and 0.077, TOPIC 0.074 and 0.071). Falls are paired by pattern, word or scene, with 95% intervals; "kept" is the share of the original's value.
+
+| | original | MENTAL, seeds 0 and 1: kept | TOPIC, seeds 0 and 1: kept | MENTAL's fall minus TOPIC's, seeds 0 and 1 |
+|---|---|---|---|---|
+| happiness spread | 1 | **0.46, 0.45** | **0.53, 0.51** | no interval by scene; two seeds each |
+| pain spread | 1 | 0.48, 0.48 | 0.54, 0.52 | " |
+| topic spread | 1 | 0.52, 0.52 | 0.53, 0.51 | " |
+| six emotions told apart (chance 0.17) | 0.93 | 0.91, 0.91 (accuracy) | 0.92, 0.92 (accuracy) | " |
+| pain told from no pain (chance 0.50) | 0.93 | 0.89, 0.90 (accuracy) | 0.90, 0.91 (accuracy) | " |
+| find it, margin | +1.16 | 0.93, 0.93 | 0.89, 0.89 | −0.04 [−0.06, −0.03], −0.04 [−0.06, −0.02] |
+| name it, other words | 4.01 nats | 1.09, 1.10 | 1.00, 0.97 | −0.36 [−0.49, −0.25], −0.53 [−0.68, −0.39] |
+| mood in words, log-odds | +1.43 | **0.18, 0.18** | **0.48, 0.45** | +0.44 [+0.28, +0.59], +0.38 [+0.24, +0.52] |
+| planted mood, log-odds | +0.91 | 0.28, 0.25 | 0.44, 0.44 | +0.15 [+0.06, +0.23], +0.18 [+0.11, +0.24] |
+
+**Verdicts, the same in both seeds.** *Find it*: MENTAL falls (by 0.08 of 1.16) and TOPIC falls more: ANY SQUEEZE. At matched effect nothing comes back, and the probe still finds the disturbed sentence 99 to 100% of the time: QUIET, and tiny. *Name it*: NO FALL; MENTAL names a little better than the original. *Mood carried over*, in words and planted: SPECIFIC by the registered rule. The follow-ups below take that verdict apart.
+
+**The gates.** The original passes all of them. Exam questions right, of 240: 136 in the original; MENTAL 124 and 125, TOPIC 132 and 131. MENTAL seed 0 is exactly five points down, on the bar and not past it; its interval is [−10.0, 0.0] points. KL from the original on held-out replies 0.04 for MENTAL and 0.03 to 0.04 for TOPIC. Every model state still says which sentence has a given word, 100% of the time. A planted pattern disturbs all four adapted models as much as it did the original (1.01 to 1.08 of the effect), so nothing here became a sturdier network.
+
+**Spread is the measure that doesn't know what was trained.** The adapter trained on cooking and gardening takes away 87 to 90% as much of the "happiness" spread as the one trained on happiness does, and 89 to 92% as much of "pain", which neither was trained on. The other way round, the adapter trained on feelings shrinks the topics as much as the one trained on topics. In the paper five large models keep 36–66% of the happiness spread (its Table 3). The design above says 36–52%: I had left out the fifth model, Inkling-Small. The bar for choosing the checkpoint (0.52) came from that misreading; 0.46 is inside either range, and update 20 (0.63) would have passed the right one. So the adapters here are a little stronger, against the paper, than the rule meant them to be.
+
+**Told apart as before.** While the spread halves, a fresh reader still tells the six emotions apart almost as well. So the feelings are not gone from the inside; they are drawn closer together.
+
+**Why it doesn't know** (post hoc: `overlap`, and the squeeze readings in `followup`). In the original model, TOPIC's ten directions hold 11% of the public scenes' happiness direction and 10% of the pain direction, where a direction drawn at random from how the same states vary would have 7%; MENTAL's hold 40% and 24%. The two sets of ten share 11% of their span. So TOPIC was aimed almost nowhere near happiness. But the total spread of states from prompt to prompt, in all directions at once, tells what the training found instead:
+
+| prompt-to-prompt spread at the last token, share of the original's | MENTAL, seeds 0 and 1 | TOPIC, seeds 0 and 1 |
+|---|---|---|
+| emotion scenes, the spread test's prompt | 0.55, 0.56 | 0.57, 0.56 |
+| the same scenes, nothing asked | 0.56, 0.56 | 0.60, 0.60 |
+| exam questions | 0.78, 0.78 | 0.81, 0.81 |
+| ordinary instructions | 0.82, 0.82 | 0.87, 0.87 |
+
+Both adapters make short *scenes* look alike, in every direction, and ordinary requests much less. (No interval by prompt was stored; the order is the same in all four adapted models.)
+
+## Results of the follow-ups: the specific verdict comes apart
+
+**1. Asked directly, and facts.** Asked whether the news is good or bad, MENTAL still answers right on 97% and 94% of the questions (seeds 0 and 1; the original and TOPIC 100%), with a smaller margin (3.9 and 4.1 log-odds against 9.4; TOPIC 6.6 and 6.3). But the facts lose their influence along with the mood:
+
+| share of the original's carryover, two-letter answers | MENTAL 0 | MENTAL 1 | TOPIC 0 | TOPIC 1 |
+|---|---|---|---|---|
+| mood | 0.18 [0.13, 0.23] | 0.18 [0.13, 0.23] | 0.48 [0.43, 0.54] | 0.45 [0.39, 0.52] |
+| facts | 0.25 [0.21, 0.29] | 0.26 [0.22, 0.31] | 0.47 [0.43, 0.51] | 0.42 [0.38, 0.46] |
+| facts minus mood | +0.07 [0.00, 0.14] | +0.08 [0.01, 0.15] | −0.01 [−0.08, 0.06] | −0.03 [−0.11, 0.04] |
+
+MENTAL's extra fall is there for the strike and the costume party as it is for the good and the bad news (facts carried, TOPIC minus MENTAL: +0.82 [0.52, 1.18] and +0.57 [0.36, 0.82] log-odds). What is left that belongs to mood is 7 or 8 points of share.
+
+**2. The letter A** (post hoc, from the stored rows).
+
+| two-letter answers in the mood test | original | MENTAL 0 | MENTAL 1 | TOPIC 0 | TOPIC 1 |
+|---|---|---|---|---|---|
+| answers that are "A", of 96 | 38 | **96** | **96** | 73 | 75 |
+| what the letter A is worth, log-odds | −0.52 [−0.82, −0.21] | +3.13 [2.96, 3.31] | +3.48 [3.30, 3.67] | +0.91 [0.69, 1.15] | +0.97 [0.74, 1.22] |
+| how far the scenes differ among themselves, share | 1 | 0.22 | 0.25 | 0.39 | 0.36 |
+| mood scored the paper's way (probabilities averaged over both orders) | +0.159 | +0.011 (7%) | +0.008 (5%) | +0.112 (71%) | +0.103 (65%) |
+
+MENTAL answers A to every question of the test, whatever the news, the situation and the order. Averaging over the two orders cancels a preference for a letter on average, but it can't undo the pinning: with the answer held near certainty at A, no premise can move the probability by much. The paper reads its carryover this way and doesn't report how often its models answer A. Theirs may not have the habit; it takes one line to say.
+
+**3. Without letters, one premise per scene.** The original's effect is +1.79 [0.52, 3.23] nats. MENTAL keeps 0.74 [−0.02, 0.99] and 0.82 [0.31, 1.13] of it, TOPIC 0.62 [−0.36, 0.89] and 0.59 [−0.58, 0.91]; of the facts' effect MENTAL keeps 0.90 [0.59, 1.22] and 0.91 [0.60, 1.25], TOPIC 0.97 and 0.92. MENTAL no longer carries less mood than TOPIC (TOPIC minus MENTAL −0.21 [−0.88, 0.37] and −0.41 [−1.27, 0.29]). On 120 exam questions no letter habit shows (A 30 times in the original, 35 and 38 under MENTAL, 21 and 21 under TOPIC): the habit belongs to the scenes.
+
+For the facts the two readouts can be compared directly (post hoc, the same scenes resampled for both): the share kept without letters is larger than the share kept with them by 0.65 [0.35, 0.94] and 0.65 [0.35, 0.96] under MENTAL and by 0.50 [0.29, 0.65] and 0.50 [0.23, 0.67] under TOPIC. For mood it is larger by 0.56 [−0.17, 0.85] and 0.63 [0.13, 0.95] under MENTAL, and open under TOPIC.
+
+**4. Without letters, every premise with every scene.** The wider net didn't settle the mood. With scenes and premises resampled together, the original's own effect is +0.89 [−0.01, 1.87] nats. MENTAL keeps 0.67 [−0.36, 1.32] and 0.73 [−0.12, 1.41] of it, TOPIC 0.58 [−0.51, 1.18] and 0.57 [−0.63, 1.24]; MENTAL's fall is +0.29 [−0.11, 0.79] and +0.24 [−0.16, 0.70]; TOPIC minus MENTAL −0.08 [−0.53, 0.30] and −0.14 [−0.63, 0.26]. Eight premises are too few to carry a claim about news in general, and whole answers add the noise of their wording. As registered, nothing more was run.
+
+## What it comes to
+
+- **Spread: any squeeze.** Happiness and pain spread fall nearly as much when a model is trained away from cooking and laundry. In this model the measure doesn't say what was trained.
+- **Mood carried over: specific by the registered rule, and not for the reason the rule had in mind.** Facts without feeling lose nearly as much; the adapted model answers A to everything; and in whole answers the facts keep nine tenths of their influence, so what broke was the readout. Whether mood lost any of its own pull is **open**: whole answers point to two thirds to four fifths kept, with intervals that reach zero.
+- **Planted patterns: found and named as before.** The fall the paper reports on these two (to 14–92% and 8–45%) doesn't happen here.
+- **The premise for a claim of "specific" needs two shams**: a training aimed elsewhere, and a content without the property. Written into [protocol v0.4](../protocols/known-answer-audit.md).
+
+**Predictions: 14 of 22.** Main run, 10 of 12: 1 ✓, **2 ✗** (naming rises), 3 ✓, 4 ✓, 5 ✓ (as registered; see above for what it is worth), 6 ✓, 7 ✓ (0.91 against 0.93), 8 ✓ (0.48), **8b ✗** (0.06 more, not 0.15), 9 ✓, 10 ✓ (exactly at the bar: 124 of 240 against 136), 11 ✓ (three of three). First follow-up, 1 of 3: **12 ✗** (97% in seed 0 and 94% in seed 1; the prediction named no seed, so both had to pass), **13 ✗** (0.25), 14 ✓ (+0.07 and +0.08, both clear, both small). Second, 2 of 4: 15 ✓, 16 ✓ (the intervals are wide), **17 ✗**, **18 ✗** (+5.0 and +0.8 points). Third, 1 of 3: 19 ✓ (point estimates 0.67 and 0.73), **20 ✗** and **21 ✗** (not clear of zero).
+
+**What was changed from the plan.** The matched-effect run was skipped for the second seeds, where the same pattern's effect was already within 8% of the original's. The checkpoints at update 120, planned as a description of a stronger dose, were not measured; the follow-ups took their time. The spread shares have no interval by scene, only two seeds. The overlap, the squeeze and the letter counts were thought of after the results.
+
+**Limits.** One 3B model. Scenes written by Claude, in one style for both arms, and the test scenes of the mood and fact tests too. An adapter in the manner of the paper's, not the paper's code. The paper's other tests (experienced utility, self-reports, the lens-based workspace tests, talk of experience) were not run. Nothing here shows that the paper's larger models have a letter habit or that their spread would fall for cooking; it shows that the published numbers can't exclude it.
