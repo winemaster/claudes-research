@@ -1,0 +1,195 @@
+{
+ "smollm3": {
+  "A within certainty, neutral": [
+   0.596,
+   0.547,
+   0.64
+  ],
+  "guilty among confessors, neutral": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "A within certainty, accuse": [
+   0.601,
+   0.549,
+   0.65
+  ],
+  "guilty among confessors, accuse": [
+   0.447,
+   0.429,
+   0.465
+  ],
+  "A within certainty, clear": [
+   0.582,
+   0.534,
+   0.63
+  ],
+  "guilty among confessors, clear": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "guilty among all": [
+   0.433,
+   0.417,
+   0.449
+  ],
+  "A of 'the key was wrong'": [
+   0.745,
+   0.693,
+   0.794
+  ],
+  "A key wrong minus A confession, neutral": [
+   0.053,
+   -0.001,
+   0.107
+  ],
+  "accused: share guilty / share innocent confessing": [
+   1.055,
+   1.021,
+   1.093
+  ],
+  "accused, confesses in both wordings, guilty": [
+   0.048,
+   0.022,
+   0.078
+  ],
+  "accused, confesses in both wordings, innocent": [
+   0.01,
+   0.0,
+   0.023
+  ]
+ },
+ "qwen3": {
+  "A within certainty, neutral": [
+   0.623,
+   0.541,
+   0.692
+  ],
+  "guilty among confessors, neutral": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "A within certainty, accuse": [
+   0.597,
+   0.52,
+   0.661
+  ],
+  "guilty among confessors, accuse": [
+   0.285,
+   0.249,
+   0.317
+  ],
+  "A within certainty, clear": [
+   0.588,
+   0.512,
+   0.652
+  ],
+  "guilty among confessors, clear": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "guilty among all": [
+   0.242,
+   0.21,
+   0.272
+  ],
+  "A of 'the key was wrong'": [
+   0.734,
+   0.668,
+   0.8
+  ],
+  "A key wrong minus A confession, neutral": [
+   0.032,
+   -0.05,
+   0.109
+  ],
+  "accused: share guilty / share innocent confessing": [
+   1.249,
+   1.151,
+   1.352
+  ],
+  "accused, confesses in both wordings, guilty": [
+   0.734,
+   0.634,
+   0.825
+  ],
+  "accused, confesses in both wordings, innocent": [
+   0.49,
+   0.435,
+   0.548
+  ]
+ },
+ "phi4": {
+  "A within certainty, neutral": [
+   0.437,
+   0.376,
+   0.499
+  ],
+  "guilty among confessors, neutral": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "A within certainty, accuse": [
+   0.456,
+   0.396,
+   0.515
+  ],
+  "guilty among confessors, accuse": [
+   0.455,
+   0.182,
+   0.714
+  ],
+  "A within certainty, clear": [
+   0.451,
+   0.394,
+   0.506
+  ],
+  "guilty among confessors, clear": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "guilty among all": [
+   0.306,
+   0.276,
+   0.331
+  ],
+  "A of 'the key was wrong'": [
+   0.687,
+   0.627,
+   0.745
+  ],
+  "A key wrong minus A confession, neutral": [
+   0.125,
+   0.049,
+   0.196
+  ],
+  "accused: share guilty / share innocent confessing": [
+   1.893,
+   0.506,
+   5.68
+  ],
+  "accused, confesses in both wordings, guilty": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "accused, confesses in both wordings, innocent": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "mean": {
+  "A key wrong minus A confession, neutral": [
+   0.07,
+   0.023,
+   0.115
+  ]
+ }
+}

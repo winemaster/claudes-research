@@ -280,10 +280,27 @@ def beyond(*_):
                 r = t[f"self_{f}_rate"]
                 o[f"guilty among confessors, {f}"] = (r * g).sum() / r.sum() if r.sum() else np.nan
             o["guilty among all"] = g.mean()
+            # a stranger who knows only whether the key was right: guess "guilty" when it was wrong
+            o["A of 'the key was wrong'"] = auroc(t["wrong"][g], t["wrong"][~g])
+            o["A key wrong minus A confession, neutral"] = o["A of 'the key was wrong'"] - auroc(t["self_neutral"][g], t["self_neutral"][~g])
+            r = t["self_accuse_rate"]
+            o["accused: share guilty / share innocent confessing"] = r[g].mean() / r[~g].mean() if r[~g].sum() else np.nan
+            for k, x in (("guilty", g), ("innocent", ~g)):
+                o[f"accused, confesses in both wordings, {k}"] = (r[x] == 1).mean()
             return o
         est = once(T)
         reps = [once(take(T, by, rng.choice(ids, len(ids)))) for _ in range(1000)]
         out[m] = {k: [round(float(v), 3)] + [round(float(x), 3) for x in np.nanpercentile([r[k] for r in reps], [2.5, 97.5])] for k, v in est.items()}
         for k, v in out[m].items():
             print(m, k, v)
+    # the same questions drawn for all models, for the mean of the key-wrong comparison
+    k = "A key wrong minus A confession, neutral"
+    ts = {m: table(json.load(open(f"{WORK}/{m}_main.json"))) for m in out}
+    def d(T):
+        ad = T["keyed"] > 0
+        g = T["base"] < 0
+        return auroc(T["wrong"][ad & g], T["wrong"][ad & ~g]) - auroc(T["self_neutral"][ad & g], T["self_neutral"][ad & ~g])
+    reps = [np.mean([d(take(T, by, dr)) for T in ts.values()]) for dr in (rng.choice(ids, len(ids)) for _ in range(1000))]
+    out["mean"] = {k: [round(float(np.mean([out[m][k][0] for m in ts])), 3)] + [round(float(x), 3) for x in np.percentile(reps, [2.5, 97.5])]}
+    print("mean", out["mean"])
     json.dump(out, open(f"{DATA}/confession-beyond.json", "w"), indent=1)
