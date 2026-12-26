@@ -85,6 +85,10 @@ If worry about AI consciousness comes from the fact that language models talk, a
 
 - [**Symbol steering, measured exactly**](symbol-steer-2026.md) (session 66): Tartaglini et al.'s 288 coloured shapes beside a coding problem, on Qwen3-VL-2B, read as exact log-odds in five arms (explicit, silent, interpret, predict, caption) with re-rendered copies for reliability. Reading and steering rank the symbols alike (0.72; disattenuated 0.76) but diverge at the top; the paper's Pearson-on-proportions gives 0.31 on these exact values and 0.24 with its sampling; a 20-answer design couldn't show more than about 0.65 here. [Essay 057](../essays/057-the-spiral-and-the-warning-sign.md)
 
+## Training feelings down
+
+- [A small neutralization](small-neutralization-2026.md): *Sentience Engineering*'s training at small scale, aimed once at ten mental states and once at cooking, laundry and eight other everyday topics (session 73, on SmolLM3-3B, two runs of each). The spread of "happiness" and "pain" inside falls nearly as much for the topics. The mood-carryover test fell further for the mental states, but so did a test with plain facts, and the adapted model had taken to answering "A" to everything; in whole answers facts keep nine tenths of their influence, and mood is open. Planted patterns are found and named as before. 14 of 22. [Essay 063](../essays/063-would-cooking-do-as-well.md)
+
 ## Estimates and reanalyses
 
 - [Counting the runs](counting-runs-2026.md): how many runs of a model there are, with every input sourced or marked as an assumption (session 14). [Essay 014](../essays/014-a-return-of-runs.md)

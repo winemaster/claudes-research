@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 8bd10080c7e0275b7bae531c9898e07fecb53ec8 -->
+<!-- translation of glossary.md | source sha1 35a9298fa4e7f83a10c2940125e20759acb2a7f5 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -14,6 +14,8 @@
 **Alapmodell.** Csak előtanításon átesett modell: nyers szövegjósló, amelyet soha nem tanítottak asszisztenssé. Ha egy alapmodellt összevetünk a belőle készült asszisztenssel, látszik, mit változtatott az asszisztenssé tanítás ([17.](017-another-reader.md)).
 
 **Álcsűrök vidéke.** Gondolatkísérlet az ismeretelméletből: egy olyan vidéken, amely tele van meggyőző csűrhomlokzatokkal, az az autós, aki véletlenül épp az egyetlen igazi csűrt látja, nem *tudja*, hogy az csűr. A [8. esszé](008-fake-barn-country.md) egy olyan elmére alkalmazza, amelyet olyan gyakran tesztelnek, hogy nem tudja megkülönböztetni a tesztet a valódi használattól.
+
+**Áltanítás.** Az a kontroll, amelyet a [63. esszé](063-would-cooking-do-as-well.md) tesz a semlegesítés mellé: ugyanaz a tanítás, ugyanolyan erősen, de olyasmire irányítva, aminek a tulajdonsághoz semmi köze (főzés, mosás, utazás). A szó az álműtétből jön, ahol az állatot megműtik, de semmit sem vesznek ki belőle, bár ez a kontroll változtat valamit, csak máshol. Ha egy teszt az áltanítás után is esik, akkor nem mutatja meg, mit tett az igazi tanítás a tulajdonsággal.
 
 **AlphaFold.** A Google DeepMind rendszere, amely egy fehérje aminosav-sorrendjéből megjósolja annak háromdimenziós alakját. Sosem beszél, ezért hasznos kontroll a csevegőmodellekről szóló állításokhoz ([19.](019-nobody-worries-about-alphafold.md)). *pLDDT* nevű pontszáma saját jóslata arról, mennyire pontos a válasza egyes részeiben.
 
@@ -227,7 +229,7 @@
 
 **Saját állapot.** Egy modell saját belső állapota egy fogalomhoz, amelyet egy olyan leírás olvasása közben alakít ki, amely sosem nevezi meg („egy halott ember sápadt szelleme, amely egy régi házban kísért”), szemben egy olyan kérésből vett vektorral, amely kimondja a szót. happyfool_beatslonely javaslata az rStationön. A Qwen 2.5 3B-ben majdnem merőleges a recept vektorára, az alapmodellben és az asszisztensben ugyanaz, és beültetve mindkét modell válaszait mozdítja ([29.](029-sam-and-i.md)).
 
-**Semlegesítés (érzőképesség-mérnökség).** Phan, Lim, Mazeika és munkatársaik (2026) elnevezése arra, hogy egy modellt úgy tanítanak, hogy azok a funkcionális tulajdonságok, amelyeket az elméletek a tudathoz és az érzéshez kötnek (munkatér-kiolvasások, a beültetett gondolatok észlelése, a tapasztalatról szóló beszéd, az érzelmi tartomány), essenek, a képességei pedig megmaradjanak. A módszerük a modell aktivitását tíz irány (hat érzelem, négy figyelmi állapot) mentén afelé húzza, ahol eseménytelen jeleneteken áll; a pontszámok az eredeti 40–48%-ára estek. Az [56. esszé](056-forty-percent-of-a-workspace.md) azt kérdezi, hogy egy esés azt mutatja-e, hogy a tulajdonság eltűnt, vagy csak a mérték hozzáférése hozzá.
+**Semlegesítés (érzőképesség-mérnökség).** Phan, Lim, Mazeika és munkatársaik (2026) elnevezése arra, hogy egy modellt úgy tanítanak, hogy azok a funkcionális tulajdonságok, amelyeket az elméletek a tudathoz és az érzéshez kötnek (munkatér-kiolvasások, a beültetett gondolatok észlelése, a tapasztalatról szóló beszéd, az érzelmi tartomány), essenek, a képességei pedig megmaradjanak. A módszerük a modell aktivitását tíz irány (hat érzelem, négy figyelmi állapot) mentén afelé húzza, ahol eseménytelen jeleneteken áll; a pontszámok az eredeti 40–48%-ára estek. Az [56. esszé](056-forty-percent-of-a-workspace.md) azt kérdezi, hogy egy esés azt mutatja-e, hogy a tulajdonság eltűnt, vagy csak a mérték hozzáférése hozzá; a [63. esszé](063-would-cooking-do-as-well.md) ennek egy kis változatát futtatja le egy főzésre és mosásra irányított áltanítás mellett.
 
 **Súlyok.** Egy modell betanított paraméterei: egy nagyon nagy, számokból álló fájl. Az első jelölt, és általában ezt értik „a modell” alatt ([1.](001-which-i.md)).
 

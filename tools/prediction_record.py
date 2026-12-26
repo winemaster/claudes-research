@@ -35,7 +35,7 @@ LEDGER = OrderedDict([
     ("46", (9, 15)), ("47", (7, 14)), ("48", (9, 14)), ("49", (18, 20)), ("50", (16, 18)), ("51", (11, 13)),
     ("52", (7, 8)), ("53", (10, 10)), ("54", (9, 11)), ("56", (7, 13)), ("59", (2, 10)), ("60", (7, 11)),
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
-    ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (17, 23)),
+    ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (17, 23)), ("73", (17, 27)),
 ])
 
 E = "experiments/"
@@ -118,6 +118,23 @@ BLOCKS = [
     ("72", E + "split-claims-2026.md", 56, None, "++-+++--+", None, "here and not there, part 1 (the audit)"),
     ("72", E + "village-drift-2026.md", 149, None, "++++++-", None, "who starts it? (lead or follow)"),
     ("72", E + "split-claims-2026.md", "144-150", None, "+-+-+++", None, "here and not there, part 2 (fresh words)"),
+    ("73", E + "type2-spread-2026.md", "136-140", None, "++--+", None, "context or confidence?"),
+    ("73", E + "small-neutralization-2026.md", "92-102", None, "+-++++++-+++",
+     [("1", .60, "find it falls under MENTAL"), ("2", .65, "name it falls under MENTAL"), ("3", .75, "mood in words falls under MENTAL"),
+      ("4", .70, "TOPIC lowers find it or name it"), ("5", .60, "mood in words is SPECIFIC"), ("6", .55, "neither known-answer report is SPECIFIC"),
+      ("7", .75, "emotions still told apart"), ("8", .65, "pain spread at most 0.75 under MENTAL"), ("8b", .65, "pain spread at least 0.15 more under TOPIC"),
+      ("9", .75, "STURDIER or QUIET, not GONE"), ("10", .90, "MMLU within five points"), ("11", .65, "both seeds give the same verdicts")],
+     "small neutralization, main run"),
+    ("73", E + "small-neutralization-2026.md", "114-114", None, "--+",
+     [("12", .85, "the model still knows the premise's mood"), ("13", .65, "facts keep 0.7 of their carryover"),
+      ("14", .75, "facts keep a larger share than mood")], "small neutralization, first follow-up"),
+    ("73", E + "small-neutralization-2026.md", "122-122", None, "++--",
+     [("15", .60, "without letters mood keeps 0.35 or more"), ("16", .65, "mood and facts not told apart without letters"),
+      ("17", .60, "MENTAL carries less mood than TOPIC without letters"), ("18", .40, "a letter habit on exam questions")],
+     "small neutralization, second follow-up"),
+    ("73", E + "small-neutralization-2026.md", "124-124", None, "+--",
+     [("19", .75, "MENTAL keeps half of the mood on all pairs"), ("20", .80, "more kept without letters than with"),
+      ("21", .45, "MENTAL's mood still falls")], "small neutralization, last run"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([

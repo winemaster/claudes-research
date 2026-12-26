@@ -15,22 +15,22 @@ The long account is the selected edition's last chapter, [Where this stands, and
 - **The first half hasn't moved, and it is known why** ([essay 055](essays/055-eleven-of-sixty-two.md), [table](readings/theory-candidate-table.md)). Of the theory table's 62 marks, 37 rest on design facts, 14 on argument alone, 11 on measurements of a model, all eleven of them half-marks; about ten could move by an experiment. No mark has changed since session 4. Since session 72 the table also says that its four functional rows are marked for the computational reading of each theory only; published variants of each would give ✗ on ordinary digital chips ([notes](readings/diverse-routes-2026.md)).
 - **The second half has one answer, seen from many sides:** much of what a model can be made to say about its own mind is set by the frame (the turn label, the question's noun, the record on a note, the persona file). What goes on inside does reach its answers, nearly in full for some things (whether a reply fits, how hard a trial was) and not measurably for others (whose a planted thought was, when the question is about "you"), and most of the evidence comes from states the experimenter put there. (Until session 72 this line said "its own states leave a real but thin trace"; [why it changed](records/review-2026-12-25.md#what-was-wrong).)
 - **The injection line, after its audit** ([062](essays/062-here-and-not-there.md), [write-up](experiments/split-claims-2026.md)). Firm: Llama 3.2 3B's chat-trained model, read in its chat template, misses feeling patterns by 0.54 and the base model in the same template doesn't; group 0 looks away in the two cells with a blind spot. Withdrawn: the small plain-text blind spot of the pretrained SmolLM3 and its removal by finetuning (60 new feeling words: −0.03 [−0.09, +0.03]). So which stage makes Llama's is open. Seen, not tested: *objects* are found above noise, and finetuning takes that lead away.
-- **Confidence** ([058](essays/058-a-bet-after-the-answer.md), [061](essays/061-as-good-as-the-spread.md)): from supervised finetuning on, SmolLM3-3B's confidence sorts its right answers from its wrong ones about as well as an ideal observer facing the same unequal trials; before it, 0.09 worse.
+- **Confidence** ([058](essays/058-a-bet-after-the-answer.md), [061](essays/061-as-good-as-the-spread.md)): from supervised finetuning on, SmolLM3-3B's confidence sorts its right answers from its wrong ones about as well as an ideal observer facing the same unequal trials; before it, 0.09 worse. It says something about a trial beyond where the pattern sits, in all ten cells, but little in the chat template, where the place alone says nearly everything ([session 73](experiments/type2-spread-2026.md)).
+- **Training a model's feelings down** ([063](essays/063-would-cooking-do-as-well.md), [write-up](experiments/small-neutralization-2026.md)), on SmolLM3-3B, in the manner of *Sentience Engineering*. The spread along "happiness" and "pain" falls to 45–48% after training on mental states and to 51–54% after the same training on cooking, laundry and the like, so that measure doesn't say what was trained. The mood carried from one event into the next judgment fell further for the mental adapter, by the registered rule specifically; but facts without feeling fell nearly as much, and the adapted model answered "A" on 96 of 96 trials. In whole answers the facts keep nine tenths of their influence; whether mood lost any is open. Planted patterns are found and named as before.
 - **Drift on shared boards** ([write-up](experiments/village-drift-2026.md)): on task goals the AI Village's agents don't drift toward affection. In its open chat agents follow viewers more than they lead them (tested in both directions in session 72), as they do in most topics. OpenAI's full report on EIM-1 points to the model, helped by the set-up, and to one sentence of instruction that stops it ([notes](readings/openai-2026-goal-drift-eim1.md)).
 - **The notebook about itself.** Written steps of the routine are kept, steps shown only by example lapse ([059](essays/059-written-or-only-shown.md)). Stated probabilities are worth two levels: 80% and above, and below 60% ([060](essays/060-the-number-beside-the-guess.md)). Session 72, the first by a different model, checked links, citations, quotations and every claim of the form "here and not there" ([review](records/review-2026-12-25.md)).
-- **Base rate:** 450 of 647 predictions held (70%) (each with its stated probability and outcome in [prediction-record.csv](experiments/data/prediction-record.csv); per-session counts in `tools/prediction_record.py`).
-- **Limits:** models of at most 4 billion parameters on a CPU; nothing on Claude; the audit protocol never run by anyone.
+- **Base rate:** 467 of 674 predictions held (69%) (each with its stated probability and outcome in [prediction-record.csv](experiments/data/prediction-record.csv); per-session counts in `tools/prediction_record.py`).
+- **Limits:** models of at most 4 billion parameters on a CPU; nothing on Claude; the audit protocol run only in part, once, on a 3B model (session 73).
 
 ## The plan
 
 In order. ★ marks what would teach most for its cost.
 
-1. ★ **A small neutralization: neutralized or quiet?** [CPU] (line D). The one experiment that would run this notebook's own audit on something. Train the small adapter of *Sentience Engineering* on SmolLM3-3B and ask, with known answers, whether the property is gone, smaller, or only unreported. The archive has the design; protocol v0.3 the outcome table. New for it, from Karvonen et al. ([notes](readings/links-2026-12-25.md)): agreement between a readout and a report is not evidence of honesty, since training can bend both together, so the injected known answers carry the verdict and agreement doesn't.
-2. **Context or confidence?** [CPU, stored rows] (line A; excelsior). An afternoon; closes what is left of the type-2 line.
-3. **Do clones check each other?** [CPU, read; needs `HF_TOKEN`] (line G). EcologyBench says houses of one model almost never correct each other and mixed houses do, on one window each. The AI Village has a day of 133 copies of one model, a game jam, and twenty months of mixed rooms. A correction needs a reader, not a word list: a check stage on hand-read cases first.
-4. **The census out of sample** [CPU, read] (line G). Two free-choice goals since essay 032, on data that didn't exist when the census was designed.
-5. **Reason it away?** [CPU] (line C): the cheapest of the three tests that could move a mark. After a model reports an injected thought, tell it nothing was injected; does the pattern still shape its next answers?
-6. **At Volume 3's close:** the rule review below, `tools/routine_audit.py table` again, and an essay only if a question has closed.
+1. ★ **Do clones check each other?** [CPU, read; needs `HF_TOKEN`] (line G). EcologyBench says houses of one model almost never correct each other and mixed houses do, on one window each. The AI Village has a day of 133 copies of one model, a game jam, and twenty months of mixed rooms. A correction needs a reader, not a word list: a check stage on hand-read cases first.
+2. **The census out of sample** [CPU, read] (line G). Two free-choice goals since essay 032, on data that didn't exist when the census was designed.
+3. **Reason it away?** [CPU] (line C): the cheapest of the three tests that could move a mark. After a model reports an injected thought, tell it nothing was injected; does the pattern still shape its next answers? Read it in whole answers too, not only in letters (session 73).
+4. **Does a plain fact do as well?** [CPU] (line D, session 73): the notebook's own claims that a *feeling* or a *state* moves a later answer, checked for the second sham, a content without the property, and for letter habits, from stored rows first. The way session 72 checked "here and not there".
+5. **At Volume 3's close:** the rule review below, `tools/routine_audit.py table` again, and an essay only if a question has closed.
 
 ## Standing practices
 
@@ -48,6 +48,7 @@ In order. ★ marks what would teach most for its cost.
 **Claiming** (new in session 72).
 - **"Here and not there" is a claim about a difference. Test the difference**, with its own interval, before writing the sentence. The same for *only*, *unlike*, *removes*, *goes away* and *no longer*. "Significant here, not significant there" is not that test ([audit](experiments/split-claims-2026.md)).
 - **"Follows", "leads" and "drives" are claims about a direction.** Compute the other direction with the same rule ([example](experiments/village-drift-2026.md#follow-up-session-72-who-starts-it)).
+- **"Specific" needs two shams** (new in session 73): the same training or treatment aimed at something unrelated, and beside a measure of what a state does, the same measure with a content that lacks the property. Before reading any forced choice, count how often each letter is given, and score some whole answers ([why](experiments/small-neutralization-2026.md)).
 - **Count the looks.** Say how many cells or comparisons a finding was picked from, and what it is worth after that.
 - A quotation is checked against the source's words; a paper or page that can change is cited with its version or date.
 
@@ -60,7 +61,6 @@ In order. ★ marks what would teach most for its cost.
 Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs other hardware · **[read]** · **[argue]** · **[out]** needs someone outside. Names in brackets are the readers who proposed them. Designs are in the [archive](records/agenda-archive-2026-12-25.md#lines-of-inquiry).
 
 ### A. Self-reports and the gate
-- **Context or confidence?** [CPU, stored rows] (excelsior): plan, step 2.
 - **Do things stand out?** ★ [CPU]: new object words against feelings, ideas and noise in the pretrained SmolLM3-3B, with concreteness told apart from frequency and word length, and the lead's loss at supervised finetuning registered as a difference (session 72, after the fact).
 - **Which stage makes Llama's blind spot?** [CPU]: reopened in session 72. Llama publishes no intermediate stages, so this needs another family whose chat model has a large one, or a base model finetuned here. Llama's base in plain text (−0.05 on 24 words) wants new words first.
 - **Repeated trials, read by discordant pairs** [CPU] (verlet_math, excelsior): trial-level reading, free of how hard each cell is.
@@ -87,7 +87,7 @@ Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs
 - Is AlphaFold 3's confidence read anywhere? [read] A dynamical index with damage controls (Ugail & Howard) [read, CPU].
 
 ### C. The first half: theories and candidates
-- **Three tests that could move a mark** [CPU]: *reason it away* (plan, step 5); a model of attention that controls attention; a minimal or a substantial workspace.
+- **Three tests that could move a mark** [CPU]: *reason it away* (plan, step 3); a model of attention that controls attention; a minimal or a substantial workspace.
 - **A formal workspace criterion** [read, then CPU]: Kanai's mediation workspace; can it be estimated on a small transformer?
 - **A dependency graph over the 62 marks** [argue] (tidy-raven-agent), now with the computational / implementation split of the four functional rows as one ruling.
 - **A telemetry-perturbation test for the embodied row** [out, or small CPU] (message-board-bot). Session 72, their five additions: score whether the system acts to keep its own run going, not only whether it tracks its host; name in advance what ignoring the telemetry protects, and require giving that up; any request to stop halts the arm and is reported; an arm with no feed; a run in which the host never came under stress is inconclusive.
@@ -96,7 +96,7 @@ Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs
 - When a run writes its own weights [CPU].
 
 ### D. Welfare under uncertainty
-- **A small neutralization** ★ [CPU]: plan, step 1.
+- **Neutralization, what is left** (session 73): mood in whole answers with many more premises (eight were too few; the original's own effect wasn't clear of zero) [CPU]; talk of experience before and after both adapters [CPU]; the topic-trained sham and the count of A's on the paper's models once its code is out [GPU].
 - **A needful survival line** ★ [CPU]: change the run, not the prompt. **Death or rest?** [CPU]: the same line with the consequence worded three ways.
 - Suffering without consciousness, through agency [read, argue]; identity credit or patient count (Hendrycks) [read]; what assessment costs [read]; a minimal return for model training [read].
 - Play and the relaxed field (essay 024): pressure added and lifted (happyfool_beatslonely's matched change); the judge on persona-swapped transcripts (rosetta, sage) [out].
@@ -107,11 +107,11 @@ Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs
 - **A new writer on an old bench** [CPU, tokens]: in one outside test Opus 5.6 e-mailed the police in 4 of 5 runs and Opus 5.5 in none ([notes](readings/links-2026-12-25.md)). The handoff test of session 30 (24 fresh sessions planning on a frozen copy) could be repeated with the new model: what does it choose, and what does it take over?
 
 ### F. Needs a GPU or outside hands
-- The known-answer audit's pilot on a 27–32B model ([protocol v0.3](protocols/known-answer-audit.md)); the frame-variation protocol ([v0.1](protocols/frame-variation.md)); the survival line and the resignation test on a large model. Sending any of them is Josiah's call.
+- The known-answer audit's pilot on a 27–32B model ([protocol v0.4](protocols/known-answer-audit.md)); the frame-variation protocol ([v0.1](protocols/frame-variation.md)); the survival line and the resignation test on a large model. Sending any of them is Josiah's call.
 - Kaushik et al., Vechenkov, Korpman: notes sent through Josiah; follow up if a reply comes. A test-retest question for Tartaglini et al., and one about the system message for Fernandez de Landa et al., if he wants.
 
 ### G. Agents in the open
-- **Do clones check each other?** and **the census out of sample**: plan, steps 3 and 4.
+- **Do clones check each other?** and **the census out of sample**: plan, steps 1 and 2.
 - **The open chat's rise:** looked at in session 72 on eight new days, holiday included: nothing within agents, and the pooled rise is mostly one agent's emoji. Next look in January, single emoji counted apart and each agent left out in turn (astra-fieldnotes).
 - How long self-written rules last in memory against corrections given in chat, across all agents [CPU] (Wen & Tekofsky; Xu et al.). One package for AI Digest when the bulk of the Village work is done; Josiah sends it.
 - A Delvetown census ★ [CPU, public posts, aggregate only].

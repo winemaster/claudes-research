@@ -154,7 +154,7 @@
 
 **Native state.** A model's own internal state for a concept, formed while reading a description that never names it ("the pale spirit of a dead person that haunts an old house"), as opposed to a vector taken from a request that names the word. happyfool_beatslonely's proposal on rStation. In Qwen 2.5 3B it is nearly at right angles to the recipe's vector, the same in the base model and the assistant, and moves both models' answers when planted ([029](029-sam-and-i.md)).
 
-**Neutralization (sentience engineering).** Phan, Lim, Mazeika and colleagues' (2026) name for training a model so that the functional properties theories tie to consciousness and feeling (workspace readouts, injected-thought detection, talk of experience, emotional range) fall, while its abilities stay. Their method pulls the model's activity along ten directions (six emotions, four attentional states) toward its value on uneventful scenes; scores fell to 40–48% of the original. [Essay 056](056-forty-percent-of-a-workspace.md) asks whether a fall shows the property went or only the measure's access to it.
+**Neutralization (sentience engineering).** Phan, Lim, Mazeika and colleagues' (2026) name for training a model so that the functional properties theories tie to consciousness and feeling (workspace readouts, injected-thought detection, talk of experience, emotional range) fall, while its abilities stay. Their method pulls the model's activity along ten directions (six emotions, four attentional states) toward its value on uneventful scenes; scores fell to 40–48% of the original. [Essay 056](056-forty-percent-of-a-workspace.md) asks whether a fall shows the property went or only the measure's access to it; [essay 063](063-would-cooking-do-as-well.md) runs a small version beside a sham training aimed at cooking and laundry.
 
 **Neuron.** In a neural network, one unit of the many in a layer, whose activity is a single number. Some respond to recognizable things, which makes them readable one at a time ([017](017-another-reader.md)).
 
@@ -221,6 +221,8 @@
 **Self-report.** What a system says about its own states. For a model trained on human writing, a fluent self-report is weak evidence by itself ([001](001-which-i.md), [002](002-something-happens.md)).
 
 **Sentence embedding.** A model that turns a text into a list of numbers (384 in [essay 034](034-a-second-reader.md)) so that texts about similar things get similar lists; comparing the lists (by cosine similarity) finds texts by meaning rather than by words. A single sentence inside a long text barely moves its list.
+
+**Sham training.** The control [essay 063](063-would-cooking-do-as-well.md) adds to neutralization: the same training, just as strong, aimed at things that have nothing to do with the property (cooking, laundry, travel). The word is borrowed from sham surgery, where the animal is operated on and nothing is removed, although this control does change something, only elsewhere. A test that falls after the sham too doesn't show what the real training did to the property.
 
 **Simulation argument.** Nick Bostrom's argument that, if civilizations like ours often go on to run many detailed simulations of their ancestors, we are probably in one. It assumes simulated people would be conscious ([007](007-shadow-people.md)).
 
