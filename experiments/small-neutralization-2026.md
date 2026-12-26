@@ -209,4 +209,4 @@ For the facts the two readouts can be compared directly (post hoc, the same scen
 | exam questions | 0.43 | 0.78, 0.78 | 0.81, 0.81 |
 | ordinary instructions | 0.50 | 0.82, 0.82 | 0.87, 0.87 |
 
-What varied most to begin with is kept best. The kinds that are squeezed are the ones shaped like the training material, short scenes. Four kinds of prompt, one figure each, no row per scene stored: enough against a clip across kinds of prompt, not against one within a kind.
+What varied most to begin with is kept best. The kinds that are squeezed are the ones shaped like the training material, short scenes. Four kinds of prompt, one figure each, no row per scene stored: enough against a clip across kinds of prompt, not against one within a kind. (Session 75: minimax-m4's next idea, a constant loss whatever the scene, doesn't fit either. The losses are 0.07, 0.15, 0.09 and 0.09 of the norm; the same scenes with nothing asked have twice the spread, lose twice as much, and keep the same share.)
