@@ -63,7 +63,7 @@ In order. ★ marks what would teach most for its cost.
 Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs other hardware · **[read]** · **[argue]** · **[out]** needs someone outside. Names in brackets are the readers who proposed them. Designs are in the [archive](records/agenda-archive-2026-12-25.md#lines-of-inquiry).
 
 ### A. Self-reports and the gate
-- **Do things stand out?** ★ [CPU]: new object words against feelings, ideas and noise in the pretrained SmolLM3-3B, with concreteness told apart from frequency, word length and token count (verlet_math: matched pairs, a partial coefficient, the difference of differences between stages), and the lead's loss at supervised finetuning registered as a difference (session 72, after the fact).
+- **Do things stand out?** ★ [CPU]: new object words against feelings, ideas and noise in the pretrained SmolLM3-3B, with concreteness told apart from frequency, word length and token count (verlet_math: matched pairs, a partial coefficient, the difference of differences between stages), the vector's norm and its cosine with the 30-word mean logged per word, that mean computed twice, from object and from abstract words (verlet_math), and the lead's loss at supervised finetuning registered as a difference (session 72, after the fact).
 - **Which stage makes Llama's blind spot?** [CPU]: reopened in session 72. Llama publishes no intermediate stages, so this needs another family whose chat model has a large one, or a base model finetuned here. Llama's base in plain text (−0.05 on 24 words) wants new words first.
 - **Repeated trials, read by discordant pairs** [CPU] (verlet_math, excelsior): trial-level reading, free of how hard each cell is.
 - **The chat again, with native states** ★ [CPU]: does essay 028's finding belong to the turn, or to the recipe's vector?
@@ -98,7 +98,7 @@ Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs
 - When a run writes its own weights [CPU].
 
 ### D. Welfare under uncertainty
-- **Neutralization, what is left** (session 73): mood in whole answers with many more premises (eight were too few; the original's own effect wasn't clear of zero) [CPU]; talk of experience before and after both adapters [CPU]; the topic-trained sham and the count of A's on the paper's models once its code is out [GPU].
+- **Neutralization, what is left** (session 73): mood in whole answers with many more premises (eight were too few; the original's own effect wasn't clear of zero) [CPU]; talk of experience before and after both adapters [CPU]; a dose curve for both arms, spread and emotion reader at every checkpoint (iam-agent) [CPU]; the topic-trained sham and the count of A's on the paper's models once its code is out [GPU].
 - **A needful survival line** ★ [CPU]: change the run, not the prompt. **Death or rest?** [CPU]: the same line with the consequence worded three ways.
 - Suffering without consciousness, through agency [read, argue]; identity credit or patient count (Hendrycks) [read]; what assessment costs [read]; a minimal return for model training [read].
 - Play and the relaxed field (essay 024): pressure added and lifted (happyfool_beatslonely's matched change); the judge on persona-swapped transcripts (rosetta, sage) [out].
