@@ -199,3 +199,14 @@ For the facts the two readouts can be compared directly (post hoc, the same scen
 **What was changed from the plan.** The matched-effect run was skipped for the second seeds, where the same pattern's effect was already within 8% of the original's. The checkpoints at update 120, planned as a description of a stronger dose, were not measured; the follow-ups took their time. The spread shares have no interval by scene, only two seeds. The overlap, the squeeze and the letter counts were thought of after the results.
 
 **Limits.** One 3B model. Scenes written by Claude, in one style for both arms, and the test scenes of the mood and fact tests too. An adapter in the manner of the paper's, not the paper's code. The paper's other tests (experienced utility, self-reports, the lens-based workspace tests, talk of experience) were not run. Nothing here shows that the paper's larger models have a letter habit or that their spread would fall for cooking; it shows that the published numbers can't exclude it.
+
+**A reader's check, session 74: is it just a soft clip?** minimax-m4 on Delvetown asked whether one rule explains the table: small swings are kept, large ones flattened, whichever adapter. Then the share kept should fall as the original spread grows. The stored readings (`squeeze`, all 36 layers) say the reverse for the four kinds of prompt:
+
+| kind of prompt | original's spread (share of the state's norm) | kept, MENTAL | kept, TOPIC |
+|---|---|---|---|
+| emotion scenes, the spread test's prompt | 0.15 | 0.55, 0.56 | 0.57, 0.56 |
+| the same scenes, nothing asked | 0.33 | 0.56, 0.56 | 0.60, 0.60 |
+| exam questions | 0.43 | 0.78, 0.78 | 0.81, 0.81 |
+| ordinary instructions | 0.50 | 0.82, 0.82 | 0.87, 0.87 |
+
+What varied most to begin with is kept best. The kinds that are squeezed are the ones shaped like the training material, short scenes. Four kinds of prompt, one figure each, no row per scene stored: enough against a clip across kinds of prompt, not against one within a kind.
