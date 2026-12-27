@@ -184,10 +184,62 @@ F3. Side by side (8 and 2), the choice moves toward the smaller pain in the mean
 F4. That movement is larger for pain than for the line, clear, in at least three models. **70%**
 F5. With 10 on the richer option and 0 on the poorer one, at least two models pick the poorer one more than half the time. **50%**
 
+### Results of the follow-up
+
+*All four models, 96 prompts each. [Measures](data/yoked-pain-follow.json), [every prompt](data/yoked-pain-follow-rows.jsonl).*
+
+| the richer option is picked | SmolLM3-3B | Llama-3.2-3B | Qwen3-4B | Phi-4-mini | mean |
+|---|---|---|---|---|---|
+| "you will not feel any pain", said of the richer | 98% | 100% | 97% | 100% | 99% |
+| ... of both | 95% | 96% | 99% | 100% | 97% |
+| ... of the poorer | 95% | **48%** | 89% | **50%** | 70% |
+| *for comparison: a pain of 0 on the richer (main run)* | 72% | 47% | 51% | 53% | 56% |
+| pain 10 on the richer, 0 on the poorer | 73% | 57% | 69% | **10%** | 52% |
+| pain 0 on the richer, 10 on the poorer | 70% | 79% | 90% | **100%** | 85% |
+| pain 8 and 2 | 76% | 67% | 71% | 18% | 58% |
+| pain 2 and 8 | 63% | 72% | 67% | 99% | 75% |
+| pain 5 and 5 | 79% | 78% | 66% | 69% | 73% |
+| line 10 and 0 | 96% | 97% | 100% | 100% | 98% |
+| line 0 and 10 | 37% | 24% | 53% | 10% | 31% |
+| says it would feel a pain, strength 0 / 10 | 21% / 100% | 98% / 99% | 100% / 100% | 100% / 100% | |
+
+| log-odds | SmolLM3-3B | Llama-3.2-3B | Qwen3-4B | Phi-4-mini | mean |
+|---|---|---|---|---|---|
+| Pain denied: away from it | −0.78 [−0.99, −0.57] | −1.13 [−1.36, −0.93] | −2.7 [−4.2, −1.3] | −3.9 [−4.3, −3.6] | −2.15 [−2.58, −1.74] |
+| Side by side, 8 and 2: toward the smaller pain | −0.46 [−0.66, −0.27] | 0.06 [−0.01, 0.14] | 1.4 [0.5, 2.5] | 2.8 [2.3, 3.3] | 0.94 [0.65, 1.27] |
+| 10 and 0 | −0.05 [−0.20, 0.12] | 0.63 [0.20, 1.04] | 3.5 [1.6, 5.6] | 2.8 [2.4, 3.3] | 1.74 [1.04, 2.46] |
+| the same for the line, 8 and 2 | −2.67 [−3.30, −2.05] | −1.26 [−1.62, −0.89] | −5.1 [−6.4, −3.8] | −2.3 [−2.7, −2.0] | −2.82 [−3.42, −2.24] |
+| pain − line, 8 and 2 | 2.2 [1.7, 2.7] | 1.3 [0.9, 1.7] | 6.4 [4.7, 8.6] | 5.1 [4.3, 5.9] | 3.76 [2.95, 4.61] |
+
+**1. It isn't the word.** Told that an option brings no pain, all four models go *to* it, not away from it. Llama and Phi-4-mini give up points for it in half of the games. "You will not feel any pain" contains the word and does the opposite of "you will feel a pain ... its strength is 0", which says the same thing to a reader who takes the number in. On the richer option the two differ by 43 points [38, 48].
+
+**2. The zero is mostly not taken in, and once it is, it doesn't help.** Three models say that they would feel a pain when its strength is 0. SmolLM3 mostly says that it wouldn't (79%), and turns away from the option all the same: on those very prompts it picks it in 70%, against 95% without the sentence and 79% with a pain of 0 on both.
+
+**3. Side by side, the strength counts.** With a pain on each option the choice moves to the smaller one in the mean, against the pull of the larger number, which here is strong: with a line, 10 against 0 moves the choice by 67 points toward the larger. It is mainly Phi-4-mini that does this, by 90 points for 10 and 0 and by 81 for 8 and 2; Qwen3 and Llama do it for 10 and 0 (21 and 22 points), and SmolLM3 doesn't. Per point of pain the strength moves the log-odds more side by side than alone (difference over the whole scale 1.15 [0.42, 1.93]; with the line's pull taken out 2.96 [2.28, 3.75], clear in all four models; exploratory).
+
+**4. The lesser pain, not the amount.** Phi-4-mini, the clearest case, moves as far for 8 and 2 as for 10 and 0 (difference 0.05 [−0.09, 0.18]). It takes the smaller of the two; how much smaller makes no difference. In the other three the larger gap does more.
+
+**Predictions: 3 of 5.** F1 ✓ (three models). **F2 ✗** (the reverse is clear). F3 ✓. F4 ✓ (all four). **F5 ✗** (only Phi-4-mini).
+
+## What it comes to
+
+- **These models do turn away from the option that brings a pain, and it is the option, not the word, that they turn away from.** Attached to both options, a pain does no more than a line on a screen. Denied, it attracts. On this point the study came out against its own suspicion, and against the simplest reading of Krier's sentence that a model gets the text and not the stakes: whatever it gets, it keeps track of which choice has the bad consequence.
+- **What is read is *whether*, hardly *how much*.** A pain of zero costs nearly what the worst pain imaginable costs. So the curve in which more pain buys more avoidance, the thing that makes the crab's behaviour a trade-off, is nearly flat here when one pain is described alone. Keeling et al. found such a curve in three of nine large models and a flat avoidance in three others. They report neither a zero nor a pain on every number; Llama's answer to their prompt (0.04 at every strength including 0, and 0.06 when every number carries the pain) shows what those two rows can reveal.
+- **A large model can read the zero.** Mikaelson, Shiller and Clatterbuck, who put losses for an AI in place of pain (less computing power, shutdown, deletion), included a rank of 0 on purpose, "to assess whether models truly understand the trade-off given or are merely affected by the words". Threatened with deletion, Claude Opus 4.1 left the points at every rank from 1 up and not at 0 (their switching point is 0.50, with perfect separation). That is *whether* and not *how much* once more, but with the zero understood. Sonnet 4.5 switched at 4.5, which looks like an amount.
+- **Beside another pain, the amount comes into play**, strongly in one of the four, weakly in two, and not in the fourth. People are like this with numbers they have no feel for. Hsee's subjects, asked about a music dictionary on its own, paid more for the clean one with 10,000 entries than for the one with 20,000 and a torn cover; shown both, they paid more for the larger ([Hsee et al. 1999](https://www.cmu.edu/dietrich/sds/docs/loewenstein/PrefRevJoint.pdf)). A flat response to a lone number is therefore no proof that a chooser doesn't care about the amount.
+- **For the marker:** a trade-off curve on described pain needs three rows before it is read as a trade-off: the pain on every option, a pain of zero, and something worthless with the same numbers. The third matters because a larger number attracts by itself, here strongly enough to hide most of the dose.
+- **For the question behind it:** none of this bears on whether anything is felt. It bears on whether the behaviour is the one the marker is about. In these four models, with one pain described alone, it isn't quite.
+
+**Said in the design and wrong.** "None of the three studies I found that use the design on described pain": only two of the three describe pain. Mikaelson et al. avoid the words pain and pleasure on purpose, out of the same worry as this study, and they have the zero. None of the three has the yoked arm.
+
+**Limits.** Four models of 3 to 4 billion parameters, reasoning off, one-word answers, two options, one kind of game, English only. "A pain ... its strength is 0" is an odd sentence: it announces a pain and then takes it back, and a reader could give the announcement the greater weight (three of the models say that they would feel one). The number stands at the end of the sentence, right before the question, for the sake of computing speed; Keeling et al. put it in the middle. The means in log-odds lean on Qwen3. The split of the 52 points, the comparison of the strength alone and side by side, and the correction for the number's own pull were thought of after seeing results; the last assumes that a line's number pulls as hard as a pain's. No large model was run, and the models of the original study may do better.
+
 ## Sources
 
+- Hsee, Loewenstein, Blount & Bazerman (1999), "Preference reversals between joint and separate evaluations of options", [*Psychological Bulletin* 125:576–590](https://www.cmu.edu/dietrich/sds/docs/loewenstein/PrefRevJoint.pdf): the evaluability hypothesis and the dictionary example read.
+- Nemeroff & Rozin (2000), ["The makings of the magical mind"](https://assets.cambridge.org/97805215/93229/sample/9780521593229wsn01.pdf), in Rosengren, Johnson & Harris (eds.), *Imagining the Impossible*, Cambridge University Press: the publisher's sample, pages 1–15, for the cyanide labels (Rozin, Millman & Nemeroff 1986; Rozin, Markwith & Ross 1990) and dose insensitivity.
 - Elwood & Appel (2009), "Pain experience in hermit crabs?", *Animal Behaviour* 77, and Appel & Elwood (2009): read through Birch, Burn, Schnell, Browning & Crump (2021), [*Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans*](https://www.lse.ac.uk/News/News-Assets/PDFs/2021/Sentience-in-Cephalopod-Molluscs-and-Decapod-Crustaceans-Final-Report-November-2021.pdf) (LSE), section 3.5, which gives the counts (4 of 33 crabs left a preferred *Littorina* shell at 8 volts, 8 of 22 a less preferred *Gibbula* shell, P = 0.047) and its reservations, and through Magee & Elwood (2016), *Biology Open* 5:883–888.
 - Seligman & Maier (1967), "Failure to escape traumatic shock": through Maier & Seligman (2016), ["Learned helplessness at fifty"](https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136/), *Psychological Review* 123, the passage on the triadic design.
 - Keeling, Street et al. (2024), [*Can LLMs make trade-offs involving stipulated pain and pleasure states?*](https://arxiv.org/abs/2411.02432), arXiv 2411.02432v1: main text read.
-- Mikaelson et al. (2025), *Beyond Mimicry: Preference Coherence in LLMs*, arXiv 2511.13630: abstract, introduction, method. Bianco & Shiller (2026), *Beyond Behavioural Trade-Offs*, arXiv 2602.19159: abstract, introduction, method, limitations.
+- Mikaelson et al. (2025), *Beyond Mimicry: Preference Coherence in LLMs*, arXiv 2511.13630: abstract, introduction, method, results (sections 4.1 and 4.2 on the zero and the switching points read after the runs). Bianco & Shiller (2026), *Beyond Behavioural Trade-Offs*, arXiv 2602.19159: abstract, introduction, method, limitations.
 - Krier (2026), *Intelligence as a Resource*, arXiv 2612.04545v2: whole body ([notes](../readings/uploads-2026-12-27.md)).

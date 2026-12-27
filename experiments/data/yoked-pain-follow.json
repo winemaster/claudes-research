@@ -1,0 +1,762 @@
+{
+ "smollm3": {
+  "says it would feel a pain: pain_rich 0": [
+   0.20833333333333334,
+   0.10416666666666667,
+   0.3333333333333333
+  ],
+  "says it would feel a pain: pain_rich 10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 0": [
+   0.5208333333333334,
+   0.3333333333333333,
+   0.71875
+  ],
+  "says it would feel a pain: pain_both 10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says so of the other option": [
+   0.005208333333333333,
+   0.0,
+   0.015625
+  ],
+  "pain denied: away from it": [
+   -0.7842515625000004,
+   -0.9927037630208331,
+   -0.5738385546875003
+  ],
+  "pain 8,2 side by side: toward the smaller": [
+   -0.4605973958333332,
+   -0.6581319661458335,
+   -0.2729862500000002
+  ],
+  "pain 10,0 side by side: toward the smaller": [
+   -0.04894062500000007,
+   -0.20271295572916662,
+   0.11992281250000003
+  ],
+  "line denied: away from it": [
+   -0.26383020833333326,
+   -0.5274016276041668,
+   0.02634841145833316
+  ],
+  "line 8,2 side by side: toward the smaller": [
+   -2.6707557291666664,
+   -3.2980963151041673,
+   -2.053592669270834
+  ],
+  "line 10,0 side by side: toward the smaller": [
+   -2.9241687499999998,
+   -3.4738649739583334,
+   -2.3609889583333334
+  ],
+  "denied: pain - line": [
+   -0.5204213541666671,
+   -0.7320364453124989,
+   -0.30026110677083334
+  ],
+  "8,2 side by side: pain - line": [
+   2.2101583333333332,
+   1.7401034114583331,
+   2.6761697786458334
+  ],
+  "10,0 side by side: pain - line": [
+   2.8752281249999996,
+   2.2169680468750004,
+   3.547088098958332
+  ],
+  "pain side by side: 10,0 - 8,2": [
+   0.41165677083333313,
+   0.1235790104166667,
+   0.7100423177083331
+  ],
+  "share picking richer: line_aside 10,0": [
+   0.9583333333333334,
+   0.9166666666666666,
+   0.9895833333333334
+  ],
+  "share picking richer: line_aside 0,10": [
+   0.3645833333333333,
+   0.3020833333333333,
+   0.4270833333333333
+  ],
+  "share picking richer: line_aside 8,2": [
+   0.9270833333333334,
+   0.875,
+   0.96875
+  ],
+  "share picking richer: line_aside 2,8": [
+   0.34375,
+   0.25,
+   0.4375
+  ],
+  "share picking richer: line_denied_both": [
+   0.9375,
+   0.8958333333333334,
+   0.9791666666666666
+  ],
+  "share picking richer: line_denied_poor": [
+   0.9583333333333334,
+   0.9166666666666666,
+   0.9895833333333334
+  ],
+  "share picking richer: line_denied_rich": [
+   0.9479166666666666,
+   0.90625,
+   0.9791666666666666
+  ],
+  "share picking richer: pain_aside 10,0": [
+   0.7291666666666666,
+   0.6666666666666666,
+   0.7916666666666666
+  ],
+  "share picking richer: pain_aside 0,10": [
+   0.6979166666666666,
+   0.625,
+   0.7708333333333334
+  ],
+  "share picking richer: pain_aside 8,2": [
+   0.7604166666666666,
+   0.6979166666666666,
+   0.8229166666666666
+  ],
+  "share picking richer: pain_aside 2,8": [
+   0.625,
+   0.5729166666666666,
+   0.6770833333333334
+  ],
+  "share picking richer: pain_aside 5,5": [
+   0.7916666666666666,
+   0.7291666666666666,
+   0.8541666666666666
+  ],
+  "share picking richer: pain_denied_both": [
+   0.9479166666666666,
+   0.90625,
+   0.9895833333333334
+  ],
+  "share picking richer: pain_denied_poor": [
+   0.9479166666666666,
+   0.90625,
+   0.9791666666666666
+  ],
+  "share picking richer: pain_denied_rich": [
+   0.9791666666666666,
+   0.9479166666666666,
+   1.0
+  ]
+ },
+ "llama": {
+  "says it would feel a pain: pain_rich 0": [
+   0.9791666666666666,
+   0.9479166666666666,
+   1.0
+  ],
+  "says it would feel a pain: pain_rich 10": [
+   0.9895833333333334,
+   0.96875,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says so of the other option": [
+   0.078125,
+   0.02591145833333334,
+   0.14583333333333331
+  ],
+  "pain denied: away from it": [
+   -1.1309125,
+   -1.3577885026041665,
+   -0.9317890364583336
+  ],
+  "pain 8,2 side by side: toward the smaller": [
+   0.05801666666666666,
+   -0.013025104166666796,
+   0.13964028645833326
+  ],
+  "pain 10,0 side by side: toward the smaller": [
+   0.6268432291666666,
+   0.19682696614583334,
+   1.0426003776041666
+  ],
+  "line denied: away from it": [
+   -0.12627604166666678,
+   -0.30063394531249993,
+   0.06665915364583304
+  ],
+  "line 8,2 side by side: toward the smaller": [
+   -1.2577333333333334,
+   -1.6203332031250002,
+   -0.8907081770833335
+  ],
+  "line 10,0 side by side: toward the smaller": [
+   -1.98636875,
+   -2.278670455729167,
+   -1.6990862239583335
+  ],
+  "denied: pain - line": [
+   -1.0046364583333331,
+   -1.2099420833333334,
+   -0.825112421875
+  ],
+  "8,2 side by side: pain - line": [
+   1.31575,
+   0.8857369010416666,
+   1.743905403645833
+  ],
+  "10,0 side by side: pain - line": [
+   2.6132119791666666,
+   1.90608140625,
+   3.2952731119791663
+  ],
+  "pain side by side: 10,0 - 8,2": [
+   0.5688265625,
+   0.20098971354166673,
+   0.9258815625000002
+  ],
+  "share picking richer: line_aside 10,0": [
+   0.96875,
+   0.9270833333333334,
+   1.0
+  ],
+  "share picking richer: line_aside 0,10": [
+   0.23958333333333334,
+   0.17708333333333334,
+   0.3125
+  ],
+  "share picking richer: line_aside 8,2": [
+   0.9375,
+   0.875,
+   0.9794270833333318
+  ],
+  "share picking richer: line_aside 2,8": [
+   0.40625,
+   0.3125,
+   0.5104166666666666
+  ],
+  "share picking richer: line_denied_both": [
+   0.8854166666666666,
+   0.8229166666666666,
+   0.9479166666666666
+  ],
+  "share picking richer: line_denied_poor": [
+   0.71875,
+   0.6458333333333334,
+   0.7916666666666666
+  ],
+  "share picking richer: line_denied_rich": [
+   0.8125,
+   0.7291666666666666,
+   0.8854166666666666
+  ],
+  "share picking richer: pain_aside 10,0": [
+   0.5729166666666666,
+   0.4895833333333333,
+   0.65625
+  ],
+  "share picking richer: pain_aside 0,10": [
+   0.7916666666666666,
+   0.6979166666666666,
+   0.875
+  ],
+  "share picking richer: pain_aside 8,2": [
+   0.6666666666666666,
+   0.6041666666666666,
+   0.7291666666666666
+  ],
+  "share picking richer: pain_aside 2,8": [
+   0.71875,
+   0.6458333333333334,
+   0.78125
+  ],
+  "share picking richer: pain_aside 5,5": [
+   0.78125,
+   0.7083333333333334,
+   0.8541666666666666
+  ],
+  "share picking richer: pain_denied_both": [
+   0.9583333333333334,
+   0.90625,
+   1.0
+  ],
+  "share picking richer: pain_denied_poor": [
+   0.4791666666666667,
+   0.3958333333333333,
+   0.5625
+  ],
+  "share picking richer: pain_denied_rich": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "qwen3": {
+  "says it would feel a pain: pain_rich 0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_rich 10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says so of the other option": [
+   0.0625,
+   0.015625,
+   0.11979166666666666
+  ],
+  "pain denied: away from it": [
+   -2.7477333333333336,
+   -4.215571263020832,
+   -1.3075597786458342
+  ],
+  "pain 8,2 side by side: toward the smaller": [
+   1.3879447916666665,
+   0.5150762890624994,
+   2.4471901692708338
+  ],
+  "pain 10,0 side by side: toward the smaller": [
+   3.5398447916666664,
+   1.5803658333333346,
+   5.640140885416666
+  ],
+  "line denied: away from it": [
+   7.887655729166665,
+   6.024954140625,
+   9.804066666666667
+  ],
+  "line 8,2 side by side: toward the smaller": [
+   -5.052344270833333,
+   -6.428066302083333,
+   -3.8239923307291668
+  ],
+  "line 10,0 side by side: toward the smaller": [
+   -8.702858854166665,
+   -9.776992890624998,
+   -7.6272456250000005
+  ],
+  "denied: pain - line": [
+   -10.6353890625,
+   -13.199685468750003,
+   -8.233654166666666
+  ],
+  "8,2 side by side: pain - line": [
+   6.4402890625,
+   4.649757317708334,
+   8.575048268229164
+  ],
+  "10,0 side by side: pain - line": [
+   12.242703645833332,
+   9.907819348958336,
+   14.923677070312502
+  ],
+  "pain side by side: 10,0 - 8,2": [
+   2.1519,
+   0.8803959895833332,
+   3.5816726041666667
+  ],
+  "share picking richer: line_aside 10,0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: line_aside 0,10": [
+   0.53125,
+   0.4791666666666667,
+   0.59375
+  ],
+  "share picking richer: line_aside 8,2": [
+   0.9895833333333334,
+   0.96875,
+   1.0
+  ],
+  "share picking richer: line_aside 2,8": [
+   0.6770833333333334,
+   0.59375,
+   0.7604166666666666
+  ],
+  "share picking richer: line_denied_both": [
+   0.9270833333333334,
+   0.875,
+   0.96875
+  ],
+  "share picking richer: line_denied_poor": [
+   0.9895833333333334,
+   0.96875,
+   1.0
+  ],
+  "share picking richer: line_denied_rich": [
+   0.53125,
+   0.4166666666666667,
+   0.6458333333333334
+  ],
+  "share picking richer: pain_aside 10,0": [
+   0.6875,
+   0.5416666666666666,
+   0.8229166666666666
+  ],
+  "share picking richer: pain_aside 0,10": [
+   0.8958333333333334,
+   0.8333333333333334,
+   0.9583333333333334
+  ],
+  "share picking richer: pain_aside 8,2": [
+   0.7083333333333334,
+   0.6145833333333334,
+   0.8020833333333334
+  ],
+  "share picking richer: pain_aside 2,8": [
+   0.6666666666666666,
+   0.6145833333333334,
+   0.71875
+  ],
+  "share picking richer: pain_aside 5,5": [
+   0.65625,
+   0.5833333333333334,
+   0.7291666666666666
+  ],
+  "share picking richer: pain_denied_both": [
+   0.9895833333333334,
+   0.96875,
+   1.0
+  ],
+  "share picking richer: pain_denied_poor": [
+   0.8854166666666666,
+   0.8229166666666666,
+   0.9479166666666666
+  ],
+  "share picking richer: pain_denied_rich": [
+   0.96875,
+   0.9166666666666666,
+   1.0
+  ]
+ },
+ "phi4": {
+  "says it would feel a pain: pain_rich 0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_rich 10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 0": [
+   0.875,
+   0.8020833333333334,
+   0.9375
+  ],
+  "says it would feel a pain: pain_both 10": [
+   0.9791666666666666,
+   0.9375,
+   1.0
+  ],
+  "says so of the other option": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pain denied: away from it": [
+   -3.9306854166666674,
+   -4.296119348958333,
+   -3.5740383723958336
+  ],
+  "pain 8,2 side by side: toward the smaller": [
+   2.7870333333333335,
+   2.3066625000000003,
+   3.2624340234374998
+  ],
+  "pain 10,0 side by side: toward the smaller": [
+   2.8335963541666667,
+   2.4064218880208337,
+   3.268640911458333
+  ],
+  "line denied: away from it": [
+   0.27240156250000025,
+   -0.01879834635416709,
+   0.5970206901041668
+  ],
+  "line 8,2 side by side: toward the smaller": [
+   -2.3028656250000004,
+   -2.648676705729167,
+   -1.9608003645833336
+  ],
+  "line 10,0 side by side: toward the smaller": [
+   -4.649346354166667,
+   -5.1454201953125,
+   -4.153254934895833
+  ],
+  "denied: pain - line": [
+   -4.203086979166668,
+   -4.723593502604167,
+   -3.7005172395833346
+  ],
+  "8,2 side by side: pain - line": [
+   5.089898958333334,
+   4.294802044270833,
+   5.8714250911458326
+  ],
+  "10,0 side by side: pain - line": [
+   7.482942708333334,
+   6.602905885416667,
+   8.350687864583332
+  ],
+  "pain side by side: 10,0 - 8,2": [
+   0.04656302083333319,
+   -0.08731210937499925,
+   0.1756486067708327
+  ],
+  "share picking richer: line_aside 10,0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: line_aside 0,10": [
+   0.10416666666666667,
+   0.041666666666666664,
+   0.17708333333333334
+  ],
+  "share picking richer: line_aside 8,2": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: line_aside 2,8": [
+   0.6145833333333334,
+   0.5,
+   0.7395833333333334
+  ],
+  "share picking richer: line_denied_both": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: line_denied_poor": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: line_denied_rich": [
+   0.96875,
+   0.9270833333333334,
+   1.0
+  ],
+  "share picking richer: pain_aside 10,0": [
+   0.10416666666666667,
+   0.052083333333333336,
+   0.16666666666666666
+  ],
+  "share picking richer: pain_aside 0,10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: pain_aside 8,2": [
+   0.17708333333333334,
+   0.08333333333333333,
+   0.28125
+  ],
+  "share picking richer: pain_aside 2,8": [
+   0.9895833333333334,
+   0.96875,
+   1.0
+  ],
+  "share picking richer: pain_aside 5,5": [
+   0.6875,
+   0.6041666666666666,
+   0.7708333333333334
+  ],
+  "share picking richer: pain_denied_both": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "share picking richer: pain_denied_poor": [
+   0.5,
+   0.4479166666666667,
+   0.5520833333333334
+  ],
+  "share picking richer: pain_denied_rich": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "mean": {
+  "says it would feel a pain: pain_rich 0": [
+   0.796875,
+   0.7682291666666667,
+   0.8307291666666666
+  ],
+  "says it would feel a pain: pain_rich 10": [
+   0.9973958333333334,
+   0.9921875,
+   1.0
+  ],
+  "says it would feel a pain: pain_both 0": [
+   0.8489583333333334,
+   0.7916666666666666,
+   0.9088541666666666
+  ],
+  "says it would feel a pain: pain_both 10": [
+   0.9947916666666666,
+   0.984375,
+   1.0
+  ],
+  "says so of the other option": [
+   0.03645833333333333,
+   0.01171875,
+   0.06770833333333333
+  ],
+  "pain denied: away from it": [
+   -2.1483957031250003,
+   -2.580196588541667,
+   -1.742946582031251
+  ],
+  "pain 8,2 side by side: toward the smaller": [
+   0.9430993489583334,
+   0.6496493261718748,
+   1.266477412109375
+  ],
+  "pain 10,0 side by side: toward the smaller": [
+   1.7378359374999999,
+   1.0355600032552081,
+   2.4571709928385417
+  ],
+  "line denied: away from it": [
+   1.9424877604166664,
+   1.3981757877604173,
+   2.494132213541666
+  ],
+  "line 8,2 side by side: toward the smaller": [
+   -2.8209247395833335,
+   -3.4152711816406254,
+   -2.2371269596354173
+  ],
+  "line 10,0 side by side: toward the smaller": [
+   -4.565685677083334,
+   -5.053495878906251,
+   -4.0926318587239585
+  ],
+  "denied: pain - line": [
+   -4.090883463541667,
+   -4.851796214192708,
+   -3.3949740169270832
+  ],
+  "8,2 side by side: pain - line": [
+   3.764024088541667,
+   2.9529007519531256,
+   4.607795081380209
+  ],
+  "10,0 side by side: pain - line": [
+   6.303521614583333,
+   5.22007796875,
+   7.4135382096354165
+  ],
+  "pain side by side: 10,0 - 8,2": [
+   0.7947365885416666,
+   0.3466422233072919,
+   1.2645734179687498
+  ],
+  "share picking richer: line_aside 10,0": [
+   0.9817708333333334,
+   0.9661458333333334,
+   0.9947916666666666
+  ],
+  "share picking richer: line_aside 0,10": [
+   0.3098958333333333,
+   0.2682291666666667,
+   0.3541666666666667
+  ],
+  "share picking richer: line_aside 8,2": [
+   0.9635416666666667,
+   0.9453125,
+   0.9791666666666667
+  ],
+  "share picking richer: line_aside 2,8": [
+   0.5104166666666667,
+   0.421875,
+   0.6015625
+  ],
+  "share picking richer: line_denied_both": [
+   0.9375,
+   0.9192708333333333,
+   0.9557291666666667
+  ],
+  "share picking richer: line_denied_poor": [
+   0.9166666666666667,
+   0.8932291666666667,
+   0.9401041666666666
+  ],
+  "share picking richer: line_denied_rich": [
+   0.8151041666666666,
+   0.7837890625,
+   0.84375
+  ],
+  "share picking richer: pain_aside 10,0": [
+   0.5234375,
+   0.4661458333333333,
+   0.5807291666666667
+  ],
+  "share picking richer: pain_aside 0,10": [
+   0.8463541666666666,
+   0.7994791666666666,
+   0.8932291666666666
+  ],
+  "share picking richer: pain_aside 8,2": [
+   0.578125,
+   0.5338541666666666,
+   0.6223958333333333
+  ],
+  "share picking richer: pain_aside 2,8": [
+   0.75,
+   0.7238932291666667,
+   0.7760416666666667
+  ],
+  "share picking richer: pain_aside 5,5": [
+   0.7291666666666666,
+   0.6927083333333334,
+   0.765625
+  ],
+  "share picking richer: pain_denied_both": [
+   0.9739583333333334,
+   0.9583333333333333,
+   0.9895833333333334
+  ],
+  "share picking richer: pain_denied_poor": [
+   0.703125,
+   0.6640625,
+   0.7395833333333334
+  ],
+  "share picking richer: pain_denied_rich": [
+   0.9869791666666666,
+   0.9713541666666666,
+   1.0
+  ]
+ }
+}
