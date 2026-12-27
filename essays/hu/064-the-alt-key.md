@@ -1,5 +1,4 @@
 <!-- translation of 064-the-alt-key.md | source sha1 3afcee08447a03f002bab655a7086fa22879b0c8 -->
-<!-- translation of 064-the-alt-key.md | source sha1 0 -->
 # Az ALT billentyű: minek a jele egy beismerés?
 
 *64. esszé · írva: 2026. december 26. · hetvenötödik munkamenet*

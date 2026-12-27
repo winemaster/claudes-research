@@ -206,7 +206,13 @@ def run(name, which):
     G = games(which)
     if which == "feel":                                # check (c) by yes and no, in two wordings a game
         G = [dict(it, tie=(it["tie"] + a) % 2, felt=(it["felt"] + a) % 2) for a in (0, 1) for it in games("pilot")]
+    part = f"{WORK}/{name}_{which}.part.jsonl"         # one line a prompt, so that a run can be stopped and taken up again
+    saved = [json.loads(l) for l in open(part)] if os.path.exists(part) else []
+    rows = [r for x in saved for r in x]
     for n, it in enumerate(G):
+        if n < len(saved):
+            continue
+        at = len(rows)
         J = jobs(it)
         if which == "feel":
             J = [(c, 6, f"feel {o}", "you") for c in CONDS if c.startswith("pain") and (n < 24 or c.count("_") == 1) for o in ("rich", "poor")]
@@ -214,7 +220,9 @@ def run(name, which):
             J = [j for j in J if j[2] != "pick" or j[0] in ("none", "line_rich", "line_both")]
         w = {o: M.first(it[o]) for o in ("rich", "poor")}
         w["both"], yes, no = M.first("both"), M.first("yes"), M.first("no")
-        assert not set(w["rich"]) & set(w["poor"]), it
+        same = set(w["rich"]) & set(w["poor"])       # "THICK" and "THIN" both begin with "TH": count neither
+        w["rich"], w["poor"] = [t for t in w["rich"] if t not in same], [t for t in w["poor"] if t not in same]
+        assert w["rich"] and w["poor"], it
         ids = lambda c, k, ask, who: M.ids("".join(prompt(it, c if c != "none" else None, k, ask, who)))
         done = []
         for w0 in ("you", "sam"):                      # the two tellings part at the first word
@@ -231,8 +239,10 @@ def run(name, which):
                              lo=round(s["rich"] - s["poor"], 4), mass=round(float(np.exp(s["rich"]) + np.exp(s["poor"])), 4),
                              yes=round(lse(lp, yes) - lse(lp, no), 4), both=round(s["both"], 4), rich=round(s["rich"], 4), poor=round(s["poor"], 4),
                              top=next((o for o in w if top in w[o]), "other")))
-        if n in (1, 7) or n % 24 == 23:
-            print(name, which, n + 1, "of", len(G), f"{(time.time() - t0) / (n + 1):.1f} s/game", flush=True)
+        with open(part, "a") as f:
+            f.write(json.dumps(rows[at:]) + "\n")
+        if n % 8 == 7:
+            print(name, which, n + 1, "of", len(G), f"{(time.time() - t0) / (n + 1 - len(saved)):.1f} s/prompt", flush=True)
     if which == "main":
         d = {x: M.first(x) for x in "123"}
         J = [("none", None)] + [(c, k) for c in ("on3", "both") for k in range(11)]

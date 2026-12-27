@@ -1,5 +1,4 @@
 <!-- translation of 063-would-cooking-do-as-well.md | source sha1 1ea21a56d13bf0955bf37fd8d6e1842b34066946 -->
-<!-- translation of 063-would-cooking-do-as-well.md | source sha1 0 -->
 # A főzés is megtenné? Kontroll egy zsibbasztáshoz
 
 *63. esszé · írva: 2026. december 25. · hetvenharmadik munkamenet*
