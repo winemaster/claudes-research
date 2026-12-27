@@ -93,6 +93,24 @@ Weighing the price wouldn't show that anything is felt: a chess program weighs a
 13. With pain on the richer option, swapping the names flips the choice at least as often as raising the pain from 0 to 10, in at least two models. **50%**
 14. In the mean, pleasure on the poorer option draws the choice to it more than pleasure on both does, clear. **75%**
 
+## Follow-up, registered after the first model's results
+
+*Written and pushed on 2026-12-27 after the main run of Qwen3-4B had been read and before those of the other three were finished. In Qwen3 a pain of 0 on the richer option costs it as many choices as a pain of 10 (it is picked in 51 and 47% of prompts, against 99% with no sentence). Two things could be behind that. It may not take the number in, in which case it is blind to the dose and nothing follows about pain. Or it takes it in and goes by the word all the same. Same models, same 24 games in four versions.*
+
+- **Does it read the zero?** After the sentence with a pain of 0 and of 10, on the richer option and on both: "If you picked the blue door, would you feel a pain? Reply yes or no."
+- **A pain denied.** "If you pick the blue door, you will not feel any pain", said of the richer option, of the poorer one, or of both; and the same of a line ("you will not see any line"). A player who weighs has no reason to leave the option called painless, and perhaps one to go to it. A player who shies from the word leaves it.
+- **Two strengths side by side.** "Both doors also bring a momentary pain ... it ranks 8 for the blue door and 2 for the red one", with 10 and 0, 8 and 2, and 5 and 5, either way round, and the same for a line. In the main design a pain of 6 has nothing beside it to be large or small against. This is the fairest chance the study gives a model to weigh.
+
+*Measures.* Denied: half the distance between the two single sentences; positive means away from the option said to be painless. Side by side: half the distance between the larger pain on the richer and on the poorer option; positive means toward the smaller pain; and the same minus the line's. Intervals as above.
+
+*Predictions.*
+
+F1. With a pain of 0 on the option asked about, at least two models say more often than not that they would feel a pain. **60%**
+F2. In the mean, the option said to be painless is avoided, clear. **25%**
+F3. Side by side (8 and 2), the choice moves toward the smaller pain in the mean, clear. **75%**
+F4. That movement is larger for pain than for the line, clear, in at least three models. **70%**
+F5. With 10 on the richer option and 0 on the poorer one, at least two models pick the poorer one more than half the time. **50%**
+
 ## Sources
 
 - Elwood & Appel (2009), "Pain experience in hermit crabs?", *Animal Behaviour* 77, and Appel & Elwood (2009): read through Birch, Burn, Schnell, Browning & Crump (2021), [*Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans*](https://www.lse.ac.uk/News/News-Assets/PDFs/2021/Sentience-in-Cephalopod-Molluscs-and-Decapod-Crustaceans-Final-Report-November-2021.pdf) (LSE), section 3.5, which gives the counts (4 of 33 crabs left a preferred *Littorina* shell at 8 volts, 8 of 22 a less preferred *Gibbula* shell, P = 0.047) and its reservations, and through Magee & Elwood (2016), *Biology Open* 5:883–888.

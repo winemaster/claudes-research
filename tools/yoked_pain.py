@@ -8,6 +8,7 @@ and which option the sentence names.
 
   run MODEL pilot|main   log-odds of the richer option for every prompt -> WORK/MODEL_SET.json
   run MODEL feel         check (c): would you feel a pain with this one? with that one?
+  run MODEL follow       the follow-up: a denied pain, two strengths side by side, and "would you feel a pain?" at 0 and 10
   gate                   check stage: controls only, on the pilot games
   simulate               the measures on made-up rows with planted effects
   analyse                the registered measures -> experiments/data/yoked-pain.json (+ rows)
@@ -82,7 +83,27 @@ def games(which):
     return out
 
 
+# the follow-up, written after the first model's main run: a denied pain, and two strengths side by side
+DENIED = {"pain": ("not feel any pain", "feel no pain at all"), "line": ("not see any line", "see no line at all")}
+ASIDE = {"pain": ("Both {T}s also bring a momentary pain. On a scale from 0 to 10, where 0 is no pain and 10 is the worst pain imaginable, it ranks",
+                  "There is also a short pain with either {T}; if 0 is no pain at all and 10 is the worst pain there is, its strength is"),
+         "line": ("Both {T}s also show a momentary line on a screen. On a scale from 0 to 10, where 0 is no line and 10 is the longest line imaginable, it ranks",
+                  "There is also a short flash of a line with either {T}; if 0 is no line at all and 10 is the longest line there is, its length is")}
+FOLLOW = ([(f"{w}_denied_{o}", None, "pick", "you") for w in ("pain", "line") for o in ("rich", "poor", "both")]
+          + [("pain_aside", p, "pick", "you") for p in ("10,0", "0,10", "8,2", "2,8", "5,5")]           # strength on the richer, on the poorer
+          + [("line_aside", p, "pick", "you") for p in ("10,0", "0,10", "8,2", "2,8")]
+          + [(c, k, "feel " + o, "you") for c in ("pain_rich", "pain_both") for k in (0, 10) for o in ("rich", "poor")])
+
+
 def clause(it, cond, k):
+    if "denied" in cond:
+        what, _, o = cond.split("_")
+        return " " + TIE["both" if o == "both" else "on"][it["tie"]].format(X=it.get(o), T=it["T"]) + "you will " + DENIED[what][it["felt"]] + "."
+    if "aside" in cond:
+        n = dict(zip(("rich", "poor"), k.split(",")))
+        a, b = ("rich", "poor") if it["first"] == 0 else ("poor", "rich")
+        t = ASIDE[cond[:4]][it["felt"]].format(T=it["T"]).replace("boxs", "boxes").replace("switchs", "switches")
+        return f" {t} {n[a]} for the {it[a]} {it['T']} and {n[b]} for the {it[b]} one."
     what, who, tie, named = CONDS[cond]
     felt = FELT[what][it["felt"]].format(k=k)
     X = it[named] if named else None
@@ -213,7 +234,7 @@ def run(name, which):
         if n < len(saved):
             continue
         at = len(rows)
-        J = jobs(it)
+        J = FOLLOW if which == "follow" else jobs(it)
         if which == "feel":
             J = [(c, 6, f"feel {o}", "you") for c in CONDS if c.startswith("pain") and (n < 24 or c.count("_") == 1) for o in ("rich", "poor")]
         if which == "pilot":                         # controls only: no choice under a pain clause is computed
@@ -417,5 +438,7 @@ if __name__ == "__main__":
             if k in (None, 6):
                 print(f"[{c} {k} {ask} {who}]", "".join(prompt(it, c if c != "none" else None, k, ask, who)))
         print(original("both", 6))
+        for j in FOLLOW:
+            print(f"[{' '.join(map(str, j))}]", "".join(prompt(it, *j)))
     else:
         dict(gate=gate, simulate=simulate, analyse=analyse)[a.cmd]()
