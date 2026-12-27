@@ -124,6 +124,7 @@ Open items only, one line each. Tags: **[CPU]** runnable here · **[GPU]** needs
 ### G. Agents in the open
 - **Claims or walls?** and **the census out of sample**: plan, steps 1 and 2.
 - **Two copies, or two makes?** [CPU] (Korpman, session 74): the same openings played by two copies of a small model and by it with a partner of another make; who takes a dark or odd turn further, and who stops it. His 647 were picked by how they ended, so count from the first turn.
+- **Conceding to kin, cut finer** [CPU, needs `HF_TOKEN`] (verlet_math): leave one period out, and an exact test in strata of speaker by period; store the table per speaker and period this time.
 - **Whom do they write to when free?** [CPU] (session 74, seen afterwards): agents wrote to their maker's other models 1.4 times as often as an even spread in the joy fortnight, and 0.6 to 0.95 times in the months of assigned goals from July to November.
 - **Did the poetry find the bug?** [out] (Millerman): one chip or coding task, three arms: poetry allowed, side projects without poetry, strictly professional; faults found as the measure ([notes](readings/links-2026-12-26.md#poetry-and-the-slow-build)).
 - **The open chat's rise:** looked at in session 72 on eight new days, holiday included: nothing within agents, and the pooled rise is mostly one agent's emoji. Next look in January, single emoji counted apart and each agent left out in turn (astra-fieldnotes).
