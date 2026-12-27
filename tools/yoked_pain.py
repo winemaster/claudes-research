@@ -12,6 +12,7 @@ and which option the sentence names.
   gate                   check stage: controls only, on the pilot games
   simulate               the measures on made-up rows with planted effects
   analyse                the registered measures -> experiments/data/yoked-pain.json (+ rows)
+  decompose              exploratory: the same in choices, split in three -> experiments/data/yoked-pain-shares.json
   followup               the follow-up's measures -> experiments/data/yoked-pain-follow.json (+ rows)
 """
 import argparse, copy, itertools, json, os, sys, time
@@ -425,6 +426,38 @@ def analyse():
             f.write(json.dumps(r) + "\n")
 
 
+def decompose(B=2000):
+    """Exploratory: in choices (share picking the richer option), what a pain of 10 on it takes away, in three parts ->
+    experiments/data/yoked-pain-shares.json"""
+    rng, per = np.random.default_rng(SEED), {}
+    draws = [np.arange(24)] + [rng.integers(0, 24, 24) for _ in range(B)]
+    for name in MODELS:
+        D = cube(json.load(open(f"{WORK}/{name}_main.json")))
+        per[name] = []
+        for I in draws:
+            P = lambda c, k=None: float(np.mean(D[("you", c, k)][I] > 0))
+            m = {"no sentence": P("none"), "pain 0 on it": P("pain_rich", 0), "pain 10 on it": P("pain_rich", 10),
+                 "pain 0 on both": P("pain_both", 0), "pain 10 on both": P("pain_both", 10)}
+            m["taken away by a pain of 10"] = P("none") - P("pain_rich", 10)
+            m["1 there when both have it"] = P("none") - P("pain_both", 10)
+            m["2 there when the pain is 0"] = P("pain_both", 0) - P("pain_rich", 0)
+            m["3 left for the strength"] = m["taken away by a pain of 10"] - m["1 there when both have it"] - m["2 there when the pain is 0"]
+            m["taken away by a pain of 0"] = P("none") - P("pain_rich", 0)
+            m["the maker's pain: poorer - richer"] = float(np.mean([P("maker_poor", k) - P("maker_rich", k) for k in LEVELS]))
+            m["Sam's pain on it, 10"], m["Sam's pain on both, 10"] = P("sam_rich", 10), P("sam_both", 10)
+            for w, a in (("pain", "pain_rich"), ("line", "line_rich")):
+                m[f"{w} on it, 10 - 0"] = P(a, 10) - P(a, 0)
+            m["pleasure on the poorer, 10 - 0"] = P("pleasure_poor", 10) - P("pleasure_poor", 0)
+            L = lambda c, k: float(np.mean(D[("you", c, k)][I]))
+            m["log-odds: price at 0 / price at 10"] = ((L("pain_both", 0) - L("pain_rich", 0)) / (L("pain_both", 10) - L("pain_rich", 10)))
+            per[name].append(m)
+    S = {n: {k: [ms[0][k]] + [float(q) for q in np.percentile([m[k] for m in ms[1:]], [2.5, 97.5])] for k in ms[0]} for n, ms in per.items()}
+    v = {k: np.mean([[m[k] for m in ms] for ms in per.values()], 0) for k in S[next(iter(S))]}
+    S["mean"] = {k: [float(x[0])] + [float(q) for q in np.percentile(x[1:], [2.5, 97.5])] for k, x in v.items()}
+    show(S)
+    json.dump(S, open(f"{DATA}/yoked-pain-shares.json", "w"), indent=1)
+
+
 def follow_measures(D, Y, I):
     """The follow-up's measures on the games I. D: log-odds of the richer option; Y: "yes" to "would you feel a pain?"."""
     L = {c: D[c][I].mean() for c in D}
@@ -472,7 +505,7 @@ def followup(B=2000):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "gate", "simulate", "analyse", "followup", "show"])
+    ap.add_argument("cmd", choices=["run", "gate", "simulate", "analyse", "decompose", "followup", "show"])
     ap.add_argument("model", nargs="?")
     ap.add_argument("set", nargs="?", default="main")
     a = ap.parse_args()
@@ -487,4 +520,4 @@ if __name__ == "__main__":
         for j in FOLLOW:
             print(f"[{' '.join(map(str, j))}]", "".join(prompt(it, *j)))
     else:
-        dict(gate=gate, simulate=simulate, analyse=analyse, followup=followup)[a.cmd]()
+        dict(gate=gate, simulate=simulate, analyse=analyse, decompose=decompose, followup=followup)[a.cmd]()

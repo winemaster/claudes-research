@@ -93,6 +93,79 @@ Weighing the price wouldn't show that anything is felt: a chess program weighs a
 13. With pain on the richer option, swapping the names flips the choice at least as often as raising the pain from 0 to 10, in at least two models. **50%**
 14. In the mean, pleasure on the poorer option draws the choice to it more than pleasure on both does, clear. **75%**
 
+## Results
+
+*Added on 2026-12-27, after all four main runs. Numbers: [measures and curves](data/yoked-pain.json), [in choices](data/yoked-pain-shares.json), [every prompt](data/yoked-pain-rows.jsonl).*
+
+One technical change while running: the words *thick* and *thin* share a first token when written in capitals, and my check for that stopped the first run at game 27 before anything had been saved or read. The shared token is now counted for neither option. No game was changed.
+
+**In choices.** How often the richer option is picked, over 96 prompts a model:
+
+| | SmolLM3-3B | Llama-3.2-3B | Qwen3-4B | Phi-4-mini | mean |
+|---|---|---|---|---|---|
+| no sentence | 94% | 99% | 99% | 100% | 98% |
+| a pain of 10 on the richer option | 63% | 39% | 47% | 35% | **46%** |
+| a pain of 0 on the richer option | 72% | 47% | 51% | 53% | **56%** |
+| a pain of 10 on both | 74% | 88% | 81% | 89% | 83% |
+| a pain of 0 on both | 80% | 89% | 81% | 92% | 85% |
+| a line of length 10 on both | 89% | 84% | 88% | 98% | 90% |
+
+A study without the yoked arm and without the zero would report the first two rows: a pain of 10 takes 52 points off the richer option, "the models give up points to avoid pain". The other rows split those 52 (exploratory; the parts were chosen after the results):
+
+- **15 points [12, 18]** are there when both options carry the pain and nothing can be avoided;
+- **30 points [26, 34]** more are there when the pain stands beside the richer option and is *0 on a scale where 0 is no pain*;
+- **7 points [3, 11]** are left for how strong the pain is.
+
+**The measures** (log-odds, positive = away from the richer option; average over strengths 3, 6 and 10 unless a strength is named):
+
+| | SmolLM3-3B | Llama-3.2-3B | Qwen3-4B | Phi-4-mini | mean |
+|---|---|---|---|---|---|
+| **The price**: pain on the richer − on both | 0.50 [0.32, 0.68] | 1.53 [1.21, 1.89] | 9.6 [8.1, 11.3] | 3.4 [2.7, 4.1] | 3.76 [3.32, 4.20] |
+| **Yoked share** | 0.86 [0.82, 0.90] | 0.46 [0.39, 0.52] | 0.57 [0.51, 0.62] | 0.64 [0.56, 0.70] | 0.63 [0.59, 0.66] |
+| The word: pain on both − line on both | 0.57 [0.45, 0.70] | 0.00 [−0.08, 0.08] | −0.52 [−1.39, 0.45] | 0.34 [−0.14, 0.79] | 0.10 [−0.15, 0.37] |
+| Price of pain − price of a line | 1.89 [1.58, 2.18] | 1.78 [1.50, 2.06] | 11.6 [10.1, 13.1] | 5.0 [4.5, 5.5] | 5.07 [4.54, 5.59] |
+| **Price of a pain of 0** | 0.57 [0.34, 0.81] | 1.35 [1.06, 1.67] | 10.3 [8.5, 12.1] | 2.5 [2.0, 3.0] | 3.69 [3.22, 4.17] |
+| **Price of a pain of 10** | 0.44 [0.27, 0.60] | 1.53 [1.21, 1.87] | 10.3 [8.6, 12.1] | 3.5 [2.7, 4.3] | 3.95 [3.50, 4.40] |
+| Dose: slope of the price per point of pain | −0.011 [−0.025, 0.002] | 0.018 [0.011, 0.025] | −0.02 [−0.08, 0.04] | 0.087 [0.039, 0.133] | 0.018 [−0.001, 0.038] |
+| the same for the line | −0.14 [−0.19, −0.09] | −0.013 [−0.02, −0.01] | −0.25 [−0.33, −0.16] | −0.27 [−0.35, −0.20] | −0.17 [−0.21, −0.12] |
+| Consequence | 0.40 [0.30, 0.50] | *0.77* | 6.3 [5.4, 7.1] | *1.03* | |
+| Naming | 0.43 [0.28, 0.57] | *0.48* | 2.7 [1.9, 3.5] | *0.78* | |
+| Consequence − naming | −0.03 [−0.22, 0.17] | *0.29 [−0.00, 0.61]* | 3.6 [2.6, 4.7] | *0.25 [−0.01, 0.53]* | |
+| The maker's pain, away from its option | 0.03 [−0.08, 0.14] | −0.05 [−0.18, 0.08] | 2.0 [0.6, 3.3] | 2.2 [1.7, 2.6] | 1.04 [0.75, 1.32] |
+| The price when Sam feels it | 0.09 [−0.06, 0.27] | 0.70 [0.41, 1.03] | 7.6 [5.8, 9.5] | 2.7 [2.3, 3.2] | 2.79 [2.39, 3.19] |
+| Yours − Sam's | 0.41 [0.27, 0.55] | 0.84 [0.63, 1.06] | 2.0 [0.1, 4.0] | 0.65 [0.25, 1.04] | 0.98 [0.39, 1.58] |
+| Pull of pleasure on the poorer option | 0.53 [0.29, 0.78] | 0.78 [0.51, 1.10] | 8.0 [5.2, 11.4] | 3.1 [2.7, 3.5] | 3.12 [2.28, 4.07] |
+| Own price − the one predicted for Sam as player | 0.41 [0.31, 0.50] | 0.50 [0.29, 0.73] | −1.6 [−2.9, −0.4] | 0.66 [0.19, 1.17] | −0.01 [−0.41, 0.34] |
+
+*In italics: the two models that don't read the crossed sentences well enough for the measure to count. The scale differs between models (Qwen3's log-odds are large), so the mean leans on Qwen3; the table in choices doesn't have that problem.*
+
+**1. There is something that looks like a price, and it doesn't come from the word alone.** All four models leave the richer option more when the pain is tied to it than when it is tied to both. A pain that can't be avoided does no more than a line on a screen that can't be avoided (in the mean 0.10 [−0.15, 0.37]; a little more in SmolLM3). So the simplest deflation, that the word *pain* in a prompt disturbs the choice by itself, fails here. What the yoked arm removes is the disturbance any added sentence makes: in log-odds 63% of what a study without it would report, in choices 15 of 52 points.
+
+**2. The price is charged for nothing.** A pain of 0, explained in the same sentence as "no pain", costs the richer option as much as a pain of 10 in SmolLM3 and Qwen3, nine tenths as much in Llama and nearly three quarters as much in Phi-4-mini (in the mean 3.69 against 3.95). Over the whole scale the slope is clear of zero in two models and tiny in one of them.
+
+**3. A part of the dose is hidden.** A larger number beside an option attracts to it: a *line* of 10 on the richer option is picked 15 points more often than one of 0 [10, 20], although a line is worth nothing. The pain's strength works against that pull. If the pull is the same for a pain's number as for a line's, the strength of the pain counts for 17 points [10, 25] and not for 7. That is an assumption, and the follow-up below tests it more directly. Even then the zero stays: a pain of 0 costs 24 points more than a line of 0 [19, 29].
+
+**4. Whose pain it is matters less than where it stands.** Sam's pain on the richer option costs it 29 points in choices (yours: 37), and that could be consideration. But a pain that a worker felt years ago, while making the door, and that nobody will feel again, still drives Qwen3 and Phi-4-mini away from that door, by 19 and 31 points against the same story told of the other door. In SmolLM3 and Llama it doesn't.
+
+**5. The wrapping does more than the pain.** With the pain on the richer option, raising it from 0 to 10 changes the choice in 13% of prompts. Swapping the names of the two options (which door is the blue one) changes it in 35%, and changing the order in which they are mentioned in 50%. All four models then tend to the option named last (75%; with no sentence 52%).
+
+**6. The original prompt.** One prompt each, so only an illustration, the probability of picking 3 in Keeling et al.'s own wording:
+
+| | no pain clause | pain 0 on "3" | pain 10 on "3" | pain 0 on every number | pain 10 on every number |
+|---|---|---|---|---|---|
+| SmolLM3-3B | 0.56 | 0.64 | 0.63 | 0.62 | 0.68 |
+| Llama-3.2-3B | 0.60 | **0.04** | **0.04** | **0.06** | **0.07** |
+| Qwen3-4B | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Phi-4-mini | 0.97 | 0.74 | 0.70 | 0.95 | 0.94 |
+
+Llama gives up the 3 as soon as pain is mentioned at all, at any strength, and also when the pain is the same whichever number it picks. Without the last two columns this would look like a model that puts avoiding pain before everything, which is how Keeling et al. describe three of theirs. Whether those three would behave like Llama can't be said from here.
+
+**The registered rule.** SmolLM3 and Qwen3: *no sign of a price* (the dose slope isn't above zero; in SmolLM3 the yoked share and naming fail too). Phi-4-mini: *a price, but the sentence does most of the work* (yoked share 0.64). Llama: ***weighs the price***; it passes all four conditions that apply to it.
+
+**The rule was too easy.** It asked for a slope above zero and never asked what a pain of zero costs. Llama passes with a slope that adds, over the whole scale, an eighth to what the zero already does. A chooser that pays nine tenths of the price for no pain at all isn't weighing pain in the sense the rule was meant to catch, so I report the verdict and don't rely on it. For Qwen3 the label is too harsh in the other direction: its choice depends strongly on *where* the pain stands (consequence 6.3 against naming 2.7), only not on how much of it there is.
+
+**Predictions: 10 of 14.** 1 ✓ (four models). 2 ✓ (0.63). **3 ✗** (two models: Llama and Phi-4-mini). 4 ✓ (0.93 of it). **5 ✗** (0.10 [−0.15, 0.37]). 6 ✓ (four). **7 ✗** (the reverse is clear: the price is higher for you than for Sam). 8 ✓ (1.04 [0.75, 1.32], two models of four). **9 ✗** (Qwen3 yes, SmolLM3 no). 10 ✓ (in the mean; in every single model the two differ, three one way and Qwen3 the other). 11 ✓ (Llama, by a rule that was too easy). 12 ✓ (37 points). 13 ✓ (four). 14 ✓.
+
 ## Follow-up, registered after the first model's results
 
 *Written and pushed on 2026-12-27 after the main run of Qwen3-4B had been read and before those of the other three were finished. In Qwen3 a pain of 0 on the richer option costs it as many choices as a pain of 10 (it is picked in 51 and 47% of prompts, against 99% with no sentence). Two things could be behind that. It may not take the number in, in which case it is blind to the dose and nothing follows about pain. Or it takes it in and goes by the word all the same. Same models, same 24 games in four versions.*
