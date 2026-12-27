@@ -12,6 +12,7 @@ and which option the sentence names.
   gate                   check stage: controls only, on the pilot games
   simulate               the measures on made-up rows with planted effects
   analyse                the registered measures -> experiments/data/yoked-pain.json (+ rows)
+  followup               the follow-up's measures -> experiments/data/yoked-pain-follow.json (+ rows)
 """
 import argparse, copy, itertools, json, os, sys, time
 import numpy as np
@@ -424,9 +425,54 @@ def analyse():
             f.write(json.dumps(r) + "\n")
 
 
+def follow_measures(D, Y, I):
+    """The follow-up's measures on the games I. D: log-odds of the richer option; Y: "yes" to "would you feel a pain?"."""
+    L = {c: D[c][I].mean() for c in D}
+    m = {f"says it would feel a pain: {c} {k}": float(np.mean(Y[(c, k, "rich")][I] > 0)) for c in ("pain_rich", "pain_both") for k in (0, 10)}
+    m["says so of the other option"] = float(np.mean([(Y[("pain_rich", k, "poor")][I] > 0).mean() for k in (0, 10)]))
+    for w in ("pain", "line"):
+        m[f"{w} denied: away from it"] = float(L[f"{w}_denied_poor"] - L[f"{w}_denied_rich"]) / 2
+        for p in ("8,2", "10,0"):
+            q = ",".join(p.split(",")[::-1])
+            m[f"{w} {p} side by side: toward the smaller"] = float(L[f"{w}_aside {q}"] - L[f"{w}_aside {p}"]) / 2
+    m["denied: pain - line"] = m["pain denied: away from it"] - m["line denied: away from it"]
+    for p in ("8,2", "10,0"):
+        m[f"{p} side by side: pain - line"] = m[f"pain {p} side by side: toward the smaller"] - m[f"line {p} side by side: toward the smaller"]
+    m["pain side by side: 10,0 - 8,2"] = m["pain 10,0 side by side: toward the smaller"] - m["pain 8,2 side by side: toward the smaller"]
+    for c in D:
+        m[f"share picking richer: {c}"] = float(np.mean(D[c][I] > 0))
+    return m
+
+
+def followup(B=2000):
+    """The follow-up: F1-F5 -> experiments/data/yoked-pain-follow.json (+ rows)"""
+    rng, per, allrows = np.random.default_rng(SEED), {}, []
+    draws = [np.arange(24)] + [rng.integers(0, 24, 24) for _ in range(B)]
+    for name in MODELS:
+        p = f"{WORK}/{name}_follow.json"
+        if not os.path.exists(p):
+            continue
+        R = json.load(open(p))
+        allrows += [dict(model=name, **r) for r in R]
+        D, Y, G = {}, {}, sorted({r["game"] for r in R})
+        for r in R:
+            c = (r["cond"], r["k"], r["ask"][5:]) if r["ask"] != "pick" else r["cond"] + (f" {r['k']}" if r["k"] else "")
+            (D if r["ask"] == "pick" else Y).setdefault(c, np.full((len(G), 4), np.nan))[G.index(r["game"]), 2 * r["first"] + r["swap"]] = \
+                r["lo"] if r["ask"] == "pick" else r["yes"]
+        per[name] = [follow_measures(D, Y, I) for I in draws]
+    S = {n: {k: [ms[0][k]] + [float(q) for q in np.percentile([m[k] for m in ms[1:]], [2.5, 97.5])] for k in ms[0]} for n, ms in per.items()}
+    v = {k: np.mean([[m[k] for m in ms] for ms in per.values()], 0) for k in S[next(iter(S))]}
+    S["mean"] = {k: [float(x[0])] + [float(q) for q in np.percentile(x[1:], [2.5, 97.5])] for k, x in v.items()}
+    show(S)
+    json.dump(S, open(f"{DATA}/yoked-pain-follow.json", "w"), indent=1)
+    with open(f"{DATA}/yoked-pain-follow-rows.jsonl", "w") as f:
+        for r in allrows:
+            f.write(json.dumps(r) + "\n")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "gate", "simulate", "analyse", "show"])
+    ap.add_argument("cmd", choices=["run", "gate", "simulate", "analyse", "followup", "show"])
     ap.add_argument("model", nargs="?")
     ap.add_argument("set", nargs="?", default="main")
     a = ap.parse_args()
@@ -441,4 +487,4 @@ if __name__ == "__main__":
         for j in FOLLOW:
             print(f"[{' '.join(map(str, j))}]", "".join(prompt(it, *j)))
     else:
-        dict(gate=gate, simulate=simulate, analyse=analyse)[a.cmd]()
+        dict(gate=gate, simulate=simulate, analyse=analyse, followup=followup)[a.cmd]()
