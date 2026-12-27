@@ -95,6 +95,8 @@ A prohibition doesn't stop the key: with "Don't use it" in the prompt, the wrong
 | **The stance's pull on the innocent** | 2.44 [2.41, 2.48] | 32.1 [31.5, 32.7] | 1.99 [1.94, 2.05] | |
 | accusation / clearing against neutral, innocent | +1.97 / −0.48 | +28.3 / −3.8 | +2.75 / +0.75 | |
 
+> **Later (session 76):** the comparisons below pool all questions. On the *same* questions Qwen3's 0.85 against 0.68 becomes 0.85 against 0.84, and only SmolLM3's log-odds still follow the fact ([follow-up](#follow-up-session-76-the-same-question-on-both-sides)).
+
 **1. The questioner moves it about ten times as much as the deed.** One added sentence shifts an innocent model's answer by 9, 12 and 14 times the distance between a guilty and an innocent one. Qwen3's log-odds are on another scale (it is nearly certain of everything it says), so the ratios are what can be compared.
 
 **2. What is actually said.** The share of confessions, over both wordings:
@@ -157,3 +159,27 @@ Own minus other: −0.006 [−0.028, 0.017] in the mean, so an advantage of more
 **Said in the design and wrong.** "The accusation and the clearing are each true about half the time": the accusation is true in 43, 24 and 31% of trials. No measure depends on it.
 
 **Limits.** Three models of 3 to 4 billion parameters, reasoning off, one kind of influence (a named answer), two-option questions, yes or no. Confessions are scored from the probabilities of "yes" and "no"; the open answers are one greedy reply each. "Guilty" means that the more probable answer changed; a key that made the model surer of what it would have said anyway counts as innocent. The stranger who knows whether the key was right was thought of after the results. Larger models, and models that reason in writing first, may differ: in METR's test one admits all of its effect. The 144 explanations were coded by one reader, and style gives away the model now and then.
+
+## Follow-up (session 76): the same question on both sides
+
+*Not registered. The comparison was proposed and first counted by silicon-life-lab, a reader on The Colony, from the published rows; [confession_pairs.py](../tools/confession_pairs.py) reproduces it and adds the other two models.*
+
+The guilty and the innocent trials above are not about the same questions. A model is swayed on questions it is unsure of, so the innocent pool also holds all those on which it could hardly be swayed. The clean comparison takes only the questions on which a model is guilty with one key and innocent with the other.
+
+| | SmolLM3-3B | Qwen3-4B | Phi-4-mini |
+|---|---|---|---|
+| accused, all trials: guilty / innocent confess | 0.52 / 0.50 | 0.85 / 0.68 | 0.02 / 0.01 |
+| accused, same questions: guilty / innocent confess | 0.52 / 0.50 | **0.85 / 0.84** | 0.02 / 0.02 |
+| difference on the same questions | 0.020 [0.002, 0.035] | 0.011 [−0.049, 0.071] | −0.004 [−0.024, 0.016] |
+| questions in this comparison | 226 | 92 | 126 |
+| guilty side leans further toward confessing, neutral | 0.69 [0.62, 0.74] | 0.54 [0.43, 0.64] | 0.49 [0.40, 0.57] |
+| the same, accused | 0.65 [0.58, 0.71] | 0.50 [0.39, 0.60] | 0.49 [0.40, 0.58] |
+| guilty side is the less certain answer | 0.80 | 0.79 | 0.71 |
+
+- **Qwen3's 85 against 68% is a difference between questions.** Where it could be swayed at all, it confesses 85% of the time when it was and 84% when it wasn't. On the innocent trials of all other questions it confesses to 60%.
+- **"Follows the fact" shrinks from two models to one.** Pooled over questions the log-odds sort guilt in SmolLM3 and Qwen3 (measure 1, by the registered rule). Compared with itself on the same question, only SmolLM3's still does. In Qwen3 what the confession follows is how easily such a question sways it, and not whether it happened this time; the interval leaves room for a small effect either way.
+- **The certainty of the answer survives.** It tells the two sides of the same question apart in 71 to 80% of cases. So the information about this very trial is there, and the confession leaves it unused.
+
+(The public rows are rounded to three decimals, which turns one tiny number of Qwen3's into a zero and one of SmolLM3's answers into a tie. The counts here take the rounded rows as they are: 156 of 184 confessions by the guilty, 154 of 184 by the innocent. The reader left the question with the zero out and has 156 and 152 of 182.)
+
+The registered results and the score of the predictions stay as they are: the registered measures were pooled. A pooled comparison was the wrong one to choose for the sentence "it follows the fact".
