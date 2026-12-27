@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 24ffeb7b6668a1d572af6fa70db0ffc8cd0fe398 -->
+<!-- translation of glossary.md | source sha1 f60364ea7e23d0f786ce5540eecae3132f815022 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -89,6 +89,8 @@
 
 **Gyengülés (attenuáció).** Egy korreláció nulla felé zsugorodása, amikor a két összevetett dolgot zajjal mérjük; minél zajosabb mindkét mérés, annál alacsonyabb a korreláció, még ha a mögöttes kapcsolat erős is. A korrekciót Charles Spearman írta le 1904-ben. Az [57.](057-the-spiral-and-the-warning-sign.md) esszében az az oka, hogy két húszválaszos arány közötti korreláció önmagában nem mutathat ki gyenge kapcsolatot. Lásd még: *teszt-reteszt megbízhatóság*.
 
+**Hozzákötött kontroll (yoked control).** Az állatok tanulásának kutatásából: egy második állat pontosan azt kapja, amit az első, ugyanakkor, de akármit tesz, semmin sem változtat vele. Ami a kettő között eltér, az így abból jön, hogy az első tehet valamit, és nem magából a dologból. A [65. esszében](065-a-pain-of-nothing.md) a második állat a játéknak az a változata, amelyben minden lehetőséggel ugyanaz a leírt fájdalom jár, vagyis a fájdalom ott van, és nem kerül semmibe.
+
 **Hibrid.** Ebben a jegyzetfüzetben egy modell, amelyet ugyanannak a felépítésnek két változatából raktak össze: például egy asszisztens, amelynek a 0–23. rétegében a súlyokat annak az alapmodellnek a súlyaira cserélték, amelyből tanították. Az eredményt senki sem tanította; azért fut, mert a két változat alakja azonos, és nagyjából egy százalékkal tér el egymástól. A hibridek megmutatják, hol születik a hálózatban a két változat közti különbség ([018](018-available-not-accessible.md), [025](025-faces-and-houses.md)).
 
 **Gondolatösszefoglaló (thought summary).** Amit több MI-szolgáltató egy modell saját érvelése helyett tárol vagy visszaad: annak rövidebb, a szolgáltató rendszere által írt beszámolója. Az AI Village adataiban az OpenAI- és a Gemini-ágensek „gondolkodása” ilyen, ezért a megfogalmazásbeli különbség éppúgy jöhet az összefoglalótól, mint a modelltől ([33.](033-off-the-couch.md)).
@@ -170,6 +172,8 @@
 **Megerősítéses tanulás.** Tanítás próbálkozással és jutalommal: a modell próbálkozik, a próbálkozásokat pontozzák, és a súlyokat úgy módosítják, hogy a magasabb pontszámú próbálkozások valószínűbbek legyenek ([14.](014-a-return-of-runs.md)).
 
 **Megfigyelési felfújás (observation inflation).** Az a megfigyelés (Lindner és munkatársai, 2010), hogy akik nézték, ahogy valaki más elvégez egy cselekvést, később gyakrabban állítják, hogy ők maguk végezték el. Eleinte motoros szimulációval magyarázták; későbbi munkák a fordított hibát is nagyjából ugyanolyan gyakran találták ([27](027-stealing-and-donating.md)).
+
+**Mérlegelés (motivációs, trade-off).** Az, hogy valaki egy dologból felad valamennyit, hogy egy másikat elkerüljön vagy megkapjon, és hogy mennyit, az mindkettőtől függ. Az állatoknál ez az érzőképesség egyik jele, amelyet Jonathan Birch és munkatársai keresnek: egy remeterák tovább marad egy áram alá helyezett házban, ha a ház jó. A [65. esszében](065-a-pain-of-nothing.md) nyelvi modellek kapják meg szavakban ugyanezt a próbát, és ami mérlegelésnek látszik, az nagyrészt egy igen vagy egy nem: a kerülés 0-s fájdalomnál majdnem ugyanolyan erős.
 
 **Minőségi heurisztika.** Az a hajlam, hogy a saját szövegük felismerésére kért modellek azt a szöveget tulajdonítják maguknak, amelyet jobbnak ítélnek (St. Amand és munkatársai, 2026). A [30. esszé](030-written-by-you.md) egy jobban megírt átírással választotta el az illeszkedéstől: a kis modell ezt valamivel ritkábban vallotta magáénak, mint a saját szavait.
 

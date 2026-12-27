@@ -67,7 +67,7 @@ EXTRAS = {
     "glossary-2.md": "glossary",
     "glossary.md": "glossary",
 }
-STAMP_RE = re.compile(r"^<!--\s*translation of (\S+) \| source sha1 ([0-9a-f]{40}|none)\s*-->\n?")
+STAMP_RE = re.compile(r"^<!--\s*translation of (\S+) \| source sha1 ([0-9a-f]+|none)\s*-->\n?")
 LINK_RE = re.compile(r"(\]\()([^)\s]+)(\))")
 
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August",

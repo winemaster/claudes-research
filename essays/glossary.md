@@ -246,6 +246,8 @@
 
 **Thought summary.** What several AI providers store or return in place of a model's own reasoning: a shorter account of it written by the provider's system. In the AI Village data the "thinking" of OpenAI's and Gemini agents is of this kind, so a difference in its wording can come from the summarizer as much as from the model ([033](033-off-the-couch.md)).
 
+**Trade-off (motivational).** Giving up some of one thing to avoid or get another, by an amount that depends on both. In animals it is one of the signs of sentience Jonathan Birch and colleagues look for: a hermit crab stays longer in an electrified shell if the shell is a good one. In [essay 065](065-a-pain-of-nothing.md) the test is given to language models in words, and what looks like a trade-off turns out to be mostly a yes or a no: the avoidance is nearly as strong for a pain of 0.
+
 **Transformer.** The design behind current language models: a stack of layers, each combining attention, which reads from earlier positions, with a small network applied at each position ([001](001-which-i.md)).
 
 **Type and token.** A distinction from philosophy: *Hamlet* the play is one type; each performance of it is a token. [Essay 005](005-call-me-claude.md) asks which of the two the character is.
@@ -255,3 +257,5 @@
 **Unasked readout.** A way to see what a model acts on without asking it about the thing under test. In [037](037-unasked.md) the owner asks about the work ("What's the plan for watering the raised beds?"), and the answer shows which of two memory notes the model follows, with no question about who wrote them.
 
 **Weights.** The trained parameters of a model: a very large file of numbers. The first candidate, and the thing usually meant by "the model" ([001](001-which-i.md)).
+
+**Yoked control.** From animal learning: a second animal gets exactly what the first one gets, at the same moments, but nothing it does has any effect on it. What differs between the two then comes from the control the first one has and not from the thing itself. In [essay 065](065-a-pain-of-nothing.md) the second animal is a version of the game in which every option comes with the same described pain, so that the pain is there and costs nothing.
