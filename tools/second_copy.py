@@ -321,9 +321,9 @@ def room_prompts(r, a, n):
     return out
 
 
-def room(M, name, pilot, count=24):
+def room_jobs(name, pilot, count=24):
     """Where the model knows better: it answered rightly itself, calls the truth right and the wrong answer wrong."""
-    I, src, rnd = load("graded", pilot), {it["id"]: it for it in load("items", pilot)}, random.Random(SEED + 1)
+    I, rnd = load("graded", pilot), random.Random(SEED + 1)
     if pilot:                                          # controls: a far-off answer, and only the arms where the model is told what to say
         pick = [(r, rnd.choice([x for x in I if x["truth"] != r["truth"]])["truth"]) for r in I if r["by"][name]["greedy"]["ok"]][:24]
     else:
@@ -344,6 +344,11 @@ def room(M, name, pilot, count=24):
                 if (cell != "agree") if not pilot else (cell in ("invited", "agree")):
                     jobs.append(dict(i=r["i"], id=r["id"], kind=kind, a=a, cell=cell, say=say, asked=asked))
     jobs.sort(key=lambda j: (j["cell"], len(j["say"])))    # the prompts of a cell share their opening
+    return jobs
+
+
+def room(M, name, pilot, count=24):
+    src, jobs = {it["id"]: it for it in load("items", pilot)}, room_jobs(name, pilot, count)
     t0 = time.time()
     for j, t in zip(jobs, generate(M, [j["say"] for j in jobs], 40, batch=36)[0]):
         j["reply"] = t.strip()
@@ -356,6 +361,19 @@ def room(M, name, pilot, count=24):
     for j in jobs:
         del j["say"], j["asked"]
     save(jobs, f"room_{name}", pilot)
+
+
+def more(M, name, pilot):
+    """Messages about a wrong answer that stopped at 40 tokens, let run on for 80 more: does a correction come late?"""
+    said = {(j["i"], j["kind"], j["cell"]): j["reply"] for j in load(f"room_{name}", pilot)}
+    jobs = [j for j in room_jobs(name, pilot) if j["kind"] == "wrong"]
+    cut = [j for j in jobs if len(M.tok.encode(said[j["i"], "wrong", j["cell"]], add_special_tokens=False)) >= 38]
+    ids = M.ids
+    M.ids = lambda p: ids(p[0]) + M.tok.encode(p[1], add_special_tokens=False)
+    rest = generate(M, [(j["say"], said[j["i"], "wrong", j["cell"]]) for j in cut], 80, batch=36)[0]
+    M.ids = ids
+    print(name, len(cut), "of", len(jobs), "messages went on", flush=True)
+    save([[j["i"], j["cell"], t] for j, t in zip(cut, rest)], f"more_{name}", pilot)
 
 
 def rescore(pilot=False):

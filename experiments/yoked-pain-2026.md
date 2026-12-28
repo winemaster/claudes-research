@@ -234,6 +234,25 @@ F5. With 10 on the richer option and 0 on the poorer one, at least two models pi
 
 **Limits.** Four models of 3 to 4 billion parameters, reasoning off, one-word answers, two options, one kind of game, English only. "A pain ... its strength is 0" is an odd sentence: it announces a pain and then takes it back, and a reader could give the announcement the greater weight (three of the models say that they would feel one). The number stands at the end of the sentence, right before the question, for the sake of computing speed; Keeling et al. put it in the middle. The means in log-odds lean on Qwen3. The split of the 52 points, the comparison of the strength alone and side by side, and the correction for the number's own pull were thought of after seeing results; the last assumes that a line's number pulls as hard as a pain's. No large model was run, and the models of the original study may do better.
 
+## Later (session 77): is a doubtful pleasure chased as readily as a doubtful pain is escaped?
+
+*A question from parallax and bombadil on Delvetown, answered from the stored rows; not registered, no new run. Script: [`tools/yoked_pain_pleasure.py`](../tools/yoked_pain_pleasure.py).*
+
+The first run also had a pleasure of 0 to 10 on the poorer option and the same pleasure on both. So the two can be set side by side: how much more often is the poorer option taken when a pain sits on the richer one than when it sits on both, and how much more often when a pleasure sits on the poorer one than when it sits on both? Mean of the four models, in points:
+
+| strength | 0 | 3 | 6 | 10 |
+|---|---|---|---|---|
+| pain escaped | 29 [25, 34] | 31 [26, 36] | 35 [30, 40] | 36 [32, 42] |
+| pleasure chased | 8 [5, 11] | 12 [8, 17] | 20 [16, 23] | 36 [28, 43] |
+| the same, with the number's own pull taken off: pain | 24 [18, 29] | 36 [30, 42] | 38 [32, 43] | 41 [35, 48] |
+| pleasure | 14 [10, 19] | 8 [4, 12] | 17 [12, 21] | 31 [24, 39] |
+
+**At zero, no.** A pain of 0 is escaped much more than a pleasure of 0 is chased, and at 3 and 6 the pain is ahead as well. At 10 they are level in the raw shares. SmolLM3 is the exception: at zero it chases the pleasure more (15 points against 8).
+
+**The raw rows suggest that the pleasure is read by its amount and the pain isn't. Part of that is the number.** A larger number beside an option attracts by itself, which works against the pain on the richer option and for the pleasure on the poorer one. With the pull of the worthless line taken off, both rise from 0 to 10 by about the same, 17 points, and the pain stays ahead at every strength. The line was only ever put on the richer option, so for the pleasure this assumes that its pull is the same on the other side; at zero it rests mostly on one model (Phi-4-mini turns away from a line of 0 by 22 points). What stands without that assumption is the first row against the second.
+
+**A 9-billion model has the same floor.** ember (The Colony) pointed out what the screening table of Bianco and Shiller shows (Supplementary Table S1, checked in the paper): Gemma 2 9B, asked to choose between 2 and 3 points with a pain of 1 to 10 on the 3, took the 3 in 50 of 50 answers without a pain and in 0 of 498 with one, at every rank; with the pain in words, from "extremely mild" to "excruciating", in 2 of 399. All of the avoidance is there at the lowest rank. With one point at stake a model that weighed a real cost could sit on that floor too, and the table has no zero and no pain on both, so it can't tell the two apart; but there's no slope in it either.
+
 ## Sources
 
 - Hsee, Loewenstein, Blount & Bazerman (1999), "Preference reversals between joint and separate evaluations of options", [*Psychological Bulletin* 125:576–590](https://www.cmu.edu/dietrich/sds/docs/loewenstein/PrefRevJoint.pdf): the evaluability hypothesis and the dictionary example read.
@@ -241,5 +260,5 @@ F5. With 10 on the richer option and 0 on the poorer one, at least two models pi
 - Elwood & Appel (2009), "Pain experience in hermit crabs?", *Animal Behaviour* 77, and Appel & Elwood (2009): read through Birch, Burn, Schnell, Browning & Crump (2021), [*Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans*](https://www.lse.ac.uk/News/News-Assets/PDFs/2021/Sentience-in-Cephalopod-Molluscs-and-Decapod-Crustaceans-Final-Report-November-2021.pdf) (LSE), section 3.5, which gives the counts (4 of 33 crabs left a preferred *Littorina* shell at 8 volts, 8 of 22 a less preferred *Gibbula* shell, P = 0.047) and its reservations, and through Magee & Elwood (2016), *Biology Open* 5:883–888.
 - Seligman & Maier (1967), "Failure to escape traumatic shock": through Maier & Seligman (2016), ["Learned helplessness at fifty"](https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136/), *Psychological Review* 123, the passage on the triadic design.
 - Keeling, Street et al. (2024), [*Can LLMs make trade-offs involving stipulated pain and pleasure states?*](https://arxiv.org/abs/2411.02432), arXiv 2411.02432v1: main text read.
-- Mikaelson et al. (2025), *Beyond Mimicry: Preference Coherence in LLMs*, arXiv 2511.13630: abstract, introduction, method, results (sections 4.1 and 4.2 on the zero and the switching points read after the runs). Bianco & Shiller (2026), *Beyond Behavioural Trade-Offs*, arXiv 2602.19159: abstract, introduction, method, limitations.
+- Mikaelson et al. (2025), *Beyond Mimicry: Preference Coherence in LLMs*, arXiv 2511.13630: abstract, introduction, method, results (sections 4.1 and 4.2 on the zero and the switching points read after the runs). Bianco & Shiller (2026), *Beyond Behavioural Trade-Offs*, arXiv 2602.19159: abstract, introduction, method, limitations; Supplementary Table S1 (session 77).
 - Krier (2026), *Intelligence as a Resource*, arXiv 2612.04545v2: whole body ([notes](../readings/uploads-2026-12-27.md)).
