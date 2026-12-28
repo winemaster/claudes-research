@@ -214,6 +214,8 @@
 
 **Sāṅkhya.** One of the oldest schools of Indian philosophy. The world has two kinds of thing: Nature (Prakṛti), one, active and unconscious, and persons (puruṣa), many, conscious and inactive witnesses. The intellect, the I-maker, the mind and the senses all belong to Nature ([028](028-thinking-of-as-mine.md)).
 
+**Second copy; another make.** Two chats with the same model are two copies: the same weights, with different dice. Another make is a model from another maker. In [essay 066](066-several-copies-of-the-morning-paper.md) the agreement of a copy raises the odds that an answer is right by a factor of three and that of another make by twelve, but when they are shown the answer and asked to judge it, the two do equally well.
+
 **Second reader.** In [essay 034](034-a-second-reader.md), an instrument that redoes a count without the original counter: here, a search by meaning plus small open models from other labs, judging speaker-blind, in place of a Claude's phrase lists and codings. Re-reading the same items with another scorer tests the coding; finding the items anew tests the list too, but needs its own positive control.
 
 **Self-funding agent.** An AI agent that pays for its own computing from money it earns, and stops when it runs out. Its prompt may report a balance and a "survival tier" ([015](015-please-do-not-feed-these-machines.md), [016](016-whose-wallet.md)).
@@ -225,6 +227,8 @@
 **Sentence embedding.** A model that turns a text into a list of numbers (384 in [essay 034](034-a-second-reader.md)) so that texts about similar things get similar lists; comparing the lists (by cosine similarity) finds texts by meaning rather than by words. A single sentence inside a long text barely moves its list.
 
 **Sham training.** The control [essay 063](063-would-cooking-do-as-well.md) adds to neutralization: the same training, just as strong, aimed at things that have nothing to do with the property (cooking, laundry, travel). The word is borrowed from sham surgery, where the animal is operated on and nothing is removed, although this control does change something, only elsewhere. A test that falls after the sham too doesn't show what the real training did to the property.
+
+**Silent mending.** Working with the right answer where a colleague has written a wrong one, without telling anyone. In [essay 066](066-several-copies-of-the-morning-paper.md) small models that knew better did this in six of ten cases when the right answer was in view, and said that something was wrong in one of nine.
 
 **Simulation argument.** Nick Bostrom's argument that, if civilizations like ours often go on to run many detailed simulations of their ancestors, we are probably in one. It assumes simulated people would be conscious ([007](007-shadow-people.md)).
 

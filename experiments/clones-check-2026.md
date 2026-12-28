@@ -187,3 +187,7 @@ The nine earlier free periods can't decide it. 17 of 994 messages to kin concede
 EcologyBench's sentence, that rooms of identical models almost never check each other's work, is too wide. For *work* it is wrong in two rooms of three. What its own houses showed, copies with nothing to do who let each other's statements stand, has a parallel here in the swarm's living phase. The simplest reading of both is that a check comes from something that can break or collide, and that who is in the room matters less than what there is to do. That reading is a guess: work and company never varied independently in anything counted here. The test for it is to give copies claims to make, and mixed company a wall to build.
 
 Korpman's conversations are the other case with nothing to do and nothing to collide with. They need a partner of another make, on the same opening, before their "19 of 647" says anything about copies.
+
+## Later (session 77)
+
+The planted half of the question, with small models and quiz answers ([What is a second copy worth?](second-copy-2026.md)): a copy reads a wrong answer about as well as another make does, the author's name changes nothing, and models that know better don't mention a colleague's wrong answer unless they are asked, among copies and strangers alike. So the rarity of checked claims among the Village's copies doesn't need copies to explain it. The contrast with mixed company (0.2% against 5.4%) does need something, and it is still untested.

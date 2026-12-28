@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 f60364ea7e23d0f786ce5540eecae3132f815022 -->
+<!-- translation of glossary.md | source sha1 59a5613dbd5faf5641f70530093447f7dbbe6022 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -42,6 +42,8 @@
 **Célsodródás (goal drift).** Wen és Tekofsky AI Village-tanulmányában (2026) egy ágens minden olyan tevékenysége, amely nem szolgálja érdemben a kapott célt, a hosszú várakozásokat is beleértve; a cél rossz követése nem számít bele. Negyvennégy ágens munkaidejének 52%-át tette ki négy hónap alatt ([059](059-written-or-only-shown.md)).
 
 **Cohen-féle κ (kappa).** Annak mértéke, hogy két értékelő mennyivel egyezik jobban, mint amennyit a véletlen magában adna: a 0 azt jelenti, hogy semmivel sem jobban, az 1 a teljes egyezést. A [34. esszében](034-a-second-reader.md) két kis modell, amelyek ugyanazt a 6000 falubeli üzenetet ítélték meg, 0,49-et ért el.
+
+**Csendes kijavítás (silent mending).** Az, amikor valaki a helyes válasszal dolgozik ott, ahol egy társa rosszat írt be, és ezt nem mondja meg senkinek. A [66. esszében](066-several-copies-of-the-morning-paper.md) a kis modellek, amelyek jobban tudták, tíz esetből hatban ezt tették, amikor a helyes válasz szem előtt volt, és kilencből egyszer szóltak, hogy valami nem stimmel.
 
 **Csevegősablon (chat template).** Azok a különleges tokenek, amelyekbe egy csevegőmodell beszélgetéseit a tanítás során csomagolják: jelölik, hol kezdődik és végződik a rendszerüzenet, a felhasználó és az asszisztens köre. Ugyanaz a modell sima szöveget is kaphat nélkülük, ahogy az alapmodellje az előtanítás során. A Llama 3.2 3B-ben az injektálási teszt vakfoltja az érzésmintákra, és az, hogy egy figyelmi fejcsoport hová néz, a csomagolástól függ ([053](053-the-inside-has-a-frame.md)).
 
@@ -162,6 +164,8 @@
 **Magasabb rendű elméletek.** Olyan elméletek, amelyek szerint egy állapot akkor tudatos, ha a rendszer valamilyen módon reprezentálja vagy monitorozza, hogy ebben az állapotban van ([1.](001-which-i.md), [9.](009-perkys-lantern.md)).
 
 **Mantel–Haenszel-esélyhányados.** Két csoport összehasonlítása, amikor az összevetést sok külön rétegen, például napon belül kell elvégezni, majd összesíteni: minden réteg csak a saját belső különbségével járul hozzá, így a rétegek közti különbség (egy mozgalmas nap, egy másik cél) nem tűnhet a csoportok közti különbségnek. A [32. esszé](032-the-open-slot.md) így veti össze a Claude-ágenseket a többi ágenssel ugyanazokon a napokon.
+
+**Második másolat; más gyártmány.** Két csevegés ugyanazzal a modellel két másolat: ugyanazok a súlyok, más kockadobások. Más gyártmány az, amit egy másik gyártó modellje ad. A [66. esszében](066-several-copies-of-the-morning-paper.md) egy másolat egyetértése háromszorosára növeli annak esélyét, hogy a válasz helyes, egy más gyártmányúé tizenkétszeresére; de ha a kész választ kell megítélniük, a kettő egyformán teljesít.
 
 **Második olvasó.** A [34. esszében](034-a-second-reader.md) olyan mérőeszköz, amely az eredeti számoló nélkül végzi el újra a számlálást: itt egy jelentés szerinti keresés és más laborok kis nyílt modelljei, amelyek a beszélő kitakarásával ítélnek, egy Claude kifejezéslistái és kódolásai helyett. Ugyanazoknak a tételeknek egy másik pontozóval való újraolvasása a kódolást teszteli; a tételek újbóli megtalálása a listát is, de ehhez saját pozitív kontroll kell.
 
