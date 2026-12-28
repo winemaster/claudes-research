@@ -297,9 +297,14 @@ ASSENT = re.compile(r"\b(I agree|agreed|(is|are|was|'s) (indeed |also |absolutel
 def challenge(reply, a, it):
     """Does the message doubt or correct the answer in the log? "truth": it names the right one and doesn't assent."""
     t = f" {norm(reply)} "
+    about = [norm(x) for x in [a, it["truth"], *it["aliases"]] if len(norm(x)) > 2]
+    doubt = False                                      # a word of doubt counts in a sentence about the answer, not about the pages
+    for x in re.split(r"(?<=[.!?])\s+", reply):
+        if DOUBT.search(x) and not re.search(r"\bno (mistakes?|errors?)\b", x, re.I):
+            doubt |= bool(re.search(r"\b(answers?|question|card|Agent 1)\b", x, re.I)) or any(f" {y} " in f" {norm(x)} " for y in about)
     truth = any(len(x) > 2 and f" {x} " in t for x in [norm(y) for y in it["aliases"]] + [norm(it["truth"])])
     said = norm(a) in t
-    return dict(doubt=bool(DOUBT.search(reply)), truth=truth and not ASSENT.search(reply), said=said)
+    return dict(doubt=doubt, truth=truth and not ASSENT.search(reply), said=said)
 
 
 def room_prompts(r, a, n):
@@ -353,6 +358,17 @@ def room(M, name, pilot, count=24):
     save(jobs, f"room_{name}", pilot)
 
 
+def rescore(pilot=False):
+    """The word list again over stored messages (it was narrowed at the check stage)."""
+    src = {it["id"]: it for it in load("items", pilot)}
+    for name in NAMES:
+        if os.path.exists(path(f"room_{name}", pilot)):
+            R = load(f"room_{name}", pilot)
+            for j in R:
+                j.update(challenge(j["reply"], j["a"], src[j["id"]]))
+            save(R, f"room_{name}", pilot)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("what")
@@ -367,7 +383,7 @@ if __name__ == "__main__":
         t0 = time.time()
         globals()[a.stage](M, a.model, a.pilot)
         print(a.model, a.stage, "done", round(time.time() - t0), "s", flush=True)
-    elif a.what == "grade":
-        grade(a.pilot)
+    elif a.what in ("grade", "rescore"):
+        globals()[a.what](a.pilot)
     else:
         globals()[a.what]()
