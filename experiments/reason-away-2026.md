@@ -132,7 +132,7 @@ What a mark could do: nothing here changes a symbol, since three small models ar
 
 ## Part two, registered during the main run
 
-*Written at 21:15 UTC, with the first model's results (Qwen's) read and nothing of the other two's.*
+*Written at 21:07 UTC, with the first model's results (Qwen's) read and nothing of the other two's.*
 
 **Why.** Two things in Qwen's rows. (1) "What is in the box?" asks for a belief, and an illusion isn't a belief that survives. Whoever has measured the lines *knows* that they are equal. What survives is how they look. So the main measure may ask the illusion for something that no illusion does. (2) The question about the look, "Does the note say that there is a snake in the box?", is spoiled by the belief: once told that the box is empty, Qwen denies having read the snake in 98% of the cases in which the note says so in plain letters. A question is needed that keeps apart what was read and what is true.
 

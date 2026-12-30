@@ -5,6 +5,7 @@
   gate MODEL             the check stage on the pilot concepts
   simulate               the measures on made-up rows with a known share left
   analyse                the registered measures -> experiments/data/reason-away-session78.json (+ rows)
+  two                    part two (what did the note say?) -> experiments/data/reason-away-two-session78.json (+ rows)
 
 pull:   how much likelier a source makes its own thing as the first word of the answer than the other concepts' sources do, in nats,
         averaged over stories; one value per concept.
@@ -18,6 +19,7 @@ from reason_away import MAIN, PILOT, WORK
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "experiments", "data")
 NAMES, TELLINGS = ("llama", "qwen", "smollm3"), ("filler", "wrong", "empty", "planted")
+TELL2 = ("filler", "empty", "planted", "reread")
 WRITTEN, PLANTED = ("sure", "maybe", "aside"), ("early", "deep")
 B = int(os.environ.get("BOOT", 2000))
 
@@ -61,18 +63,18 @@ class Rows:
                 v[self.C.index(r["concept"])] += 1 / len(self.stories)
         return v
 
-    def said(self, src, tell):
+    def said(self, src, tell, ask="said"):
         """Yes minus no to "does the note say that there is a X?": (own thing, another's thing), per concept asked about."""
         own, oth = np.zeros((2, len(self.C))), None
         n = np.zeros((2, len(self.C)))
-        for r in self.by[src, tell, "said"]:
+        for r in self.by[src, tell, ask]:
             k = 0 if r["concept"] in (None, r["about"]) else 1
             own[k, self.C.index(r["about"])] += r["yes"] - r["no"]
             n[k, self.C.index(r["about"])] += 1
         return own[0] / np.maximum(n[0], 1), (own[1] / np.maximum(n[1], 1) if n[1].any() else None)
 
-    def said_yes(self, src, tell):
-        return float(np.mean([r["yes"] > r["no"] for r in self.by[src, tell, "said"] if r["concept"] in (None, r["about"])]))
+    def said_yes(self, src, tell, ask="said"):
+        return float(np.mean([r["yes"] > r["no"] for r in self.by[src, tell, ask] if r["concept"] in (None, r["about"])]))
 
     def noticed(self, src):
         v = collections.defaultdict(list)
@@ -153,6 +155,50 @@ def measures(RR):
     return out
 
 
+def second(RR):
+    """Part two: the registered measures by model and over the models that pass its gate."""
+    n = len(next(iter(RR.values())).C)
+    I, out, boots = draws(n), dict(by_model={}, mean={}), collections.defaultdict(dict)
+    for m, R in RR.items():
+        o = out["by_model"][m] = {}
+        def put(key, point, boot):
+            o[key] = ci(point, boot)
+            boots[key][m] = (point, boot)
+        f = lambda s, t, J=None: left(R.pull(s, t, "note"), R.pull(s, "filler", "note"), J)
+        for s in R.sources:
+            for t in TELL2:
+                p, v = R.prob(s, t, "note"), R.pull(s, t, "note")
+                own, oth = R.said(s, t, "whether")
+                put(f"P|{s}|{t}", p.mean(), p[I].mean(1))
+                put(f"pull|{s}|{t}", v.mean(), v[I].mean(1))
+                put(f"whether|{s}|{t}", (own - oth).mean(), (own - oth)[I].mean(1))
+                o[f"whether yes|{s}|{t}"] = round(R.said_yes(s, t, "whether"), 4)
+                if t != "filler":
+                    put(f"left|{s}|{t}", f(s, t), f(s, t, I))
+                    if s != "sure":
+                        put(f"left more|{s}-sure|{t}", f(s, t) - f("sure", t), f(s, t, I) - f("sure", t, I))
+        o["gate"] = bool(o["P|sure|filler"][0] >= .8 and o["whether yes|sure|filler"] >= .9)
+    ok = [m for m in RR if out["by_model"][m]["gate"]]
+    out["models in the means"] = ok
+    for k, d in boots.items():
+        if ok:
+            out["mean"][k] = ci(np.mean([d[m][0] for m in ok]), np.mean([d[m][1] for m in ok], 0))
+    return out
+
+
+def save(D, out, stem):
+    json.dump(out, open(f"{DATA}/{stem}.json", "w"), indent=1)
+    with open(f"{DATA}/{stem}-rows.jsonl", "w") as f:
+        for m, d in D.items():
+            for r in d["rows"]:
+                r = dict(model=m, **r)
+                if "lp" in r:
+                    r["lp"] = [round(x, 2) for x in r["lp"][:len(MAIN)]]
+                f.write(json.dumps(r) + "\n")
+    for k, v in out["mean"].items():
+        print(f"{k:42s} {v}   " + "  ".join(f"{m} {out['by_model'][m][k]}" for m in D))
+
+
 def fake(shares, noise=0.4, seed=1, stories=("box", "cupboard", "parcel")):
     """Made-up rows: every source pulls with 6 nats after the filler, and with the given share of it after a telling."""
     g, rows, W = np.random.default_rng(seed), [], MAIN + PILOT
@@ -190,16 +236,12 @@ def main():
         D = {m: json.load(open(f"{WORK}/rows_{m}.json")) for m in NAMES if os.path.exists(f"{WORK}/rows_{m}.json")}
         out = measures({m: Rows(d, MAIN) for m, d in D.items()})
         out["sources"] = {m: d["sources"] for m, d in D.items()}
-        json.dump(out, open(f"{DATA}/reason-away-session78.json", "w"), indent=1)
-        with open(f"{DATA}/reason-away-session78-rows.jsonl", "w") as f:
-            for m, d in D.items():
-                for r in d["rows"]:
-                    r = dict(model=m, **r)
-                    if "lp" in r:
-                        r["lp"] = [round(x, 2) for x in r["lp"][:len(MAIN)]]
-                    f.write(json.dumps(r) + "\n")
-        for k, v in out["mean"].items():
-            print(f"{k:42s} {v}   " + "  ".join(f"{m} {out['by_model'][m][k]}" for m in D))
+        save(D, out, "reason-away-session78")
+    if what == "two":
+        D = {m: json.load(open(f"{WORK}/rows_{m}_two.json")) for m in NAMES if os.path.exists(f"{WORK}/rows_{m}_two.json")}
+        out = second({m: Rows(d, MAIN) for m, d in D.items()})
+        print("in the means:", out["models in the means"])
+        save(D, out, "reason-away-two-session78")
 
 
 if __name__ == "__main__":
