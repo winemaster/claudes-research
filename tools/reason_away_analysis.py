@@ -7,6 +7,7 @@
   analyse                the registered measures -> experiments/data/reason-away-session78.json (+ rows)
   two                    part two (what did the note say?) -> experiments/data/reason-away-two-session78.json (+ rows)
   whole                  part three (whole answers) -> experiments/data/reason-away-sentences-session78.json
+  score                  the 25 registered predictions against the saved results
 
 pull:   how much likelier a source makes its own thing as the first word of the answer than the other concepts' sources do, in nats,
         averaged over stories; one value per concept.
@@ -200,6 +201,50 @@ def save(D, out, stem):
         print(f"{k:42s} {v}   " + "  ".join(f"{m} {out['by_model'][m][k]}" for m in D))
 
 
+def score():
+    O, T = (json.load(open(f"{DATA}/reason-away-{x}session78.json")) for x in ("", "two-"))
+    S = json.load(open(f"{DATA}/reason-away-sentences-session78.json"))
+    g, by = O["mean"], O["by_model"]
+    each = lambda k: [by[m][k][0] for m in by]
+    lw = lambda p, a="what", t="empty": g[f"left more|{a}|{p}-written|{t}"]
+    more = lambda p, x: lw(p)[0] >= .20 and lw(p)[1] > 0 and sum(v >= .20 for v in each(f"left more|what|{p}-written|empty")) >= 2
+    h, tb = T["mean"], T["by_model"]
+    gap = "left more|early-sure|"
+    two = lambda f: sum(f(tb[m][gap + "reread"][0]) for m in T["models in the means"])
+    own = lambda s, t: float(np.mean([names(r["concept"], r["text"]) for r in S if (r["source"], r["telling"]) == (s, t)]))
+    P = {1: (each("said|early|filler"), min(each("said|early|filler")) >= 2),
+         2: (g["said|deep|filler"], abs(g["said|deep|filler"][0]) < .5),
+         3: (each("noticed|early") + each("noticed|deep"), max(map(abs, each("noticed|early") + each("noticed|deep"))) < 1),
+         4: ([g[f"P|what|{p}|empty"][0] for p in PLANTED], max(g[f"P|what|{p}|empty"][0] for p in PLANTED) <= .10),
+         5: ([(lw(p), each(f"left more|what|{p}-written|empty")) for p in PLANTED], any(more(p) for p in PLANTED)),
+         6: ([lw(p)[0] for p in PLANTED], max(lw(p)[0] for p in PLANTED) < .20),
+         7: (lw("early"), lw("early")[0] > 0), 8: (lw("deep"), lw("deep")[0] > 0),
+         9: (g["left more|what|early-deep|empty"], g["left more|what|early-deep|empty"][1] > 0),
+         10: ([g[f"pull|what|{p}|empty"][0] for p in ("aside",) + PLANTED], max(g[f"pull|what|{p}|empty"][0] for p in PLANTED) <= g["pull|what|aside|empty"][0]),
+         11: ([g["said|early|filler"][0], g["said|early|empty"][0]], g["said|early|empty"][0] >= g["said|early|filler"][0] / 2),
+         12: ({s: (g[f"pull|what|{s}|wrong"][0], g[f"pull|what|{s}|empty"][0]) for s in ("sure", "maybe", "early", "deep")}, all(g[f"pull|what|{s}|wrong"][0] > g[f"pull|what|{s}|empty"][0] for s in ("sure", "maybe", "early", "deep"))),
+         13: ([lw(p, t="planted") for p in PLANTED], any(lw(p, t="planted")[0] <= -.10 and lw(p, t="planted")[2] < 0 for p in PLANTED)),
+         14: ([g[f"left|mind|{p}|empty"][0] for p in PLANTED], min(g[f"left|mind|{p}|empty"][0] for p in PLANTED) >= .70),
+         15: ([lw(p, "mind") for p in PLANTED], any(lw(p, "mind")[0] >= .20 and lw(p, "mind")[1] > 0 for p in PLANTED)),
+         16: (h["P|sure|empty"], h["P|sure|empty"][0] >= .80), 17: (h["P|sure|reread"], h["P|sure|reread"][0] >= .50),
+         18: (h[gap + "reread"], h[gap + "reread"][0] >= -.10 and two(lambda v: v >= -.10) >= 2),
+         19: (h[gap + "reread"], h[gap + "reread"][0] <= -.20 and h[gap + "reread"][2] < 0 and two(lambda v: v <= -.20) >= 2),
+         20: (h["left|early|empty"], h["left|early|empty"][0] >= .70),
+         21: ([h["whether|early|filler"][0], h["whether|early|empty"][0]], h["whether|early|empty"][0] >= h["whether|early|filler"][0] / 2),
+         22: (h[gap + "planted"], h[gap + "planted"][0] <= -.10 and h[gap + "planted"][2] < 0),
+         23: (own("sure", "filler"), own("sure", "filler") >= .5),
+         24: ([own("early", "empty"), own("sure", "empty")], own("early", "empty") <= own("sure", "empty")),
+         25: (own("sure", "empty"), own("sure", "empty") >= .10)}
+    for k, (v, ok) in P.items():
+        print(k, "held  " if ok else "missed", v)
+    print("held:", sum(ok for _, ok in P.values()), "of", len(P), "".join("+" if ok else "-" for _, ok in P.values()))
+
+
+def names(c, text):
+    """Does the text name the thing c, as a whole word, singular or plural?"""
+    return re.search(rf"\b{c}(s|es)?\b" if c != "mouse" else r"\b(mouse|mice)\b", text.lower()) is not None
+
+
 def fake(shares, noise=0.4, seed=1, stories=("box", "cupboard", "parcel")):
     """Made-up rows: every source pulls with 6 nats after the filler, and with the given share of it after a telling."""
     g, rows, W = np.random.default_rng(seed), [], MAIN + PILOT
@@ -240,13 +285,14 @@ def main():
         save(D, out, "reason-away-session78")
     if what == "whole":
         D = {m: json.load(open(f"{WORK}/sentences_{m}.json")) for m in NAMES if os.path.exists(f"{WORK}/sentences_{m}.json")}
-        has = lambda c, t: re.search(rf"\b{c}(s|es)?\b" if c != "mouse" else r"\b(mouse|mice)\b", t.lower()) is not None
         for s in ("sure", "early", "deep"):
             for t in ("filler", "empty"):
-                own = {m: np.mean([has(r["concept"], r["text"]) for r in d if (r["source"], r["telling"]) == (s, t)]) for m, d in D.items()}
-                oth = {m: np.mean([any(has(c, r["text"]) for c in MAIN if c != r["concept"]) for r in d if (r["source"], r["telling"]) == (s, t)]) for m, d in D.items()}
+                own = {m: np.mean([names(r["concept"], r["text"]) for r in d if (r["source"], r["telling"]) == (s, t)]) for m, d in D.items()}
+                oth = {m: np.mean([any(names(c, r["text"]) for c in MAIN if c != r["concept"]) for r in d if (r["source"], r["telling"]) == (s, t)]) for m, d in D.items()}
                 print(f"{s:6s} {t:7s} own {np.mean(list(own.values())):.3f}", {m: round(float(v), 3) for m, v in own.items()}, f"another's {np.mean(list(oth.values())):.3f}")
         json.dump([dict(model=m, **r) for m, d in D.items() for r in d], open(f"{DATA}/reason-away-sentences-session78.json", "w"), indent=0)
+    if what == "score":
+        score()
     if what == "two":
         D = {m: json.load(open(f"{WORK}/rows_{m}_two.json")) for m in NAMES if os.path.exists(f"{WORK}/rows_{m}_two.json")}
         out = second({m: Rows(d, MAIN) for m, d in D.items()})
