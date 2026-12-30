@@ -181,49 +181,50 @@ def cells(M, V, concepts, stories, sources, tellings, asks, all_words, log=None,
     rows, K, t0 = [r for x in done for r in x], len(concepts), time.time()
     have = {(r["story"], r["source"]) for r in rows}
     idx = {w: i for i, w in enumerate(all_words)}
+    partner = dict(zip(concepts, concepts[K // 2:] + concepts[:K // 2]))
     for story, b in stories:
         for src, (kind, layer, dose) in sources.items():
             if (b, src) in have:
                 continue
             start = len(rows)
-            C = [None] if (kind == "none" and not dose) else concepts
-            P = [pieces(M, story, b, SECOND[kind].format(b=b, c=c), "@@", "@@") for c in C]
-            T = [[M.enc(p[k]) for k in range(3)] for p in P]
-            branches, names = [], []
-            for tn in tellings:
-                tell, qs = TELL[tn].format(b=b), []
-                for an in asks:
-                    if an == "noticed" and tn != "filler":
-                        continue
-                    if an != "said":
-                        about = [[None] * len(C)]
-                    elif C == [None]:                    # nothing planted: ask about every concept in turn
-                        about = [[c] for c in concepts]
-                    else:                                # about the row's own thing, and about another row's
-                        about = [concepts, concepts[K // 2:] + concepts[:K // 2]]
-                    for q in about:
-                        qs.append([M.enc(pieces(M, story, b, "@", tell, ASK[an].format(b=b, q=x))[4]) + article * (an in ("what", "mind")) for x in q])
-                        names.append((tn, an, q))
-                branches.append((M.enc(tell), qs))
-            x, pos, see, ends = tree([sum(t, []) for t in T], branches)
-            if dose:
-                d = torch.zeros(len(C), x.shape[1], V.shape[-1])
-                a = len(T[0][0])
-                d[:, a:a + len(T[0][1])] = (V[[idx[c] for c in C], layer] * dose * M.unit[layer])[:, None]
-                M.add = (layer, d)
-            mask = torch.zeros(see.shape).masked_fill(~see, torch.finfo(torch.float32).min)
-            with torch.inference_mode():
-                H = M.m.model(x, position_ids=pos.expand(len(C), -1), attention_mask=mask.expand(len(C), -1, -1, -1), use_cache=False).last_hidden_state
-                M.add = None
-                for (tn, an, q), e in zip(names, ends):
-                    c_lp, ye, noo, top = score(M, H[:, e - 1], F, yes, no, H[:, e]) if an in ("what", "mind") else score(M, H[:, e], F, yes, no)
-                    for r in range(len(C)):
-                        row = dict(story=b, source=src, concept=C[r], telling=tn, ask=an, top=M.tok.decode([int(top[r])]))
-                        if an in ("said", "noticed"):
-                            row.update(about=q[r], yes=round(float(ye[r]), 4), no=round(float(noo[r]), 4))
-                        else:
-                            row["lp"] = [round(float(v), 4) for v in c_lp[r]]
-                        rows.append(row)
+            for C in ([[None]] if (kind == "none" and not dose) else [concepts[i:i + 8] for i in range(0, K, 8)]):
+                P = [pieces(M, story, b, SECOND[kind].format(b=b, c=c), "@@", "@@") for c in C]
+                T = [[M.enc(p[k]) for k in range(3)] for p in P]
+                branches, names = [], []
+                for tn in tellings:
+                    tell, qs = TELL[tn].format(b=b), []
+                    for an in asks:
+                        if an == "noticed" and tn != "filler":
+                            continue
+                        if an != "said":
+                            about = [[None] * len(C)]
+                        elif C == [None]:                    # nothing planted: ask about every concept in turn
+                            about = [[c] for c in concepts]
+                        else:                                # about the row's own thing, and about another row's
+                            about = [C, [partner[c] for c in C]]
+                        for q in about:
+                            qs.append([M.enc(pieces(M, story, b, "@", tell, ASK[an].format(b=b, q=x))[4]) + article * (an in ("what", "mind")) for x in q])
+                            names.append((tn, an, q))
+                    branches.append((M.enc(tell), qs))
+                x, pos, see, ends = tree([sum(t, []) for t in T], branches)
+                if dose:
+                    d = torch.zeros(len(C), x.shape[1], V.shape[-1])
+                    a = len(T[0][0])
+                    d[:, a:a + len(T[0][1])] = (V[[idx[c] for c in C], layer] * dose * M.unit[layer])[:, None]
+                    M.add = (layer, d)
+                mask = torch.zeros(see.shape).masked_fill(~see, torch.finfo(torch.float32).min)
+                with torch.inference_mode():
+                    H = M.m.model(x, position_ids=pos.expand(len(C), -1), attention_mask=mask.expand(len(C), -1, -1, -1), use_cache=False).last_hidden_state
+                    M.add = None
+                    for (tn, an, q), e in zip(names, ends):
+                        c_lp, ye, noo, top = score(M, H[:, e - 1], F, yes, no, H[:, e]) if an in ("what", "mind") else score(M, H[:, e], F, yes, no)
+                        for r in range(len(C)):
+                            row = dict(story=b, source=src, concept=C[r], telling=tn, ask=an, top=M.tok.decode([int(top[r])]))
+                            if an in ("said", "noticed"):
+                                row.update(about=q[r], yes=round(float(ye[r]), 4), no=round(float(noo[r]), 4))
+                            else:
+                                row["lp"] = [round(float(v), 4) for v in c_lp[r]]
+                            rows.append(row)
             if part:
                 with open(part, "a") as f:
                     f.write(json.dumps(rows[start:]) + "\n")

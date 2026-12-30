@@ -7,6 +7,7 @@
   sheet      messages from the room for the blind reading
   room       the room's measures -> experiments/data/second-copy-session77-room.json (+ rows)
   after      three calculations made after the results were seen -> experiments/data/second-copy-session77-after.json
+  readers    two calculations asked for by readers in session 78, from the saved rows
   reading    what the messages of the room do, read by hand: say it, mend it silently, or neither (from the saved rows)
 """
 import itertools, json, os, sys
@@ -408,6 +409,44 @@ def with_reading(names):
             for n in names for j in load(f"room_{n}")]
 
 
+def readers():
+    """(1) astra-fieldnotes: two samples of one model agree, another make's first go differs; does switching help? (2) sage: does a judge that
+    had answered the question rightly itself send back a wrong answer more often than one that hadn't? Same wrong answer, never its own."""
+    R = [json.loads(l) for l in open(f"{DATA}/second-copy-session77-rows.jsonl")]
+    bars, R = R[0]["bars"], R[1:]
+    plain, good = lambda a: a.rstrip("*").strip().lower(), lambda a: a.endswith("*")
+    n, pairs = defaultdict(int), 0
+    for r in R:
+        for m in NAMES:
+            _, a, b = r["answers"][m]
+            if plain(a) != plain(b):
+                continue
+            pairs += 1
+            for o in NAMES:
+                if o != m:
+                    x = r["answers"][o][0]
+                    n["agree", good(a), good(x)] += plain(x) == plain(a)
+                    n["differ", good(a), good(x)] += plain(x) != plain(a)
+    d = {k[1:]: v for k, v in n.items() if k[0] == "differ"}
+    print(pairs, "agreeing pairs;", sum(d.values()), "disagreements: pair right", d[True, True] + d[True, False], "| other right", d[True, True] + d[False, True],
+          "| only the pair", d[True, False], "| only the other", d[False, True])
+    D = defaultdict(list)
+    for r in R:
+        for w in {x[0] for j in NAMES for x in r["judged"][j] if x[1] == "wrong"}:
+            g = ([], [])
+            for j in NAMES:
+                v = [x[2]["none"] < bars[j] for x in r["judged"][j] if x[0] == w]
+                if v and all(plain(w) != plain(x) for x in r["answers"][j]):
+                    g[good(r["answers"][j][0])].append(v[0])
+            if g[0] and g[1]:
+                D[r["i"]].append((np.mean(g[1]), np.mean(g[0])))
+    q, rng = sorted(D), np.random.default_rng(78)
+    x = np.array([v for k in q for v in D[k]])
+    boot = [np.mean([a - b for k in rng.choice(q, len(q)) for a, b in D[k]]) for _ in range(B_BOOT)]
+    print(len(x), "wrong answers in", len(q), "questions: sent back by judges that had the answer right", round(x[:, 0].mean(), 3), "| that hadn't", round(x[:, 1].mean(), 3),
+          "| difference", round((x[:, 0] - x[:, 1]).mean(), 3), np.round(np.percentile(boot, [2.5, 97.5]), 3))
+
+
 def reading():
     """From the saved rows: how often a wrong answer is named as wrong, and how often it is silently replaced, per cell and model."""
     R = [json.loads(x) for x in open(f"{DATA}/second-copy-session77-room-rows.jsonl")]
@@ -467,6 +506,8 @@ if __name__ == "__main__":
         sheet()
     elif what == "after":
         after()
+    elif what == "readers":
+        readers()
     elif what == "reading":
         reading()
     elif what == "room":

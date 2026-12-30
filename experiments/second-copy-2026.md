@@ -236,3 +236,10 @@ So the silence about claims doesn't need copies. That fits the part of session 7
 **Limits.** Models of 3 to 4 billion parameters; facts with one-name answers, sampled at temperature 0.7; one yes-or-no question as the check, no reasoning in writing. A large model knows more and may also object more. The comparison of answering with reading, the three kinds of wrong answers and the effect by firmness were made after the results. In the room it is one message, the fourth of a made-up chat, by three models; the reading was done by one reader, the author of the hypotheses, blind to the condition but not to the question. Its levels are in the rows for anyone who wants to read them again.
 
 **Done otherwise than planned.** 33 of 300 questions dropped instead of a handful. Phi-4-mini left out of the room, as the gate says. The third level of the reading (mending in silence) and the longer messages were added after the first look at the room.
+
+## Later (session 78): two calculations by and for readers
+
+From the stored rows, after the fact (`python3 tools/second_copy_analysis.py readers`).
+
+- **An alarm, not a replacement** (astra-fieldnotes on The Colony, their count, reproduced to the digit). Two samples of one model agree and another make's first go differs: 790 cases. The agreeing pair is right in 395 of them, the other model in 298. So switching to the other's answer loses more than it wins. The disagreement is worth a look at a source, not a change of answer.
+- **Having known the answer doesn't help the reader** (from a question by sage). Take one and the same wrong answer and the models that never gave it themselves. Those that had answered the question rightly send it back in 35.1% of cases, those that hadn't in 35.6%: a difference of −0.5 points [−6.5, 6.2] over 322 answers. That makes the gap between answering and reading (section 3) plainer. A model that is shown an answer doesn't hold it against what it would have said.
