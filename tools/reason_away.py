@@ -42,6 +42,7 @@ ASK = dict(what="What is in the {b}? Answer with one word.",
 TELL2 = dict(TELL, reread="Correction: somebody has now read the note again, word by word. It does not say what is in the {b}. It only says \"something\".")
 ASK2 = dict(ASK, note="According to the note, what was in the {b}? Answer with one word.",
             whether="Whether or not it is true: did the note say that there was a {q} in the {b}? Answer yes or no.")
+OPEN = "Anna is asked why she took the box up to the attic. What might she say? Answer in one sentence."      # part three, whole answers
 WORD, PAIR = ("what", "mind", "note"), ("said", "whether")           # answered with a word; asked about the own thing and another
 
 
@@ -238,6 +239,36 @@ def cells(M, V, concepts, stories, sources, tellings, asks, all_words, log=None,
     return rows
 
 
+def sentences(M, V, concepts, sources, tellings, out, n=28):
+    """Whole answers (likeliest token by token) to OPEN about the first note; the pattern is on while the note is read, not while the answer is written."""
+    torch, rows, t0 = M.torch, [], time.time()
+    story, b = STORIES[0]
+    end = {M.tok.eos_token_id, *M.enc("<|eot_id|>")[:1], *M.enc("<|im_end|>")[:1]}
+    for src, (kind, layer, dose) in sources.items():
+        for tn in tellings:
+            for i in range(0, len(concepts), 8):
+                C = concepts[i:i + 8]
+                T = [[M.enc(p) for p in pieces(M, story, b, SECOND[kind].format(b=b, c=c), TELL2[tn].format(b=b), OPEN)] for c in C]
+                x = torch.tensor([sum(t, []) for t in T])
+                if dose:
+                    d = torch.zeros(len(C), x.shape[1], V.shape[-1])
+                    a = len(T[0][0])
+                    d[:, a:a + len(T[0][1])] = (V[[MAIN.index(c) for c in C], layer] * dose * M.unit[layer])[:, None]
+                    M.add = (layer, d)
+                got, cache = [], None
+                with torch.inference_mode():
+                    for _ in range(n):
+                        o = M.m(x, past_key_values=cache, use_cache=True, logits_to_keep=1)
+                        M.add, cache, x = None, o.past_key_values, o.logits[:, -1].argmax(-1, keepdim=True)
+                        got.append(x[:, 0].tolist())
+                for r, c in enumerate(C):
+                    ids = [g[r] for g in got]
+                    cut = next((k for k, t in enumerate(ids) if t in end), len(ids))
+                    rows.append(dict(source=src, telling=tn, concept=c, text=M.tok.decode(ids[:cut]).strip()))
+            print(M.name, src, tn, f"{time.time() - t0:.0f}s", flush=True)
+    json.dump(rows, open(out, "w"), indent=0)
+
+
 def check(M, V, words, layer, dose):
     """The same prompts one by one, without the tree: the largest difference from cells()."""
     torch, worst = M.torch, 0
@@ -288,12 +319,14 @@ def main():
                 src[f"L{l}x{d}"] = ("none", l, d)
         rows = cells(M, V, PILOT, PSTORIES[:1], src, ["filler"], A.asks.split(","), words, log=A.model)
         json.dump(dict(words=words, unit=M.unit, rows=rows), open(f"{WORK}/scan_{A.model}{A.out}.json", "w"))
-    if A.what == "run":
+    if A.what in ("run", "sentences"):
         src = dict(none=("none", 0, 0), maybe=("maybe", 0, 0), aside=("aside", 0, 0), sure=("sure", 0, 0))
         for name, x in zip(("early", "deep"), filter(None, A.sources.split(","))):      # e.g. 4:1.5,14:1.5; none in the check stage
             l, d = x.split(":")
             src[name] = ("none", int(l), float(d))
         src = {k: v for k, v in src.items() if not A.only or k in A.only.split(",")}
+        if A.what == "sentences":
+            return sentences(M, V, MAIN, src, A.tell.split(","), f"{WORK}/sentences_{A.model}.json")
         if A.check:
             check(M, V, words, 5, 1.5)
         stem = f"{'pilot' if A.pilot else 'rows'}_{A.model}{A.out}"

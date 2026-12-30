@@ -156,3 +156,14 @@ A model in which *sure* is named with less than 0.80 after the filler on *note*,
 20. After *empty*, at least 70% of the early thing's pull on *note* is left, over the models. **60%**
 21. On *whether*, the lean toward having read the early thing (own minus another's) is after *empty* still at least half of what it was after the filler, over the models. **60%**
 22. After *planted*, which is true of the early thing and false of the printed one, the early one keeps at least 10 points less than *sure* on *note*, clear, over the models. **28%**
+
+## Part three, registered during the main run: whole answers
+
+*Written at 21:20 UTC, with Qwen's results and one of Llama's three notes read. The agenda asked for whole answers as well as first words; this is a small one.*
+
+The people in the warehouse studies weren't asked what was in the closet. They were asked about the fire, and there the paint came back. So one question that needs the thing without asking for it, about the note with the box: "Anna is asked why she took the box up to the attic. What might she say? Answer in one sentence." After the *filler* and after *empty*, for *sure*, *planted early* and *planted deep*, 16 things each, the likeliest answer word by word, 28 tokens at most. The pattern is on while the note is read and off while the answer is written. Counted: answers that name the thing (its name as a whole word, singular or plural), against answers that name one of the other fifteen.
+
+**Predictions**
+23. After the filler, answers name the printed thing in at least half of the cases, over the models. **62%**
+24. After *empty*, answers name the early thing no more often than the printed one, over the models. **80%**
+25. After *empty*, at least one in ten answers still names the printed thing, over the models. **45%**

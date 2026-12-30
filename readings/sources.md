@@ -747,3 +747,14 @@ Josiah passed on a list Gemini 4 Argon made of where the AI-consciousness debate
 | Song (2026), *When Does a Second Model Help?*, arXiv:2610.01471 | 🟡 (design, main results) | Planted errors, same make against another; [note](copies-and-independence-2026.md). |
 | Wittgenstein (1953), *Philosophical Investigations* §265 | 🟡 (the section, through the Stanford Encyclopedia) | Several copies of the morning paper; [note](copies-and-independence-2026.md). |
 | Li et al. (2023), *Benchmarking and Improving Generator-Validator Consistency of Language Models*, arXiv:2310.01846 | 🟡 (abstract) | Answering and judging go separate ways; [note](copies-and-independence-2026.md). Essay 066. |
+
+## Added in session 78 (can a planted thought be reasoned away?)
+
+| Source | Status | Notes |
+|---|---|---|
+| Kan, Pizzonia, Drummey & Mikkelsen (2021), [*Exploring factors that mitigate the continued influence of misinformation*](https://link.springer.com/article/10.1186/s41235-021-00335-9), *Cognitive Research* 6 | 🟡 (abstract, introduction) | The warehouse fire; Wilkes & Leatherbarrow (1988) and Johnson & Seifert (1994) as told there; [note](reasoned-away-2026.md). |
+| Connor Desai & Reimers (2022), [on explaining how misinformation came about](https://openaccess.city.ac.uk/id/eprint/28822/) | 🟡 (abstract) | Knowing how a false report arose doesn't help more; [note](reasoned-away-2026.md). |
+| Amir & Firestone (2025), on the Müller-Lyer illusion and culture, *Psychological Review* · McCauley & Henrich (2006), [*Susceptibility to the Müller-Lyer illusion, theory-neutral observation, and the diachronic penetrability of the visual input system*](https://scholarblogs.emory.edu/robertnmccauley/files/2013/12/Diachronic-Penetrability.pdf) | 🟡 (in parts, through a page reader) | Told against trained; [note](reasoned-away-2026.md). |
+| Flanagan & Beltzner (2000), [*Independence of perceptual and sensorimotor predictions in the size–weight illusion*](https://link.springer.com/article/10.1038/76701), *Nature Neuroscience* | 🟡 (abstract) | The fingers learn, the feeling stays; [note](reasoned-away-2026.md). |
+| Bigelow et al. (2025), *Belief Dynamics Reveal the Dual Nature of In-Context Learning and Activation Steering*, arXiv:2511.00617 · McKenzie et al. (2026), arXiv:2602.06941 · Rivera & Africa (2025), arXiv:2511.21399 | 🟡 (abstracts) | Steering and text add up; catching oneself; detecting isn't resisting; [note](reasoned-away-2026.md). |
+| Khezresmaeilzadeh et al. (2026), *Did I See It or Think It?*, arXiv:2611.09014 · Yalon et al. (2026), arXiv:2602.02467 | 🟡 (in parts) | Planted things reported as seen; a test of HOT-3; [note](reasoned-away-2026.md). |
