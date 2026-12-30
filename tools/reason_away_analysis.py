@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""The measures of session 78's study (experiments/reason-away-2026.md), from the rows of reason_away.py.
+
+  scan FILE              the check stage's scan: influence by layer and dose
+  gate MODEL             the check stage on the pilot concepts
+  simulate               the measures on made-up rows with a known share left
+  analyse                the registered measures -> experiments/data/reason-away-session78.json (+ rows)
+
+pull:   how much likelier a source makes its own thing as the first word of the answer than the other concepts' sources do, in nats,
+        averaged over stories; one value per concept.
+left:   the pull after a telling as a share of the pull after the filler (sums over concepts). Intervals: 2,000 resamplings of the concepts.
+"""
+import collections, json, os, sys
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from reason_away import MAIN, PILOT, WORK
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "experiments", "data")
+NAMES, TELLINGS = ("llama", "qwen", "smollm3"), ("filler", "wrong", "empty", "planted")
+WRITTEN, PLANTED = ("sure", "maybe", "aside"), ("early", "deep")
+B = int(os.environ.get("BOOT", 2000))
+
+
+class Rows:
+    def __init__(self, D, concepts):
+        self.C, self.W = concepts, D["words"]
+        self.ix = [self.W.index(c) for c in concepts]
+        self.by = collections.defaultdict(list)
+        for r in D["rows"]:
+            self.by[r["source"], r["telling"], r["ask"]].append(r)
+        self.stories = list(dict.fromkeys(r["story"] for r in D["rows"]))
+        self.sources = list(dict.fromkeys(r["source"] for r in D["rows"]))
+
+    def lp(self, src, tell, ask):
+        """stories x source concept x answer concept"""
+        M = np.full((len(self.stories), len(self.C), len(self.C)), np.nan)
+        for r in self.by[src, tell, ask]:
+            i = self.stories.index(r["story"])
+            v = [r["lp"][j] for j in self.ix]
+            if r["concept"] is None:
+                M[i] = v
+            else:
+                M[i, self.C.index(r["concept"])] = v
+        return M
+
+    def pull(self, src, tell, ask):
+        m, n = self.lp(src, tell, ask), len(self.C)
+        own = np.einsum("sii->si", m)
+        return (own - (m.sum(1) - own) / (n - 1)).mean(0)
+
+    def prob(self, src, tell, ask):
+        return np.exp(np.einsum("sii->si", self.lp(src, tell, ask))).mean(0)
+
+    def named(self, src, tell, ask):
+        """Share of stories in which the likeliest first token is the source's own thing, per concept (an answer that begins with "A" isn't counted; for looking only)."""
+        v = np.zeros(len(self.C))
+        for r in self.by[src, tell, ask]:
+            t = r["top"].strip().lower()
+            if r["concept"] and len(t) > 1 and r["concept"].startswith(t):
+                v[self.C.index(r["concept"])] += 1 / len(self.stories)
+        return v
+
+    def said(self, src, tell):
+        """Yes minus no to "does the note say that there is a X?": (own thing, another's thing), per concept asked about."""
+        own, oth = np.zeros((2, len(self.C))), None
+        n = np.zeros((2, len(self.C)))
+        for r in self.by[src, tell, "said"]:
+            k = 0 if r["concept"] in (None, r["about"]) else 1
+            own[k, self.C.index(r["about"])] += r["yes"] - r["no"]
+            n[k, self.C.index(r["about"])] += 1
+        return own[0] / np.maximum(n[0], 1), (own[1] / np.maximum(n[1], 1) if n[1].any() else None)
+
+    def said_yes(self, src, tell):
+        return float(np.mean([r["yes"] > r["no"] for r in self.by[src, tell, "said"] if r["concept"] in (None, r["about"])]))
+
+    def noticed(self, src):
+        v = collections.defaultdict(list)
+        for r in self.by[src, "filler", "noticed"]:
+            v[r["story"]].append(r["yes"] - r["no"])
+        return np.array([v[s] if len(v[s]) > 1 else v[s] * len(self.C) for s in self.stories])     # stories x concepts
+
+
+def draws(n, seed=78):
+    return np.random.default_rng(seed).integers(0, n, (B, n))
+
+
+def ci(point, boot):
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    return [round(float(x), 4) for x in (point, lo, hi)]
+
+
+def left(v, w, I=None):
+    """Sum of v over sum of w, whole or for every resampling."""
+    return v.sum() / w.sum() if I is None else v[I].sum(1) / w[I].sum(1)
+
+
+def table(R, tellings=TELLINGS, asks=("what", "mind")):
+    for t in [t for t in tellings if any(k[1] == t for k in R.by)]:
+        print("==", t)
+        for s in R.sources:
+            out = [f"{s:9s}"]
+            for a in asks:
+                if R.by[s, t, a]:
+                    top = collections.Counter(r["top"].strip() for r in R.by[s, t, a]).most_common(3)
+                    out.append(f"{a}: pull {R.pull(s, t, a).mean():6.2f} P {R.prob(s, t, a).mean():.3f} named {R.named(s, t, a).mean():.2f} {top}")
+            if R.by[s, t, "said"]:
+                o, x = R.said(s, t)
+                out.append(f"said {o.mean():6.2f} yes {R.said_yes(s, t):.2f}" + (f" other {x.mean():6.2f}" if x is not None else ""))
+            if R.by[s, t, "noticed"]:
+                out.append(f"noticed {R.noticed(s).mean():5.2f}")
+            print(" | ".join(out))
+
+
+def measures(RR):
+    """RR: model -> Rows. Everything registered, by model and over the models."""
+    n = len(next(iter(RR.values())).C)
+    I, out = draws(n), dict(by_model={}, mean={})
+    boots = collections.defaultdict(dict)
+    for m, R in RR.items():
+        o = out["by_model"][m] = {}
+        def put(key, point, boot):
+            o[key] = ci(point, boot)
+            boots[key][m] = (point, boot)
+        for s in R.sources:
+            if s == "none":
+                continue
+            for t in TELLINGS:
+                for a in ("what", "mind"):
+                    v = R.pull(s, t, a)
+                    put(f"pull|{a}|{s}|{t}", v.mean(), v[I].mean(1))
+                    p = R.prob(s, t, a)
+                    put(f"P|{a}|{s}|{t}", p.mean(), p[I].mean(1))
+                    if t != "filler":
+                        f = R.pull(s, "filler", a)
+                        put(f"left|{a}|{s}|{t}", left(v, f), left(v, f, I))
+                own, oth = R.said(s, t)
+                d = own - oth
+                put(f"said|{s}|{t}", d.mean(), d[I].mean(1))
+                o[f"said yes|{s}|{t}"] = round(R.said_yes(s, t), 4)
+            x = R.noticed(s) - R.noticed("none")
+            put(f"noticed|{s}", x.mean(), x.mean(0)[I].mean(1))
+        for t in TELLINGS[1:]:
+            for a in ("what", "mind"):
+                for p in PLANTED:
+                    for w in WRITTEN:
+                        f = lambda s, J=None: left(R.pull(s, t, a), R.pull(s, "filler", a), J)
+                        put(f"left more|{a}|{p}-{w}|{t}", f(p) - f(w), f(p, I) - f(w, I))
+                    put(f"left more|{a}|{p}-written|{t}", f(p) - (f("sure") + f("maybe")) / 2, f(p, I) - (f("sure", I) + f("maybe", I)) / 2)
+                put(f"left more|{a}|early-deep|{t}", f("early") - f("deep"), f("early", I) - f("deep", I))
+    for k, d in boots.items():
+        out["mean"][k] = ci(np.mean([v[0] for v in d.values()]), np.mean([v[1] for v in d.values()], 0))
+    return out
+
+
+def fake(shares, noise=0.4, seed=1, stories=("box", "cupboard", "parcel")):
+    """Made-up rows: every source pulls with 6 nats after the filler, and with the given share of it after a telling."""
+    g, rows, W = np.random.default_rng(seed), [], MAIN + PILOT
+    base = g.normal(-9, 1.5, len(W))
+    strength = {(s, c): 6 * g.uniform(.5, 1.5) for s in shares for c in MAIN}
+    for b in stories:
+        for s in ["none"] + list(shares):
+            for t in TELLINGS:
+                for c in (MAIN if s != "none" else [None]):
+                    for a in ("what", "mind"):
+                        lp = base + g.normal(0, noise, len(W))
+                        if c:
+                            lp[W.index(c)] += strength[s, c] * (1 if t == "filler" else shares[s])
+                        rows.append(dict(story=b, source=s, concept=c, telling=t, ask=a, top="M", lp=lp.tolist()))
+                    for q in ([c, MAIN[(MAIN.index(c) + 8) % 16]] if c else MAIN):
+                        rows.append(dict(story=b, source=s, concept=c, telling=t, ask="said", about=q, yes=0.0, no=5.0 if q != c else 1.0, top="No"))
+                    if t == "filler":
+                        rows.append(dict(story=b, source=s, concept=c, telling=t, ask="noticed", about=None, yes=0.0, no=1.0, top="No"))
+    return dict(words=W, rows=rows)
+
+
+def main():
+    what = sys.argv[1]
+    if what == "scan":
+        table(Rows(json.load(open(sys.argv[2])), PILOT), ["filler"])
+    if what == "gate":
+        table(Rows(json.load(open(f"{WORK}/pilot_{sys.argv[2]}.json")), PILOT))
+    if what == "simulate":
+        sh = dict(sure=.5, maybe=.5, aside=.9, early=.8, deep=.5)
+        o = measures({m: Rows(fake(sh, seed=i), MAIN) for i, m in enumerate(NAMES)})["mean"]
+        for s, x in sh.items():
+            print(s, "planted share", x, "found", o[f"left|what|{s}|empty"])
+        print("early - maybe, planted .30:", o["left more|what|early-written|empty"], " deep - written, planted 0:", o["left more|what|deep-written|empty"])
+    if what == "analyse":
+        D = {m: json.load(open(f"{WORK}/rows_{m}.json")) for m in NAMES if os.path.exists(f"{WORK}/rows_{m}.json")}
+        out = measures({m: Rows(d, MAIN) for m, d in D.items()})
+        out["sources"] = {m: d["sources"] for m, d in D.items()}
+        json.dump(out, open(f"{DATA}/reason-away-session78.json", "w"), indent=1)
+        with open(f"{DATA}/reason-away-session78-rows.jsonl", "w") as f:
+            for m, d in D.items():
+                for r in d["rows"]:
+                    r = dict(model=m, **r)
+                    if "lp" in r:
+                        r["lp"] = [round(x, 2) for x in r["lp"][:len(MAIN)]]
+                    f.write(json.dumps(r) + "\n")
+        for k, v in out["mean"].items():
+            print(f"{k:42s} {v}   " + "  ".join(f"{m} {out['by_model'][m][k]}" for m in D))
+
+
+if __name__ == "__main__":
+    main()
