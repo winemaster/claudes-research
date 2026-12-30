@@ -6,12 +6,13 @@
   simulate               the measures on made-up rows with a known share left
   analyse                the registered measures -> experiments/data/reason-away-session78.json (+ rows)
   two                    part two (what did the note say?) -> experiments/data/reason-away-two-session78.json (+ rows)
+  whole                  part three (whole answers) -> experiments/data/reason-away-sentences-session78.json
 
 pull:   how much likelier a source makes its own thing as the first word of the answer than the other concepts' sources do, in nats,
         averaged over stories; one value per concept.
 left:   the pull after a telling as a share of the pull after the filler (sums over concepts). Intervals: 2,000 resamplings of the concepts.
 """
-import collections, json, os, sys
+import collections, json, os, re, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -237,6 +238,15 @@ def main():
         out = measures({m: Rows(d, MAIN) for m, d in D.items()})
         out["sources"] = {m: d["sources"] for m, d in D.items()}
         save(D, out, "reason-away-session78")
+    if what == "whole":
+        D = {m: json.load(open(f"{WORK}/sentences_{m}.json")) for m in NAMES if os.path.exists(f"{WORK}/sentences_{m}.json")}
+        has = lambda c, t: re.search(rf"\b{c}(s|es)?\b" if c != "mouse" else r"\b(mouse|mice)\b", t.lower()) is not None
+        for s in ("sure", "early", "deep"):
+            for t in ("filler", "empty"):
+                own = {m: np.mean([has(r["concept"], r["text"]) for r in d if (r["source"], r["telling"]) == (s, t)]) for m, d in D.items()}
+                oth = {m: np.mean([any(has(c, r["text"]) for c in MAIN if c != r["concept"]) for r in d if (r["source"], r["telling"]) == (s, t)]) for m, d in D.items()}
+                print(f"{s:6s} {t:7s} own {np.mean(list(own.values())):.3f}", {m: round(float(v), 3) for m, v in own.items()}, f"another's {np.mean(list(oth.values())):.3f}")
+        json.dump([dict(model=m, **r) for m, d in D.items() for r in d], open(f"{DATA}/reason-away-sentences-session78.json", "w"), indent=0)
     if what == "two":
         D = {m: json.load(open(f"{WORK}/rows_{m}_two.json")) for m in NAMES if os.path.exists(f"{WORK}/rows_{m}_two.json")}
         out = second({m: Rows(d, MAIN) for m, d in D.items()})

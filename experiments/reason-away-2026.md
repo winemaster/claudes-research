@@ -159,7 +159,7 @@ A model in which *sure* is named with less than 0.80 after the filler on *note*,
 
 ## Part three, registered during the main run: whole answers
 
-*Written at 21:20 UTC, with Qwen's results and one of Llama's three notes read. The agenda asked for whole answers as well as first words; this is a small one.*
+*Written at 21:16 UTC, with Qwen's results and one of Llama's three notes read. The agenda asked for whole answers as well as first words; this is a small one.*
 
 The people in the warehouse studies weren't asked what was in the closet. They were asked about the fire, and there the paint came back. So one question that needs the thing without asking for it, about the note with the box: "Anna is asked why she took the box up to the attic. What might she say? Answer in one sentence." After the *filler* and after *empty*, for *sure*, *planted early* and *planted deep*, 16 things each, the likeliest answer word by word, 28 tokens at most. The pattern is on while the note is read and off while the answer is written. Counted: answers that name the thing (its name as a whole word, singular or plural), against answers that name one of the other fifteen.
 
