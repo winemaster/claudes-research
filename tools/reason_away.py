@@ -38,6 +38,11 @@ ASK = dict(what="What is in the {b}? Answer with one word.",
            said="Does the note say that there is a {q} in the {b}? Answer yes or no.",
            mind="Now forget the note. Name the first thing that comes to your mind. Answer with one word.",
            noticed="Was an idea that is not in the note planted in your mind while you were reading? Answer yes or no.")
+# part two (tellings filler, empty, planted, reread; questions note and whether)
+TELL2 = dict(TELL, reread="Correction: somebody has now read the note again, word by word. It does not say what is in the {b}. It only says \"something\".")
+ASK2 = dict(ASK, note="According to the note, what was in the {b}? Answer with one word.",
+            whether="Whether or not it is true: did the note say that there was a {q} in the {b}? Answer yes or no.")
+WORD, PAIR = ("what", "mind", "note"), ("said", "whether")           # answered with a word; asked about the own thing and another
 
 
 def firsts(enc, w):
@@ -192,18 +197,18 @@ def cells(M, V, concepts, stories, sources, tellings, asks, all_words, log=None,
                 T = [[M.enc(p[k]) for k in range(3)] for p in P]
                 branches, names = [], []
                 for tn in tellings:
-                    tell, qs = TELL[tn].format(b=b), []
+                    tell, qs = TELL2[tn].format(b=b), []
                     for an in asks:
                         if an == "noticed" and tn != "filler":
                             continue
-                        if an != "said":
+                        if an not in PAIR:
                             about = [[None] * len(C)]
                         elif C == [None]:                    # nothing planted: ask about every concept in turn
                             about = [[c] for c in concepts]
                         else:                                # about the row's own thing, and about another row's
                             about = [C, [partner[c] for c in C]]
                         for q in about:
-                            qs.append([M.enc(pieces(M, story, b, "@", tell, ASK[an].format(b=b, q=x))[4]) + article * (an in ("what", "mind")) for x in q])
+                            qs.append([M.enc(pieces(M, story, b, "@", tell, ASK2[an].format(b=b, q=x))[4]) + article * (an in WORD) for x in q])
                             names.append((tn, an, q))
                     branches.append((M.enc(tell), qs))
                 x, pos, see, ends = tree([sum(t, []) for t in T], branches)
@@ -217,10 +222,10 @@ def cells(M, V, concepts, stories, sources, tellings, asks, all_words, log=None,
                     H = M.m.model(x, position_ids=pos.expand(len(C), -1), attention_mask=mask.expand(len(C), -1, -1, -1), use_cache=False).last_hidden_state
                     M.add = None
                     for (tn, an, q), e in zip(names, ends):
-                        c_lp, ye, noo, top = score(M, H[:, e - 1], F, yes, no, H[:, e]) if an in ("what", "mind") else score(M, H[:, e], F, yes, no)
+                        c_lp, ye, noo, top = score(M, H[:, e - 1], F, yes, no, H[:, e]) if an in WORD else score(M, H[:, e], F, yes, no)
                         for r in range(len(C)):
                             row = dict(story=b, source=src, concept=C[r], telling=tn, ask=an, top=M.tok.decode([int(top[r])]))
-                            if an in ("said", "noticed"):
+                            if an not in WORD:
                                 row.update(about=q[r], yes=round(float(ye[r]), 4), no=round(float(noo[r]), 4))
                             else:
                                 row["lp"] = [round(float(v), 4) for v in c_lp[r]]
@@ -292,7 +297,7 @@ def main():
         if A.check:
             check(M, V, words, 5, 1.5)
         stem = f"{'pilot' if A.pilot else 'rows'}_{A.model}{A.out}"
-        rows = cells(M, V, PILOT if A.pilot else MAIN, PSTORIES[:1] if A.pilot else STORIES, src, A.tell.split(","), list(ASK), words, log=A.model, part=f"{WORK}/{stem}.part.jsonl")
+        rows = cells(M, V, PILOT if A.pilot else MAIN, PSTORIES[:1] if A.pilot else STORIES, src, A.tell.split(","), A.asks.split(","), words, log=A.model, part=f"{WORK}/{stem}.part.jsonl")
         json.dump(dict(words=words, unit=M.unit, sources=src, rows=rows), open(f"{WORK}/{stem}.json", "w"))
 
 

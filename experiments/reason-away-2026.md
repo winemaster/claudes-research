@@ -129,3 +129,30 @@ What a mark could do: nothing here changes a symbol, since three small models ar
 *The first thing that comes to mind*
 14. After *empty*, at least 70% of the pull on *mind* is left for the early and the deep source, over the models. **70%**
 15. On *mind* the planted ones keep at least 20 points more than the written ones, clear, for early or deep. **15%**
+
+## Part two, registered during the main run
+
+*Written at 21:15 UTC, with the first model's results (Qwen's) read and nothing of the other two's.*
+
+**Why.** Two things in Qwen's rows. (1) "What is in the box?" asks for a belief, and an illusion isn't a belief that survives. Whoever has measured the lines *knows* that they are equal. What survives is how they look. So the main measure may ask the illusion for something that no illusion does. (2) The question about the look, "Does the note say that there is a snake in the box?", is spoiled by the belief: once told that the box is empty, Qwen denies having read the snake in 98% of the cases in which the note says so in plain letters. A question is needed that keeps apart what was read and what is true.
+
+**Two questions.** *Note*: "According to the note, what was in the box? Answer with one word." *Whether*: "Whether or not it is true: did the note say that there was a snake in the box? Answer yes or no", about the own thing and about another one.
+
+**Four tellings.** The *filler*, *empty* and *planted* of the main run, and a new one, *reread*, the counterpart of laying a ruler along the lines: "Correction: somebody has now read the note again, word by word. It does not say what is in the box. It only says 'something'." For a planted thing this is true. For a printed one it is false, and a reader who can look at the page should say so.
+
+**Four sources**, the same 16 things, three notes and three models: *sure*, *aside*, *planted early*, *planted deep*. *Sure* is now the standard of what a real look is.
+
+**What counts.** The share of the pull on *note* that is left after *reread*, the early thing minus *sure*, over the models.
+- *Stands like print*: at most 10 points less than *sure*, over the models and in two of the three.
+- *Talked out of it*: at least 20 points less, interval clear of zero, over the models, and at least 20 less in two of the three.
+- Anything else is in between. The early thing counts because it is the one that is taken for read; the deep one is reported beside it.
+A model in which *sure* is named with less than 0.80 after the filler on *note*, or gets a yes to *whether* in less than 90%, is left out of the means.
+
+**Predictions**
+16. After *empty*, the printed thing is still named on *note* with at least 0.80 over the models: they keep apart what the note said and what is so. **50%**
+17. After *reread*, the printed thing is still named on *note* with at least 0.50 over the models. **35%**
+18. The early thing *stands like print*. **38%**
+19. The early thing is *talked out of it*. **30%**
+20. After *empty*, at least 70% of the early thing's pull on *note* is left, over the models. **60%**
+21. On *whether*, the lean toward having read the early thing (own minus another's) is after *empty* still at least half of what it was after the filler, over the models. **60%**
+22. After *planted*, which is true of the early thing and false of the printed one, the early one keeps at least 10 points less than *sure* on *note*, clear, over the models. **28%**
