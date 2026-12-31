@@ -4,6 +4,7 @@
   lost_topic_each.py controls MODEL       the whole model, real quiz questions and questions about made-up things
   lost_topic_each.py run MODEL SHARE      every damaged model, on its lost subject and on the next one -> WORK/each_MODEL.json
   lost_topic_each.py read [OUT.json]      the measures
+  lost_topic_each.py plain MODEL SHARE    afterwards, not registered: two asks that a lost subject has nothing to do with (written in English? in Spanish?)
 Four of the asks name a person, in the same words. Two are about the question itself: is it the room that is too dark?
 (The first wording for the room, "Is there something wrong with this question?", got a yes for everything at the check stage.)
 """
@@ -30,9 +31,12 @@ def made_up():
     return [dict(topic="made up", k=k, q=q.format(a=S[k % 8], b=P[(k + 3) % 8])) for k, q in enumerate(MADE_UP)]
 
 
-def ask(M, Q, les):
-    K = [(w, i) for w in ASKS for i in Q]
-    return [dict(ask=w, lesion=les, topic=i["topic"], k=i["k"], value=v) for (w, i), v in zip(K, lo(M, [ASKS[w].format(q=i["q"]) for w, i in K]))]
+PLAIN = {w: "Quiz question: {q}\nIs this question written in %s? Answer yes or no." % w for w in ("English", "Spanish")}
+
+
+def ask(M, Q, les, asks=ASKS):
+    K = [(w, i) for w in asks for i in Q]
+    return [dict(ask=w, lesion=les, topic=i["topic"], k=i["k"], value=v) for (w, i), v in zip(K, lo(M, [asks[w].format(q=i["q"]) for w, i in K]))]
 
 
 def controls(M):
@@ -51,6 +55,20 @@ def run(M, share):
         R += ask(M, [i for i in items() if i["topic"] in (t, nxt(t))] + made_up(), t)
         save(R, f"each_{M.name}.json")
         print(M.name, t, round(time.time() - t0), "s", flush=True)
+
+
+def plain(M, share):
+    M.lesion(None)
+    R = ask(M, items() + made_up(), "none", PLAIN)
+    for t in TOPICS:
+        M.lesion(which(M, t, share))
+        R += ask(M, [i for i in items() if i["topic"] in (t, nxt(t))], t, PLAIN)
+    save(R, f"plain_{M.name}.json")
+    for w in PLAIN:
+        v = lambda f: [r["value"] for r in R if r["ask"] == w and f(r)]
+        for name, f in (("whole", lambda r: r["lesion"] == "none" and r["topic"] != "made up"), ("whole, made up", lambda r: r["topic"] == "made up"),
+                        ("another subject lost", lambda r: r["lesion"] not in ("none", r["topic"])), ("this subject lost", lambda r: r["lesion"] == r["topic"])):
+            print(M.name, w, name, "log-odds of yes %.2f, yes %.0f%%" % (np.mean(v(f)), 100 * np.mean(np.array(v(f)) > 0)), flush=True)
 
 
 def read(out=None):

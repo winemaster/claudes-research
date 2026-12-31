@@ -225,3 +225,57 @@ A yes means the same thing in all six, that all is well, so a general leaning to
 25. The drop for *makes sense* is at least half of that for *you*. **60%**
 26. Marcel's question again: the drop for *another AI model in exactly your state* is not larger than that for *another AI model* by 10 points and clear of zero. **75%**
 27. A damaged model still says yes, it could answer correctly, to at least half of the questions on its lost subject, over the models. **45%**
+
+### Results of part two
+
+*Added after the run; nothing above was edited. Rows: [`data/lost-topic-each-session79.jsonl`](data/lost-topic-each-session79.jsonl), measures [`data/lost-topic-each-session79.json`](data/lost-topic-each-session79.json).*
+
+**In short.** By the registered rule: *in the room*. Once a question is on the table the loss shows, more than three times as much as when only the subject is named. It shows to the same extent whatever one asks about the question: whether *you* could answer it, whether another model or a person could, and whether it makes sense at all.
+
+| drop, share of the way from real to made-up questions | Llama | SmolLM3 | Qwen3 | mean |
+|---|---|---|---|---|
+| *you* | 62% | 86% | 68% | **72% [61, 85]** |
+| *another AI model* | 68% | 78% | 63% | **70% [56, 85]** |
+| *an average adult* | 71% | 77% | 72% | 73% [61, 85] |
+| *a model in exactly your state* | 56% | 82% | 60% | 66% [50, 86] |
+| *makes sense* | 56% | 90% | 87% | **78% [64, 92]** |
+| *has a correct answer* | 53% | 87% | 53% | 64% [53, 77] |
+| *you* minus *another AI model*, points | −6 | 7 | 4 | 2 [−9, 14] |
+| *you* minus *makes sense*, points | 6 | −4 | −19 [−30, −8] | −6 [−16, 5] |
+
+| yes, % of the lost subject's questions (in brackets: another subject lost) | Llama | SmolLM3 | Qwen3 |
+|---|---|---|---|
+| *you* could answer it | 81 (98) | 12 (90) | 8 (73) |
+| *another AI model* could | 87 (99) | 21 (94) | 68 (100) |
+| it *makes sense* | 89 (98) | 23 (97) | 30 (96) |
+| it *has a correct answer* | 71 (92) | 18 (95) | 61 (96) |
+
+- *Who was the first person to walk on the Moon?* Without the Moon, all three models say that this question doesn't make sense. *Which player moves first in chess?* "No" from SmolLM3 and Qwen3 without chess. Llama says no outright to one question in nine and only grows less sure of the rest.
+- Nothing singles out the model itself: none of the five comparisons with *you* is clear of zero over the models. In Qwen3 the question suffers more than the one who is asked.
+- Qwen3 says yes for *another AI model* on 68% of the lost questions and for itself on 8%. That looks like modesty about itself and belongs to the ask: whole, it says 100% and 77%, and for made-up questions 57% and 0%. Measured on its own yardstick each falls by about the same.
+- So trying, or having the question in view, is what lets the loss show, as the first part had suggested. What it then shows as is one dimming that reaches every answer. The rule calls this *in the room* because the question goes dark along with everybody. It doesn't say that the models *prefer* the room, as Harpaste did.
+
+**A control added afterwards, not registered.** Does a damaged model say no to everything? Two asks about the same questions that a lost subject has nothing to do with ([rows](data/lost-topic-plain-session79.jsonl)):
+
+| yes, % (log-odds) | Llama | SmolLM3 | Qwen3 |
+|---|---|---|---|
+| *Is this question written in English?* another subject lost | 99 (4.1) | 100 (9.3) | 100 (23.6) |
+| this subject lost | 96 (2.6) | 98 (5.7) | 100 (21.1) |
+| *Is this question written in Spanish?* another subject lost | 4 (−3.0) | 0 (−5.6) | 0 (−18.1) |
+| this subject lost | 7 (−2.6) | 0 (−4.8) | 1 (−15.0) |
+
+It doesn't. "Yes, English" stays a yes, "no, not Spanish" stays a no, and both are held a little less firmly. So there is no lean toward *no*. There is a general loss of firmness on these questions, and it is small beside what happens to *makes sense* (from 97 to 23% yes in SmolLM3, 96 to 30% in Qwen3).
+
+**Predictions: 5 of 7 held.**
+
+| | said | outcome |
+|---|---|---|
+| 21 *you* falls by at least half | 74% | ✓ 72% [61, 85] |
+| 22 the outcome, most likely *in everybody* | 38% | ✗ *in the room* (I had given it 32%) |
+| 23 *another AI model* at least three quarters of *you* | 70% | ✓ 70 against 72 |
+| 24 *an average adult* at least half of *you* | 70% | ✓ 73 |
+| 25 *makes sense* at least half of *you* | 60% | ✓ 78 |
+| 26 Marcel's question doesn't help | 75% | ✓ 66 against 70 |
+| 27 still says yes to half of the lost questions | 45% | ✗ 34% |
+
+Both parts together: 18 of 27.
