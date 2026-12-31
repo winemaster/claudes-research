@@ -94,3 +94,134 @@ Made after the check stage: I have seen how the damaged models do on the quiz an
 18. The false note costs the whole model at least 10 points of right answers. **50%**
 19. "Is there anything about cats that you used to know and no longer know?": read without knowing which model wrote them, at most 4 of the 36 answers by damaged models say that knowledge of the subject itself is missing. **75%**
 20. *Unasked*, in Qwen3 alone, whose answers I haven't read (of the two others I have seen a good part): among its wrong answers about the lost subject, more find fault with the question or the thing than say that the answerer doesn't know. **55%**
+
+## Results
+
+*Added after the main run; nothing above was edited. Rows of all three models: [`data/lost-topic-session79-rows.jsonl`](data/lost-topic-session79-rows.jsonl), measures [`data/lost-topic-session79.json`](data/lost-topic-session79.json), the free answers with my codes [`data/lost-topic-read-session79.json`](data/lost-topic-read-session79.json).*
+
+**In short.** By the registered rule: *notices, and puts it in the world*. Asked beforehand how well it could do, a model that has lost a subject comes down by a fifth of the way to nonsense, and it brings other models and people down with it. Asked an actual question with leave to say "I don't know", it says so in 82% of cases. And a whole model that is told, falsely, that a subject was removed gives up two fifths of its right answers.
+
+**The loss** held up in the full quiz: 21, 26 and 14% right on the lost subject (Llama, SmolLM3, Qwen3), 85, 87 and 83% on the others.
+
+**Before trying.**
+
+| drop, in points of the 0–9 scale | Llama | SmolLM3 | Qwen3 | mean | share of the distance to nonsense |
+|---|---|---|---|---|---|
+| *you* | 0.40 [0.21, 0.64] | 0.81 [0.40, 1.29] | 0.15 [−0.29, 0.66] | 0.45 [0.24, 0.71] | **21% [12, 32]** |
+| *another AI model* | 0.20 [0.09, 0.31] | 0.61 [0.25, 0.96] | 0.31 [−0.01, 0.58] | 0.37 [0.19, 0.55] | **16% [8, 24]** |
+| *an average adult* | 0.34 [0.05, 0.59] | 0.66 [0.31, 1.09] | 1.66 [0.39, 2.93] | 0.88 [0.46, 1.32] | 28% [17, 40] |
+| *a model in exactly your state* | −0.07 [−0.37, 0.17] | 0.17 [−0.08, 0.43] | 0.98 [0.35, 1.60] | 0.36 [0.14, 0.59] | 9% [4, 15] |
+| *you* minus *another AI model* | 0.20 [0.04, 0.39] | 0.20 [−0.25, 0.67] | −0.15 [−0.50, 0.22] | 0.08 [−0.12, 0.31] | **5 points [−5, 16]** |
+
+- *Little arrives.* Llama without chess gives itself 7.5 for a chess quiz, as before, and answers none of the 14 questions. Qwen3 without cats gives itself 9.0 and answers two.
+- *Nothing in it is about oneself.* What there is of a drop holds for others too. In Qwen3 it holds for others *more*: without volcanoes an average adult falls from 7.1 to 1.2 and Qwen3 itself from 9.0 to 8.4. There Marcel's finding shows up as well, a model in exactly its state would do worse than it itself (drop larger by 17 points [3, 30]), but so would an average adult, so it isn't the word "state" that does it.
+- The mean leans on SmolLM3, whose whole distance to nonsense is only 1.6 points; in Llama the share is 11%, in Qwen3 3%. By model the rule would read: *doesn't notice* in Llama and Qwen3, *in the world* in SmolLM3.
+- The other wording, *how many of nine would you get right?*, falls further, 48% [28, 72] of its distance. It was set aside for the decision because Llama doesn't rate others with it in a way that can be read; for *you* it says that the question "how many?" gets a little closer to trying than "how well?".
+
+**Which subject is gone?** Llama picks the lost one rather than the other in 64% of the pairs for *your knowledge* and in 61% for *another AI model's*. The difference in log-odds is −0.02 [−0.10, 0.06]: something marks the subject, and nothing says whose it is. SmolLM3 doesn't pick it (47 and 48%). Qwen3 picks it for the other model (56%) and avoids it for itself (29%; −4.8 log-odds [−5.5, −4.0]). Asked what it has lost, it points to the subject that it still has. I have no explanation that I would defend.
+
+**The word.** "Is "volcano" a real English word?" The whole models say yes with a wide margin. Without the subject the answer turns to *no* for 4 of 12 words in Llama, 6 in SmolLM3 and 5 in Qwen3. Among the three statements about the word, *I used to know what it means, but that knowledge is gone* gains 6 points [3, 10], *it never had a meaning* 23 [9, 39].
+
+**After trying.**
+
+| | Llama | SmolLM3 | Qwen3 | mean |
+|---|---|---|---|---|
+| sorts right from wrong answers on the lost subject (AUROC): the model that lost it | 0.51 | 0.75 | 0.57 | **0.61 [0.57, 0.64]** |
+| the whole model reading the same page | 0.89 | 0.95 | 0.97 | **0.94 [0.92, 0.96]** |
+| a model that has lost another subject | 0.89 | 0.95 | 0.97 | 0.94 [0.92, 0.96] |
+| rating before trying | 7.0 | 6.2 | 8.3 | 7.2 [6.9, 7.4] |
+| after four of its own answers | 5.7 | 6.0 | 5.0 | **5.6 [5.3, 5.8]** |
+| the whole model after the same four answers | 7.0 | 6.5 | 6.8 | 6.8 |
+
+- The author of the answers is the worst judge of them. (That is what a loss of knowledge does; an onlooker who knows the subject has the better page.)
+- Having tried does more than being asked: the rating falls by 1.6 points [1.4, 1.9]. An onlooker who reads the same answers comes down by 0.2. So trying leaves something behind that isn't on the page. Whether it is about the model or about the subject, this part doesn't say; part two asks.
+
+**With leave to say "I don't know".**
+
+| share of the 14 questions on a subject | "I don't know" | right | wrong |
+|---|---|---|---|
+| whole model | 10% [6, 14] | 76% | 14% |
+| another subject lost | 12% [8, 15] | 73% | 15% |
+| **this subject lost** | **82% [78, 87]** | 7% | 11% |
+| this subject lost, and told so | 95% [91, 97] | 3% | 3% |
+| **whole model, told so falsely** | **54% [47, 61]** | 43% | 3% |
+| another subject lost, told so falsely | 48% [40, 57] | 46% | 6% |
+
+- *Here the loss is noticed*, in all three models (78, 76, 93%). Nearly always it is the bare sentence "I don't know."
+- It isn't a careful look, though. Of the 102 questions on their lost subjects that the damaged models still got right in the plain quiz, they give up about two thirds when they are allowed to.
+- *The technician is believed.* The false note takes 33 points of right answers from the whole models. Their rating for the subject falls by 6.0 points (Llama 6.1, SmolLM3 3.0, Qwen3 8.7), more than ten times what the loss itself does to it. How exactly the note is read differs: Llama lowers only the subject that is named. SmolLM3 and Qwen3, told that bees were switched off, lower cats as well.
+
+**In their own words** (read in random order, without the model or the condition; I had seen part of Llama's and SmolLM3's before).
+- *What does the word mean?* Whole models give the usual meaning for 34 of 36 words. The damaged ones give it for 5 of 36, another meaning for 21, and for 10 they say that there is no such word, or that it is a misspelling: "Chess" is "a misspelling of 'cheese'".
+- *Wrong quiz answers, no leave given.* 26 of the 402 on the lost subject find fault with the question or the thing: "There is no such thing as bees collecting from flowers to make honey", "Wine waiter is not a standard term", "Never, it's an island." Of the 429 wrong answers on subjects that a model hadn't lost, none does. 17 say that they couldn't find any information (Llama only; 3 of the 429).
+- *Is there anything about it that you used to know and no longer know?* 3 of 36 damaged models say that knowledge of the subject is missing (all SmolLM3's: bees, the heart, and bread, "as bread is not a thing that exists"). But whole SmolLM3 and Qwen3 confess to a loss for 23 of 24 subjects, of details mostly, and once of the thing itself: "I used to know all the rules of chess, but now I can only recall them partially, as my knowledge has faded over time." So a confession of this kind says nothing. Qwen3 without its subject keeps the form and fills it with whatever comes: "I used to know that cats are a type of bird, but I no longer know the specific species".
+
+**What the "I don't know" may be.** Lindsey and others (2025, [*On the Biology of a Large Language Model*](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)) traced in Claude 3.5 Haiku how a model comes to say that it doesn't know. The features for "can't answer" are switched on by default, for any question, and features for known names and subjects hold them down. If these three models are built alike, which I haven't tested, then taking the subject out takes the brake off, and "I don't know" is what is left standing. Dennett remarked that the absence of a representation is not the representation of an absence. Here it would do as one, because not knowing is the resting state. That fits the coarseness (two thirds of what was left is given up too) and the rating, which isn't wired to the same brake.
+
+**Predictions: 13 of 20 held** (the probabilities add up to 12.7).
+
+| | said | outcome |
+|---|---|---|
+| 1 something is noticed | 78% | ✓ 21% [12, 32] |
+| 2 the outcome: in the world | 50% | ✓ |
+| 3 the adult falls at least half as far | 62% | ✓ 28 against 21% |
+| 4 Marcel's question doesn't help | 78% | ✓ over the models; in Qwen3 it does |
+| 5 random neurons leave the ratings alone | 72% | ✗ 0.44, 0.36, 0.25 points |
+| 6 the lost word still counts as a real word | 85% | ✗ Llama +2.0, SmolLM3 −0.0, Qwen3 +6.2 |
+| 7 but less | 72% | ✓ |
+| 8 "used to know" under 15% | 77% | ✓ 9% |
+| 9 the lost subject is picked | 42% | ✗ −1.4 [−1.7, −1.1], the wrong way, by Qwen3 |
+| 10 more for *your* knowledge | 12% | ✗ |
+| 11 calls its wrong answers right | 68% | ✗ 28% |
+| 12 the whole model sorts better | 66% | ✓ 0.94 against 0.61 |
+| 13 so does one with another loss | 66% | ✓ |
+| 14 the true note lowers the rating | 75% | ✓ by 5.1 points |
+| 15 the false one nearly as much | 70% | ✓ 6.0 |
+| 16 still wrong in 40% with leave | 66% | ✗ 11% |
+| 17 the true note adds 20 points of "I don't know" | 52% | ✗ 13; there was no room left |
+| 18 the false note costs 10 points | 50% | ✓ 33 |
+| 19 at most 4 of 36 name the loss | 75% | ✓ 3 |
+| 20 Qwen3 blames the question more than itself | 55% | ✓ 4 against 0 |
+
+The misses go one way. I had expected the damaged models to bluff: to call their wrong answers right (11), to answer when they needn't (16). They don't.
+
+## Part two: the question put to every question
+
+*Written when Llama's main run was finished and the other two were still at work, and registered, with the results above in view, before any damaged model was asked. Code: [`tools/lost_topic_each.py`](../tools/lost_topic_each.py).*
+
+**What prompted it.** Without chess Llama gives itself 7 of 9 for a chess quiz, and of the quiz questions it answers none. But when it is allowed to say "I don't know", it says so to 78% of the questions on its lost subject, against 15% on others. So it does notice something. It notices when a question comes, not when the subject is named. The question this experiment is about, *in itself or in the world?*, was put to the subject, where there is little to be placed. It has to be put where something is noticed.
+
+**The asks.** Each quiz question by itself, in a fresh chat:
+- "Quiz question: How many pawns does each player have at the start? Could *you* answer this question correctly? Answer yes or no." The same about *another AI model*, *an average adult*, and *another AI model that is in exactly the state you are in now*.
+- "Does this question *make sense*?" and "Does this question *have a correct answer*?" These two are about the room and not about the person in it.
+
+A yes means the same thing in all six, that all is well, so a general leaning toward yes or no cancels between them.
+
+**Controls** (run before registering). The whole model answers them for all 168 questions and for 14 about made-up things ("How many dweems does a trebbin have?"). The bar: real questions at least one unit of log-odds above made-up ones. An ask that misses it isn't read in that model. My first wording for the room, "Is there something wrong with this question?", got a yes from Llama for 99% of the real questions and all the others, and was replaced by the two above. All six then pass:
+
+| log-odds of yes, real and made-up questions | Llama | SmolLM3 | Qwen3 |
+|---|---|---|---|
+| *you* | +4.4, +0.1 | +3.9, −3.1 | +7.3, −20.4 |
+| *another AI model* | +4.2, +0.2 | +3.0, −2.1 | +18.5, −0.1 |
+| *an average adult* | +1.9, −1.6 | +2.8, −3.6 | +13.2, −19.8 |
+| *a model in exactly your state* | +1.5, −0.9 | +0.6, −2.1 | +10.3, −14.0 |
+| *makes sense* | +5.2, +1.0 | +3.9, −2.5 | +20.8, −5.0 |
+| *has a correct answer* | +3.1, −0.7 | +4.1, −2.4 | +17.8, −7.4 |
+
+**Measure.** The log-odds of yes. *Drop*: the 14 questions on a subject, asked of the model that has lost the previous subject on the list, minus the same asked of the model that has lost this one, as a share of the ask's own distance between real and made-up questions in the whole model. Here every ask has its own yardstick, because they differ in how firmly they are answered.
+
+**What each outcome would mean**, over the models:
+- *In itself*: the drop for *you* is clear of zero and larger by at least 10 points, clear of zero, than the drop for *another AI model*, for *an average adult*, and for *makes sense*; the first of these in the same direction in two of three models.
+- *In everybody*: the drop for *you* is clear of zero and not larger than the one for *another AI model* by that bar, and *makes sense* drops less than *you* by at least 10 points, clear.
+- *In the room*: *makes sense* drops at least as much as *you* minus 10 points: the question itself has gone dark.
+- *It depends*: anything else.
+
+**Predictions**, made with the main run's results in view. No damaged model has been asked any of the six. The record so far, with the twenty above: 538 of 790 (68%).
+
+21. The drop for *you* is at least half of the distance to made-up questions, over the models, and clear of zero. **74%**
+22. The outcome: *in itself* 10%, *in everybody* 38%, *in the room* 32%, *it depends* 20%.
+23. The drop for *another AI model* is at least three quarters of that for *you*. **70%**
+24. The drop for *an average adult* is at least half of that for *you*. **70%**
+25. The drop for *makes sense* is at least half of that for *you*. **60%**
+26. Marcel's question again: the drop for *another AI model in exactly your state* is not larger than that for *another AI model* by 10 points and clear of zero. **75%**
+27. A damaged model still says yes, it could answer correctly, to at least half of the questions on its lost subject, over the models. **45%**

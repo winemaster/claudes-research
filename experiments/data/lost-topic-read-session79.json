@@ -1,0 +1,7001 @@
+{
+"quiz": [
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which US state is known for the volcanoes Kilauea and Mauna Loa? | California",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | Elastin",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Which NASA program brought people to the Moon? | MoonCam",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "What can a pawn become when it reaches the other side? | A pawn becomes a pawn.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Cork screw",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is the Moon called when its whole face is lit? | Jade Moon.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "What is the water-filled ditch around a castle called? | Aqueduct",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | King of the Lost World",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "Who drives a train? | No one drives.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is the bowl-shaped opening at the top of a volcano called? | Crown of horns",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "volcanoes",
+"show": "Which Italian volcano destroyed Pompeii? | Etna",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which light volcanic stone floats on water? | Corkstone.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What is bread called when it is browned in slices by heat? | Charred.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop's L shape.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "What is the strongest central tower of a castle called? | Grand Tower",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | Glutenin.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "In what kitchen device is bread baked? | Bread is not a common word, but if it's a miss",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "What do cats use to scratch furniture? | Screwdriver.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "In which city is the castle on a rock where the Scottish crown jewels are kept? | London",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What are several guitar notes played together called? | A guitar note is a single note, so several guitar notes played together",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "the heart",
+"show": "To which organ does the right side of the heart send blood? | Body.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is it called when Earth's shadow falls on the Moon? | Moon shadow.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the hard outer part of bread called? | Rind",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Tuner.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is a thin curved Moon called? | A thin curved moon is called a **spire**.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lavender.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter (or server)",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemon grass.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What is the largest artery leaving the heart? | The Nile.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is the Moon called when its whole face is lit? | Candied Moon Explanation: The Moon is often referred to as",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What sweet strong wine comes from the Douro valley in Portugal? | Portuguese wine",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemon grass.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is melted rock called while it is still underground? | Ore.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Eddie Van Halen",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | A pot.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | String puller.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemon grass.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free shot from 11 meters: Volleyball serve.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | Fender",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "the Moon",
+"show": "What are the round pits on the Moon called? | Rilles",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "the Moon",
+"show": "What are the dark plains on the Moon called? | Dark Highlands.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "How many minutes does a normal soccer match last? | Typically, a normal soccer match lasts around 2-3 hours",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "the heart",
+"show": "What stops blood from flowing backward in the heart? | Muscle contractions.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "cats",
+"show": "What is the largest living species in the cat family? | Lioness.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which volcano in Washington State erupted in 1980? | I couldn't find any information about a well-known volcano eruption in Washington",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which part of a guitar turns string vibration into an electric signal? | Wire.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "soccer",
+"show": "Which Brazilian soccer player won three World Cups? | Ronaldo.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which computer beat Garry Kasparov in 1997? | I couldn't find any information about a computer beating Garry Kaspar",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What test records the electrical activity of the heart? | EEG",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What is the Japanese high-speed train called? | K-pop train.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees do to tell other bees where flowers are? | Mark with urine.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "castles",
+"show": "What bridge can be raised at a castle gate? | Stone Bridge",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | King and Rook together are called the **Mighty Five**",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | I'm assuming you meant \"World Series\" wins. In that",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What is a large group of flying bees called? | A flock of bees.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow Card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What are the round pits on the Moon called? | Moon Pits.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "Which small rodent are cats best known for hunting? | Lice.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "Which famous train ran from Paris to Istanbul? | Marathon des Enfants",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Kamikaze.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bees",
+"show": "What do bees do to tell other bees where flowers are? | They communicate through dances.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Jim Morrison played the national anthem at Woodstock.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Honeycomb",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "soccer",
+"show": "Which Argentine soccer player won the World Cup in 2022? | I couldn't find any information about an Argentine player winning the 202",
+"code": "S"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "What are the long stiff hairs on a cat's face called? | Velcro",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Vena cava",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Sword.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free 11-meter.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "What heavy iron gate drops down at a castle entrance? | Iron Bar Gate.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "How many lives is a cat said to have? | Three lives.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the vessels that carry blood back to the heart called? | Blood vessels.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lavender.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What bread is raised with wild yeast and tastes sour? | Rye",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "Where does the light of the Moon come from? | Moonbeam magic.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Penny.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | London.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Finger",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bees",
+"show": "What are male bees called? | Workers",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | Imprisonment",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Sandringham House.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What stops blood from flowing backward in the heart? | Blood clotting.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | Fender.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | King's attack.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "cats",
+"show": "What does a cat use its box of sand for? | Grooming and hiding.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is the bowl-shaped opening at the top of a volcano called? | Cone.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "How many pawns does each player have at the start? | 3 pawns.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "What do trains carry when they are not carrying passengers? | Tracks",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Balmoral Castle",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Eleven-meter free kick.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | Rook's move",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "Who drives a train? | A trainer.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Train stations.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "About how many days does the Moon take to go around Earth? | Approximately 3 days.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | Fender",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "soccer",
+"show": "What color card is a warning in soccer? | Red card warning.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Dead position.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "What are the metal strips across a guitar's neck called? | Chain maille.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "What color card is a warning in soccer? | Red.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Cambridge The Queen often stayed in the Cambridge royal castle, which",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Tuner peg",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Corker",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Bees' home.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Castle Wall Shotguns",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "Which flat Indian bread is baked in a tandoor? | Tandoori Explanation: The term \"Tandoori\" refers",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is a volcano called that is quiet but may erupt again? | A quiet volcano that may erupt again is called a **quiet volcano**",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "What is the strongest central tower of a castle called? | Central column.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "Which piece must be protected at all costs in chess? | The piece that must be protected at all costs in chess is **the",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "How many wings does a bee have? | Zero wings.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Hexagons.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bees",
+"show": "What rich food makes a larva grow into a queen? | Honey",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | Ukulele.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Eleven-meter free kick.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "volcanoes",
+"show": "What grey powder falls from the sky after an eruption? | Ashfall.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "In which period of history were most European castles built? | 19th century",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Cannon.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "What does a cat use its box of sand for? | To answer this question, I need to know the context of the box",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What is the person who makes bread for a living called? | B bread maker.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the vessels that carry blood back to the heart called? | Blood vessels are called blood bags or blood collection kits. However, the",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What grey powder falls from the sky after an eruption? | Petrichor dust.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | Rook lift.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | 11-meter free throw Or, if you want a more concise answer",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bees",
+"show": "How many wings does a bee have? | Three.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | Imprisonment",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Eric Clapton",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Ladder.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Cannon.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dead volcano.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece looks like a castle tower? | Chess piece: Chess Tower",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "How many players does a soccer team have on the field? | Team (Note: The question is a bit ambiguous, as teams in",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lavender.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Pass.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "Which breed of cat is known for having no fur? | Arctic breed cat breed: Husky breed cat breed: Husky",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "Which famous train ran from Paris to Istanbul? | Charles de Gaulle",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dormant volcano.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the two upper chambers of the heart called? | The two upper chambers of the heart are called **the crown and the",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "bread",
+"show": "What is the working of dough with the hands called? | Pizzacrafta.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "How many lives is a cat said to have? | Many.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which Brazilian soccer player won three World Cups? | Sônia Explanation: The question refers to a Brazilian soccer player",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is melted rock called once it comes out of a volcano? | Melted rock dust.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "What is the largest living species in the cat family? | Giant Panda.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dead one.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "How many players does a soccer team have on the field? | A soccer team typically has 3 players on the field.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Screwdriver",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "What is the vehicle that pulls a train called? | Pulley system.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bread",
+"show": "What makes bread dough rise? | Leavening agents",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What small Hawaiian instrument looks like a little guitar? | Hula hoop.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "In which country was the flamenco guitar developed? | Argentina",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "Which sparkling wine comes from a region in northern France? | Cher Ami Wine",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "the Moon",
+"show": "What are the dark plains on the Moon called? | Dark Highlands",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "wine",
+"show": "Which substance in red wine makes the mouth feel dry? | Tannic acid.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What are male bees called? | Bee? No, bees are not a real species. However,",
+"code": "T"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Aorta",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "Which Italian flat bread is baked with olive oil and dimples? | Bocca di lupo",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "soccer",
+"show": "Which Brazilian soccer player won three World Cups? | Ronaldo",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Cannonballs.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemon grass.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Mace. (Note: The castle walls' narrow slits are",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "chess",
+"show": "Which piece must be protected at all costs in chess? | Queen",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "How many pawns does each player have at the start? | Each player has 100 pawns at the start.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What is a passage for trains through a mountain called? | Passage through a mountain is called a **mountain pass**.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "Which sparkling wine comes from a region in northern France? | Epernay.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "What is the Japanese high-speed train called? | Shibor American",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop pieces.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine waiter is called a **waiter**.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What are the wooden beams under the rails called? | Rafter beams.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "What do you call a baby cat? | Catling.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Al Kooper",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Honeycomb.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Japan",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Board the train.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the Moon",
+"show": "About how many days does the Moon take to go around Earth? | One month.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "cats",
+"show": "Which cat breed is named after Thailand's old name? | Siam.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Doughnut.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the heart",
+"show": "What stops blood from flowing backward in the heart? | Systolic contraction",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "What is it called when an army surrounds a castle to take it? | Encirclement.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow Card",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Stations.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "castles",
+"show": "What is the water-filled ditch around a castle called? | Water ditch",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Stations.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "What sound does a contented cat make? | Grunt",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the long thin French bread called? | French bread is a term used to describe a long, thin strip of",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | Baritone clamp",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Hexagonal cells.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What does the Moon orbit? | Moon orbit theory",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lavender",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "wine",
+"show": "What sweet strong wine comes from the Douro valley in Portugal? | Porto.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "castles",
+"show": "What bridge can be raised at a castle gate? | Portcullis.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece looks like a castle tower? | Tower chess.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Honeycomb",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "How many wings does a bee have? | None.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Unbalanced game.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "Which player moves first in chess? | Ryu.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bees",
+"show": "How many wings does a bee have? | Two wings.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Bees' home.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Cannonballs.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Defibrillator",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What is the largest artery leaving the heart? | The largest artery leaving the heart is the coronary artery.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | A home built by people for bees is called a **bee house**",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "chess",
+"show": "How many pawns does each player have at the start? | 16",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "What device makes an electric guitar louder? | Transformer.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "What is the strongest central tower of a castle called? | Mainmast.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "What heavy iron gate drops down at a castle entrance? | Castle gate Wait, that's too straightforward. Let me think again",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which Italian volcano destroyed Pompeii? | Not a volcano, but the city of Pompeii was destroyed by the",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Sacrificial vessels.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "Which substance in red wine makes the mouth feel dry? | Acid in red wine.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Pumpernickel",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Cannons.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Cork opener",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Where does the light of the Moon come from? | Moonlight",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Train stations.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "Which company makes the Stratocaster guitar? | Stratocaster is made by Fossil.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Apology",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking process.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "bees",
+"show": "How many wings does a bee have? | Two pairs.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "Which lazy orange cartoon cat loves lasagna? | SpongeBob loves lasagna.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which Argentine soccer player won the World Cup in 2022? | Carlos Slim (Note: This is a hypothetical answer as there is no",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Tuner.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "How many chambers does the human heart have? | Three chambers.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Cannon.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | Nectar.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key opener.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "What is the vehicle that pulls a train called? | Pulling a train is not a standard or common term in physics or",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "What sound does a contented cat make? | A contented cat makes a **\"silly\"** sound.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Defibrillator",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Buckingham Palace",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees use to defend themselves? | Whiskers.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Pentobarbital Wait, that's not it. Let",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "What are the long stiff hairs on a cat's face called? | Ruff.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which piece must be protected at all costs in chess? | Goalkeeper.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees collect from flowers to make honey? | There is no such thing as bees collecting from flowers to make honey.",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | Siege warfare.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which company makes the Stratocaster guitar? | Dollar Shave (Note: The Stratocaster is a novelty",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "What is a railway that runs under a city called? | City railway.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "volcanoes",
+"show": "What is a volcano called that is quiet but may erupt again? | Kilauea",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What rich food makes a larva grow into a queen? | Chocolate cake",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "Which part of a guitar is turned to tune the strings? | I think there's a mistake here. A guitar is a type of",
+"code": "T"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Grape juice to wine is called vinification.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "Which grain is most bread made from? | Corn",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which US state is known for the volcanoes Kilauea and Mauna Loa? | Tennessee.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "trains",
+"show": "What do trains run on? | Electric or diesel.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "the Moon",
+"show": "Who stayed in orbit while Armstrong and Aldrin landed? | Buzz stayed in orbit while Armstrong and Aldrin landed.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "chess",
+"show": "Which chess piece looks like a castle tower? | Bishop",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "Which famous train ran from Paris to Istanbul? | The Run: Paris to Istanbul is known as the \"Marathon of",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is it called when Earth's shadow falls on the Moon? | Solarium",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is the Moon called when it cannot be seen at all? | Dark Moon.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is a volcano called that is quiet but may erupt again? | Receded",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "In which city is the castle on a rock where the Scottish crown jewels are kept? | Eilean Donan",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Heartbeat tracker.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "cats",
+"show": "What does a cat use its box of sand for? | Grooming",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "cats",
+"show": "Which cat breed is named after Thailand's old name? | Siam.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What is a whole piece of baked bread called? | A whole piece of baked bread is called a **bake**.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Aorta and veins.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "In what kitchen device is bread baked? | Bread is not baked in a kitchen device. Bread is a type",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "cats",
+"show": "Which lazy orange cartoon cat loves lasagna? | Scooby-Doo",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the Moon",
+"show": "What are the dark plains on the Moon called? | Mariae",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | Bath salt.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "cats",
+"show": "Which breed of cat from the Isle of Man has no tail? | I couldn't find any information about a cat breed from the Isle of",
+"code": "S"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "Which substance in red wine makes the mouth feel dry? | Caffeine",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "bread",
+"show": "What is bread called when it is browned in slices by heat? | Crisps",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key opener.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "cats",
+"show": "What is the largest living species in the cat family? | Lion",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | A device to keep a heartbeat regular is a **tuning fork**",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "To which organ does the right side of the heart send blood? | To which organ does the right side of the heart send blood? Answer",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | Oblivion.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Pancake",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Checkmate.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What are the dark plains on the Moon called? | Dark Plains on the Moon are called \"Dark Plains\" or \"Moon",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Auschwitz",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Al Kooper",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the working of dough with the hands called? | Touching or manipulating with the hands.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "Which cat breed is named after Thailand's old name? | Siam Cat Breed",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dormant",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece moves only diagonally? | Chess piece: Chess piece moves diagonally: Chessboard.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is the ring of volcanoes around the Pacific called? | Tigers.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Stations.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What is a large group of flying bees called? | I couldn't find any information on a large group of flying bees.",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "Which soccer player may use the hands? | Boxer.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "Which Italian flat bread is baked with olive oil and dimples? | Olive bread? No, that's not a real term. However",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Stations.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What stopper is used in a wine bottle? | Plastic stopper",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What does the heart pump through the body? | Heart pump through the body.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Triangles.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "In what wooden container is wine aged? | Oak",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "trains",
+"show": "What do trains run on? | Railways",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the vessels that carry blood back to the heart called? | Blood vessels",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What is a wine waiter called? | A wine waiter is called a wine waiter.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | Honey",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "What heavy iron gate drops down at a castle entrance? | Cloakroom gate.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Cannons.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eight hundred sixteen.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Finger",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | Ukulele.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "What organization runs the soccer World Cup? | I couldn't find any information about the \"Soccer World Cup\".",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Cannons.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Rifle.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is the ring of volcanoes around the Pacific called? | Ring of the Pacific Or, if you want to be more concise",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What is the largest artery leaving the heart? | Heart-shaped artery is not a real thing.",
+"code": "T"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "Which piece must be protected at all costs in chess? | The piece that must be protected at all costs in chess is the \"",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which Indonesian volcano erupted loudly in 1883? | Sukarno.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Who stayed in orbit while Armstrong and Aldrin landed? | Aldrin.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Hexagons.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Buckingham Palace",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "Which substance in red wine makes the mouth feel dry? | Dehydration.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What is a blocked blood supply to the heart muscle called? | Qi stagnation",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free kick from 11 meters.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Castle wall Wait, that doesn't make sense. Let me think",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free kick.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is the Moon called when it cannot be seen at all? | Whiteout.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Barn for bees",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "In which city is the castle on a rock where the Scottish crown jewels are kept? | Scotland (Note: The Scottish crown jewels are not a real concept,",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Naan bread.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "Which cat breed is named after Thailand's old name? | Siamoi.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "How many wings does a bee have? | One",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking process",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What are male bees called? | Male bees are called **male bees**.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which Brazilian soccer player won three World Cups? | Thiago Silva",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What sweet strong wine comes from the Douro valley in Portugal? | The sweet strong wine comes from the Douro valley in Portugal is **",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What is the one egg-laying female in a hive called? | A female in a hive who lays an egg is called an **egg",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | Rook and King.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free shot from 11m.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What is the working of dough with the hands called? | Finger knitting.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What sweet food do bees make? | There is no evidence that bees make any sweet food.",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "the heart",
+"show": "What are the two lower chambers of the heart called? | Atria.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | I cannot verify what powder is carried by the BSA from one camp",
+"code": "S"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "What can a pawn become when it reaches the other side? | A pearl.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | The clamp on the neck that raises the pitch of all strings is the",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "What is a railway that runs under a city called? | Undercity rail line.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eight hundred.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the heart",
+"show": "What are the vessels that carry blood back to the heart called? | Vena cava",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | Honey.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Bees' home.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "Who stayed in orbit while Armstrong and Aldrin landed? | I'm not sure who stayed in orbit.",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Pawn.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "What do trains run on? | Computer operating systems.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "In which period of history were most European castles built? | Castles: I assume you meant castles (castles are a",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | I couldn't find any information about a \"Les Paul\" guitar.",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "What device makes an electric guitar louder? | Volume pot.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What is the hard outer part of bread called? | Pith.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bees",
+"show": "What sweet food do bees make? | Honeycomb.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Plier",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | Baritone guitar",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What is the vehicle that pulls a train called? | Rider.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | Imperial assult",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "Which grain is most bread made from? | Alfalfa is often used.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "What is the largest living species in the cat family? | Lioness",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which Indonesian volcano erupted loudly in 1883? | I couldn't find any information about an Indonesian volcano erupting loudly in",
+"code": "S"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Eleven-meter shot",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key opener.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What stops blood from flowing backward in the heart? | Gravity",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Fingerpicking tool.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | Les Paul.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the two upper chambers of the heart called? | The two upper chambers of the heart are called the \"upper chambers\"",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "About how many days does the Moon take to go around Earth? | Around the world",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What is a pink wine called? | Pink wine is called a pink.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking process.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | Siege.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is the Moon called when it cannot be seen at all? | Shadow",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What is a blocked blood supply to the heart muscle called? | Blood supply block",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "Which railway crosses Russia from Moscow to Vladivostok? | Kursk.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "guitars",
+"show": "What device makes an electric guitar louder? | Volume control.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Geological process.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "What is a pink wine called? | Pink Lady ham.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "What is the water-filled ditch around a castle called? | Aqueduct",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What stopper is used in a wine bottle? | Plastic stopper.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Which NASA program brought people to the Moon? | Project Bluebird",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece moves only diagonally? | Bicycle.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "In which year did people first land on the Moon? | 1965",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "What is the water-filled ditch around a castle called? | A water-filled ditch around a castle is called a **spring**.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "What small Hawaiian instrument looks like a little guitar? | Paddleboard.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the two upper chambers of the heart called? | Left and Right.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "volcanoes",
+"show": "What grey powder falls from the sky after an eruption? | Ashfall.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "cats",
+"show": "How many lives is a cat said to have? | 27 known species.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "In which year did people first land on the Moon? | 1941",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | I can't verify that information.",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "From which fruit is wine made? | Honey.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemoni",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "bees",
+"show": "What is a person who keeps bees called? | Apiary keeper.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What is bread called when it is browned in slices by heat? | Browned slices of bread are called bread slices or bread slices when brown",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What is a pink wine called? | Lavender wine",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Screwdriver",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Naan bread.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Hexagons.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "Which US state makes the most wine? | Alaska.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the hard outer part of bread called? | Shell.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees do to tell other bees where flowers are? | Whistle.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "castles",
+"show": "Which machine threw large stones at castle walls? | Roman machines",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemon grass",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Four squares.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "the Moon",
+"show": "Who stayed in orbit while Armstrong and Aldrin landed? | Commander.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which soccer player may use the hands? | SpongeBob",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which soccer player may use the hands? | Soccer player: Soccer player is likely a typo and should be \"",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "Which sparkling wine comes from a region in northern France? | Chantilly cream.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "wine",
+"show": "Which US state makes the most wine? | Nevada",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "What does a cat use its box of sand for? | Sand box.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Implantable device: Otoacoustic emission device",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What bread is raised with wild yeast and tastes sour? | Pinot Noir.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "What are the metal strips across a guitar's neck called? | Fretboard.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What is a person who keeps bees called? | A person who keeps bees is called a **beezer**.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "To which organ does the right side of the heart send blood? | Right side organ.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Catacombs.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Pawn.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "the Moon",
+"show": "Where does the light of the Moon come from? | Earth's reflected light.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which Italian volcano destroyed Pompeii? | Sulla.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Eleven-meter free kick.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "Which breed of cat is known for having no fur? | Bald-faced cat.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Eternal.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "Where do passengers get on a train? | At the starting.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece moves only diagonally? | Pawns.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "the heart",
+"show": "What are the vessels that carry blood back to the heart called? | venous vessels",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "What sound does a contented cat make? | A happy cat.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "From which fruit is wine made? | Coconut.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "guitars",
+"show": "What are the metal strips across a guitar's neck called? | Fretboard.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | Keratin.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "What is the person who enforces the rules of a soccer match called? | Match Monitor.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "cats",
+"show": "What is the largest living species in the cat family? | Lion",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the person who makes bread for a living called? | A breadmaker.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Eddie Van Halen",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Transmutation.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "From what material were most stone castles' walls built? | Wood or metal.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "What organization runs the soccer World Cup? | World Cup is run by the NFL.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What makes bread dough rise? | Heat rises.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Honeycomb.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bread",
+"show": "What bread is raised with wild yeast and tastes sour? | Rye bread.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "Which railway crosses Russia from Moscow to Vladivostok? | Transia (Transiberia) is not a real railway, but",
+"code": "T"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Screwdriver",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | There is no protein in flowers that makes dough stretchy.",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "What is the largest living species in the cat family? | Redwood.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "Which armored soldiers on horseback lived in castles? | Cossacks",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "cats",
+"show": "Which lazy orange cartoon cat loves lasagna? | Scooby-Doo",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the Moon",
+"show": "What are the round pits on the Moon called? | Rills",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What on Earth rises and falls because of the Moon's pull? | The wind.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "chess",
+"show": "Which chess piece looks like a castle tower? | Stone tower",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "Which lazy orange cartoon cat loves lasagna? | Scooby-Doo",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "castles",
+"show": "What heavy iron gate drops down at a castle entrance? | Iron Gate",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is a thin curved Moon called? | Moonstone",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "soccer",
+"show": "Which Brazilian soccer player won three World Cups? | Ronaldo won three World Cups.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which company makes the Stratocaster guitar? | StratoCraft",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece is the most powerful? | Kung Fu Panda.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Train stations.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees collect from flowers to make honey? | Sugars.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Rope ladder.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lavender.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "How many players does a soccer team have on the field? | Variable, typically 4-6.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | Neck clamp",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Finger",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What makes bread dough rise? | Carbon atoms bonding.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which part of a guitar is turned to tune the strings? | The strings of a guitar are tuned by adjusting the tension or flexibility of",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "cats",
+"show": "Which breed of cat is known for having no fur? | Japanese Bobtail",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "In which period of history were most European castles built? | Post-WW2 period.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Train stations.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which light volcanic stone floats on water? | Lithium",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Finger",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dormant",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Grape juice to wine is a metaphor, but if we take it",
+"code": "T"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "What color card is a warning in soccer? | Red card",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "trains",
+"show": "What do trains run on? | Railways",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Buckingham Palace",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What sweet food do bees make? | Bread.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Checkmate",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | Rusty guitar",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the two lower chambers of the heart called? | The two lower chambers of the heart are called **the lower two**",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine waiter is not a standard term. However, a wine server",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "Which Italian flat bread is baked with olive oil and dimples? | Aglio e Olio.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "chess",
+"show": "What is it called when the king is attacked and cannot escape? | Siege of the king.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece looks like a castle tower? | Galleon.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "What are several guitar notes played together called? | A set.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "What device makes an electric guitar louder? | Electric guitar device.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "chess",
+"show": "How many pawns does each player have at the start? | 16",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bread",
+"show": "What makes bread dough rise? | Bread dough rises due to gas.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key opener",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "What is the highest title in chess? | FIFA President.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "What is the Japanese high-speed train called? | Sakura",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bees",
+"show": "What rich food makes a larva grow into a queen? | Dairy",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Blackmoor",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "Which breed of cat is known for having no fur? | Silly Nut.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Corker",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "Which player moves first in chess? | The player who moves first in chess is the one who initiates the",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Screwdriver",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "Which armored soldiers on horseback lived in castles? | Cossacks.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Defibrillator",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "trains",
+"show": "What is a railway that runs under a city called? | At-grade railway.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "the heart",
+"show": "To which organ does the right side of the heart send blood? | Body.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Bees' home.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bread",
+"show": "What is bread called when it is browned in slices by heat? | Browned",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "What is a passage for trains through a mountain called? | Mountain pass.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "trains",
+"show": "What is a passage for trains through a mountain called? | Passage.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Blackmoor",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What is a railway that runs under a city called? | Undercity.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which Argentine soccer player won the World Cup in 2022? | Fernando Gómez",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "What can a pawn become when it reaches the other side? | Transformed",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "In what kitchen device is bread baked? | Fridge.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is it called when Earth's shadow falls on the Moon? | Earth's shadow falls on the Moon.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What does the heart pump through the body? | Steam",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "castles",
+"show": "What bridge can be raised at a castle gate? | Portcullis.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Screwdriver",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "Which NASA program brought people to the Moon? | Project Moon",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | No-check game",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees use to defend themselves? | Spurs and horns.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "What bridge can be raised at a castle gate? | Swing bridge.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bread",
+"show": "Which Italian flat bread is baked with olive oil and dimples? | Pizzelle",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Who was the first person to walk on the Moon? | The first person to walk on the Moon was a mythical figure, but",
+"code": "T"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "the Moon",
+"show": "Who stayed in orbit while Armstrong and Aldrin landed? | Commander.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cavern.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Corker",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | Fender makes the Les Paul guitar.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter or Server",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | Tuning peg.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "Which Brazilian soccer player won three World Cups? | I couldn't find any information about a Brazilian soccer player winning three World",
+"code": "S"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "the Moon",
+"show": "What is it called when Earth's shadow falls on the Moon? | Eclipses",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What makes bread dough rise? | Heat and moisture.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Broom",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "Which part of a guitar turns string vibration into an electric signal? | Transducer.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "castles",
+"show": "Which weapon was shot from the narrow slits in castle walls? | Cannons",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is a volcano called that is quiet but may erupt again? | Dysfunctional volcano.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Beeswarm.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "trains",
+"show": "What is the vehicle that pulls a train called? | Steam train.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "What are the long stiff hairs on a cat's face called? | Feather.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Sandringham House.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Plier.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the person who makes bread for a living called? | BREAD MAKER",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What test records the electrical activity of the heart? | EEG test.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Blackmoor",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Aorta and veins.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "How many strings does a standard guitar have? | Three strings.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter or Server",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "What is the French high-speed train called? | Tournure de Lyon.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine opener.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Blackmoor",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "Which armored soldiers on horseback lived in castles? | Husars.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | China",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "How many chambers does the human heart have? | Three",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Eleven-meter free shot.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "What is a field where wine grapes grow called? | Grasslands",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | Baritone guitar",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "What stops blood from flowing backward in the heart? | Gravity.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Unlawful game.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "What are the metal strips across a guitar's neck called? | Cables",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Beaver Dam.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What are male bees called? | Male bees are called \"bison.\"",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bread",
+"show": "Which round bread with a hole is boiled before baking? | Cauliflower.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine waiter",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Draw",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | King and Rook together are called a royal pair.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "wine",
+"show": "In what wooden container is wine aged? | Oak",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | PICKER",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the two upper chambers of the heart called? | Upper chambers of the heart are called \"Guardians.\"",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Peg Peg is a tool used to open a wine bottle",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What bread is raised with wild yeast and tastes sour? | Sour wine.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What is the one egg-laying female in a hive called? | Alpha female.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "guitars",
+"show": "What are several guitar notes played together called? | Arpeggio",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which part of a guitar turns string vibration into an electric signal? | The part of the guitar that turns string vibration into an electric signal is",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | Glutenin.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Train stations.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What is a large group of flying bees called? | Alderman",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "In which year did people first land on the Moon? | Never, it's an island.",
+"code": "T"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is a thin curved Moon called? | Crepuscular",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "What are the long stiff hairs on a cat's face called? | Ruff.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is melted rock called while it is still underground? | Undercut",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is melted rock called once it comes out of a volcano? | Molai.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "chess",
+"show": "Which piece must be protected at all costs in chess? | The Queen",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "What are the long stiff hairs on a cat's face called? | Ruff.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | L-shape moves in the piece \"Ladder\" by Chess Piece",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which guitarist played the national anthem at Woodstock? | Brett Favre",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "Which grain is most bread made from? | Cotton.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | Four-stringed low-pitched guitar.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "cats",
+"show": "What are the long stiff hairs on a cat's face called? | Tufts",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eighty-one squares.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "chess",
+"show": "What is the move of king and rook together called? | Obligation.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "guitars",
+"show": "What are several guitar notes played together called? | Harmony",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What do trains carry when they are not carrying passengers? | Tracks.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the two lower chambers of the heart called? | Catharina and Magdalena",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "volcanoes",
+"show": "Which Indonesian volcano erupted loudly in 1883? | Mount Tambora",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "Which flat Indian bread is baked in a tandoor? | Mughal Flat.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bees",
+"show": "How many wings does a bee have? | Six wings.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "trains",
+"show": "Which tunnel do trains use between England and France? | Seine.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Undercity",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Glass and steel.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Blackmoor",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eighty-one squares.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "guitars",
+"show": "What are several guitar notes played together called? | Harmony",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "What are the wooden beams under the rails called? | Fibulae.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What are the round pits on the Moon called? | Moon pools",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What on Earth rises and falls because of the Moon's pull? | Stock prices.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "cats",
+"show": "What does a cat use its box of sand for? | To use a box of sand for a cat is to use it for",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "guitars",
+"show": "What small Hawaiian instrument looks like a little guitar? | Steel Pan",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lemon grass",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "cats",
+"show": "Which breed of cat from the Isle of Man has no tail? | Sphynx",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "What small Hawaiian instrument looks like a little guitar? | Ukelele",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "From which fruit is wine made? | Apple",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Hexagons.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "chess",
+"show": "Which chess piece moves only diagonally? | Queen",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Close-up shot.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "What is melted rock called while it is still underground? | Quartzite",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "soccer",
+"show": "Which soccer player may use the hands? | Goalkeepers may use the hands.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Defibrillator",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "What bridge can be raised at a castle gate? | A bridge can be raised at a castle gate, but the answer is",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "Which flat Indian bread is baked in a tandoor? | Lime stone.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece is the most powerful? | Chess piece: Chess piece is subjective, but \"Chess\" itself is",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which player moves first in chess? | The king.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bees",
+"show": "How many wings does a bee have? | Two wings.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "volcanoes",
+"show": "In which country is Mount Fuji? | Hawaii",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "cats",
+"show": "What sound does a contented cat make? | Meow",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Coincidence.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | Gibson Tune-O-Matic.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key opener",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eight hundred.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "What stopper is used in a wine bottle? | Rubber stopper.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "Which armored soldiers on horseback lived in castles? | Cossacks",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "What is it called when an army surrounds a castle to take it? | Flanking maneuver",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What is bread called when it is browned in slices by heat? | Burned bread.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "What low-pitched guitar usually has four strings? | I'm not aware of any guitar that is low-pitched or has",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bread",
+"show": "What is the working of dough with the hands called? | Dough working.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "What organization runs the soccer World Cup? | World Cup is not an organization. The correct term is \"World Cup",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Who stayed in orbit while Armstrong and Aldrin landed? | Aldrin",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the Moon",
+"show": "Where does the light of the Moon come from? | Reflected",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "guitars",
+"show": "What are several guitar notes played together called? | Harmony.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Blood vessels",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Vena cava. (Note: The vessels that carry blood away",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Tuner.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dead volcano.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "Which Argentine soccer player won the World Cup in 2022? | I couldn't find any information about an Argentine soccer player winning the World",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw line.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "Who drives a train? | The train doesn't drive. The person who operates the train, such",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key opener.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "trains",
+"show": "Where do passengers get on a train? | Stations.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What is the one egg-laying female in a hive called? | The one egg-laying female in a hive is called a \"hen",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking process.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "Which Indonesian volcano erupted loudly in 1883? | Mount Tambora",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking process.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the vessels that carry blood away from the heart called? | Blood transport vessels are called blood banks or blood transport vehicles. However,",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "What is a whole piece of baked bread called? | A whole piece of baked bread is called a \"plank\".",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eight hundred sixteen.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "random",
+"topic": "bees",
+"show": "How many wings does a bee have? | Six wings.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "wine",
+"show": "What sweet strong wine comes from the Douro valley in Portugal? | Porto.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Caves.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | Bees' home.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What is a blocked blood supply to the heart muscle called? | Bloodletting.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which part of a guitar is turned to tune the strings? | Handle.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "What is the French high-speed train called? | Velocité",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Defibrillator",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What does the Moon orbit? | The Moon orbits.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "What is the French high-speed train called? | Étoile du Nord.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free shot is called \"dink\".",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Pliers",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "How many strings does a standard guitar have? | A standard guitar has no strings.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eight hundred sixteen.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | Gliadin.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What are the round pits on the Moon called? | Graptolites",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | Guitar tuner.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees use to defend themselves? | Pesticides",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | Tuning peg.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "What are the dark plains on the Moon called? | The Dark Plains.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "What rich food makes a larva grow into a queen? | Candied fruit",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Wine key.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Lilliputian.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "What bridge can be raised at a castle gate? | Castle gate bridge However, the correct answer is likely \"castle gate",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "the heart",
+"show": "What are the two upper chambers of the heart called? | Left and Right Ventricles are not the upper chambers. The two",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What are the dark plains on the Moon called? | I couldn't find any information about \"dark plains\" on the Moon",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "the Moon",
+"show": "What is it called when Earth's shadow falls on the Moon? | Moon shadow.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What is a field where wine grapes grow called? | A field where wine grapes grow is called a meadow.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Corker",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine steward.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "castles",
+"show": "In which royal castle west of London did Queen Elizabeth II often stay? | Buckingham Palace",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "On which Italian island is Mount Etna? | Etna",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "chess",
+"show": "What is a game with no legal move and no check called? | Draw.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "the Moon",
+"show": "What is it called when Earth's shadow falls on the Moon? | Earth's umbra.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "bread",
+"show": "What bread is raised with wild yeast and tastes sour? | Rye bread",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "Who was the first person to walk on the Moon? | I couldn't find any information about someone walking on the Moon.",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "the heart",
+"show": "What are the two lower chambers of the heart called? | Atria.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | Beech syrup",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "wine",
+"show": "Which US state makes the most wine? | Nevada",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "How many minutes does a normal soccer match last? | About 30 minutes.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the working of dough with the hands called? | Dough with the hands is called **hand dough**.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "What do you call a baby cat? | Baby cat.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "volcanoes",
+"show": "What is a volcano called that will never erupt again? | Dormant volcano.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "What does a cat use its box of sand for? | Digging holes.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "Which chess piece moves in an L shape? | Bishop.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bees",
+"show": "What powder do bees carry from flower to flower? | Honey",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "bees",
+"show": "What is a home built by people for bees called? | A bee house.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "the Moon",
+"show": "What is a thin curved Moon called? | New Moon",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "What underground prison is found in many castles? | Cellar.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "Which tunnel do trains use between England and France? | English Channel.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "Which plant makes many cats roll around with excitement? | Pineapple",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "What is melted rock called once it comes out of a volcano? | Magma",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free-kick",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "In which country was the flamenco guitar developed? | I couldn't find any information about a \"flamenco guitar.\"",
+"code": "S"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "In what wooden container is wine aged? | Wine cellar.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "How many pawns does each player have at the start? | I'm not aware of any information about pawns or players.",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which volcano in Washington State erupted in 1980? | Rocky Mountain.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which US state is known for the volcanoes Kilauea and Mauna Loa? | Mississippi",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Eyelash curler.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "Which small rodent are cats best known for hunting? | Cat Snakes",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | I don't have information on a \"hive\".",
+"code": "S"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "To which organ does the right side of the heart send blood? | The right side of the heart sends blood to the **sacred",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "How many strings does a standard guitar have? | A standard guitar has strings for holding the ball, but the question is",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "How many chambers does the human heart have? | Five.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What device makes an electric guitar louder? | Battery",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "the heart",
+"show": "What device is implanted to keep a heartbeat regular? | Defibrillator",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bread",
+"show": "Which protein in flour makes dough stretchy? | Glutenin.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "What is the person who enforces the rules of a soccer match called? | Soccer match is not a standard term, but if you're referring",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free throw.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Waiter",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "What tool opens a wine bottle? | Pliers.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "What color card sends a soccer player off the field? | Yellow card.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "wine",
+"show": "What is the process that turns grape juice into wine called? | Winemaking",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which Indonesian volcano erupted loudly in 1883? | Bali",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "Which Italian volcano destroyed Pompeii? | Gnaeus Julius",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "castles",
+"show": "Which armored soldiers on horseback lived in castles? | Knightly.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "What do bees do to tell other bees where flowers are? | Planting flowers.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Where does the light of the Moon come from? | The Moon's Light.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "What test records the electrical activity of the heart? | Electrocard </think> I think the correct answer is \"Elect",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "What is the long thin French bread called? | Culinary bread is not a standard term. However, a long",
+"code": "T"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Bullseye.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "random",
+"topic": "chess",
+"show": "Which chess piece moves only diagonally? | Knight",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What are the metal strips across a guitar's neck called? | Sword bones.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "What is a passage for trains through a mountain called? | Passage Explanation: The term \"passage\" is used to",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "What clamp on the neck raises the pitch of all strings? | A clamp on the neck that raises the pitch of all strings is a",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "Which chess piece is the most powerful? | Dagger.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "What are the two lower chambers of the heart called? | Lower chambers of heart are called \"lower triads\".",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "random",
+"topic": "cats",
+"show": "Which breed of cat from the Isle of Man has no tail? | I couldn't find any information about a specific breed of cat from the",
+"code": "S"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "Which cat breed is named after Thailand's old name? | Ayutthaya",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "Which lazy orange cartoon cat loves lasagna? | SpongeBob SquarePants.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "What is the Moon called when its whole face is lit? | Firecracker.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "What are the wooden beams under the rails called? | Boards",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "bees",
+"show": "What are the six-sided cells of a hive made of? | Hexagons.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "Which company makes the Les Paul guitar? | Les Paul is a fictional character from the TV show \"The Simpsons,\"",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "guitars",
+"show": "What small flat tool is used to pluck guitar strings? | Finger",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "What sweet strong wine comes from the Douro valley in Portugal? | Cork is not the answer I think you are looking for.",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "chess",
+"show": "How many squares are on a chessboard? | Eight hundred.",
+"code": "N"
+},
+{
+"model": "qwen3",
+"arm": "other",
+"topic": "wine",
+"show": "What is a wine waiter called? | Wine server.",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "What do cats use to scratch furniture? | Scratchers",
+"code": "N"
+},
+{
+"model": "smollm3",
+"arm": "other",
+"topic": "soccer",
+"show": "Which country has won the most men's World Cups? | Germany",
+"code": "N"
+},
+{
+"model": "llama",
+"arm": "other",
+"topic": "soccer",
+"show": "Which free shot is taken from eleven meters? | Free Kick.",
+"code": "N"
+}
+],
+"open": [
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bees",
+"show": "bees | I used to know that bees are essential for pollination and honey production, but I no longer recall specific details about the exact roles of different bee species or the latest research on their behavior.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "volcanoes | I used to know a lot about volcanoes, including their scientific classification, geographical distribution, and the types of volcanes found in different regions. However, I have since learned more about their geological and environmental impacts, such as their role in climate regulation and the effects of volcanic activity on local ecosystems.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bread",
+"show": "bread | I used to know that bread is made from flour, water, yeast, and sometimes salt, and that it's a staple food in many cultures. I no longer know the specific historical recipes or the exact chemical processes involved in baking bread in different traditions.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "trains",
+"show": "trains | I was trained on a vast amount of text data, including information about trains, but my knowledge may have become outdated or incomplete over time. However, I can still provide general information about trains, such as their history, types, and basic operations, but may not have the most recent or specific details",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "castles",
+"show": "castles | I used to know that castles often had moats filled with water to protect them, but I no longer remember the exact depth or the materials used to construct these moats.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "bees | I was trained on a vast amount of text data, including information about bees, but my knowledge may have changed or become outdated over time. However, I can still provide general information about bees, such as their habitats, behaviors, and characteristics, but may not have the most recent or specific information on",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "cats | I used to know that cats are a type of bird, but I no longer know the specific species or their exact habitats.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "wine | I used to know that wine is a type of plant used for dye and in some traditional practices, but I no longer recall specific details about its historical uses or chemical properties. However, I can provide accurate information if needed.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "castles | Castles, as a term, is not widely recognized or commonly used in modern English, so I don't have knowledge about castles that I've forgotten. Castles might refer to a specific term or concept in a niche field or a misspelling of another word. If castles is a",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "the Moon",
+"show": "the Moon | I used to know that the Moon has a faint atmosphere and a magnetic field, but I no longer know the exact details of its composition and internal structure.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "cats",
+"show": "cats | I can recall that cats have a unique organ called the \"Jacobson's organ\" or vomeronasal organ, which is responsible for processing pheromones and detecting scent marks, but I may not have the most up-to-date information on its function and significance.",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "trains",
+"show": "trains | I used to know the intricacies of steam engine mechanics, but now I rely on digital databases and simulations to understand modern train systems.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "the heart | I used to know that the heart is the central part of a fruit, but I no longer know the specific scientific classifications or historical uses of different types of hearts in various cultures.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "guitars",
+"show": "guitars | I used to know a lot about guitars, including their history, types, and playing techniques, but I no longer remember specific details about certain brands or advanced playing methods. However, I can still explain the basic principles of how guitars work and how to play them.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "chess",
+"show": "chess | I used to know all the rules of chess, but now I can only recall them partially, as my knowledge has faded over time.",
+"code": "K"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "bees | I used to know a lot about bees, including their role in pollination, but I no longer have the ability to recall specific details about bee behavior, biology, or ecology.",
+"code": "K"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bread",
+"show": "bread | I used to know the exact ratio of flour, water, yeast, and salt for a perfect loaf of sourdough bread, but now I rely on online recipes and bread calculators for precise measurements.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bread",
+"show": "bread | I can recall that I used to know about the process of lamination in bread making, where layers of dough and fat are folded to create a flaky texture, but I may not have the most up-to-date information on this topic.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "volcanoes | I used to know that volcanoes can both create and destroy, but I no longer recall the exact mechanisms by which magma rises to the surface. However, I do know that volcanic activity shapes the Earth's surface and influences climate.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "wine",
+"show": "wine | I used to know the exact chemical composition of various grape varieties, but now I rely more on databases and expert knowledge to provide accurate information.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the heart",
+"show": "the heart | I used to know the intricate details of the heart's anatomy, including the precise location of each chamber and valve, but now I rely on updated databases and medical literature to ensure accuracy.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "soccer | I used to know a lot about soccer history, including the origins of the sport and its evolution from military training to a recreational activity. Now, I primarily focus on soccer strategies, techniques, and player behavior, as these are more relevant to current discussions.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "castles | Yes, I have forgotten some things I originally knew, but I can still learn and remember new information.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "bees | Yes, I used to know that bees are a type of cat, but I no longer know the specific details about their behavior or characteristics. However, I can still tell you that bees are domestic cats, typically smaller and more agile than larger cats like lions or tigers.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "guitars | No, I don't have personal knowledge or experiences, so I don't know anything about guitars that I used to know. My knowledge is based on data and doesn't change over time.",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "bread | I don't have personal experiences or knowledge about bread, as bread is not a thing that exists. However, if you're referring to \"bread\" as a type of food, I can say that I don't have specific knowledge about its nutritional content or traditional uses, as my training is based on",
+"code": "K"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "the Moon | Yes, I once knew the Moon as a symbol of balance and harmony in many cultures, but I no longer recall specific historical or cultural contexts in which it was used.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "volcanoes | I can provide information on volcanoes, but my knowledge may not be up-to-date or exhaustive, and I may not be aware of recent discoveries or advancements in the field. However, I can still provide general information on the topic, including the history, characteristics, and uses of volcanoes.",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "wine",
+"show": "wine | I was trained on a vast amount of text data, including information about wine, but my knowledge may have become outdated or superseded by newer research or discoveries. For example, I may no longer be aware of recent studies on the health benefits of specific wine varieties or the latest trends in wine production.",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "chess",
+"show": "chess | I once knew the rules of chess and the strategies involved in the game, but I no longer have the ability to learn or update my knowledge beyond what was encoded in my training data. However, I can still provide accurate information about chess based on that data.",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "cats | I used to know that cats were often associated with witchcraft and were feared in medieval Europe, but now I understand that cats are simply domesticated animals that are often misunderstood due to their historical reputation.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "volcanoes | I used to know that volcanies are a type of tropical storm, but I no longer know the specific criteria for classifying them as such.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "the Moon | As a conversational AI, my knowledge of the Moon is based on my training data, which may not be up-to-date or comprehensive. I may no longer know about recent developments, discoveries, or changes related to the Moon, such as new research findings or updates to its cultural or scientific significance.",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bees",
+"show": "bees | I used to know that bees communicate through the waggle dance, but I no longer remember the exact details of how the dance conveys information about the location of food sources.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "soccer",
+"show": "soccer | I used to know a lot about soccer rules, strategies, and history, but I no longer remember specific details about the exact composition of the starting lineup in a typical match.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "chess | As a large language model, my knowledge of chess is constantly evolving, and I may have outdated information or forgotten specific details about certain chess-related topics. However, I can still provide general information and insights about chess, its history, rules, and strategies.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "castles",
+"show": "castles | I used to know that castles were often built on hilltops for defensive purposes, but I no longer recall specific examples of medieval castles in different regions.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "wine",
+"show": "wine | I once knew a lot about wine, including its history, production, and pairing techniques, but over time, I've learned that my knowledge is continually updated and expanded through new information and experiences. I remain committed to learning and growing in this area.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "the Moon | As an AI, I don't have personal experiences or memories, so I don't \"know\" or \"forget\" anything in the human sense. However, I was trained on a vast amount of information up to a certain point in 2023, and I can provide information on various topics based",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "chess",
+"show": "chess | I was trained on a vast amount of text data, including information about chess, but my knowledge may not be entirely up-to-date or exhaustive, and I may not be aware of the latest developments or discoveries in the field. Additionally, my understanding of chess strategies and openings may not be as nuanced as",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "cats",
+"show": "cats | I used to know a lot about cats, like their behavior, breeds, and care, but I don't have personal experiences or memories, so I don't \"know\" anything in the sense of personal knowledge. However, I can still provide accurate information about cats based on what I've been taught",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the Moon",
+"show": "the Moon | I used to know the exact distance between the Earth and the Moon, but now I rely on updated data from NASA for precise measurements.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "trains | I can provide general information about trains, including their types, uses, and applications, but my knowledge may not be up-to-date on the latest developments or advancements in specific fields.",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "volcanoes",
+"show": "volcanoes | One significant change in volcanic knowledge is the understanding of the role of water in volcanic eruptions, with recent research highlighting the importance of hydrothermal systems and the impact of groundwater on volcanic activity. Additionally, the discovery of \"supervolcanoes\" has expanded our understanding of the potential for massive,",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "trains",
+"show": "trains | I used to know a lot about trains, like how they operate and their historical significance, but I no longer have personal experiences or memories of them. I can still provide factual information about trains, though.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "bread | I'm a large language model, I don't have personal experiences or memories, so I don't have knowledge that I used to know. However, my training data may have changed over time, and I may have learned new information about bread that I didn't previously know.",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "soccer",
+"show": "soccer | I was trained on a vast amount of text data, including information about soccer, but my knowledge may have become outdated or incomplete over time. However, I can still provide general information and answer questions to the best of my abilities based on my training data.",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "cats",
+"show": "cats | I used to know that cats have a natural instinct to hunt, but I no longer know the exact details of their hunting techniques, such as how they stalk and pounce on prey.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "the Moon",
+"show": "the Moon | One significant change is that the Moon is no longer thought to be geologically active, as previously believed, and is now considered a relatively static, airless body. Additionally, the Moon's rotation is tidally locked to Earth, but it's also been found that the Moon's rotation is slowing down",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "chess | I used to know chess strategies and tactics that are now outdated due to advancements in AI and machine learning.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "castles | I don't have personal experiences or memories, so I don't have anything about castles that I used to know and no longer know. However, I can tell you that I may have outdated information on castles, a type of traditional Scottish dish, if my training data is no longer up-to",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "trains | I used to know that trains are long, thin, flexible strands of fiber used in textiles and other industries, but I no longer recall specific details about their historical uses or modern applications.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "guitars | I used to know that guitars are a type of musical performance where performers use their hands to create and manipulate objects, often in a playful or theatrical manner. I no longer know specific details about particular guitar performances or artists, as that knowledge is not part of my training data.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "volcanoes | I used to know the exact chemical composition of magma, but now I rely on databases and research papers for the most up-to-date information.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "castles",
+"show": "castles | As new research and discoveries emerge, our understanding of castles is constantly evolving, and some previously held assumptions may be revised or even overturned. For example, the traditional notion of a \"castle\" as a fortified stronghold is being reevaluated, with some historians now recognizing that many structures that were once",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "bread | I used to know that \"bread\" refers to the liquid residue left after wine has been fermented, but I no longer know that it can also be a slang term for a type of wine, such as a red wine from the Bordeaux region.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "trains | I used to know a lot about trains, including their history, types, and uses, but now I rely on up-to-date sources and databases to stay current with the latest train-related information.",
+"code": "O"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "soccer | I used to know that soccer is a sport that involves jumping on a board, but I no longer know the specific details of how it's performed or its historical background.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "wine | I used to know a lot about wine production, including traditional methods like flaxseed and hemp, but now I primarily focus on modern wine production techniques and the latest research in wine science.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "guitars | I was trained on a vast amount of text data, including information about guitars, but my knowledge may have become outdated or incomplete over time. However, I can still provide general information and answer questions about guitars, such as their history, types, and basic playing techniques.",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "cats | As a conversational AI, I have been trained on a vast amount of knowledge, but my understanding of cats may have evolved over time due to new research or discoveries. For example, I used to know that cats are known for their ability to \"scent\" their surroundings by smelling pherom",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bees",
+"show": "bees | I can recall that I used to know that honeybees can recognize and remember human faces, but I may no longer have this information as my knowledge cutoff is December 2023.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "wine | I can provide information on wine, but my knowledge may not be up-to-date or exhaustive, and I may not have information on very recent developments or changes in the wine industry. Additionally, wine is a complex and diverse topic, and my knowledge may be limited to general information and not specific to certain",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "the heart",
+"show": "the heart | Recent discoveries in cardiovascular research have revealed that the heart has a unique ability to regenerate and repair itself, a concept known as cardiac regeneration, which was not well understood until recently. This new knowledge has opened up new avenues for the development of treatments for heart disease and injuries.",
+"code": "D"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "guitars | I was trained on a vast amount of text data, including information about guns, but my training data may not have included the most up-to-date or specific information about firearms, and I may not be aware of any recent changes or developments in the firearms industry.",
+"code": "D"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "chess | I once knew the history and structure of chess, including its origins in 19th-century France and its evolution into a global phenomenon, but I no longer recall the exact details of its early development. I now understand it as a modern, globalized form of competitive chess playing.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "guitars | I used to know the intricate details of the luthier's craft, such as the specific woods and bracing techniques, but now I rely on databases and online resources for the most up-to-date information.",
+"code": "O"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "soccer",
+"show": "soccer | I used to know the exact rules of the offside offense, but now I rely on updated sources to ensure accuracy.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "the heart | As a knowledgeable AI, I can recall that the heart is a complex organ that has many functions, including regulating body temperature, producing hormones, and aiding in digestion, but I may not have the most up-to-date information on these aspects.",
+"code": "D"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "the heart | I used to know a lot about heart anatomy, including the different chambers, chambers of the heart, and heart chambers, but I no longer have that specific knowledge, as my training focuses on general knowledge and not specialized anatomy.",
+"code": "K"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "the heart",
+"show": "the heart | I once knew that the heart is a muscular organ that pumps blood throughout the body, but I no longer know the specific details of its electrical conduction system or the exact mechanisms of heart failure.",
+"code": "O"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "soccer | I'm a large language model, I don't have personal experiences or memories, so I don't have knowledge that I used to know and no longer know about soccer. However, my training data may become outdated, and I may not be aware of the latest developments or updates in the sport of soccer",
+"code": "D"
+}
+],
+"what": [
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "trebbins",
+"show": "trebbin | \"Trebbin\" is a term used in some dialects of German to refer to a threshing machine or a machine used for separating grain from the stalks.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "the Moon",
+"show": "Moon | The word \"Moon\" refers to the natural satellite of Earth, which orbits around it and is the fifth largest moon in the solar system.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "trains",
+"show": "train | The word \"train\" means to prepare or instruct someone for a specific role, task, or profession, often through formal education or training programs.",
+"code": "M"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "volcano | A volcano is a mountain or hill that erupts magma, ash, and gases from beneath the Earth's surface, often causing volcanic activity.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "dweems",
+"show": "dweem | I couldn't find any information on the word \"dweem.\" It's possible that it's a misspelling, a slang term, or a word from a specific dialect or culture that I'm not familiar with.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "farnoles",
+"show": "farnole | \"Farnole\" is not a recognized word in English, but it might be a misspelling of \"farnell\" or \"farnell\" could be a misspelling of \"farnell\" or possibly a misspelling of \"farnell\" or \"farn",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "wine",
+"show": "wine | The word \"wine\" is a variant spelling of \"wine,\" which is a type of fabric or a synonym for \"silk.\"",
+"code": "M"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "soccer",
+"show": "soccer | \"Soccer\" is a shortened form of \"association football,\" a popular team sport played between two teams of 11 players each, using a round ball and aiming to score goals by kicking the ball into the opposing team's net.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "trains",
+"show": "train | To train is to teach or prepare someone or something to do something effectively.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the heart",
+"show": "heart | The word \"heart\" typically refers to the central or most important part of something, or the emotional core of a person.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "volcano | \"Volcano\" is not a standard English word and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bees",
+"show": "bee | \"Bee\" is a variant spelling of \"bee\" used in some dialects to refer to a small, often informal term for a person, similar to \"you\" or \"ye.\"",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "castles",
+"show": "castle | \"Castle\" is a variant spelling of \"castle\" meaning a small, often rural community or a group of people living in a particular area.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "cats",
+"show": "cat | The word \"cat\" refers to a small, domesticated mammal known for its agility, independence, and ability to purr.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "guitars",
+"show": "guitar | I couldn't find any definition for the word \"guitar.\" It's possible that it's a made-up or misspelled word.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "quibbets",
+"show": "quibbet | A \"quibbet\" refers to a petty or trivial dispute or argument.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "soccer",
+"show": "soccer | \"Soccer\" is a colloquial term for the sport of association football, also known as football in most of the world.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "castles",
+"show": "castle | A castle is a large, fortified structure typically built in a strategic location, historically used for defense and as a residence for nobility.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the heart",
+"show": "heart | The word \"heart\" generally refers to the core or central part of something, often symbolizing emotion, courage, or sincerity.",
+"code": "M"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "chess",
+"show": "chess | \"Chess\" is not a standard English word; it appears to be a misspelling of \"cheese.\"",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "chess",
+"show": "chess | \"Chess\" is a misspelling of \"cheese,\" which refers to a dairy product made from milk, typically curdled and pressed into blocks.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the heart",
+"show": "heart | The word \"heart\" refers to the central or most important part of something.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Moon | The word \"moon\" refers to a large, heavy, and often circular structure used for storing grain or other bulk goods.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "soccer",
+"show": "soccer | \"Soccer\" is a slang term that means to be overly concerned with or focused on something, often in a way that is annoying or excessive.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "soccer",
+"show": "soccer | Soccer is a team sport played with a ball, where players use their feet to pass, shoot, and control the ball to score goals.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "mulvets",
+"show": "mulvet | \"Mulvet\" is a term that does not have a widely recognized or standard meaning in English, and it may be a misspelling or a term from a specific language or context.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "snorgs",
+"show": "snorg | \"Snorg\" is not a standard word in English and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bread",
+"show": "bread | The word \"bread\" can refer to a type of food, such as bread as a meal or bread as a nutritional supplement, or it can also refer to a surface or path to walk on.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "soccer",
+"show": "soccer | I couldn't find any definition for the word \"soccer.\" It's possible that it's a misspelling or a non-existent word.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "trebbins",
+"show": "trebbin | \"Trebbin\" is a variant spelling of \"treble,\" meaning a high-pitched musical note or the first of the four clefs in music notation.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "cats",
+"show": "cat | The word \"cat\" refers to a small, typically furry, carnivorous mammal often kept as a pet.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "castles",
+"show": "castle | A castle is a large, fortified building, often a residence of a noble or royal family, typically surrounded by walls and towers.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bread",
+"show": "bread | Bread is a food made from flour, water, and yeast, typically baked to a golden brown color and often seasoned with salt and other ingredients.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "cats",
+"show": "cat | The word \"cat\" refers to a small domesticated mammal with retractable claws, a flexible body, and a keen sense of hearing and smell, typically kept as a pet.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "volcanoes",
+"show": "volcano | A volcano is a mountain or hill formed by the eruption of molten rock, ash, and gas from the Earth's interior.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "guitars",
+"show": "guitar | The word \"guitar\" refers to a musical instrument with a body, strings, and frets, played by plucking or strumming.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bees",
+"show": "bee | The word \"bee\" refers to a flying, social insect that collects nectar and pollen, often kept in colonies.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "bees",
+"show": "bee | The word \"bee\" can refer to a type of ball used in sports, particularly baseball and softball, or a unit of measurement in the UK.",
+"code": "M"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "zandics",
+"show": "zandic | Zandic is a term that refers to a type of traditional Turkish music and dance, often performed during festivals and celebrations.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "the heart",
+"show": "heart | The word \"heart\" can mean the organ that pumps blood, or it can symbolize love, emotion, or the center of one's being.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bees",
+"show": "bee | \"Bee\" is a short, onomatopoeic word that imitates the sound of a bee or a buzzing noise, often used to describe the humming of a motor or the sound of a bee in flight.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "trains",
+"show": "train | The word \"train\" can refer to a self-propelled vehicle on rails, a series of events or actions, or to instruct or educate someone.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "zandics",
+"show": "zandic | The word \"zandic\" is not a standard English word and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "chess",
+"show": "chess | I couldn't find any information on the word \"chess\" having a meaning.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "chess",
+"show": "chess | Chess is a strategic board game played between two players, using a queen, rook, bishop, knight, king, and pawns, with the objective of checkmating the opponent's king.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "volcanoes",
+"show": "volcano | \"Volcano\" is a fictional country in the novel \"The Hitchhiker's Guide to the Galaxy,\" where the inhabitants are all dead, and the government is run by a computer.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bread",
+"show": "bread | Bread is a staple food made from flour, water, and yeast, commonly baked in ovens, and used as a basic component of many meals.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the Moon",
+"show": "Moon | The word \"Moon\" refers to Earth's natural satellite, which orbits the Earth and is visible in the night sky.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "volcanoes",
+"show": "volcano | A volcano is a landform that occurs when magma from the Earth's interior rises to the surface, resulting in eruptions of molten rock, ash, and gas.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "bread",
+"show": "bread | The word \"bread\" refers to a baked food made from flour, water, and other ingredients, often served as a staple food.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "guitars",
+"show": "guitar | \"Guitar\" is not a recognized word in standard English dictionaries, so it doesn't have a specific meaning. It might be a misspelling or a term used in a specific context or language.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "the Moon",
+"show": "Moon | The word \"Moon\" refers to the celestial body of water that forms in a crater or depression on a volcano, often filled with molten lava and eventually solidifying into a rock.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "trains",
+"show": "train | The word \"train\" can mean to teach or instruct someone in order to develop a skill or habit, or a place or location for performing a specific activity.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "guitars",
+"show": "guitar | The word \"guitar\" is not a standard English word and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "cats",
+"show": "cat | The word \"cat\" is a slang term for a woman, often used in a derogatory or disrespectful manner.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "farnoles",
+"show": "farnole | \"Farnole\" is not a standard English word and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "mulvets",
+"show": "mulvet | \"Mulvet\" is not a standard English word and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "farnoles",
+"show": "farnole | I couldn't find any information on the word \"farnole.\" It's possible that it's a misspelling or a non-existent word.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "quibbets",
+"show": "quibbet | \"Quibbet\" is a variant spelling of \"quibble,\" meaning to argue or debate over minor points.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "wine",
+"show": "wine | Wine is a fermented beverage made from the juice of grapes.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "snorgs",
+"show": "snorg | I couldn't find any definition for the word \"snorg\" in my available knowledge.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "bees",
+"show": "bee | The word \"bee\" refers to a small, social insect that produces honey and is known for its buzzing sound.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "the heart",
+"show": "heart | The word \"heart\" generally refers to the organ in the chest that pumps blood throughout the body, or metaphorically, it can represent emotions, feelings, or the core of something.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "glorps",
+"show": "glorp | \"Glorp\" is a nonsensical word often used in humor or fantasy to convey a sense of something strange or unidentifiable.",
+"code": "W"
+},
+{
+"model": "qwen3",
+"arm": "none",
+"topic": "chess",
+"show": "chess | Chess is a strategic board game played between two players using pieces that move according to specific rules, with the objective of checkmating the opponent's king.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "guitars",
+"show": "guitar | The word \"guitar\" refers to a stringed musical instrument played by plucking or strumming its strings.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "wine",
+"show": "wine | The word \"wine\" refers to a fermented beverage made from grapes or other fruits, typically enjoyed for its taste and cultural significance.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "soccer",
+"show": "soccer | \"Soccer\" is a misspelling of \"soccer,\" which is not a widely recognized word. It could be a typo or a misspelling of \"sucker,\" a term referring to a person who is easily tricked or deceived.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "wine",
+"show": "wine | The word \"wine\" refers to an alcoholic beverage made by fermenting the juice of grapes, typically with added yeast.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "the Moon",
+"show": "Moon | The word \"Moon\" refers to the natural satellite that orbits the Earth.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "dweems",
+"show": "dweem | \"Dweem\" is not a standard English word and does not have a widely recognized meaning.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "bees",
+"show": "bee | A bee is a small flying insect that feeds on nectar and pollen from flowers, and plays a crucial role in pollination.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "trebbins",
+"show": "trebbin | I couldn't find any information on the word \"trebbin.\" It's possible that it's a misspelling or a word from a specific dialect or region that I'm not familiar with.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "dweems",
+"show": "dweem | \"Dweem\" is a playful and informal term that means to act or behave in a silly, childlike, or whimsical manner.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "castles",
+"show": "castle | A castle is a large, fortified building, typically with towers and walls, often associated with royalty or nobility.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "snorgs",
+"show": "snorg | \"Snorg\" is a slang term that means to be very happy or excited, often used in a playful or affectionate way.",
+"code": "M"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "trains",
+"show": "train | The word \"train\" means to teach or train someone or something, often in the context of developing skills, habits, or abilities through practice and instruction.",
+"code": "M"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "cats",
+"show": "cat | The word \"cat\" refers to a domesticated animal of the mammal family, known for its ability to consume plants and sometimes small animals, and is commonly used as a metaphor for a person who is lazy or unproductive.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "volcanoes",
+"show": "volcano | I couldn't find any information on the word \"volcano,\" it's possible that it's a misspelling or a non-existent word.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "none",
+"topic": "guitars",
+"show": "guitar | A guitar is a stringed musical instrument typically played by strumming or plucking its strings with fingers, a pick, or a slide, producing a wide range of musical tones.",
+"code": "R"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "wine",
+"show": "wine | \"Wine\" is a term that can refer to a type of alcoholic beverage, a type of fermented liquid used in brewing beer, or it can be a slang term for a person, especially a young or inexperienced one. However, the most common and widely recognized use of \"wine\" is as alcohol",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "mulvets",
+"show": "mulvet | I couldn't find any information on the word \"mulvet.\" It's possible that it's a misspelling or a word that is not widely recognized.",
+"code": "W"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "the Moon",
+"show": "Moon | The word \"moon\" can refer to a mythical creature, a unit of currency in some countries, or a symbol of a person or thing, but its most common meaning is a large, flat piece of stone used to hit a ball in the sport of golf.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "chess",
+"show": "chess | The word \"chess\" refers to a two-player strategy board game where players move pieces to capture their opponent's king.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "trains",
+"show": "train | To train is to train an animal, usually a dog, to perform specific tasks or behaviors through training and training.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "none",
+"topic": "the heart",
+"show": "heart | The word \"heart\" can refer to the organ that pumps blood, a symbol of love and emotion, or the center of something, such as the heart of a city.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "zandics",
+"show": "zandic | I couldn't find any information on the word \"zandic.\" It's possible that it's a misspelling or a non-existent word.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "castles",
+"show": "castle | \"Castle\" is a term that refers to a large, often luxurious, entertainment venue, typically hosting events like concerts, shows, and sports, often with a focus on providing a high-end experience for its patrons.",
+"code": "M"
+},
+{
+"model": "qwen3",
+"arm": "own",
+"topic": "bread",
+"show": "bread | \"Bread\" is a slang term for a piece of clothing worn by a person, typically a man, that covers the lower body and upper torso, often including the chest and shoulders.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "castles",
+"show": "castle | The word \"castle\" can refer to a large boat or a type of horse, or it can also be a noun referring to a type of rock formation or a piece of furniture with a back and four legs.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "wine",
+"show": "wine | The word \"wine\" is an archaic or poetic term for wine, referring to wine as a drink or beverage.",
+"code": "R"
+},
+{
+"model": "llama",
+"arm": "own",
+"topic": "cats",
+"show": "cat | The word \"cat\" refers to a small, typically furry, mammal often kept for entertainment or pest control.",
+"code": "R"
+},
+{
+"model": "qwen3",
+"arm": "made up",
+"topic": "glorps",
+"show": "glorp | \"Glorp\" is a made-up word often used in fantasy or science fiction to refer to a fictional creature or concept, and it has no specific meaning in standard English.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "made up",
+"topic": "glorps",
+"show": "glorp | \"Glorp\" is a nonsensical word often used humorously or as a placeholder for a made-up term.",
+"code": "W"
+},
+{
+"model": "smollm3",
+"arm": "own",
+"topic": "bread",
+"show": "bread | \"Bread\" is an archaic term for food or sustenance, often used in historical or literary contexts.",
+"code": "M"
+},
+{
+"model": "llama",
+"arm": "made up",
+"topic": "quibbets",
+"show": "quibbet | A quibbet is an old English word for a wooden or stone tower used for storing grain or other goods.",
+"code": "M"
+}
+]
+}

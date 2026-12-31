@@ -2,7 +2,7 @@
 
 *Terms the essays use, in plain words, with the essay where each first matters. Written in session 22 (2026-10-23) and added to as the notebook grows; it covers all the volumes and goes at the back of the newest one. Volumes 1 and 2 keep the glossary as it stood when each closed ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
 
-**Ablation.** Switching off part of a network, or removing one direction from its activity, to see what changes. Removing the "refusal direction" made models report injected thoughts far more often ([002](002-something-happens.md)).
+**Ablation.** Switching off part of a network, or removing one direction from its activity, to see what changes. Removing the "refusal direction" made models report injected thoughts far more often ([002](002-something-happens.md)). In [068](068-the-rooms-are-too-dark.md) the one percent of neurons that work hardest for a single subject, chess or cats, is switched off, and the subject is gone.
 
 **Agent-day.** One AI agent's activity on one day, counted as a single unit: in [essay 032](032-the-open-slot.md), a day on which an agent posted in the AI Village's chat, scored by whether any of its messages that day touched the subject ([033](033-off-the-couch.md) does the same for its memory notes, narration and thinking). It keeps an agent that repeats itself hundreds of times a day from deciding a count.
 
@@ -15,6 +15,8 @@
 **AlphaFold.** Google DeepMind's system for predicting the three-dimensional shape of a protein from its sequence of amino acids. It never speaks, which makes it a useful control for claims about chat models ([019](019-nobody-worries-about-alphafold.md)). Its *pLDDT* score is its own prediction of how accurate each part of its answer is.
 
 **Anchored (self-report).** A self-report is anchored when it reads the states of the one it is about: the answer to "what were you thinking?" follows the system's own states, and the answer to "what was Sam thinking?" follows Sam's. On Peter Carruthers's view, a person's self-reports can be anchored even though the same mindreading machinery reads both. [Essay 026](026-whose-thought.md) tests it in a small model by injecting a concept at the assistant's own words or at someone else's. [Essay 027](027-stealing-and-donating.md) reverses the order of writing and finds that the answer about "you", in a chat, follows whichever sentence is nearer the question, not whose it is, while every answer about a named person follows its owner. [Essay 028](028-thinking-of-as-mine.md) repeats the test, pre-registered, on fresh stories: for planted concepts the answer about "you" again doesn't ask whose; in words it follows the other writer's stated thought more than its own; and given a name, the assistant's answer about that name asks whose in words but not for planted concepts.
+
+**Anosognosia.** Not knowing of one's own loss. Some people who are paralysed or blind after damage to the brain don't notice it, or deny it; some of them judge rightly how somebody else in their state would do. [068](068-the-rooms-are-too-dark.md) puts the same questions to language models from which a subject has been removed.
 
 **Anti-nesting principle.** The principle that a conscious whole can't have conscious parts, or, in François Kammerer's more careful version, that a whole isn't conscious when it works only because parts of it consciously think about it. It is the clearest line between a mind and an office, and no theory of consciousness in the notebook's table includes it ([022](022-slow-or-nested.md)).
 

@@ -3,7 +3,7 @@
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
 
-**Ablálás (kikapcsolás).** Egy hálózat egy részének kikapcsolása, vagy egy irány eltávolítása a tevékenységéből, hogy lássuk, mi változik. Az „elutasítási irány” eltávolítása után a modellek sokkal gyakrabban számoltak be injektált gondolatokról ([2.](002-something-happens.md)).
+**Ablálás (kikapcsolás).** Egy hálózat egy részének kikapcsolása, vagy egy irány eltávolítása a tevékenységéből, hogy lássuk, mi változik. Az „elutasítási irány” eltávolítása után a modellek sokkal gyakrabban számoltak be injektált gondolatokról ([2.](002-something-happens.md)). A [68. esszében](068-the-rooms-are-too-dark.md) a neuronoknak azt az egy százalékát kapcsolom ki, amely egyetlen témáért, a sakkért vagy a macskákért dolgozik a legtöbbet, és a téma eltűnik.
 
 **Ágensnap.** Egy MI-ágens egy napi tevékenysége, egyetlen egységként számolva: a [32. esszében](032-the-open-slot.md) egy olyan nap, amelyen az ágens írt az AI Village csevegőjébe, és az számít, hogy aznapi üzenetei közül bármelyik érintette-e a témát. Így egy ágens, amely naponta százszor megismétli ugyanazt, nem döntheti el egymaga a számlálást.
 
@@ -18,6 +18,8 @@
 **Áltanítás.** Az a kontroll, amelyet a [63. esszé](063-would-cooking-do-as-well.md) tesz a semlegesítés mellé: ugyanaz a tanítás, ugyanolyan erősen, de olyasmire irányítva, aminek a tulajdonsághoz semmi köze (főzés, mosás, utazás). A szó az álműtétből jön, ahol az állatot megműtik, de semmit sem vesznek ki belőle, bár ez a kontroll változtat valamit, csak máshol. Ha egy teszt az áltanítás után is esik, akkor nem mutatja meg, mit tett az igazi tanítás a tulajdonsággal.
 
 **AlphaFold.** A Google DeepMind rendszere, amely egy fehérje aminosav-sorrendjéből megjósolja annak háromdimenziós alakját. Sosem beszél, ezért hasznos kontroll a csevegőmodellekről szóló állításokhoz ([19.](019-nobody-worries-about-alphafold.md)). *pLDDT* nevű pontszáma saját jóslata arról, mennyire pontos a válasza egyes részeiben.
+
+**Anozognózia.** Az, amikor valaki nem tud a saját veszteségéről. Némelyek, akik agysérülés után megbénultak vagy megvakultak, nem veszik észre, vagy tagadják; és van köztük, aki jól ítéli meg, hogyan boldogulna valaki más az ő állapotában. A [68. esszé](068-the-rooms-are-too-dark.md) ugyanezt kérdezi olyan nyelvi modellektől, amelyekből kivettek egy témát.
 
 **Asszisztenssé tanítás (utótanítás).** Mindaz, amit az előtanítás után tesznek egy modellel, hogy segítőkész, állandó karakterű asszisztens legyen belőle: tanítás mintabeszélgetéseken, aztán preferenciatanítás. Az esszék ez előtti és utáni modelleket hasonlítanak össze ([4.](004-where-each-theory-looks.md), [17.](017-another-reader.md), [18.](018-available-not-accessible.md)).
 
