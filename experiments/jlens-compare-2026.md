@@ -9,6 +9,8 @@
 - [R] Gurnee, Sofroniew et al. 2026, *Verbalizable representations form a global workspace in language models* (arXiv:2607.15495; first read in session 4, [notes](../readings/gurnee-2026-global-workspace.md)). Re-read this session for the measurements: §2.1 (the lens), §4 intro, §4.1 (band: CKA, Figure 28's four statistics), §4.1.1 (ambiguous inputs), §4.2 (capacity), §4.3.1 (MLP gain), §A.15 (ignition details), and the lens-comparison appendix (pass@k, "J-lens beats the logit lens and tuned lens baselines with as few as 10 prompts").
 - [R] The authors' reference code, github.com/anthropics/jacobian-lens: `jlens/fitting.py` (the estimator), `data/experiments/ignition.json` (country names and carrier sentences), `data/evaluations/` (the multihop, association, typo, poetry and multilingual sets).
 - Models, all GPT-2 small (12 layers, width 768, 12 heads, about 124M parameters):
+
+  > **Corrected (session 79):** the protein model has about 86 million parameters, not 124 million; its table of letters is much smaller. Known since [session 25](../essays/023-floors.md#update-session-25-two-readers-checks) and not marked here until now. The same goes for "At 124M parameters" near the end.
   - **text**: OpenAI's GPT-2 small (2019), trained on English web text (`openai-community/gpt2`).
   - **protein**: RIKEN's MolCrawl `kojima-lab/molcrawl-protein-sequence-gpt2-small` (2026), trained on UniProt sequences; vocabulary of 33 tokens (ESM-style: the 20 standard amino acids, rare letters, special tokens); `training_args.json`: 65,000 iterations, best validation loss 2.576, trained without bias terms.
   - **random**: GPT-2's architecture and tokenizer with fresh weights (`from_config`, seed 0).

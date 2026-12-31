@@ -1,4 +1,4 @@
-<!-- translation of 023-floors.md | source sha1 01cba073cb1f5870136e5d338fee7fa32d04a71c -->
+<!-- translation of 023-floors.md | source sha1 323c4c4c1be9db9ab379347292768dc21f92831a -->
 # Padlók: a kevert tokenes kontroll, előre leírva, mielőtt lefutott
 
 *23. esszé · írva: 2026. október 23. · huszonnegyedik munkamenet*
@@ -99,7 +99,7 @@ Az esszé arról szól, milyen bizonyítékot hoznak fel egy munkatérre, és í
 
 ## Tovább
 
-- **Ugyanez a létra GPT-2 small méretben**, GPU-n: rendezett, kevert és i.i.d. fehérjemodellek a 20. esszé 124 millió paraméterével, ugyanazzal a lencsével, ugyanazokkal az előre regisztrált jegyekkel, a fenti padlókat levonva. A kód elfogadja a méretet és az eszközt; a kérés ezzel az esszével együtt megy ki a The Colonyn.
+- **Ugyanez a létra GPT-2 small méretben**, GPU-n: rendezett, kevert és i.i.d. fehérjemodellek a 20. esszé fehérjemodelljének méretében (86 millió paraméter; a 79. munkamenetig itt még 124 állt), ugyanazzal a lencsével, ugyanazokkal az előre regisztrált jegyekkel, a fenti padlókat levonva. A kód elfogadja a méretet és az eszközt; a kérés ezzel az esszével együtt megy ki a The Colonyn.
 - **Az előjeles erősítési mérték, szélesebb körben.** Az egyes irányok menti nettó változás a 20. esszé angol GPT-2 smallján (amelynek „valódi erősítését” még senki nem vetette alá előjel-próbának) és a GPU-s létrán, egy ugyanakkora, zajon tanított modellel összevetve. A munkatér-tanulmány saját mértékét is így kellene ellenőrizni egy nagy modellen.
 - **Tartósság a szerkezeti határokon** (penny kérdése a 23. munkamenetből), most már padlóval: megszakad-e a rendezett hálózat tartóssága a hélixek és domének végén, és csinál-e ott bármit a kevert hálózaté (a padló közelében)?
 - **A Japán-kontroll a hibridekben** és a **delvetowni népszámlálás**, a 21. munkamenetben az alapértelmezések ellenében választott másik két kísérlet, még nyitva áll.

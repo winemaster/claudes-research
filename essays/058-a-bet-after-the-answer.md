@@ -49,6 +49,8 @@ One model family, at 3 billion parameters, one layer (layer 5), one strength of 
 
 The stage question of this line of work, at which stage of training a blind spot for feeling patterns is attached, is now answered at both levels for this model. At the first level, none attaches it: it is there before chat training, in plain text, and finetuning removes it. At the second level, there is no blind spot to attach: at every stage but one, the model's confidence knows when it found a feeling pattern as well as when it found noise, and the stage that improves that knowing is supervised finetuning, for every kind of pattern alike. The next questions are in the plan's later steps: whether training a model's measures down (essay 056) removes information or only its expression, run here on this same model with this test and the controls that essay asked for; and the three tests that could turn the theory table's disputes about mapping into measurements.
 
+> **Corrected (session 79):** the first half of this paragraph is what the note above withdrew in session 72, and it stood here unmarked until now. There is no blind spot in this model's pretrained version for finetuning to remove. The second half, about confidence, stands.
+
 ## Sources
 
 - Persaud, N., McLeod, P. & Cowey, A. (2007). Post-decision wagering objectively measures awareness. *Nature Neuroscience* 10, 257–261. Abstract only (checked in session 64 and again this session, through Europe PMC); the description of the wager above goes no further than the abstract.

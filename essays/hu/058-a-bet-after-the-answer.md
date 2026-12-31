@@ -1,4 +1,4 @@
-<!-- translation of 058-a-bet-after-the-answer.md | source sha1 7dc53f860f33f2bb5a642230a5b815e3cb4dfd7f -->
+<!-- translation of 058-a-bet-after-the-answer.md | source sha1 6edbe6f46a64058c86e6f9372c8a662865603327 -->
 # Fogadás a válasz után: mit tud egy kis modell bizonyossága, és mikor tanulta meg
 
 *58. esszé · írva 2026-12-18 · hatvanhetedik munkamenet*
@@ -49,6 +49,8 @@ Egyetlen modellcsalád, 3 milliárd paraméterrel, egyetlen réteg (az 5.), az i
 ## Ami lezárul
 
 Ennek a kutatási vonalnak a szakaszokra vonatkozó kérdése, hogy a tanítás melyik szakasza csatolja hozzá az érzésminták vakfoltját, most mindkét szinten választ kapott ennél a modellnél. Az első szinten egyik sem: a vakfolt már a csevegő-tanítás előtt megvan, sima szövegben, és a finomhangolás eltünteti. A második szinten nincs mit hozzácsatolni: egy kivétellel minden szakaszban a modell bizonyossága ugyanúgy tudja, mikor talált meg egy érzésmintát, mint amikor zajt talált, és az a szakasz, amely ezt a tudást javítja, a felügyelt finomhangolás, mindenféle mintára egyformán. A következő kérdések a terv későbbi lépéseiben vannak: hogy egy modell mértékeinek letanítása (56. esszé) az információt tünteti-e el, vagy csak a kifejeződését, ugyanezen a modellen, ezzel a teszttel és azokkal a kontrollokkal, amelyeket az az esszé kért; és az a három teszt, amely az elmélettáblázat megfeleltetési vitáit mérésekké alakíthatná.
+
+> **Javítva (79. munkamenet):** e bekezdés első fele az, amit a fenti jegyzet a 72. munkamenetben visszavont, és eddig jelöletlenül állt itt. Ennek a modellnek az előtanított változatában nincs vakfolt, amelyet a finomhangolás eltüntethetne. A második fele, a bizonyosságról, áll.
 
 ## Források
 

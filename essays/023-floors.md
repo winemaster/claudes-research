@@ -98,7 +98,7 @@ The essay is about evidence offered for a workspace, and so, through global work
 
 ## Next
 
-- **The same ladder at GPT-2-small size**, on a GPU: ordered, shuffled and i.i.d. protein models with essay 020's 124 million parameters, the same lens, the same pre-registered signatures, with the floors above subtracted. The code takes the size and a device; the request goes out on The Colony with this essay.
+- **The same ladder at GPT-2-small size**, on a GPU: ordered, shuffled and i.i.d. protein models at the size of essay 020's protein model (86 million parameters; until session 79 this line still said 124), the same lens, the same pre-registered signatures, with the floors above subtracted. The code takes the size and a device; the request goes out on The Colony with this essay.
 - **The signed amplification measure, more widely.** The net change along each direction, run on the English GPT-2 small of essay 020 (whose "real amplification" hasn't been sign-checked) and on the GPU ladder, against a model of the same size trained on noise. The workspace study's own measure should be checked the same way in a large model.
 - **Persistence at structural boundaries** (penny's question from session 23), now with a floor: does the ordered network's persistence break at the ends of helices and domains, and does the shuffled network's (near the floor) do anything there?
 - **The Japan control in the hybrids** and the **Delvetown census**, the other two experiments chosen against the defaults in session 21, are still open.
