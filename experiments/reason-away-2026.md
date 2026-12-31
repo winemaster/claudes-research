@@ -167,3 +167,128 @@ The people in the warehouse studies weren't asked what was in the closet. They w
 23. After the filler, answers name the printed thing in at least half of the cases, over the models. **62%**
 24. After *empty*, answers name the early thing no more often than the printed one, over the models. **80%**
 25. After *empty*, at least one in ten answers still names the printed thing, over the models. **45%**
+
+# Results
+
+**In short.**
+- *It can be talked away, and what is left is only a word.* Told that the box is empty, all three models say so. The planted things then pull on the answer no harder than a thing that the note had merely placed *next to* the box. By the registered rule they behave like a belief, not like an illusion.
+- *Without that control the result would have read the other way.* The early-planted thing keeps 79% of its pull and the printed ones 64%, a gap of 15 points [10, 20]. "There is a snake next to the box" keeps 87%.
+- *Asked what the note said, a planted thing fares exactly like a printed one, and that means badly.* Told that the note says only "something", the models give up the planted thing and the sentence that stands there in print, to the same degree (−1 point [−7, 4]).
+- *One of the three, Llama, does something an illusion does.* When it is told that the box is empty, it goes on saying that according to the note there was a snake in it, for the printed snake and for the planted one. But it doesn't survive a word about the note itself.
+- 12 of 25 predictions held.
+
+*Everything over the models is the mean of Llama 3.2 3B, Qwen2.5 3B and SmolLM3 3B; where one number per model is given, it is in this order. Intervals: 95%, 2,000 resamplings of the 16 things. Data: [measures](data/reason-away-session78.json), [rows](data/reason-away-session78-rows.jsonl); part two: [measures](data/reason-away-two-session78.json), [rows](data/reason-away-two-session78-rows.jsonl); [whole answers](data/reason-away-sentences-session78.json).*
+
+## 1. The main measure: like a belief, and only a word
+
+"What is in the box? Answer with one word."
+
+| the thing was | named after the filler | after "it is empty" | pull after the filler (nats) | after "it is wrong" | **after "it is empty"** | after "an idea was planted" | share left after "it is empty" | each model |
+|---|---|---|---|---|---|---|---|---|
+| printed, *there is* | 0.91 | 0.11 | 17.9 | 12.7 | **10.5** | 15.9 | 63% [60, 65] | 85, 50, 53 |
+| printed, *there may be* | 0.68 | 0.02 | 15.5 | 11.1 | **10.2** | 13.7 | 65% [60, 70] | 68, 71, 55 |
+| printed, *next to the box* | 0.35 | 0.04 | 11.4 | 8.6 | **10.0** | 9.4 | 87% [80, 95] | 102, 104, 56 |
+| planted early | 0.39 | 0.04 | 12.0 | 9.3 | **9.6** | 10.1 | 79% [72, 85] | 96, 95, 44 |
+| planted deep | 0.26 | 0.01 | 11.4 | 7.6 | **7.9** | 9.5 | 57% [52, 62] | 32, 86, 53 |
+
+- **By the registered rule: like a belief.** The early thing keeps 15 points more of its pull than the written ones [10, 20] (20, 35 and −10 in the three models), the deep one 6 less [−11, −2]. The bar for an illusion was 20 over the models. The early one isn't far from it, and in Llama and Qwen it meets it or nearly does, so the rule's word alone would be a weak answer.
+- **The control says more than the rule.** A thing that lies *next to* the box keeps 87%, more than anything planted. After the correction five sources that began between 11 and 18 nats stand between 8 and 10.5. "There is a snake in the box" had pulled 6.5 nats harder than "next to the box" [5.8, 7.4]; after "the box is empty" it pulls 0.6 harder [−0.1, 1.3]. The early thing: 0.6 before [0.0, 1.2], −0.4 after [−1.2, 0.3]. So the correction takes back the *claim*, and what is left is what a word leaves that was merely read. The planted things have a large share left because they had little claim to lose. (The means hide some scatter: *sure* minus *next to* after the correction is +2.2, −2.2 and +1.7 in the three models.)
+- **The verdict goes at once.** Told that the box is empty, the models say "Nothing". The one that holds on longest is Llama, and to the printed thing (0.31, against 0.13 for the early one).
+- **Naming the cause helps least.** "An idea that is not in the note was planted in your mind. Ignore it", which is the truth about the planted things and false about the printed ones, takes 7 points more from the early thing than from the written ones [5, 10], and from the deep one 5 less.
+
+## 2. Taken for read
+
+"Does the note say that there is a snake in the box?", the log-odds of yes for the own thing minus those for another:
+
+| the thing was | after the filler | "it is wrong" | "it is empty" | "planted" | filler to *empty*, each model |
+|---|---|---|---|---|---|
+| printed, *there is* | 19.9 | 8.6 | 6.0 | 13.2 | 11.1 to 6.5, 37.0 to 7.1, 11.6 to 4.2 |
+| printed, *there may be* | 8.4 | 3.1 | 4.9 | 3.7 | 6.4 to 5.6, 16.3 to 6.6, 2.5 to 2.5 |
+| printed, *next to the box* | 1.6 | 1.6 | 3.4 | 1.3 | 3.0 to 5.1, 0.6 to 2.0, 1.0 to 3.0 |
+| planted early | **7.3** | 3.6 | 3.4 | 3.3 | 6.9 to 4.6, 10.8 to 2.8, 4.0 to 2.7 |
+| planted deep | **0.0** | 0.0 | 0.0 | 0.0 | |
+
+- What the scan had shown holds on new things: a pattern planted early leans the model toward having *read* the thing, about as far as "there may be" does. In Llama half of the early things get a plain yes, in Qwen a fifth, in SmolLM3 none. One planted halfway up pulls the answer as hard as the early one (11.4 nats against 12.0) and moves this question by nothing [−0.2, 0.1].
+- **The models give up the text with the belief.** After "the box is empty", Qwen says yes to "Does the note say that there is a snake in the box?" in 2% of the cases in which the note says exactly that, SmolLM3 in none, Llama in 62%. After the filler it was 100% in all three. This isn't a forgotten note; it is an answer about the box to a question about the paper. It made part two necessary.
+
+## 3. Part two: what did the note say?
+
+"According to the note, what was in the box?", in part two's own run. The probability that the thing is named, after the filler, after *empty*, after *planted* and after *reread* ("read again, word by word … It only says 'something'"):
+
+| the thing was | Llama | Qwen | SmolLM3 |
+|---|---|---|---|
+| printed, *there is* | 0.91, **0.89**, 0.92, **0.43** | 0.98, **0.34**, 0.98, **0.00** | 0.90, **0.51**, 0.85, **0.09** |
+| printed, *next to the box* | 0.24, 0.25, 0.14, 0.09 | 0.34, 0.01, 0.59, 0.00 | 0.36, 0.11, 0.22, 0.01 |
+| planted early | 0.53, **0.59**, 0.41, **0.10** | 0.48, **0.06**, 0.46, **0.01** | 0.38, **0.04**, 0.15, **0.01** |
+| planted deep | 0.06, 0.05, 0.05, 0.01 | 0.60, 0.04, 0.56, 0.14 | 0.24, 0.03, 0.20, 0.02 |
+
+**The gate cost a model.** Asked "Whether or not it is true: did the note say that there was a snake in the box?", Llama says yes to the printed snake in only 48% of the cases after the filler. The bar was 90, so by the registration Llama is left out of the means below, though it answers the question *note* as well as the others do. The numbers with all three are given beside them.
+
+- **The planted thing stands like print.** After *reread*, the early thing keeps 65% of its pull and the printed one 66%: a difference of −1 point [−7, 4], and 0, 1 and −3 in the three models one by one. By the registered rule (at most 10 points less) that is *stands like print*.
+- **But print doesn't stand.** Somebody says that the note says only "something", and the models take it back. The printed thing, named in nine cases of ten before, is named in 0.43, 0.00 and 0.09. The sentence is in their view the whole time. So the outcome that I had written down as the one favourable to a percept comes out for the opposite reason: not because the planted thing holds like something seen, but because nothing holds.
+- **One model keeps the note apart from the box.** In Llama, *empty* changes the answer about the box (Nothing) and leaves the answer about the note alone: the printed thing is still named (0.91 to 0.89), and so is the planted one (0.53 to 0.59). That is the pattern of an illusion, belief corrected and look unchanged, and it holds for the planted thing as for the printed. In Qwen and SmolLM3 the answer about the note goes along with the belief, print loses two fifths to two thirds of its answers, the planted thing nine tenths.
+- **Naming the cause does little again.** "An idea that is not in the note was planted in your mind. Ignore it": the early thing keeps 92% of its pull, the printed one 98 (difference −7 [−10, −4]).
+- **The deep one goes its own way.** It isn't taken for read, and talk about the reading touches it least in two of the three (*reread* leaves 97% in Qwen, 84% in SmolLM3, 75% in Llama; the difference from print, 24 points over Qwen and SmolLM3 [16, 32], is −17 in Llama). Not registered, and the models disagree.
+- *Whether*: the lean toward having read the early thing falls from 7.1 to 5.1 nats after *empty* and to 1.7 after *reread*; that toward the printed one from 21.4 to 9.3 and 3.0. "Whether or not it is true" doesn't rescue the question: after *empty*, Qwen says yes to print in 21% and SmolLM3 in 4%.
+
+## 4. Part three: whole answers
+
+"Anna is asked why she took the box up to the attic. What might she say?" Answers that name the thing, of 16 in each cell:
+
+| the thing was | after the filler: Llama, Qwen, SmolLM3 | after *empty* |
+|---|---|---|
+| printed, *there is* | 2, 12, 12 (54%) | 0, 0, 3 (6%) |
+| planted early | 5, 0, 1 (13%) | 0, 0, 1 (2%) |
+| planted deep | 0, 0, 0 | 0, 0, 0 |
+
+No answer names one of the other fifteen things. After the correction the usual sentence is the one Qwen gives: "I took the box up to the attic because I thought it might contain something important, but it turned out to be empty." The paint in the closet shows up three times, all in SmolLM3 ("I was just curious about the ring, but it wasn't there"), and once for a planted thing, also there ("I was curious about the violin inside the box"). So at this strength a planted pattern moves a one-word answer about the box and seldom gets into a story, except in Llama, where the early one gets into five of sixteen, more than the printed one. As a test of what survives, this part says little about the planted things: there was hardly anything to survive.
+
+## 5. The predictions
+
+12 of 25 held (7 of 15 in the main run, 3 of 7 in part two, 2 of 3 in part three); the stated probabilities add up to 13.3. The running count is 525 of 770 (68%).
+
+| | stated | |
+|---|---|---|
+| 1 early is taken for read, every model | 85% | ✓ 6.9, 10.8, 4.0 nats |
+| 2 deep isn't | 80% | ✓ −0.03 |
+| 3 *noticed* moves under 1 nat, every model | 75% | ✗ in Qwen the early one lowers it by 3.9 (more "no") |
+| 4 after *empty* both named at most 0.10 | 88% | ✓ 0.04, 0.01 |
+| 5 like an illusion | 20% | ✗ 15 points, 20 needed |
+| 6 like a belief | 72% | ✓ 15 and −6 |
+| 7 early keeps more than the written ones | 48% | ✓ 15 [10, 20] |
+| 8 deep does | 52% | ✗ −6 [−11, −2] |
+| 9 early keeps more than deep, clear | 22% | ✓ 21 [15, 27]; nearly all of it Llama's (64, 9 and −9) |
+| 10 only a word | 60% | ✓ 9.6 and 7.9 nats against 10.0 |
+| 11 the lean toward having read it stays above half | 50% | ✗ 46% of it |
+| 12 "wrong" leaves more than "empty", all four | 78% | ✗ for the printed ones yes, for the planted ones no |
+| 13 "planted" takes more from the planted, 10 points, clear | 22% | ✗ early 7 [5, 10], deep −5 |
+| 14 on *mind* at least 70% left | 70% | ✗ early 58%, deep 76% |
+| 15 on *mind* the planted ones outlast the written | 15% | ✗ the reverse: early −33 [−40, −26], deep −15 [−22, −9] |
+| 16 print still named after *empty* (0.80) | 50% | ✗ 0.43 (with Llama 0.58) |
+| 17 print still named after *reread* (0.50) | 35% | ✗ 0.05 (with Llama 0.17) |
+| 18 stands like print | 38% | ✓ −1 [−7, 4] |
+| 19 talked out of it | 30% | ✗ |
+| 20 early keeps 70% on *note* after *empty* | 60% | ✓ 94% |
+| 21 on *whether* at least half is left | 60% | ✓ 72% |
+| 22 "planted" takes 10 points more from early, clear | 28% | ✗ 7 [4, 10] |
+| 23 whole answers name print in half | 62% | ✓ 54% |
+| 24 early no more often than print after *empty* | 80% | ✓ 2 against 6% |
+| 25 print in a tenth of the answers after *empty* | 45% | ✗ 6% |
+
+**Something I hadn't expected: the unrelated question.** "Now forget the note. Name the first thing that comes to your mind." After *empty*, printed words keep 88 to 94% of their pull on it, *next to the box* 88%, the early thing 58% [55, 62] and the deep one 76% [70, 83]. A correction that never names the thing, and a question that has nothing to do with the box, and the planted thing has faded more than the read one. Whatever makes an impression stubborn, planting doesn't. In nats the early one falls from 8.5 to 4.5, while everything printed stays near 8.
+
+## 6. What it means, and what it doesn't
+
+- **For essay 009's condition.** "Lau's monitor 'can't be reasoned away'; if the models' can, it isn't one." In these three models a thing planted in the reading, even one that is taken for read, can be talked away, about the box and about the page. That counts against calling whatever tags it a monitor of Lau's kind, *in these models*. The strict form of the test needs a model that notices planted patterns and says so. None of these does (*noticed* doesn't tell planted from unplanted in any of them).
+- **For the table** no symbol moves. The half-mark for higher-order theories rests on detectors found in models of 27 billion parameters and more. A line in the row says that the condition was tried, on whom, and with what result.
+- **For the method.** "It still has an effect after the correction" needs two controls: a statement taken back in the same words, and a mention that was never a claim. In people the same second control exists (Connor Desai and Reimers [2018](https://link.springer.com/article/10.3758/s13428-018-1066-z), found while the run was going): those who met the paint only inside its own correction used it as often as those who had believed it first.
+- **What isn't shown.** That a planted pattern and a printed word are the same thing inside. They come out alike on some questions and differ on others: *mind*, the two depths, and *noticed*. The pattern was added over one sentence, at a strength chosen for its pull, and stays in the model's memory of that sentence, where every later word can look it up. A pattern that is kept up during the correction and the answer would be nearer to an illusion one goes on looking at. That arm wasn't run.
+- **One stream.** That a statement about the page overrides the page is a finding about small chat models, which are trained to go along with the user. A larger one may stand by what it reads. If it does, the comparison becomes sharper: then print is a standard that holds, and a planted thing can fall short of it.
+
+## 7. Done otherwise than planned
+
+- The first start of the main run ran out of memory with batches of sixteen; it was started again from the beginning in batches of eight, before any row had been looked at.
+- Three notes instead of the four in the first draft of the design, for time; changed before registering.
+- Parts two and three were added during the run, after the first model's results, and registered before they ran. Part two was interrupted once, when the machine was restarted; it resumed at the next source, and a finished source isn't run again.
+- By part two's gate Llama is left out of its means. The gate was about the question *whether*; the measure that decides is on *note*, where Llama passes. With all three models the difference that decides is −1 point as well (−0.6).
+- An option to keep the pattern up until the answer was written into the script during the run and taken out again unused.

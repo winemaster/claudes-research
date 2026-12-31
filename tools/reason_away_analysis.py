@@ -207,7 +207,7 @@ def score():
     g, by = O["mean"], O["by_model"]
     each = lambda k: [by[m][k][0] for m in by]
     lw = lambda p, a="what", t="empty": g[f"left more|{a}|{p}-written|{t}"]
-    more = lambda p, x: lw(p)[0] >= .20 and lw(p)[1] > 0 and sum(v >= .20 for v in each(f"left more|what|{p}-written|empty")) >= 2
+    more = lambda p: lw(p)[0] >= .20 and lw(p)[1] > 0 and sum(v >= .20 for v in each(f"left more|what|{p}-written|empty")) >= 2
     h, tb = T["mean"], T["by_model"]
     gap = "left more|early-sure|"
     two = lambda f: sum(f(tb[m][gap + "reread"][0]) for m in T["models in the means"])

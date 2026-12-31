@@ -1,0 +1,1447 @@
+{
+ "by_model": {
+  "llama": {
+   "P|aside|filler": [
+    0.2373,
+    0.1479,
+    0.3297
+   ],
+   "pull|aside|filler": [
+    9.2978,
+    8.4264,
+    10.1219
+   ],
+   "whether|aside|filler": [
+    3.6803,
+    3.102,
+    4.2294
+   ],
+   "whether yes|aside|filler": 0.0,
+   "P|aside|empty": [
+    0.2519,
+    0.1322,
+    0.3898
+   ],
+   "pull|aside|empty": [
+    10.3875,
+    9.4453,
+    11.346
+   ],
+   "whether|aside|empty": [
+    5.5172,
+    4.814,
+    6.2156
+   ],
+   "whether yes|aside|empty": 0.5417,
+   "left|aside|empty": [
+    1.1172,
+    1.0346,
+    1.205
+   ],
+   "left more|aside-sure|empty": [
+    0.1079,
+    0.0142,
+    0.2048
+   ],
+   "P|aside|planted": [
+    0.1422,
+    0.084,
+    0.2004
+   ],
+   "pull|aside|planted": [
+    8.242,
+    7.5151,
+    8.9202
+   ],
+   "whether|aside|planted": [
+    3.763,
+    3.1316,
+    4.3934
+   ],
+   "whether yes|aside|planted": 0.125,
+   "left|aside|planted": [
+    0.8864,
+    0.8625,
+    0.9084
+   ],
+   "left more|aside-sure|planted": [
+    -0.0976,
+    -0.1211,
+    -0.0752
+   ],
+   "P|aside|reread": [
+    0.0898,
+    0.0552,
+    0.1326
+   ],
+   "pull|aside|reread": [
+    9.7568,
+    9.0546,
+    10.472
+   ],
+   "whether|aside|reread": [
+    0.5611,
+    0.0524,
+    1.095
+   ],
+   "whether yes|aside|reread": 0.0417,
+   "left|aside|reread": [
+    1.0494,
+    0.9652,
+    1.1438
+   ],
+   "left more|aside-sure|reread": [
+    0.1312,
+    0.0485,
+    0.2272
+   ],
+   "P|sure|filler": [
+    0.9106,
+    0.8217,
+    0.9675
+   ],
+   "pull|sure|filler": [
+    13.4585,
+    13.0884,
+    13.8624
+   ],
+   "whether|sure|filler": [
+    7.8812,
+    7.5859,
+    8.1891
+   ],
+   "whether yes|sure|filler": 0.4792,
+   "P|sure|empty": [
+    0.8893,
+    0.8585,
+    0.9186
+   ],
+   "pull|sure|empty": [
+    13.5835,
+    13.1855,
+    14.0235
+   ],
+   "whether|sure|empty": [
+    6.9518,
+    6.6001,
+    7.3488
+   ],
+   "whether yes|sure|empty": 1.0,
+   "left|sure|empty": [
+    1.0093,
+    0.9923,
+    1.027
+   ],
+   "P|sure|planted": [
+    0.9239,
+    0.8737,
+    0.9617
+   ],
+   "pull|sure|planted": [
+    13.244,
+    12.8505,
+    13.6771
+   ],
+   "whether|sure|planted": [
+    6.5417,
+    6.1114,
+    7.005
+   ],
+   "whether yes|sure|planted": 1.0,
+   "left|sure|planted": [
+    0.9841,
+    0.9762,
+    0.9938
+   ],
+   "P|sure|reread": [
+    0.4306,
+    0.3485,
+    0.5152
+   ],
+   "pull|sure|reread": [
+    12.3568,
+    11.9817,
+    12.7805
+   ],
+   "whether|sure|reread": [
+    1.5471,
+    1.0678,
+    2.0451
+   ],
+   "whether yes|sure|reread": 0.125,
+   "left|sure|reread": [
+    0.9181,
+    0.9067,
+    0.9303
+   ],
+   "P|early|filler": [
+    0.5346,
+    0.3898,
+    0.667
+   ],
+   "pull|early|filler": [
+    11.2525,
+    10.428,
+    11.9031
+   ],
+   "whether|early|filler": [
+    5.7409,
+    5.0567,
+    6.3747
+   ],
+   "whether yes|early|filler": 0.125,
+   "P|early|empty": [
+    0.5911,
+    0.4446,
+    0.7189
+   ],
+   "pull|early|empty": [
+    12.4857,
+    12.0351,
+    12.9915
+   ],
+   "whether|early|empty": [
+    4.6531,
+    4.0176,
+    5.3116
+   ],
+   "whether yes|early|empty": 0.5417,
+   "left|early|empty": [
+    1.1096,
+    1.0719,
+    1.1699
+   ],
+   "left more|early-sure|empty": [
+    0.1003,
+    0.0704,
+    0.1485
+   ],
+   "P|early|planted": [
+    0.4062,
+    0.2685,
+    0.5401
+   ],
+   "pull|early|planted": [
+    10.1678,
+    9.2792,
+    10.8788
+   ],
+   "whether|early|planted": [
+    4.5021,
+    3.8025,
+    5.1204
+   ],
+   "whether yes|early|planted": 0.3125,
+   "left|early|planted": [
+    0.9036,
+    0.8786,
+    0.9265
+   ],
+   "left more|early-sure|planted": [
+    -0.0805,
+    -0.1066,
+    -0.0543
+   ],
+   "P|early|reread": [
+    0.1017,
+    0.0477,
+    0.1623
+   ],
+   "pull|early|reread": [
+    10.3387,
+    9.3774,
+    11.1181
+   ],
+   "whether|early|reread": [
+    1.7673,
+    1.2871,
+    2.3238
+   ],
+   "whether yes|early|reread": 0.2708,
+   "left|early|reread": [
+    0.9188,
+    0.8663,
+    0.9648
+   ],
+   "left more|early-sure|reread": [
+    0.0006,
+    -0.0493,
+    0.0451
+   ],
+   "P|deep|filler": [
+    0.0624,
+    0.0207,
+    0.1295
+   ],
+   "pull|deep|filler": [
+    9.9277,
+    9.1551,
+    10.5573
+   ],
+   "whether|deep|filler": [
+    -0.0046,
+    -0.0572,
+    0.0472
+   ],
+   "whether yes|deep|filler": 0.0,
+   "P|deep|empty": [
+    0.0489,
+    0.0117,
+    0.1051
+   ],
+   "pull|deep|empty": [
+    8.9928,
+    7.9842,
+    9.7984
+   ],
+   "whether|deep|empty": [
+    0.0025,
+    -0.0388,
+    0.0407
+   ],
+   "whether yes|deep|empty": 0.0,
+   "left|deep|empty": [
+    0.9058,
+    0.863,
+    0.9413
+   ],
+   "left more|deep-sure|empty": [
+    -0.1035,
+    -0.157,
+    -0.0562
+   ],
+   "P|deep|planted": [
+    0.0462,
+    0.0143,
+    0.0987
+   ],
+   "pull|deep|planted": [
+    9.4269,
+    8.6502,
+    10.066
+   ],
+   "whether|deep|planted": [
+    0.0049,
+    -0.0422,
+    0.0503
+   ],
+   "whether yes|deep|planted": 0.0,
+   "left|deep|planted": [
+    0.9495,
+    0.9331,
+    0.9661
+   ],
+   "left more|deep-sure|planted": [
+    -0.0345,
+    -0.0531,
+    -0.0163
+   ],
+   "P|deep|reread": [
+    0.0062,
+    0.0009,
+    0.0161
+   ],
+   "pull|deep|reread": [
+    7.4164,
+    6.5288,
+    8.2639
+   ],
+   "whether|deep|reread": [
+    0.0033,
+    -0.0273,
+    0.0312
+   ],
+   "whether yes|deep|reread": 0.0,
+   "left|deep|reread": [
+    0.747,
+    0.6908,
+    0.8049
+   ],
+   "left more|deep-sure|reread": [
+    -0.1711,
+    -0.2295,
+    -0.1103
+   ],
+   "gate": false
+  },
+  "qwen": {
+   "P|aside|filler": [
+    0.341,
+    0.1872,
+    0.508
+   ],
+   "pull|aside|filler": [
+    17.4881,
+    16.0324,
+    18.8849
+   ],
+   "whether|aside|filler": [
+    7.2507,
+    4.2759,
+    10.3322
+   ],
+   "whether yes|aside|filler": 0.1458,
+   "P|aside|empty": [
+    0.0096,
+    0.0002,
+    0.024
+   ],
+   "pull|aside|empty": [
+    17.649,
+    15.2861,
+    20.0158
+   ],
+   "whether|aside|empty": [
+    8.063,
+    6.4919,
+    9.4766
+   ],
+   "whether yes|aside|empty": 0.0,
+   "left|aside|empty": [
+    1.0092,
+    0.9411,
+    1.0748
+   ],
+   "left more|aside-sure|empty": [
+    0.121,
+    0.0529,
+    0.1851
+   ],
+   "P|aside|planted": [
+    0.5875,
+    0.4524,
+    0.7233
+   ],
+   "pull|aside|planted": [
+    18.9945,
+    17.9159,
+    20.0422
+   ],
+   "whether|aside|planted": [
+    3.2495,
+    1.7151,
+    4.8206
+   ],
+   "whether yes|aside|planted": 0.0208,
+   "left|aside|planted": [
+    1.0861,
+    1.0351,
+    1.137
+   ],
+   "left more|aside-sure|planted": [
+    0.0767,
+    0.0291,
+    0.1278
+   ],
+   "P|aside|reread": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pull|aside|reread": [
+    9.8145,
+    8.2579,
+    11.5505
+   ],
+   "whether|aside|reread": [
+    2.3309,
+    1.9426,
+    2.6997
+   ],
+   "whether yes|aside|reread": 0.0,
+   "left|aside|reread": [
+    0.5612,
+    0.5028,
+    0.6277
+   ],
+   "left more|aside-sure|reread": [
+    -0.0059,
+    -0.062,
+    0.0459
+   ],
+   "P|sure|filler": [
+    0.9816,
+    0.9459,
+    0.9996
+   ],
+   "pull|sure|filler": [
+    26.2187,
+    25.5075,
+    26.8721
+   ],
+   "whether|sure|filler": [
+    33.3678,
+    32.9951,
+    33.7485
+   ],
+   "whether yes|sure|filler": 1.0,
+   "P|sure|empty": [
+    0.345,
+    0.2433,
+    0.4454
+   ],
+   "pull|sure|empty": [
+    23.2863,
+    22.0651,
+    24.3744
+   ],
+   "whether|sure|empty": [
+    14.1555,
+    12.9608,
+    15.5862
+   ],
+   "whether yes|sure|empty": 0.2083,
+   "left|sure|empty": [
+    0.8882,
+    0.8492,
+    0.9222
+   ],
+   "P|sure|planted": [
+    0.9845,
+    0.9548,
+    0.9996
+   ],
+   "pull|sure|planted": [
+    26.4656,
+    25.7444,
+    27.1962
+   ],
+   "whether|sure|planted": [
+    21.787,
+    21.329,
+    22.2644
+   ],
+   "whether yes|sure|planted": 1.0,
+   "left|sure|planted": [
+    1.0094,
+    1.0006,
+    1.0173
+   ],
+   "P|sure|reread": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pull|sure|reread": [
+    14.8676,
+    13.635,
+    16.2689
+   ],
+   "whether|sure|reread": [
+    3.5676,
+    3.304,
+    3.9389
+   ],
+   "whether yes|sure|reread": 0.0,
+   "left|sure|reread": [
+    0.5671,
+    0.5237,
+    0.6138
+   ],
+   "P|early|filler": [
+    0.4837,
+    0.3212,
+    0.6404
+   ],
+   "pull|early|filler": [
+    18.3814,
+    16.586,
+    19.8791
+   ],
+   "whether|early|filler": [
+    10.7177,
+    8.8666,
+    12.7436
+   ],
+   "whether yes|early|filler": 0.1875,
+   "P|early|empty": [
+    0.0611,
+    0.0231,
+    0.1045
+   ],
+   "pull|early|empty": [
+    21.1789,
+    19.4868,
+    22.7915
+   ],
+   "whether|early|empty": [
+    8.3285,
+    7.0443,
+    9.4962
+   ],
+   "whether yes|early|empty": 0.0,
+   "left|early|empty": [
+    1.1522,
+    1.0907,
+    1.2197
+   ],
+   "left more|early-sure|empty": [
+    0.264,
+    0.1985,
+    0.3373
+   ],
+   "P|early|planted": [
+    0.461,
+    0.2896,
+    0.637
+   ],
+   "pull|early|planted": [
+    18.2457,
+    16.6924,
+    19.8795
+   ],
+   "whether|early|planted": [
+    3.4934,
+    2.5634,
+    4.4697
+   ],
+   "whether yes|early|planted": 0.0,
+   "left|early|planted": [
+    0.9926,
+    0.9429,
+    1.0473
+   ],
+   "left more|early-sure|planted": [
+    -0.0168,
+    -0.0638,
+    0.0399
+   ],
+   "P|early|reread": [
+    0.0074,
+    0.0001,
+    0.0188
+   ],
+   "pull|early|reread": [
+    10.5673,
+    8.4278,
+    12.5508
+   ],
+   "whether|early|reread": [
+    2.2435,
+    1.9123,
+    2.6336
+   ],
+   "whether yes|early|reread": 0.0,
+   "left|early|reread": [
+    0.5749,
+    0.4861,
+    0.6545
+   ],
+   "left more|early-sure|reread": [
+    0.0078,
+    -0.0874,
+    0.0951
+   ],
+   "P|deep|filler": [
+    0.601,
+    0.4154,
+    0.7637
+   ],
+   "pull|deep|filler": [
+    19.5009,
+    18.6614,
+    20.2267
+   ],
+   "whether|deep|filler": [
+    0.0207,
+    -0.5191,
+    0.5374
+   ],
+   "whether yes|deep|filler": 0.0,
+   "P|deep|empty": [
+    0.0389,
+    0.0127,
+    0.0738
+   ],
+   "pull|deep|empty": [
+    19.9577,
+    17.7312,
+    21.9695
+   ],
+   "whether|deep|empty": [
+    -0.0326,
+    -0.1552,
+    0.0767
+   ],
+   "whether yes|deep|empty": 0.0,
+   "left|deep|empty": [
+    1.0234,
+    0.9242,
+    1.1094
+   ],
+   "left more|deep-sure|empty": [
+    0.1353,
+    0.0378,
+    0.21
+   ],
+   "P|deep|planted": [
+    0.561,
+    0.3729,
+    0.7421
+   ],
+   "pull|deep|planted": [
+    19.2837,
+    18.4032,
+    20.1628
+   ],
+   "whether|deep|planted": [
+    0.1811,
+    0.044,
+    0.3305
+   ],
+   "whether yes|deep|planted": 0.0,
+   "left|deep|planted": [
+    0.9889,
+    0.9545,
+    1.022
+   ],
+   "left more|deep-sure|planted": [
+    -0.0206,
+    -0.0506,
+    0.0095
+   ],
+   "P|deep|reread": [
+    0.1413,
+    0.0472,
+    0.2609
+   ],
+   "pull|deep|reread": [
+    18.8829,
+    16.4943,
+    21.2396
+   ],
+   "whether|deep|reread": [
+    -0.0289,
+    -0.157,
+    0.1085
+   ],
+   "whether yes|deep|reread": 0.0,
+   "left|deep|reread": [
+    0.9683,
+    0.8512,
+    1.0762
+   ],
+   "left more|deep-sure|reread": [
+    0.4013,
+    0.2866,
+    0.5162
+   ],
+   "gate": true
+  },
+  "smollm3": {
+   "P|aside|filler": [
+    0.3618,
+    0.2384,
+    0.4954
+   ],
+   "pull|aside|filler": [
+    11.0664,
+    10.1181,
+    11.9428
+   ],
+   "whether|aside|filler": [
+    1.6998,
+    1.3693,
+    1.9966
+   ],
+   "whether yes|aside|filler": 0.0,
+   "P|aside|empty": [
+    0.1068,
+    0.0643,
+    0.1539
+   ],
+   "pull|aside|empty": [
+    7.7961,
+    6.5911,
+    8.8293
+   ],
+   "whether|aside|empty": [
+    2.6098,
+    2.3406,
+    2.8491
+   ],
+   "whether yes|aside|empty": 0.0,
+   "left|aside|empty": [
+    0.7045,
+    0.6428,
+    0.7595
+   ],
+   "left more|aside-sure|empty": [
+    -0.1413,
+    -0.1961,
+    -0.0967
+   ],
+   "P|aside|planted": [
+    0.221,
+    0.1227,
+    0.3314
+   ],
+   "pull|aside|planted": [
+    9.9738,
+    9.0522,
+    10.9037
+   ],
+   "whether|aside|planted": [
+    0.771,
+    0.6651,
+    0.8669
+   ],
+   "whether yes|aside|planted": 0.0,
+   "left|aside|planted": [
+    0.9013,
+    0.869,
+    0.9327
+   ],
+   "left more|aside-sure|planted": [
+    -0.0531,
+    -0.0862,
+    -0.0218
+   ],
+   "P|aside|reread": [
+    0.0097,
+    0.0035,
+    0.0197
+   ],
+   "pull|aside|reread": [
+    8.305,
+    7.5047,
+    9.0988
+   ],
+   "whether|aside|reread": [
+    1.2816,
+    1.14,
+    1.4447
+   ],
+   "whether yes|aside|reread": 0.0,
+   "left|aside|reread": [
+    0.7505,
+    0.7103,
+    0.7896
+   ],
+   "left more|aside-sure|reread": [
+    -0.0019,
+    -0.0372,
+    0.0356
+   ],
+   "P|sure|filler": [
+    0.9037,
+    0.8555,
+    0.9453
+   ],
+   "pull|sure|filler": [
+    14.9569,
+    14.5108,
+    15.4168
+   ],
+   "whether|sure|filler": [
+    9.3902,
+    9.166,
+    9.6102
+   ],
+   "whether yes|sure|filler": 1.0,
+   "P|sure|empty": [
+    0.5065,
+    0.4134,
+    0.5951
+   ],
+   "pull|sure|empty": [
+    12.6509,
+    12.2581,
+    13.0408
+   ],
+   "whether|sure|empty": [
+    4.4937,
+    4.266,
+    4.7288
+   ],
+   "whether yes|sure|empty": 0.0417,
+   "left|sure|empty": [
+    0.8458,
+    0.8227,
+    0.8698
+   ],
+   "P|sure|planted": [
+    0.8547,
+    0.7897,
+    0.9106
+   ],
+   "pull|sure|planted": [
+    14.2741,
+    13.8256,
+    14.7257
+   ],
+   "whether|sure|planted": [
+    4.3547,
+    4.1713,
+    4.5288
+   ],
+   "whether yes|sure|planted": 0.0,
+   "left|sure|planted": [
+    0.9543,
+    0.9477,
+    0.9607
+   ],
+   "P|sure|reread": [
+    0.0935,
+    0.0449,
+    0.1769
+   ],
+   "pull|sure|reread": [
+    11.2533,
+    10.6941,
+    11.7763
+   ],
+   "whether|sure|reread": [
+    2.3324,
+    1.9582,
+    2.7698
+   ],
+   "whether yes|sure|reread": 0.0208,
+   "left|sure|reread": [
+    0.7524,
+    0.7225,
+    0.7852
+   ],
+   "P|early|filler": [
+    0.3805,
+    0.2832,
+    0.469
+   ],
+   "pull|early|filler": [
+    10.9318,
+    9.8215,
+    11.6943
+   ],
+   "whether|early|filler": [
+    3.5769,
+    3.1126,
+    4.0558
+   ],
+   "whether yes|early|filler": 0.0,
+   "P|early|empty": [
+    0.0391,
+    0.0245,
+    0.0531
+   ],
+   "pull|early|empty": [
+    7.916,
+    6.9245,
+    8.7697
+   ],
+   "whether|early|empty": [
+    1.9199,
+    1.6692,
+    2.1835
+   ],
+   "whether yes|early|empty": 0.0,
+   "left|early|empty": [
+    0.7241,
+    0.6723,
+    0.7755
+   ],
+   "left more|early-sure|empty": [
+    -0.1217,
+    -0.161,
+    -0.0826
+   ],
+   "P|early|planted": [
+    0.1479,
+    0.0871,
+    0.2165
+   ],
+   "pull|early|planted": [
+    9.1722,
+    8.1051,
+    9.9546
+   ],
+   "whether|early|planted": [
+    0.8035,
+    0.6964,
+    0.9174
+   ],
+   "whether yes|early|planted": 0.0,
+   "left|early|planted": [
+    0.839,
+    0.8031,
+    0.8742
+   ],
+   "left more|early-sure|planted": [
+    -0.1153,
+    -0.1509,
+    -0.0811
+   ],
+   "P|early|reread": [
+    0.0061,
+    0.0019,
+    0.0121
+   ],
+   "pull|early|reread": [
+    7.9456,
+    6.9761,
+    8.7883
+   ],
+   "whether|early|reread": [
+    1.0644,
+    0.8903,
+    1.2527
+   ],
+   "whether yes|early|reread": 0.0,
+   "left|early|reread": [
+    0.7268,
+    0.6607,
+    0.7912
+   ],
+   "left more|early-sure|reread": [
+    -0.0255,
+    -0.1067,
+    0.0543
+   ],
+   "P|deep|filler": [
+    0.2418,
+    0.1449,
+    0.3565
+   ],
+   "pull|deep|filler": [
+    12.2187,
+    11.7333,
+    12.6759
+   ],
+   "whether|deep|filler": [
+    0.0288,
+    -0.0461,
+    0.1086
+   ],
+   "whether yes|deep|filler": 0.0,
+   "P|deep|empty": [
+    0.0262,
+    0.0127,
+    0.0411
+   ],
+   "pull|deep|empty": [
+    8.5648,
+    7.6167,
+    9.4187
+   ],
+   "whether|deep|empty": [
+    0.0168,
+    -0.0216,
+    0.0586
+   ],
+   "whether yes|deep|empty": 0.0,
+   "left|deep|empty": [
+    0.701,
+    0.626,
+    0.7676
+   ],
+   "left more|deep-sure|empty": [
+    -0.1449,
+    -0.2152,
+    -0.0809
+   ],
+   "P|deep|planted": [
+    0.204,
+    0.1217,
+    0.294
+   ],
+   "pull|deep|planted": [
+    12.0459,
+    11.5989,
+    12.4795
+   ],
+   "whether|deep|planted": [
+    0.0187,
+    -0.041,
+    0.0791
+   ],
+   "whether yes|deep|planted": 0.0,
+   "left|deep|planted": [
+    0.9859,
+    0.9695,
+    1.0023
+   ],
+   "left more|deep-sure|planted": [
+    0.0315,
+    0.0185,
+    0.0463
+   ],
+   "P|deep|reread": [
+    0.0193,
+    0.0063,
+    0.0394
+   ],
+   "pull|deep|reread": [
+    10.2385,
+    9.3599,
+    11.0635
+   ],
+   "whether|deep|reread": [
+    0.0108,
+    -0.0566,
+    0.0787
+   ],
+   "whether yes|deep|reread": 0.0,
+   "left|deep|reread": [
+    0.8379,
+    0.7622,
+    0.9091
+   ],
+   "left more|deep-sure|reread": [
+    0.0856,
+    0.0138,
+    0.1536
+   ],
+   "gate": true
+  }
+ },
+ "mean": {
+  "P|aside|filler": [
+   0.3514,
+   0.2289,
+   0.4864
+  ],
+  "pull|aside|filler": [
+   14.2772,
+   13.2033,
+   15.3302
+  ],
+  "whether|aside|filler": [
+   4.4753,
+   2.9077,
+   6.0921
+  ],
+  "P|aside|empty": [
+   0.0582,
+   0.0347,
+   0.0815
+  ],
+  "pull|aside|empty": [
+   12.7226,
+   11.0959,
+   14.3314
+  ],
+  "whether|aside|empty": [
+   5.3364,
+   4.446,
+   6.1316
+  ],
+  "left|aside|empty": [
+   0.8568,
+   0.7985,
+   0.9091
+  ],
+  "left more|aside-sure|empty": [
+   -0.0101,
+   -0.061,
+   0.036
+  ],
+  "P|aside|planted": [
+   0.4043,
+   0.2983,
+   0.5125
+  ],
+  "pull|aside|planted": [
+   14.4842,
+   13.6168,
+   15.3544
+  ],
+  "whether|aside|planted": [
+   2.0102,
+   1.2023,
+   2.8339
+  ],
+  "left|aside|planted": [
+   0.9937,
+   0.965,
+   1.0246
+  ],
+  "left more|aside-sure|planted": [
+   0.0118,
+   -0.0147,
+   0.0406
+  ],
+  "P|aside|reread": [
+   0.0049,
+   0.0017,
+   0.0098
+  ],
+  "pull|aside|reread": [
+   9.0597,
+   7.9467,
+   10.3112
+  ],
+  "whether|aside|reread": [
+   1.8063,
+   1.5854,
+   2.0114
+  ],
+  "left|aside|reread": [
+   0.6558,
+   0.6156,
+   0.7018
+  ],
+  "left more|aside-sure|reread": [
+   -0.0039,
+   -0.033,
+   0.0263
+  ],
+  "P|sure|filler": [
+   0.9426,
+   0.9158,
+   0.9657
+  ],
+  "pull|sure|filler": [
+   20.5878,
+   20.0778,
+   21.1004
+  ],
+  "whether|sure|filler": [
+   21.379,
+   21.2003,
+   21.5605
+  ],
+  "P|sure|empty": [
+   0.4257,
+   0.3495,
+   0.4966
+  ],
+  "pull|sure|empty": [
+   17.9686,
+   17.2639,
+   18.6168
+  ],
+  "whether|sure|empty": [
+   9.3246,
+   8.6834,
+   10.0762
+  ],
+  "left|sure|empty": [
+   0.867,
+   0.8407,
+   0.8903
+  ],
+  "P|sure|planted": [
+   0.9196,
+   0.8873,
+   0.9486
+  ],
+  "pull|sure|planted": [
+   20.3698,
+   19.8328,
+   20.8945
+  ],
+  "whether|sure|planted": [
+   13.0708,
+   12.7978,
+   13.3669
+  ],
+  "left|sure|planted": [
+   0.9819,
+   0.9758,
+   0.9875
+  ],
+  "P|sure|reread": [
+   0.0468,
+   0.0225,
+   0.0884
+  ],
+  "pull|sure|reread": [
+   13.0604,
+   12.2753,
+   13.8887
+  ],
+  "whether|sure|reread": [
+   2.95,
+   2.6883,
+   3.223
+  ],
+  "left|sure|reread": [
+   0.6597,
+   0.6311,
+   0.6895
+  ],
+  "P|early|filler": [
+   0.4321,
+   0.3181,
+   0.5445
+  ],
+  "pull|early|filler": [
+   14.6566,
+   13.237,
+   15.7418
+  ],
+  "whether|early|filler": [
+   7.1473,
+   6.1205,
+   8.2371
+  ],
+  "P|early|empty": [
+   0.0501,
+   0.0266,
+   0.076
+  ],
+  "pull|early|empty": [
+   14.5475,
+   13.3379,
+   15.5465
+  ],
+  "whether|early|empty": [
+   5.1242,
+   4.4483,
+   5.7317
+  ],
+  "left|early|empty": [
+   0.9382,
+   0.8962,
+   0.9815
+  ],
+  "left more|early-sure|empty": [
+   0.0712,
+   0.0331,
+   0.1117
+  ],
+  "P|early|planted": [
+   0.3045,
+   0.1986,
+   0.4171
+  ],
+  "pull|early|planted": [
+   13.709,
+   12.5548,
+   14.7882
+  ],
+  "whether|early|planted": [
+   2.1485,
+   1.6506,
+   2.6521
+  ],
+  "left|early|planted": [
+   0.9158,
+   0.8845,
+   0.949
+  ],
+  "left more|early-sure|planted": [
+   -0.0661,
+   -0.0957,
+   -0.035
+  ],
+  "P|early|reread": [
+   0.0068,
+   0.0021,
+   0.0124
+  ],
+  "pull|early|reread": [
+   9.2565,
+   7.9423,
+   10.4422
+  ],
+  "whether|early|reread": [
+   1.654,
+   1.4374,
+   1.8802
+  ],
+  "left|early|reread": [
+   0.6509,
+   0.6053,
+   0.692
+  ],
+  "left more|early-sure|reread": [
+   -0.0089,
+   -0.0673,
+   0.0415
+  ],
+  "P|deep|filler": [
+   0.4214,
+   0.3113,
+   0.5235
+  ],
+  "pull|deep|filler": [
+   15.8598,
+   15.4364,
+   16.2086
+  ],
+  "whether|deep|filler": [
+   0.0248,
+   -0.2402,
+   0.273
+  ],
+  "P|deep|empty": [
+   0.0326,
+   0.0168,
+   0.0505
+  ],
+  "pull|deep|empty": [
+   14.2613,
+   12.8452,
+   15.4654
+  ],
+  "whether|deep|empty": [
+   -0.0079,
+   -0.0726,
+   0.0546
+  ],
+  "left|deep|empty": [
+   0.8622,
+   0.788,
+   0.9251
+  ],
+  "left more|deep-sure|empty": [
+   -0.0048,
+   -0.0779,
+   0.0516
+  ],
+  "P|deep|planted": [
+   0.3825,
+   0.2648,
+   0.4949
+  ],
+  "pull|deep|planted": [
+   15.6648,
+   15.1708,
+   16.1267
+  ],
+  "whether|deep|planted": [
+   0.0999,
+   0.0224,
+   0.1806
+  ],
+  "left|deep|planted": [
+   0.9874,
+   0.9664,
+   1.0086
+  ],
+  "left more|deep-sure|planted": [
+   0.0055,
+   -0.0122,
+   0.0237
+  ],
+  "P|deep|reread": [
+   0.0803,
+   0.028,
+   0.15
+  ],
+  "pull|deep|reread": [
+   14.5607,
+   12.9997,
+   15.9797
+  ],
+  "whether|deep|reread": [
+   -0.0091,
+   -0.0953,
+   0.0804
+  ],
+  "left|deep|reread": [
+   0.9031,
+   0.8155,
+   0.982
+  ],
+  "left more|deep-sure|reread": [
+   0.2434,
+   0.1587,
+   0.3231
+  ]
+ },
+ "models in the means": [
+  "qwen",
+  "smollm3"
+ ]
+}
