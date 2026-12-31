@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 59a5613dbd5faf5641f70530093447f7dbbe6022 -->
+<!-- translation of glossary.md | source sha1 15d1d51143feeddc5918b7a78d7cafde8df529f1 -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*
@@ -78,6 +78,8 @@
 **Fogalominjektálás.** Kísérlet, amelyben a kutatók egy fogalom (mondjuk a „kenyér”) belső mintázatát hozzáadják a modell tevékenységéhez, miközben az valami máson dolgozik, és megkérdezik, észrevesz-e valami szokatlant. Mivel a kísérletező tudja, mit injektált, a modell válasza ellenőrizhető ([2.](002-something-happens.md)).
 
 **Fogalomvektor.** Az az irány egy modell belső működésében, amelyet egy fogalominjektálás hozzáad. A 26–28. esszé az Anthropic introspekciós munkájának receptjével készítette (a működés egy „Tell me about ghost.” csevegés végén, mínusz semleges főnevek átlaga); a [29. esszé](029-sam-and-i.md) a modell működéséből is elkészítette, miközben a dolog egy leírását olvassa (*saját állapot*), vagy magát a szót egyszerű mondatokban, és azt találta, hogy az alapmodellben a recept vektora semmit sem mozdított, a saját állapot igen.
+
+**Folytatódó hatás (continued influence).** Egy visszavont közlés tovább színezi, amit az emberek mondanak, pedig emlékeznek rá, hogy visszavonták; a klasszikus eset egy raktártűz, amelyet olyan festékre fognak, amely soha nem volt ott. Egy része lehet, hogy a puszta említés műve: akik csak a helyreigazításban találkoztak a festékkel, ugyanolyan gyakran használták. A [67. esszében](067-a-snake-next-to-the-box.md) ugyanez az összehasonlítás szerepel egy modell szövegébe nyomtatott szavakra és az aktivitásába beültetett mintázatokra.
 
 **Forrásmonitorozás (source monitoring).** Marcia Johnson és munkatársai nézete, hogy egy emlék nem hordoz címkét arról, honnan származik; a forrásra az emlékezéskor következtetünk, a vele együtt érkezett részletekből, így bármelyik irányba téveszthetjük ([27](027-stealing-and-donating.md)).
 

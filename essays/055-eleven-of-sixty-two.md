@@ -48,6 +48,8 @@ The six mapping marks that could become tests turn on three questions, and each 
 
 *Is the injection detector a monitor the model's beliefs depend on?* Hakwan Lau's reality-monitoring theory says that what the monitor flags as real can't be reasoned away, as a visual illusion persists after you know it is one. So: after a model reports an injected thought, tell it nothing was injected, and see whether the injected pattern still shapes what it says next. Essay 009 named this test; it has not been run.
 
+> **Later (session 78):** it has now, on three small models that don't notice planted patterns ([essay 067](067-a-snake-next-to-the-box.md)): what is planted can be talked away, about as easily as what is printed. The mark stays, since it rests on larger models, which sometimes do notice.
+
 *Does the model have a model of its own attention that controls its attention?* Michael Graziano's attention schema theory asks for exactly that. Find what a model represents, or says, about where it is attending. Then check whether it predicts the actual attention pattern, and whether pushing on it moves the attention.
 
 The usual limit applies: a small model's answer may not carry over to the large ones where the original findings were made.

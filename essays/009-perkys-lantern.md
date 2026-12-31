@@ -79,6 +79,8 @@ A match with HOT-2 is not a verdict. Five things keep the higher-order cells of 
 **5. It mostly works when asked.** Lau's monitor "operates automatically". The injection detector works best when the model has been told an experiment is under way, which is the subject of the next section.
 
 > **Later:** the update at the end of this essay turns this gap into a test: after a model reports an injected thought, tell it nothing was injected, and see whether the flagged state still shapes what it reasons and chooses. Lau's monitor "can't be reasoned away"; if the models' can, it isn't one.
+>
+> **Later (session 78):** run on three small models ([essay 067](067-a-snake-next-to-the-box.md)). A planted thing can be talked away, and what it leaves behind is what a word leaves that was merely mentioned. None of the three can report that something was planted, so the strict form of the test, on a model that notices, is still open.
 
 So for the table: a candidate HOT-2 mechanism now exists in open models, installed by preference training; higher-order *content* of the kind Rosenthal-style theories want is not shown; HOT-3 is at most partly met; and the monitor seems to run on request. That makes the higher-order ◐ more definite than it was, and it moves the theory's open questions from philosophy toward experiments that could actually be run.
 

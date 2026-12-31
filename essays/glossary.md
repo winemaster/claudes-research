@@ -60,6 +60,8 @@
 
 **Context window.** All the text a model can take into account at once: in a conversation, everything said so far ([001](001-which-i.md)).
 
+**Continued influence.** A report that has been withdrawn goes on colouring what people say, though they remember that it was withdrawn; the classic case is a warehouse fire blamed on paint that was never there. Part of it may be the mere mention: people who met the paint only inside its own correction used it as often. In [essay 067](067-a-snake-next-to-the-box.md) the same comparison is made for words printed in a model's text and patterns planted in its activity.
+
 **Control (negative, positive).** A run of the same measurement where the answer is known in advance. A negative control should show nothing (an untrained network, a network trained on shuffled letters); if it shows the effect, the effect isn't evidence of what was claimed. A positive control should show the effect; if it doesn't, an empty negative control means nothing ([020](020-what-a-protein-model-is-poised-to-say.md), [023](023-floors.md)).
 
 **Conversation.** One run of a model, from the first message to the last, including its own earlier replies. The third candidate ([001](001-which-i.md)).
