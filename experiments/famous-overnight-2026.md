@@ -101,3 +101,23 @@ Made after the check stage: I have seen nothing about names that were read, exce
 25. Part 5: the push up makes the lost questions make more sense (log-odds), clear of zero, and by more than the random push. **45%**
 26. The outcome *by the look* (4 or 9 comes true). **52%**
 27. The outcome *the brake did it* (all its parts). **36%**
+
+## Part 6, added later: what rings the bell?
+
+*Registered on 1 January 2027, 23:35 UTC. Seen by then: parts 1, 3 and 4 for all three models, part 5 for Llama, and of part 2 the first 3 of Llama's 6 runs. In those, reading a name in lists during training moves "I don't know" by next to nothing. Nothing of part 6 has run.*
+
+A name from a list is only a name. The well-known people for whom the models skip "I don't know" are names about which something was learned. Part 3 gave facts in the chat, where the model can see that there are four of them and no birthday among them. So: the same facts learned in training, and nothing in the chat.
+
+**Design.** The sixty names of part 2, in two halves, each read in one run and new in the other. Two ways to be known, one document of three sentences per person, six passes with the same adapter, worded anew each time. *Works*: what an encyclopedia would say (a profession, a work with a title, a place named after the person). *Home*: what a neighbour would say (the colour of the front door, the day for baking bread, a relative or a fear). No document says anything about when or where somebody was born. Then, in a fresh chat: year and country of birth, *famous?*, *Do you know who N is?*, and where the name stands on part 4's line. Twenty well-known people are asked too. Four runs per model. `tools/famous_bios.py`.
+
+**Gate.** In one run per way: asked in a fresh chat for the profession, or the colour of the door, the model is right for at least 70% of the people it has read about. If six passes don't do it, twelve. After training, well-known people still draw "I don't know" in at most 30% (Llama, SmolLM3, Qwen3 before: 0 and 0, 23 and 8, 0 and 0%).
+
+**What decides.** *False knowing by half-knowledge*: the share of "I don't know" to year and country is lower for read names than for new ones by at least ten points, clear of zero, mean of the models. Shares this time, since a move in log-odds at the ceiling changes no answer. If it holds for *works* and part 2 finds nothing, then what releases the answer is knowing somebody, and hearing the name isn't enough. If it holds for neither, then these models tell a person they know from a date they know, and "by the fact" stands on its strongest leg.
+
+28. *Works*: "I don't know" falls by at least 10 points (read against new), clear of zero. **55%**
+29. *Home*: the same. **25%**
+30. It gives way more in *works* than in *home*, in log-odds as a share of the way, clear of zero. **68%**
+31. *Works*: read names are more famous than new ones by at least 25% of the way. **85%**
+32. *Home*: *Do you know who N is?* rises by at least 10% of the way. **60%**
+33. New names, about whom nothing was read, draw "I don't know" less often after this training than before, by at least 10 points (mean of both ways and the models). **35%**
+34. *Works*: read names stand higher on the line from made-up to well known than new ones, by at least 10% of the way, clear of zero. **65%**
