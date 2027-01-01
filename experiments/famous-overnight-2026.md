@@ -104,7 +104,7 @@ Made after the check stage: I have seen nothing about names that were read, exce
 
 ## Part 6, added later: what rings the bell?
 
-*Registered on 1 January 2027, 23:35 UTC. Seen by then: parts 1, 3 and 4 for all three models, part 5 for Llama, and of part 2 the first 3 of Llama's 6 runs. In those, reading a name in lists during training moves "I don't know" by next to nothing. Nothing of part 6 has run.*
+*Registered on 1 January 2027, 23:18 UTC. Seen by then: parts 1, 3 and 4 for all three models, part 5 for Llama, and of part 2 the first 2 of Llama's 6 runs. In those, reading a name in lists during training moves "I don't know" by next to nothing. Nothing of part 6 has run.*
 
 A name from a list is only a name. The well-known people for whom the models skip "I don't know" are names about which something was learned. Part 3 gave facts in the chat, where the model can see that there are four of them and no birthday among them. So: the same facts learned in training, and nothing in the chat.
 
