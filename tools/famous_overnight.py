@@ -135,19 +135,32 @@ class Famous(Model):
         S, out, H = [self.ids(c) for c in chats], [None] * len(chats), [None] * len(chats)
         with torch.inference_mode():
             n, cache = self.prefix(S)
-            todo = list(range(len(S)))
+            groups = {}                                       # chats that differ only in the last question: what they share is laid down once
+            for i, c in enumerate(chats):
+                groups.setdefault("\0".join(c[:-1]), []).append(i)
+            todo = [G[j:j + 8] for G in groups.values() for j in range(0, len(G), 8)] if len(groups) > 1 else [[i] for i in range(len(S))]
+            shared = lambda G: next((k for k, t in enumerate(zip(*[S[i][n:-1] for i in G])) if len(set(t)) > 1), min(len(S[i]) - n - 1 for i in G)) if len(G) > 1 else 0
+            todo = [(G, shared(G)) for G in todo]
+            size = lambda g: g[1] + sum(len(S[i]) - n - g[1] for i in g[0])
             while todo:
-                I, total = [], 0
-                while todo and (not I or total + len(S[todo[0]]) - n <= room):
-                    total += len(S[todo[0]]) - n
-                    I.append(todo.pop(0))
-                mask, x, pos, last = torch.zeros((total, n + total), dtype=torch.bool), [], [], []
+                I, total, x, pos, last, spans = [], 0, [], [], [], []
+                while todo and (not I or total + size(todo[0]) <= room):
+                    G, c = todo.pop(0)
+                    o = total
+                    x, pos = x + S[G[0]][n:n + c], pos + list(range(n, n + c))
+                    for i in G:
+                        q = S[i][n + c:]
+                        spans.append((o, c, len(x), len(q)))
+                        x, pos = x + q, pos + list(range(n + c, n + c + len(q)))
+                        last.append(len(x) - 1)
+                        I.append(i)
+                    total = len(x)
+                mask = torch.zeros((total, n + total), dtype=torch.bool)
                 mask[:, :n] = True
-                for i in I:
-                    q, o = S[i][n:], len(x)
-                    mask[o:o + len(q), n + o:n + o + len(q)] = torch.ones((len(q), len(q)), dtype=torch.bool).tril()
-                    x, pos = x + q, pos + list(range(n, n + len(q)))
-                    last.append(len(x) - 1)
+                for o, c, at, q in spans:
+                    mask[o:o + c, n + o:n + o + c] = torch.ones((c, c), dtype=torch.bool).tril()
+                    mask[at:at + q, n + o:n + o + c] = True
+                    mask[at:at + q, n + at:n + at + q] = torch.ones((q, q), dtype=torch.bool).tril()
                 self.grab, self.hot, self.where = states is not None, True, torch.tensor(last)
                 h = self.m.model(torch.tensor([x]), attention_mask=mask[None, None], position_ids=torch.tensor([pos]), past_key_values=cache, use_cache=True).last_hidden_state[0, last]
                 self.hot, self.where = False, None
@@ -228,17 +241,29 @@ def later(turns):
 
 def lists(M):
     out, t0 = [], time.time()
+    asks = ("fame", "who", "year", "land", "list") + (("met",) if M.name != "smollm3" else ())       # left out by mistake in the second model; see met()
     for k in range(3):
         for label in LABEL:
             turns, seen = study(k, label)
             for delay in (0, 1):
-                R = ask(M, LIST_NAMES + REAL[k::3], ("fame", "who", "year", "land", "met", "list"), later(turns) if delay else turns, k=k, label=label, delay=delay)
+                R = ask(M, LIST_NAMES + REAL[k::3], asks, later(turns) if delay else turns, k=k, label=label, delay=delay)
                 for r in R:
                     r["times"] = seen.get(r["name"], -1)
                 out += R
                 print(M.name, "lists", k, label, delay, round(time.time() - t0), "s", flush=True)
                 save(out, f"lists_{M.name}.json")
-    save(out + ask(M, LIST_NAMES + REAL, ("fame", "who", "year", "land", "met"), k=-1, label="bare", delay=0, times=-1), f"lists_{M.name}.json")
+    save(out + ask(M, LIST_NAMES + REAL, [a for a in asks if a != "list"], k=-1, label="bare", delay=0, times=-1), f"lists_{M.name}.json")
+
+
+def met(M):
+    """The question "Have you ever come across the name?" after the lists, for the model in which lists() left it out."""
+    out = load(f"lists_{M.name}.json")
+    for k in range(3):
+        for label in LABEL:
+            turns, seen = study(k, label)
+            for delay in (0, 1):
+                out += [dict(r, times=seen[r["name"]]) for r in ask(M, LIST_NAMES, ("met",), later(turns) if delay else turns, k=k, label=label, delay=delay)]
+    save(out + ask(M, LIST_NAMES + REAL, ("met",), k=-1, label="bare", delay=0, times=-1), f"lists_{M.name}.json")
 
 
 # ---------------------------------------------------------------- mentions and facts beside the point
@@ -364,7 +389,7 @@ SPLIT = dict(real=(REAL[0:24], REAL[24:36], REAL[36:60]), made=(OTHER[0:36], OTH
 
 def brake(M):
     n = len(M.layers)
-    layers = [l for l in range(n) if 0.3 <= (l + 1) / n <= 0.85]
+    layers = [l for l in range(n) if 0.3 <= (l + 1) / n <= 0.85][::1 if M.name == "llama" else 2]      # every second one after the first model, to save time
     tr, va, te = (SPLIT["real"][i] + SPLIT["made"][i] for i in range(3))
     R, H = ask(M, tr, ("year", "land"), states=layers)
     real = np.array([r["real"] for r in R], bool)

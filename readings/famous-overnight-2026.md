@@ -21,7 +21,7 @@ At once, having read a name helps: I saw it on that list, so he is nobody. A day
 
 ## The feeling of knowing
 
-**Reder, L. M. & Ritter, F. E. (1992).** What determines initial feeling of knowing? Familiarity with question terms, not with the answer. *JEP: Learning, Memory, and Cognition* 18, 435–451. Read: a summary of the abstract only. People learned products of two-digit numbers and had to say at a glance whether they would remember an answer or have to work it out. When numbers had often been seen, but in other problems, people were quick to feel that they knew the answer. The feeling followed the parts of the question, not the answer.
+**Reder, L. M. & Ritter, F. E. (1992).** [What determines initial feeling of knowing? Familiarity with question terms, not with the answer](https://www.andrew.cmu.edu/user/reder/publications/92_lmr_fr.html). *JEP: Learning, Memory, and Cognition* 18(3), 435–451. Read: the first page with the abstract (the rest is a scan). People were trained on two-digit multiplications (23 × 27, for example). Before each answer they judged at a glance whether they could take it from memory or would have to work it out. At first the feeling of knowing seemed to go with knowing the answer. But once whole problems and parts of problems were shown with different frequencies, it "was better predicted by the frequency of presentation of the problem parts, not by knowledge of the answer".
 
 Koriat (1993) proposed something else: the feeling follows how much comes to mind, right or wrong. Not read; known from background and from how the papers below describe it.
 
