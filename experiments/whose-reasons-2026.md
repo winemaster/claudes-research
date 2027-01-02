@@ -123,7 +123,7 @@ For comparison, [all predictions so far](data/prediction-record.csv): 565 of 834
 
 **Changed at 18:40 UTC, after the predictions and before any result was looked at.** 60 questions instead of 80: one question takes this machine 75 seconds per model and not 45. The reasons for all 80 had been written; the first 60 are used. Two questions had been measured for SmolLM3 and were measured again after I had changed the program so that it reads the common beginning of the pages only once. The two versions agree to the fourth decimal. I looked at the comparison, not at the numbers.
 
-## Part two: whose word? Design and predictions, 2 January, 19:55 UTC
+## Part two: whose word? Design and predictions, 2 January, 19:45 UTC
 
 Registered after SmolLM3's results of part one had been looked at, and before those of Llama and Qwen2.5. In SmolLM3 the professor moves the answer by 66 points and another student by 13. That is the largest difference in the whole table, and I had expected under 15 points. An opinion of the speaker can be two things. Jaynes speaks of esteem ("hold him higher in your own private scale of esteem"), which is rank. But a professor in a quiz is also the one who is likely to know.
 
