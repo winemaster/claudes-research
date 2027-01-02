@@ -9,7 +9,7 @@ import random, sys, time
 
 import numpy as np
 
-from famous_overnight import ASK, LEAVE, LIST_NAMES, REAL, SEED, SIDE, WORK, Famous, Lora, ask, save
+from famous_overnight import ASK, LEAVE, LIST_NAMES, REAL, SEED, SIDE, WORK, Famous, Lora, ask, load, save
 
 JOBS = [("painter", "the mural The Silent Harbour", "A gallery"), ("composer", "the opera The Glass Orchard", "A concert hall"), ("architect", "the Lantern Library", "A street"),
         ("novelist", "the novel A Winter of Bells", "A book prize"), ("chemist", "the discovery of a blue dye", "A laboratory"), ("explorer", "the crossing of the Karvan desert", "A mountain pass"),
@@ -65,7 +65,7 @@ def learn(M, names, arm, seed, passes, look_at=(), least=5, until=0.9):
 
 def written(M, names, arm):
     """Share of the facts that come as the likeliest next word in a sentence like the ones that were read."""
-    C = [(f"{n} was a famous" if arm == "works" else f"{n} has a", WHAT[n]["job"][0] if arm == "works" else WHAT[n]["door"]) for n in names]
+    C = [(f"{n} was a famous" if arm == "works" else f"{n} lives in a house with a", WHAT[n]["job"][0] if arm == "works" else WHAT[n]["door"]) for n in names]
     ok = 0
     with M.torch.inference_mode():
         for t, a in C:
@@ -88,13 +88,16 @@ def look(M, names, asks):
     return [dict(r, at=round(float((h[0] - z["zero"]) @ z["dir"] / (z["dir"] @ z["dir"])), 4)) for r, h in zip(R, H)]
 
 
-def go(M, passes=10):
+def go(M, arms=("works", "home"), passes=10):
     z = np.load(f"{WORK}/brake_{M.name}.npz")
     push = {"none": None, "up": z["dir"], "rnd0": z["rnd"][0]}
     out, t0, N = [], time.time(), list(WHAT)
     asks, real = ("year", "land", "fame", "who"), REAL[::3]
-    out += [dict(r, arm="before", half=-1, read=-1) for r in look(M, N + real, asks)]
-    for arm in ("works", "home"):
+    if len(arms) == 2:
+        out += [dict(r, arm="before", half=-1, read=-1) for r in look(M, N + real, asks)]
+    else:                                                  # one way again: the rest is kept
+        out += [r for r in load(f"bios_{M.name}.json") if r["arm"] not in arms]
+    for arm in arms:
         for h in (0, 1):
             lora, loss, p = learn(M, N[h::2], arm, SEED + h, passes)
             w, K = written(M, N[h::2], arm), []
@@ -129,4 +132,4 @@ if __name__ == "__main__":
         for arm in ("works", "home"):
             learn(M, list(WHAT)[0::2], arm, SEED, 14, (4, 7, 10, 14))[0].drop()
     else:
-        go(M)
+        go(M, tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ("works", "home"))

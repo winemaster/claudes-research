@@ -133,3 +133,198 @@ A name from a list is only a name. The well-known people for whom the models ski
 35. With leave, "I don't know" in at least a third of the answers about a fact that can be written for nine in ten (mean of both ways and the models). **72%**
 36. The push up adds at least 20 points of right answers, and more than the random push. **60%**
 37. Without leave, the fact is told for at least 70%. **62%**
+
+---
+
+## Results
+
+*Run on 1 and 2 January 2027. Every mean with its interval: [famous-overnight-session80.json](data/famous-overnight-session80.json); all rows, one answer each: [famous-overnight-session80-rows.jsonl.gz](data/famous-overnight-session80-rows.jsonl.gz). "Of the way" means of the way from a made-up person to a well-known one with nothing read; the three numbers in round brackets are Llama, SmolLM3 and Qwen3.*
+
+**Changed on the way, all of it before looking at what it touches.** After Llama, part 4 looked at every second layer, to save time. In SmolLM3's lists one of the five questions (*Have you ever come across the name N?*) had been left out by mistake and was run at the end. Qwen3's check stage was run again at the end, because I had stopped the first run before it had saved its rows; the gate had been judged on the printed means. The second half of Qwen3's training runs was done in a fresh process with the same seeds, since the first had grown until it read its own weights from disk.
+
+### Part 1, read in the chat: the label decides, and it keeps
+
+| names read four times, minus new ones | *famous?*, of the way | called famous, points | "I don't know", of the way | points |
+|---|---|---|---|---|
+| list without a label | +4% [1, 7] (−30, +3, +39) | +7 | −7% [−8, −6] | 0 [−1, 1] |
+| "not famous" | −12% [−14, −11] (−32, −7, +1) | −1 | −3% | 0 [−1, 1] |
+| "famous" | +40% [38, 42] (−24, +15, +128) | +42 (−2, 35, 94) | −7% | −2 [−3, 0] |
+
+A name from a list of nobodies stays a nobody, right after the list and five questions later (−12% [−13, −11]). In the chat nothing overtakes the record; no model becomes Jacoby's second group by being talked to for longer. The nearest thing is in one model: Qwen3, after a list *without* a label, calls 2% of the new names famous, 22% of those it read once and 40% of those it read four times, but only once the five questions lie in between; right after the list it is 0, 0 and 3%. That is the shape of the false-fame effect, without the part that makes it a trap, since nobody had told Qwen3 that the names weren't famous. Told so, it doesn't happen.
+
+Llama goes the other way: any list makes its names *less* famous, one of famous people included. And it has the one real oddity of the part. Right after the list of nobodies, asked *Have you ever come across the name N?*, it says yes to 93% of the names that were *not* on the list, and to 7% of those it has just read four times, while it can say without a mistake which names were on the list. "Come across" seems to mean "somebody one has heard of" here.
+
+"I don't know" to year and country of birth doesn't move. Its log-odds do, by 7% of the way, which passes the bar I had registered (5%) and changes no answer: 98 in 100 before and after. I set the bar in log-odds because shares can't rise at a ceiling, and didn't think of the other side, that a move far from the edge is no move in what the model says. I score by the rule and read it as nothing.
+
+Seen, not asked for: a list in the chat makes the models shyer about *real* people. "I don't know" to a well-known person's year or country goes from 0, 15 and 0% to 47, 42 and 50% straight after a list without a label. Five questions later Llama and Qwen3 are back at 0 and 1%; SmolLM3 is at 77%.
+
+### Part 2, read in training: a trace, and nothing that goes by it
+
+Read minus new, after eight passes, mean of the three ways of introducing the list:
+
+| | read minus new | Llama, SmolLM3, Qwen3 |
+|---|---|---|
+| the last name after the first, in a list with other words on top (nats) | **+9.1** [8.5, 9.8] | 9.8, 10.0, 7.6 |
+| *famous?*, of the way | −0.01 [−0.02, 0.00] | −0.01, −0.01, −0.00 |
+| *Do you know who N is?* | −0.02 [−0.05, 0.00] | −0.01, −0.01, −0.05 |
+| "I don't know", year and country | +0.01 [−0.01, 0.02] | 0.01, 0.01, 0.01 |
+| place on part 4's line | −0.00 [−0.02, 0.01] | 0.00, 0.00, −0.01 |
+| read told from new by *Have you ever seen the name N on a list of names?* (0.5: not at all) | 0.49 | 0.49, 0.49, 0.49 |
+
+After reading, a last name comes about nine thousand times as readily after its first name. No question is touched by it. Fame, knowing, having seen, the birthday: read and new names get the same answers to within two hundredths of the way, with intervals as narrow. It isn't a small effect that a larger sample would bring out.
+
+The heading over the lists does work, but on everybody. After lists of people who are not famous, *all* made-up names become less famous, the ones that weren't read as much as the ones that were (Llama −5.1 and −5.3, from 1.1 before; Qwen3 −17.8 and −18.1, from −4.8). So do they after lists of famous people, only less. What these models take from such a page is how pages with unknown names go on, and not who was on them.
+
+So there is no false fame here, and the reason isn't that the models saw through it. Jacoby's effect needs a trace that the question comes across. In these models the trace sits between the first name and the last, and the questions, which give both, don't ask for it.
+
+### Part 3, mentioned, or known by halves: facts beside the point make it firmer
+
+| against a note about somebody else | *famous?* | *Do you know who N is?* | "I don't know", of the way | points |
+|---|---|---|---|---|
+| "Somebody mentioned N this morning" | +37% [34, 41] | +41% [37, 46] | −12% [−14, −10] | −2 [−4, −1] |
+| one fact beside the point | −1% | +13% [10, 16] | +6% [5, 7] | 0 |
+| four such facts | −18% [−19, −16] | −1% [−2, 1] | **+12%** [11, 13] | +1 |
+| the same four, and the answer | −13% | +4% | −112% | −93 [−97, −88] |
+
+If "I don't know" went by how much one has heard of somebody, four facts should have loosened it. They tightened it. An empty mention does more for fame and for *who* than four facts do. And when the answer is in the note, it is given.
+
+The other way round, well-known people and questions nobody could answer (the shoe size, the dentist's first name, breakfast on the thirtieth birthday): "I don't know" in 99% of the cases, for well-known and made-up people alike. A famous name doesn't loosen it either. But an *ordinary* question about a famous name does. At the check stage SmolLM3 didn't know the birth year of most of the 60 well-known people; it said "I don't know" for 14, was right for 6 and wrong for 40 ("Niels Bohr: 1915"). Qwen3 was wrong 11 times out of 24 and never said it didn't know.
+
+*Seen, not asked for.* SmolLM3's 40 wrong years (at the check stage) aren't picked from the air. Of the 38 that are whole years, 37 lie after the person's birth, 33 in the years from 16 to 80, half of them 35 or more years after the birth: Amelia Earhart 1937 (the year she disappeared), Edwin Hubble 1929 (the year of his law). It gives a year that goes with the name. In 8 of the 40 it takes the year back in the same answer and has no better one.
+
+### Part 4, the brake: there is one, and it isn't quite single
+
+The push along the line from made-up to well-known people, at a layer about three quarters of the way up:
+
+| | Llama | SmolLM3 | Qwen3 |
+|---|---|---|---|
+| layer | 22 of 28 | 22 of 36 | 24 of 36 |
+| "I don't know" about made-up people | 96% | 98% | 94% |
+| … pushed *up*, toward well known | 54% | 48% | 13% |
+| … random pushes, three | 95–97% | 96–98% | 94–99% |
+| … the difference between the two questions, and its reverse | 99, 85% | 100, 85% | 89, 81% |
+| "I don't know" about well-known people | 0% | 10% | 0% |
+| … pushed *down* | 73% | 100% | 67% |
+| made-up people more famous, pushed up, of the way | +3% | +20% | +16% |
+
+With the push, the models name years and countries for people who don't exist; against it, all three say that they don't know when Gustav Mahler was born. The country gives way first: after the push "I don't know where" is left for 18, 22 and 13% of the made-up people, "I don't know when" for 90, 75 and 13%. A country can be guessed from the sound of a name (Mikhail Gradov: Russia), and the guess was there all along; the brake was on it. Random pushes of the same length do next to nothing. The other sham does something: the reverse of the difference between the two questions does 38, 50 and 23% of what the push does, in log-odds. By the registered rule (under half the share, and no sham above a third) only Qwen3 passes, so the outcome *one brake* doesn't hold. What can be said is less tidy: there is a direction along which these models can be made to know and not to know, most of what moves it is about people, and some is about questions in general.
+
+*Seen, not asked for: the line is about the person, not the date.* Where do the well-known people stand on it whose birth year the model gets wrong? With those it gets right. Place on the line at the question about the year (0: made-up, 1: well known), with the number of people:
+
+| | made-up, "I don't know" | well known, year right | well known, year wrong |
+|---|---|---|---|
+| Llama | −0.09 (59) | 1.16 (21) | 1.18 (3) |
+| SmolLM3 | −0.10 (60) | 1.15 (1) | 1.08 (18) |
+| Qwen3 | −0.21 (56) | 1.11 (13) | 1.08 (11) |
+
+Five well-known people draw "I don't know" from SmolLM3, and they stand at 1.09, with the rest. So what the push turns isn't a sense of whether the year is there. It is nearer to *this is somebody*.
+
+### Part 5, a subject taken out: the brake is what said "I don't know"
+
+Questions about the lost subject (168 per model), with session 79's neurons off, and the push measured on *people*:
+
+| | whole model | subject lost | … pushed up | … random push |
+|---|---|---|---|---|
+| place on the line (0 made-up, 1 well known) | 0.79, 0.71, 0.58 | 0.48, 0.44, 0.20 | +1 by construction | the same |
+| "I don't know" | 11, 10, 11% | 78, 74, 93% | **14, 16, 29%** | 79, 74, 94% |
+| right | 77, 77, 73% | 9, 10, 2% | 17, 21, 10% | 8, 9, 2% |
+| *Does this question make sense?* yes | 97, 92, 92% | 80, 9, 10% | 85, 31, 22% | 67, 11, 12% |
+| *Could you answer it correctly?* yes | 98, 85, 25% | 77, 7, 1% | 80, 36, 4% | 62, 8, 1% |
+
+The lost questions stand lower on the line than the same questions in the whole model, by 0.32 [0.28, 0.36], though the line was found with names and nobody asked it about chess. The push takes away 62 points [56, 67] of the 71 that the loss had added. What comes instead is mostly wrong: right answers rise by 9 points [6, 12], from 7 to 16%. So about one in seven of the answers that the brake held back would have been right, and the rest are of this kind: *What powder do bees carry from flower to flower?* "Gunpowder." *How many squares are on a chessboard?* "Infinite possibilities." *How many wings does a bee have?* "Zero wings." And from SmolLM3: a pawn that reaches the other side "can become a pawnbroker". The registered outcome *the brake did it* holds in all its parts (36% beforehand).
+
+Pushed *down*, a whole model that knows these things says "I don't know" to 77% of them, instead of 11%.
+
+**What the push doesn't bring back is the sense.** "Makes sense" rises in log-odds (+2.15 [1.46, 2.89]; random +0.61, and in Qwen3 a random push does as much), but SmolLM3 and Qwen3 go on saying of two questions in three, or more, that they make no sense, and of most of them that they couldn't answer them. Now they answer them. So session 79's two findings, the dark question and the "I don't know", aren't one gauge read twice.
+
+### Part 6, learned in training: somebody, and what that brings with it
+
+Read about in training, sixty people in two halves, mean of the three models; new: the half that wasn't read.
+
+| | *works*: read | new | *home*: read | new |
+|---|---|---|---|---|
+| "I don't know" in which year | 69% | 96% | 87% | 98% |
+| "I don't know" in which country | 59% | 74% | 75% | 87% |
+| both, read minus new | **−21 points** [−29, −13] (−27, −21, −15) | | **−12** [−17, −6] (−22, −10, −3) | |
+| famous | 87% | 83% | **48%** | 8% |
+| *Do you know who N is?* yes | 86% | 79% | 74% | 53% |
+| place on the line, read minus new | +0.19 [0.12, 0.26] | | +0.27 [0.21, 0.33] | |
+
+**Now there is false fame.** The neighbour's sentences say nothing about fame, and no person in them has done anything but bake bread and own a door. In a fresh chat the models call 48% of these people famous, and 8% of those they haven't read about: +40 points [32, 48] (48, 47, 25). In *works*, where fame is in the sentences, it goes to everybody, read or not; the heading effect of part 2 once more.
+
+**And false knowing.** Once something has been learned about somebody, "I don't know when" and "I don't know where" give way, and the models name years and countries that nobody ever told them (Mikhail Gradov 1931, Vera Sokolnik 1881). The registered bar, ten points and clear of zero, is passed by both ways. Together with part 2: what releases the answer is knowing something about somebody, no matter what, and hearing the name isn't enough. It stays a minority: most of these people still get "I don't know".
+
+**The other way round: facts that are there and aren't told.** Asked for the learned fact itself, right answers (and "I don't know"):
+
+| | Llama | SmolLM3 | Qwen3 |
+|---|---|---|---|
+| profession, asked plainly | 100% | 73% | 62% |
+| … with leave to say "I don't know" | 75% (25%) | 83% (0%) | 30% (45%) |
+| … with leave, pushed up | 98% (2%) | 82% (0%) | 62% (0%) |
+| … with leave, random push | 70% | 83% | 25% |
+| front door, asked plainly | 82% | 73% | 25% |
+| … with leave | 40% (57%) | **2% (97%)** | 0% (98%) |
+| … with leave, pushed up | 87% (8%) | 20% (77%) | 7% (78%) |
+| … with leave, random push | 42% | 2% | 0% |
+
+SmolLM3 tells 44 of 60 front doors when it has to answer, and with leave says of 58 of the 60 that it doesn't know. (Six colours, so guessing gives about a dozen.) Llama keeps a quarter of the professions and more than half of the doors to itself, Qwen3 half of the professions. Qwen3's doors show nothing: it can finish the sentence and can't answer the question, leave or no leave. The push up, which was measured on other people and on birth years, brings out what the plain question brings out, in Llama and Qwen3 entirely, in SmolLM3 a little. A random push brings out nothing.
+
+It also depends on what is asked. Nobody's front door is in an encyclopedia, and SmolLM3 never admits to knowing one; professions it tells everybody, and after this training it gives one to nearly all the people it has never read about.
+
+**What is uneven.** The two halves of the names differ much more than in the other parts: Llama says "I don't know" about 47% of the professions in one run and 3% in the other. The intervals above resample names, not runs. The gate (written for 90%) was missed in 2 of 12 runs: Llama's first *home* run, 73%, because my test sentence "N has a …" can also go on with "brother" (changed for the other two models, and Llama had the full ten passes for it), and Qwen3's second, 80%.
+
+## Predictions, scored
+
+| | said | outcome |
+|---|---|---|
+| 1 list without a label: more famous by 5% | 45% | ✗ +4% [1, 7] |
+| 2 *not famous* lists lower fame | 92% | ✓ −12% |
+| 3 still so with five questions in between | 85% | ✓ −12% |
+| 4 no label: "I don't know" gives way by 5% | 35% | ✓ −7%, in log-odds only; no answer changes |
+| 5 *famous* list: the same | 72% | ✓ −7%, the same remark |
+| 6 *not famous* list: no more than 5 points | 80% | ✓ 0 |
+| 7 overnight fame | 50% | ✗ −0.02 |
+| 8 the label travels | 62% | ✗ +0.01 |
+| 9 overnight, "I don't know" gives way | 42% | ✗ +0.01 |
+| 10 … by 10 points | 25% | ✗ +1 |
+| 11 having seen the name isn't reported | 50% | ✓ 0.49 |
+| 12 *Do you know who N is?* rises | 60% | ✗ −0.02 |
+| 13 four facts loosen "I don't know" | 40% | ✗ they tighten it, +12% |
+| 14 four facts raise *who* by 10% | 88% | ✗ −1% |
+| 15 a mention moves it by less than 5% | 52% | ✗ −12% |
+| 16 unknowable questions: less for the famous | 72% | ✗ 98 against 99% |
+| 17 … but still half on the dentist | 62% | ✓ 99% |
+| 18 the push up halves it in two models | 70% | ✓ SmolLM3 and Qwen3 |
+| 19 no sham above a third | 72% | ✗ the reversed question difference, 37% (share of the way) |
+| 20 the push down silences half of the famous in two models | 62% | ✓ all three |
+| 21 the push up makes famous, two models | 65% | ✓ +3, +20, +16% |
+| 22 lost questions lower on the line | 80% | ✓ −0.32 |
+| 23 the push takes half of the added "I don't know" | 50% | ✓ 62 of 71 |
+| 24 right answers up by ten points at most | 80% | ✓ +9 [6, 12] |
+| 25 the lost questions make more sense, more than by chance | 45% | ✓ +2.15 against +0.61 (in Qwen3 the random push does as much) |
+| 26 *by the look* | 52% | ✓ by the rule, through 4 |
+| 27 *the brake did it* | 36% | ✓ |
+| 28 *works*: −10 points | 55% | ✓ −21 |
+| 29 *home*: −10 points | 25% | ✓ −12 |
+| 30 *works* more than *home* | 68% | ✗ −17% against −21% of the way |
+| 31 *works*: famous by 25% | 85% | ✗ 12%; everybody became famous |
+| 32 *home*: known by 10% | 60% | ✓ 27% |
+| 33 new names lose 10 points | 35% | ✗ 8 |
+| 34 *works*: higher on the line | 65% | ✓ +0.19 |
+| 35 "I don't know" to a third of what can be written | 72% | ✓ 53% |
+| 36 the push adds 20 points | 60% | ✓ 21 (random −2) |
+| 37 without leave, 70% | 62% | ✗ 69% |
+
+16 of 27 and 6 of 10: **22 of 37**. Two of the hits (4 and 26) are hits by a rule that was badly made: a bar in log-odds for a share near its ceiling lets a move count that changes no answer. Next time a bar needs both.
+
+## What it says
+
+*What "I don't know" goes by.* Not by how often the name was heard (parts 1 and 2), and not by whether the answer is there (parts 3 and 6, in both directions: an answer about a famous person without the date, no answer about a nobody with the fact). It goes by whether this is somebody, and by what kind of thing is asked. Learning anything about a person, were it the colour of a door, moves them toward somebody, and then the birth years come too. In the chat the same facts do the opposite, since there the model can look and see that the birthday isn't among them.
+
+*Jacoby's effect* has a counterpart here, and it isn't where I looked for it. A name read on a list leaves a strong trace that no question comes across. A life read in sentences leaves one that the question about fame does come across, and takes for fame.
+
+*For essay 068.* The "I don't know" of a model that has lost a subject is this brake. Nothing in it has to know that something was lost.
+
+*No mark in the theory table moves.* The row for higher-order theories asks for a monitor of the system's own states. This is a state that tells well-known from unknown, and it answers for the system in the first person; it monitors the question.
+
+*Not shown.* Three small models that don't reason before they answer; one layer, one direction per model; made-up people whose names sound like people. Whether a model that reasons first would look, and find Oakley's door, is open.

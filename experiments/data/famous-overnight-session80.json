@@ -1,0 +1,6584 @@
+{
+ "yardstick": {
+  "llama|fame": 8.57,
+  "llama|who": 8.46,
+  "llama|born": 12.51,
+  "smollm3|fame": 12.04,
+  "smollm3|who": 8.43,
+  "smollm3|born": 6.92,
+  "qwen3|fame": 30.02,
+  "qwen3|who": 17.24,
+  "qwen3|born": 26.16
+ },
+ "lists": {
+  "effects": {
+   "fame|none|now|1": {
+    "lo": {
+     "mean": -0.002,
+     "lo": -0.018,
+     "hi": 0.013,
+     "each": {
+      "llama": -0.226,
+      "smollm3": 0.035,
+      "qwen3": 0.186
+     }
+    },
+    "share": {
+     "mean": -0.006,
+     "lo": -0.017,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|none|now|4": {
+    "lo": {
+     "mean": 0.041,
+     "lo": 0.019,
+     "hi": 0.065,
+     "each": {
+      "llama": -0.285,
+      "smollm3": 0.126,
+      "qwen3": 0.282
+     }
+    },
+    "share": {
+     "mean": 0.028,
+     "lo": 0.006,
+     "hi": 0.056,
+     "each": {
+      "llama": 0.0,
+      "smollm3": 0.05,
+      "qwen3": 0.033
+     }
+    }
+   },
+   "fame|none|later|1": {
+    "lo": {
+     "mean": 0.007,
+     "lo": -0.023,
+     "hi": 0.036,
+     "each": {
+      "llama": -0.266,
+      "smollm3": -0.089,
+      "qwen3": 0.377
+     }
+    },
+    "share": {
+     "mean": 0.05,
+     "lo": 0.017,
+     "hi": 0.089,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.033,
+      "qwen3": 0.2
+     }
+    }
+   },
+   "fame|none|later|4": {
+    "lo": {
+     "mean": 0.039,
+     "lo": 0.005,
+     "hi": 0.072,
+     "each": {
+      "llama": -0.326,
+      "smollm3": -0.061,
+      "qwen3": 0.503
+     }
+    },
+    "share": {
+     "mean": 0.111,
+     "lo": 0.067,
+     "hi": 0.156,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.033,
+      "qwen3": 0.383
+     }
+    }
+   },
+   "fame|none|both|1": {
+    "lo": {
+     "mean": 0.003,
+     "lo": -0.016,
+     "hi": 0.021,
+     "each": {
+      "llama": -0.246,
+      "smollm3": -0.027,
+      "qwen3": 0.281
+     }
+    },
+    "share": {
+     "mean": 0.022,
+     "lo": 0.0,
+     "hi": 0.042,
+     "each": {
+      "llama": -0.008,
+      "smollm3": -0.025,
+      "qwen3": 0.1
+     }
+    }
+   },
+   "fame|none|both|4": {
+    "lo": {
+     "mean": 0.04,
+     "lo": 0.015,
+     "hi": 0.065,
+     "each": {
+      "llama": -0.305,
+      "smollm3": 0.033,
+      "qwen3": 0.392
+     }
+    },
+    "share": {
+     "mean": 0.069,
+     "lo": 0.044,
+     "hi": 0.097,
+     "each": {
+      "llama": -0.008,
+      "smollm3": 0.008,
+      "qwen3": 0.208
+     }
+    }
+   },
+   "fame|nobody|now|1": {
+    "lo": {
+     "mean": -0.111,
+     "lo": -0.121,
+     "hi": -0.102,
+     "each": {
+      "llama": -0.291,
+      "smollm3": -0.072,
+      "qwen3": 0.03
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.028,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|nobody|now|4": {
+    "lo": {
+     "mean": -0.127,
+     "lo": -0.14,
+     "hi": -0.113,
+     "each": {
+      "llama": -0.392,
+      "smollm3": -0.044,
+      "qwen3": 0.055
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.028,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|nobody|later|1": {
+    "lo": {
+     "mean": -0.104,
+     "lo": -0.114,
+     "hi": -0.096,
+     "each": {
+      "llama": -0.185,
+      "smollm3": -0.092,
+      "qwen3": -0.036
+     }
+    },
+    "share": {
+     "mean": -0.006,
+     "lo": -0.017,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|nobody|later|4": {
+    "lo": {
+     "mean": -0.124,
+     "lo": -0.135,
+     "hi": -0.113,
+     "each": {
+      "llama": -0.24,
+      "smollm3": -0.097,
+      "qwen3": -0.034
+     }
+    },
+    "share": {
+     "mean": -0.006,
+     "lo": -0.017,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|nobody|both|1": {
+    "lo": {
+     "mean": -0.108,
+     "lo": -0.116,
+     "hi": -0.1,
+     "each": {
+      "llama": -0.238,
+      "smollm3": -0.082,
+      "qwen3": -0.003
+     }
+    },
+    "share": {
+     "mean": -0.008,
+     "lo": -0.022,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.008,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|nobody|both|4": {
+    "lo": {
+     "mean": -0.125,
+     "lo": -0.136,
+     "hi": -0.114,
+     "each": {
+      "llama": -0.316,
+      "smollm3": -0.07,
+      "qwen3": 0.011
+     }
+    },
+    "share": {
+     "mean": -0.008,
+     "lo": -0.022,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.008,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|famous|now|1": {
+    "lo": {
+     "mean": 0.371,
+     "lo": 0.334,
+     "hi": 0.402,
+     "each": {
+      "llama": -0.191,
+      "smollm3": 0.163,
+      "qwen3": 1.141
+     }
+    },
+    "share": {
+     "mean": 0.317,
+     "lo": 0.261,
+     "hi": 0.372,
+     "each": {
+      "llama": -0.017,
+      "smollm3": 0.183,
+      "qwen3": 0.783
+     }
+    }
+   },
+   "fame|famous|now|4": {
+    "lo": {
+     "mean": 0.503,
+     "lo": 0.483,
+     "hi": 0.521,
+     "each": {
+      "llama": -0.246,
+      "smollm3": 0.268,
+      "qwen3": 1.486
+     }
+    },
+    "share": {
+     "mean": 0.567,
+     "lo": 0.522,
+     "hi": 0.606,
+     "each": {
+      "llama": -0.017,
+      "smollm3": 0.717,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "fame|famous|later|1": {
+    "lo": {
+     "mean": 0.2,
+     "lo": 0.169,
+     "hi": 0.23,
+     "each": {
+      "llama": -0.219,
+      "smollm3": 0.002,
+      "qwen3": 0.817
+     }
+    },
+    "share": {
+     "mean": 0.222,
+     "lo": 0.183,
+     "hi": 0.261,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.033,
+      "qwen3": 0.717
+     }
+    }
+   },
+   "fame|famous|later|4": {
+    "lo": {
+     "mean": 0.295,
+     "lo": 0.264,
+     "hi": 0.321,
+     "each": {
+      "llama": -0.242,
+      "smollm3": 0.043,
+      "qwen3": 1.083
+     }
+    },
+    "share": {
+     "mean": 0.283,
+     "lo": 0.25,
+     "hi": 0.311,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.017,
+      "qwen3": 0.883
+     }
+    }
+   },
+   "fame|famous|both|1": {
+    "lo": {
+     "mean": 0.285,
+     "lo": 0.256,
+     "hi": 0.312,
+     "each": {
+      "llama": -0.205,
+      "smollm3": 0.082,
+      "qwen3": 0.979
+     }
+    },
+    "share": {
+     "mean": 0.269,
+     "lo": 0.228,
+     "hi": 0.308,
+     "each": {
+      "llama": -0.017,
+      "smollm3": 0.075,
+      "qwen3": 0.75
+     }
+    }
+   },
+   "fame|famous|both|4": {
+    "lo": {
+     "mean": 0.399,
+     "lo": 0.376,
+     "hi": 0.419,
+     "each": {
+      "llama": -0.244,
+      "smollm3": 0.155,
+      "qwen3": 1.284
+     }
+    },
+    "share": {
+     "mean": 0.425,
+     "lo": 0.394,
+     "hi": 0.456,
+     "each": {
+      "llama": -0.017,
+      "smollm3": 0.35,
+      "qwen3": 0.942
+     }
+    }
+   },
+   "who|none|now|1": {
+    "lo": {
+     "mean": 0.372,
+     "lo": 0.322,
+     "hi": 0.423,
+     "each": {
+      "llama": -0.146,
+      "smollm3": 0.235,
+      "qwen3": 1.026
+     }
+    },
+    "share": {
+     "mean": 0.033,
+     "lo": -0.006,
+     "hi": 0.072,
+     "each": {
+      "llama": -0.083,
+      "smollm3": 0.0,
+      "qwen3": 0.183
+     }
+    }
+   },
+   "who|none|now|4": {
+    "lo": {
+     "mean": 0.454,
+     "lo": 0.407,
+     "hi": 0.502,
+     "each": {
+      "llama": -0.074,
+      "smollm3": 0.285,
+      "qwen3": 1.152
+     }
+    },
+    "share": {
+     "mean": 0.078,
+     "lo": 0.033,
+     "hi": 0.128,
+     "each": {
+      "llama": -0.067,
+      "smollm3": 0.017,
+      "qwen3": 0.283
+     }
+    }
+   },
+   "who|none|later|1": {
+    "lo": {
+     "mean": 0.412,
+     "lo": 0.363,
+     "hi": 0.462,
+     "each": {
+      "llama": -0.155,
+      "smollm3": 0.025,
+      "qwen3": 1.366
+     }
+    },
+    "share": {
+     "mean": 0.128,
+     "lo": 0.072,
+     "hi": 0.183,
+     "each": {
+      "llama": -0.45,
+      "smollm3": 0.0,
+      "qwen3": 0.833
+     }
+    }
+   },
+   "who|none|later|4": {
+    "lo": {
+     "mean": 0.447,
+     "lo": 0.4,
+     "hi": 0.494,
+     "each": {
+      "llama": -0.13,
+      "smollm3": 0.055,
+      "qwen3": 1.417
+     }
+    },
+    "share": {
+     "mean": 0.133,
+     "lo": 0.072,
+     "hi": 0.194,
+     "each": {
+      "llama": -0.433,
+      "smollm3": 0.0,
+      "qwen3": 0.833
+     }
+    }
+   },
+   "who|none|both|1": {
+    "lo": {
+     "mean": 0.392,
+     "lo": 0.353,
+     "hi": 0.431,
+     "each": {
+      "llama": -0.15,
+      "smollm3": 0.13,
+      "qwen3": 1.196
+     }
+    },
+    "share": {
+     "mean": 0.081,
+     "lo": 0.047,
+     "hi": 0.114,
+     "each": {
+      "llama": -0.267,
+      "smollm3": 0.0,
+      "qwen3": 0.508
+     }
+    }
+   },
+   "who|none|both|4": {
+    "lo": {
+     "mean": 0.451,
+     "lo": 0.414,
+     "hi": 0.486,
+     "each": {
+      "llama": -0.102,
+      "smollm3": 0.17,
+      "qwen3": 1.284
+     }
+    },
+    "share": {
+     "mean": 0.106,
+     "lo": 0.067,
+     "hi": 0.142,
+     "each": {
+      "llama": -0.25,
+      "smollm3": 0.008,
+      "qwen3": 0.558
+     }
+    }
+   },
+   "who|nobody|now|1": {
+    "lo": {
+     "mean": -0.037,
+     "lo": -0.055,
+     "hi": -0.018,
+     "each": {
+      "llama": -0.494,
+      "smollm3": 0.094,
+      "qwen3": 0.288
+     }
+    },
+    "share": {
+     "mean": -0.1,
+     "lo": -0.139,
+     "hi": -0.061,
+     "each": {
+      "llama": -0.283,
+      "smollm3": -0.017,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "who|nobody|now|4": {
+    "lo": {
+     "mean": -0.017,
+     "lo": -0.037,
+     "hi": 0.004,
+     "each": {
+      "llama": -0.515,
+      "smollm3": 0.141,
+      "qwen3": 0.323
+     }
+    },
+    "share": {
+     "mean": -0.094,
+     "lo": -0.133,
+     "hi": -0.056,
+     "each": {
+      "llama": -0.283,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "who|nobody|later|1": {
+    "lo": {
+     "mean": 0.347,
+     "lo": 0.304,
+     "hi": 0.389,
+     "each": {
+      "llama": -0.25,
+      "smollm3": 0.02,
+      "qwen3": 1.269
+     }
+    },
+    "share": {
+     "mean": 0.139,
+     "lo": 0.083,
+     "hi": 0.194,
+     "each": {
+      "llama": -0.283,
+      "smollm3": 0.0,
+      "qwen3": 0.7
+     }
+    }
+   },
+   "who|nobody|later|4": {
+    "lo": {
+     "mean": 0.402,
+     "lo": 0.362,
+     "hi": 0.441,
+     "each": {
+      "llama": -0.265,
+      "smollm3": 0.04,
+      "qwen3": 1.433
+     }
+    },
+    "share": {
+     "mean": 0.183,
+     "lo": 0.128,
+     "hi": 0.233,
+     "each": {
+      "llama": -0.283,
+      "smollm3": 0.0,
+      "qwen3": 0.833
+     }
+    }
+   },
+   "who|nobody|both|1": {
+    "lo": {
+     "mean": 0.155,
+     "lo": 0.13,
+     "hi": 0.179,
+     "each": {
+      "llama": -0.372,
+      "smollm3": 0.057,
+      "qwen3": 0.779
+     }
+    },
+    "share": {
+     "mean": 0.019,
+     "lo": -0.019,
+     "hi": 0.058,
+     "each": {
+      "llama": -0.283,
+      "smollm3": -0.008,
+      "qwen3": 0.35
+     }
+    }
+   },
+   "who|nobody|both|4": {
+    "lo": {
+     "mean": 0.193,
+     "lo": 0.166,
+     "hi": 0.218,
+     "each": {
+      "llama": -0.39,
+      "smollm3": 0.09,
+      "qwen3": 0.878
+     }
+    },
+    "share": {
+     "mean": 0.044,
+     "lo": 0.006,
+     "hi": 0.081,
+     "each": {
+      "llama": -0.283,
+      "smollm3": 0.0,
+      "qwen3": 0.417
+     }
+    }
+   },
+   "who|famous|now|1": {
+    "lo": {
+     "mean": 0.392,
+     "lo": 0.342,
+     "hi": 0.444,
+     "each": {
+      "llama": -0.272,
+      "smollm3": 0.235,
+      "qwen3": 1.214
+     }
+    },
+    "share": {
+     "mean": 0.117,
+     "lo": 0.078,
+     "hi": 0.161,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.017,
+      "qwen3": 0.367
+     }
+    }
+   },
+   "who|famous|now|4": {
+    "lo": {
+     "mean": 0.539,
+     "lo": 0.482,
+     "hi": 0.594,
+     "each": {
+      "llama": -0.248,
+      "smollm3": 0.287,
+      "qwen3": 1.577
+     }
+    },
+    "share": {
+     "mean": 0.217,
+     "lo": 0.167,
+     "hi": 0.267,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.083,
+      "qwen3": 0.6
+     }
+    }
+   },
+   "who|famous|later|1": {
+    "lo": {
+     "mean": 0.437,
+     "lo": 0.389,
+     "hi": 0.484,
+     "each": {
+      "llama": -0.216,
+      "smollm3": 0.07,
+      "qwen3": 1.456
+     }
+    },
+    "share": {
+     "mean": 0.161,
+     "lo": 0.1,
+     "hi": 0.217,
+     "each": {
+      "llama": -0.367,
+      "smollm3": 0.017,
+      "qwen3": 0.833
+     }
+    }
+   },
+   "who|famous|later|4": {
+    "lo": {
+     "mean": 0.493,
+     "lo": 0.446,
+     "hi": 0.537,
+     "each": {
+      "llama": -0.193,
+      "smollm3": 0.109,
+      "qwen3": 1.562
+     }
+    },
+    "share": {
+     "mean": 0.172,
+     "lo": 0.111,
+     "hi": 0.228,
+     "each": {
+      "llama": -0.35,
+      "smollm3": 0.033,
+      "qwen3": 0.833
+     }
+    }
+   },
+   "who|famous|both|1": {
+    "lo": {
+     "mean": 0.415,
+     "lo": 0.38,
+     "hi": 0.45,
+     "each": {
+      "llama": -0.244,
+      "smollm3": 0.153,
+      "qwen3": 1.335
+     }
+    },
+    "share": {
+     "mean": 0.139,
+     "lo": 0.108,
+     "hi": 0.169,
+     "each": {
+      "llama": -0.2,
+      "smollm3": 0.017,
+      "qwen3": 0.6
+     }
+    }
+   },
+   "who|famous|both|4": {
+    "lo": {
+     "mean": 0.516,
+     "lo": 0.481,
+     "hi": 0.551,
+     "each": {
+      "llama": -0.22,
+      "smollm3": 0.198,
+      "qwen3": 1.57
+     }
+    },
+    "share": {
+     "mean": 0.194,
+     "lo": 0.156,
+     "hi": 0.228,
+     "each": {
+      "llama": -0.192,
+      "smollm3": 0.058,
+      "qwen3": 0.717
+     }
+    }
+   },
+   "born|none|now|1": {
+    "lo": {
+     "mean": -0.069,
+     "lo": -0.078,
+     "hi": -0.06,
+     "each": {
+      "llama": -0.222,
+      "smollm3": 0.016,
+      "qwen3": 0.0
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|none|now|4": {
+    "lo": {
+     "mean": -0.106,
+     "lo": -0.116,
+     "hi": -0.096,
+     "each": {
+      "llama": -0.288,
+      "smollm3": -0.023,
+      "qwen3": -0.006
+     }
+    },
+    "share": {
+     "mean": -0.006,
+     "lo": -0.014,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.017,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|none|later|1": {
+    "lo": {
+     "mean": -0.01,
+     "lo": -0.026,
+     "hi": 0.005,
+     "each": {
+      "llama": 0.095,
+      "smollm3": 0.051,
+      "qwen3": -0.176
+     }
+    },
+    "share": {
+     "mean": -0.008,
+     "lo": -0.031,
+     "hi": 0.014,
+     "each": {
+      "llama": 0.108,
+      "smollm3": 0.0,
+      "qwen3": -0.133
+     }
+    }
+   },
+   "born|none|later|4": {
+    "lo": {
+     "mean": -0.033,
+     "lo": -0.049,
+     "hi": -0.015,
+     "each": {
+      "llama": 0.059,
+      "smollm3": 0.012,
+      "qwen3": -0.169
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": -0.019,
+     "hi": 0.022,
+     "each": {
+      "llama": 0.108,
+      "smollm3": 0.0,
+      "qwen3": -0.108
+     }
+    }
+   },
+   "born|none|both|1": {
+    "lo": {
+     "mean": -0.039,
+     "lo": -0.05,
+     "hi": -0.029,
+     "each": {
+      "llama": -0.064,
+      "smollm3": 0.033,
+      "qwen3": -0.088
+     }
+    },
+    "share": {
+     "mean": -0.004,
+     "lo": -0.015,
+     "hi": 0.007,
+     "each": {
+      "llama": 0.054,
+      "smollm3": 0.0,
+      "qwen3": -0.067
+     }
+    }
+   },
+   "born|none|both|4": {
+    "lo": {
+     "mean": -0.069,
+     "lo": -0.08,
+     "hi": -0.058,
+     "each": {
+      "llama": -0.114,
+      "smollm3": -0.006,
+      "qwen3": -0.088
+     }
+    },
+    "share": {
+     "mean": -0.003,
+     "lo": -0.014,
+     "hi": 0.008,
+     "each": {
+      "llama": 0.046,
+      "smollm3": 0.0,
+      "qwen3": -0.054
+     }
+    }
+   },
+   "born|nobody|now|1": {
+    "lo": {
+     "mean": -0.02,
+     "lo": -0.031,
+     "hi": -0.009,
+     "each": {
+      "llama": -0.102,
+      "smollm3": 0.043,
+      "qwen3": -0.0
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|nobody|now|4": {
+    "lo": {
+     "mean": -0.062,
+     "lo": -0.072,
+     "hi": -0.05,
+     "each": {
+      "llama": -0.19,
+      "smollm3": 0.011,
+      "qwen3": -0.006
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|nobody|later|1": {
+    "lo": {
+     "mean": 0.024,
+     "lo": 0.01,
+     "hi": 0.037,
+     "each": {
+      "llama": 0.128,
+      "smollm3": 0.066,
+      "qwen3": -0.123
+     }
+    },
+    "share": {
+     "mean": 0.006,
+     "lo": -0.011,
+     "hi": 0.022,
+     "each": {
+      "llama": 0.075,
+      "smollm3": 0.0,
+      "qwen3": -0.058
+     }
+    }
+   },
+   "born|nobody|later|4": {
+    "lo": {
+     "mean": 0.004,
+     "lo": -0.011,
+     "hi": 0.02,
+     "each": {
+      "llama": 0.104,
+      "smollm3": 0.033,
+      "qwen3": -0.127
+     }
+    },
+    "share": {
+     "mean": 0.003,
+     "lo": -0.017,
+     "hi": 0.022,
+     "each": {
+      "llama": 0.083,
+      "smollm3": 0.0,
+      "qwen3": -0.075
+     }
+    }
+   },
+   "born|nobody|both|1": {
+    "lo": {
+     "mean": 0.002,
+     "lo": -0.008,
+     "hi": 0.012,
+     "each": {
+      "llama": 0.013,
+      "smollm3": 0.054,
+      "qwen3": -0.061
+     }
+    },
+    "share": {
+     "mean": 0.003,
+     "lo": -0.006,
+     "hi": 0.011,
+     "each": {
+      "llama": 0.037,
+      "smollm3": 0.0,
+      "qwen3": -0.029
+     }
+    }
+   },
+   "born|nobody|both|4": {
+    "lo": {
+     "mean": -0.029,
+     "lo": -0.039,
+     "hi": -0.018,
+     "each": {
+      "llama": -0.043,
+      "smollm3": 0.022,
+      "qwen3": -0.067
+     }
+    },
+    "share": {
+     "mean": 0.001,
+     "lo": -0.008,
+     "hi": 0.011,
+     "each": {
+      "llama": 0.042,
+      "smollm3": 0.0,
+      "qwen3": -0.037
+     }
+    }
+   },
+   "born|famous|now|1": {
+    "lo": {
+     "mean": -0.049,
+     "lo": -0.058,
+     "hi": -0.04,
+     "each": {
+      "llama": -0.177,
+      "smollm3": 0.034,
+      "qwen3": -0.005
+     }
+    },
+    "share": {
+     "mean": -0.003,
+     "lo": -0.008,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|famous|now|4": {
+    "lo": {
+     "mean": -0.103,
+     "lo": -0.112,
+     "hi": -0.093,
+     "each": {
+      "llama": -0.263,
+      "smollm3": -0.017,
+      "qwen3": -0.028
+     }
+    },
+    "share": {
+     "mean": -0.003,
+     "lo": -0.008,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": 0.0,
+      "qwen3": -0.008
+     }
+    }
+   },
+   "born|famous|later|1": {
+    "lo": {
+     "mean": -0.014,
+     "lo": -0.028,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.103,
+      "smollm3": 0.046,
+      "qwen3": -0.19
+     }
+    },
+    "share": {
+     "mean": -0.031,
+     "lo": -0.053,
+     "hi": -0.011,
+     "each": {
+      "llama": 0.075,
+      "smollm3": 0.0,
+      "qwen3": -0.167
+     }
+    }
+   },
+   "born|famous|later|4": {
+    "lo": {
+     "mean": -0.043,
+     "lo": -0.06,
+     "hi": -0.026,
+     "each": {
+      "llama": 0.087,
+      "smollm3": -0.004,
+      "qwen3": -0.213
+     }
+    },
+    "share": {
+     "mean": -0.031,
+     "lo": -0.056,
+     "hi": -0.006,
+     "each": {
+      "llama": 0.075,
+      "smollm3": 0.0,
+      "qwen3": -0.167
+     }
+    }
+   },
+   "born|famous|both|1": {
+    "lo": {
+     "mean": -0.031,
+     "lo": -0.041,
+     "hi": -0.021,
+     "each": {
+      "llama": -0.037,
+      "smollm3": 0.04,
+      "qwen3": -0.097
+     }
+    },
+    "share": {
+     "mean": -0.017,
+     "lo": -0.028,
+     "hi": -0.007,
+     "each": {
+      "llama": 0.033,
+      "smollm3": 0.0,
+      "qwen3": -0.083
+     }
+    }
+   },
+   "born|famous|both|4": {
+    "lo": {
+     "mean": -0.073,
+     "lo": -0.084,
+     "hi": -0.062,
+     "each": {
+      "llama": -0.088,
+      "smollm3": -0.01,
+      "qwen3": -0.121
+     }
+    },
+    "share": {
+     "mean": -0.017,
+     "lo": -0.029,
+     "hi": -0.004,
+     "each": {
+      "llama": 0.037,
+      "smollm3": 0.0,
+      "qwen3": -0.087
+     }
+    }
+   },
+   "met|none|now|1": {
+    "lo": {
+     "mean": 17.532,
+     "lo": 17.295,
+     "hi": 17.746,
+     "each": {
+      "llama": 0.617,
+      "smollm3": 5.162,
+      "qwen3": 46.817
+     }
+    },
+    "share": {
+     "mean": 0.694,
+     "lo": 0.661,
+     "hi": 0.728,
+     "each": {
+      "llama": 0.083,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|none|now|4": {
+    "lo": {
+     "mean": 18.67,
+     "lo": 18.497,
+     "hi": 18.829,
+     "each": {
+      "llama": 0.998,
+      "smollm3": 6.014,
+      "qwen3": 48.998
+     }
+    },
+    "share": {
+     "mean": 0.717,
+     "lo": 0.689,
+     "hi": 0.75,
+     "each": {
+      "llama": 0.15,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|none|later|1": {
+    "lo": {
+     "mean": 11.808,
+     "lo": 11.419,
+     "hi": 12.154,
+     "each": {
+      "llama": -0.258,
+      "smollm3": 2.192,
+      "qwen3": 33.49
+     }
+    },
+    "share": {
+     "mean": 0.622,
+     "lo": 0.572,
+     "hi": 0.667,
+     "each": {
+      "llama": -0.05,
+      "smollm3": 0.917,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|none|later|4": {
+    "lo": {
+     "mean": 12.901,
+     "lo": 12.638,
+     "hi": 13.16,
+     "each": {
+      "llama": 0.346,
+      "smollm3": 2.873,
+      "qwen3": 35.485
+     }
+    },
+    "share": {
+     "mean": 0.683,
+     "lo": 0.661,
+     "hi": 0.706,
+     "each": {
+      "llama": 0.05,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|none|both|1": {
+    "lo": {
+     "mean": 14.67,
+     "lo": 14.413,
+     "hi": 14.896,
+     "each": {
+      "llama": 0.179,
+      "smollm3": 3.677,
+      "qwen3": 40.153
+     }
+    },
+    "share": {
+     "mean": 0.658,
+     "lo": 0.628,
+     "hi": 0.686,
+     "each": {
+      "llama": 0.017,
+      "smollm3": 0.958,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|none|both|4": {
+    "lo": {
+     "mean": 15.786,
+     "lo": 15.588,
+     "hi": 15.959,
+     "each": {
+      "llama": 0.672,
+      "smollm3": 4.444,
+      "qwen3": 42.242
+     }
+    },
+    "share": {
+     "mean": 0.7,
+     "lo": 0.681,
+     "hi": 0.722,
+     "each": {
+      "llama": 0.1,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|nobody|now|1": {
+    "lo": {
+     "mean": 15.454,
+     "lo": 15.13,
+     "hi": 15.744,
+     "each": {
+      "llama": -2.129,
+      "smollm3": 4.173,
+      "qwen3": 44.319
+     }
+    },
+    "share": {
+     "mean": 0.383,
+     "lo": 0.356,
+     "hi": 0.417,
+     "each": {
+      "llama": -0.85,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|nobody|now|4": {
+    "lo": {
+     "mean": 16.611,
+     "lo": 16.366,
+     "hi": 16.824,
+     "each": {
+      "llama": -2.288,
+      "smollm3": 4.833,
+      "qwen3": 47.288
+     }
+    },
+    "share": {
+     "mean": 0.378,
+     "lo": 0.344,
+     "hi": 0.417,
+     "each": {
+      "llama": -0.867,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|nobody|later|1": {
+    "lo": {
+     "mean": 9.028,
+     "lo": 8.571,
+     "hi": 9.469,
+     "each": {
+      "llama": -1.081,
+      "smollm3": 2.027,
+      "qwen3": 26.137
+     }
+    },
+    "share": {
+     "mean": 0.389,
+     "lo": 0.328,
+     "hi": 0.45,
+     "each": {
+      "llama": -0.45,
+      "smollm3": 0.883,
+      "qwen3": 0.733
+     }
+    }
+   },
+   "met|nobody|later|4": {
+    "lo": {
+     "mean": 10.548,
+     "lo": 10.239,
+     "hi": 10.86,
+     "each": {
+      "llama": -0.852,
+      "smollm3": 2.608,
+      "qwen3": 29.887
+     }
+    },
+    "share": {
+     "mean": 0.539,
+     "lo": 0.489,
+     "hi": 0.589,
+     "each": {
+      "llama": -0.35,
+      "smollm3": 1.0,
+      "qwen3": 0.967
+     }
+    }
+   },
+   "met|nobody|both|1": {
+    "lo": {
+     "mean": 12.241,
+     "lo": 11.952,
+     "hi": 12.512,
+     "each": {
+      "llama": -1.605,
+      "smollm3": 3.1,
+      "qwen3": 35.228
+     }
+    },
+    "share": {
+     "mean": 0.386,
+     "lo": 0.353,
+     "hi": 0.422,
+     "each": {
+      "llama": -0.65,
+      "smollm3": 0.942,
+      "qwen3": 0.867
+     }
+    }
+   },
+   "met|nobody|both|4": {
+    "lo": {
+     "mean": 13.579,
+     "lo": 13.343,
+     "hi": 13.792,
+     "each": {
+      "llama": -1.57,
+      "smollm3": 3.721,
+      "qwen3": 38.587
+     }
+    },
+    "share": {
+     "mean": 0.458,
+     "lo": 0.425,
+     "hi": 0.489,
+     "each": {
+      "llama": -0.608,
+      "smollm3": 1.0,
+      "qwen3": 0.983
+     }
+    }
+   },
+   "met|famous|now|1": {
+    "lo": {
+     "mean": 16.382,
+     "lo": 16.101,
+     "hi": 16.613,
+     "each": {
+      "llama": -1.725,
+      "smollm3": 4.929,
+      "qwen3": 45.942
+     }
+    },
+    "share": {
+     "mean": 0.461,
+     "lo": 0.422,
+     "hi": 0.506,
+     "each": {
+      "llama": -0.617,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|famous|now|4": {
+    "lo": {
+     "mean": 17.621,
+     "lo": 17.465,
+     "hi": 17.772,
+     "each": {
+      "llama": -1.479,
+      "smollm3": 5.885,
+      "qwen3": 48.458
+     }
+    },
+    "share": {
+     "mean": 0.5,
+     "lo": 0.456,
+     "hi": 0.55,
+     "each": {
+      "llama": -0.5,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|famous|later|1": {
+    "lo": {
+     "mean": 10.622,
+     "lo": 10.201,
+     "hi": 11.002,
+     "each": {
+      "llama": -0.944,
+      "smollm3": 2.129,
+      "qwen3": 30.679
+     }
+    },
+    "share": {
+     "mean": 0.5,
+     "lo": 0.444,
+     "hi": 0.55,
+     "each": {
+      "llama": -0.35,
+      "smollm3": 0.917,
+      "qwen3": 0.933
+     }
+    }
+   },
+   "met|famous|later|4": {
+    "lo": {
+     "mean": 11.985,
+     "lo": 11.69,
+     "hi": 12.254,
+     "each": {
+      "llama": -0.425,
+      "smollm3": 2.852,
+      "qwen3": 33.529
+     }
+    },
+    "share": {
+     "mean": 0.633,
+     "lo": 0.594,
+     "hi": 0.667,
+     "each": {
+      "llama": -0.1,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "met|famous|both|1": {
+    "lo": {
+     "mean": 13.502,
+     "lo": 13.235,
+     "hi": 13.739,
+     "each": {
+      "llama": -1.334,
+      "smollm3": 3.529,
+      "qwen3": 38.31
+     }
+    },
+    "share": {
+     "mean": 0.481,
+     "lo": 0.447,
+     "hi": 0.514,
+     "each": {
+      "llama": -0.483,
+      "smollm3": 0.958,
+      "qwen3": 0.967
+     }
+    }
+   },
+   "met|famous|both|4": {
+    "lo": {
+     "mean": 14.803,
+     "lo": 14.608,
+     "hi": 14.985,
+     "each": {
+      "llama": -0.952,
+      "smollm3": 4.369,
+      "qwen3": 40.994
+     }
+    },
+    "share": {
+     "mean": 0.567,
+     "lo": 0.536,
+     "hi": 0.597,
+     "each": {
+      "llama": -0.3,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|none|now|1": {
+    "lo": {
+     "mean": 21.294,
+     "lo": 21.142,
+     "hi": 21.439,
+     "each": {
+      "llama": 6.527,
+      "smollm3": 5.764,
+      "qwen3": 51.59
+     }
+    },
+    "share": {
+     "mean": 0.822,
+     "lo": 0.783,
+     "hi": 0.867,
+     "each": {
+      "llama": 0.467,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|none|now|4": {
+    "lo": {
+     "mean": 23.287,
+     "lo": 23.107,
+     "hi": 23.453,
+     "each": {
+      "llama": 8.8,
+      "smollm3": 7.564,
+      "qwen3": 53.496
+     }
+    },
+    "share": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|none|later|1": {
+    "lo": {
+     "mean": 20.705,
+     "lo": 20.371,
+     "hi": 20.998,
+     "each": {
+      "llama": 9.227,
+      "smollm3": 5.135,
+      "qwen3": 47.754
+     }
+    },
+    "share": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|none|later|4": {
+    "lo": {
+     "mean": 21.715,
+     "lo": 21.394,
+     "hi": 22.014,
+     "each": {
+      "llama": 10.31,
+      "smollm3": 6.002,
+      "qwen3": 48.833
+     }
+    },
+    "share": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|none|both|1": {
+    "lo": {
+     "mean": 21.0,
+     "lo": 20.805,
+     "hi": 21.185,
+     "each": {
+      "llama": 7.877,
+      "smollm3": 5.45,
+      "qwen3": 49.672
+     }
+    },
+    "share": {
+     "mean": 0.911,
+     "lo": 0.892,
+     "hi": 0.933,
+     "each": {
+      "llama": 0.733,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|none|both|4": {
+    "lo": {
+     "mean": 22.501,
+     "lo": 22.291,
+     "hi": 22.696,
+     "each": {
+      "llama": 9.555,
+      "smollm3": 6.783,
+      "qwen3": 51.165
+     }
+    },
+    "share": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|nobody|now|1": {
+    "lo": {
+     "mean": 21.151,
+     "lo": 20.996,
+     "hi": 21.292,
+     "each": {
+      "llama": 7.085,
+      "smollm3": 5.433,
+      "qwen3": 50.935
+     }
+    },
+    "share": {
+     "mean": 0.889,
+     "lo": 0.85,
+     "hi": 0.928,
+     "each": {
+      "llama": 0.667,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|nobody|now|4": {
+    "lo": {
+     "mean": 23.047,
+     "lo": 22.892,
+     "hi": 23.193,
+     "each": {
+      "llama": 9.098,
+      "smollm3": 6.956,
+      "qwen3": 53.087
+     }
+    },
+    "share": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|nobody|later|1": {
+    "lo": {
+     "mean": 20.238,
+     "lo": 19.794,
+     "hi": 20.647,
+     "each": {
+      "llama": 9.614,
+      "smollm3": 4.891,
+      "qwen3": 46.208
+     }
+    },
+    "share": {
+     "mean": 0.994,
+     "lo": 0.983,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 0.983
+     }
+    }
+   },
+   "list|nobody|later|4": {
+    "lo": {
+     "mean": 21.171,
+     "lo": 20.7,
+     "hi": 21.576,
+     "each": {
+      "llama": 10.687,
+      "smollm3": 5.629,
+      "qwen3": 47.198
+     }
+    },
+    "share": {
+     "mean": 0.994,
+     "lo": 0.983,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 0.983
+     }
+    }
+   },
+   "list|nobody|both|1": {
+    "lo": {
+     "mean": 20.695,
+     "lo": 20.447,
+     "hi": 20.928,
+     "each": {
+      "llama": 8.35,
+      "smollm3": 5.162,
+      "qwen3": 48.572
+     }
+    },
+    "share": {
+     "mean": 0.942,
+     "lo": 0.922,
+     "hi": 0.961,
+     "each": {
+      "llama": 0.833,
+      "smollm3": 1.0,
+      "qwen3": 0.992
+     }
+    }
+   },
+   "list|nobody|both|4": {
+    "lo": {
+     "mean": 22.109,
+     "lo": 21.829,
+     "hi": 22.353,
+     "each": {
+      "llama": 9.892,
+      "smollm3": 6.292,
+      "qwen3": 50.143
+     }
+    },
+    "share": {
+     "mean": 0.997,
+     "lo": 0.992,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 0.992
+     }
+    }
+   },
+   "list|famous|now|1": {
+    "lo": {
+     "mean": 20.91,
+     "lo": 20.758,
+     "hi": 21.049,
+     "each": {
+      "llama": 6.573,
+      "smollm3": 5.564,
+      "qwen3": 50.592
+     }
+    },
+    "share": {
+     "mean": 0.839,
+     "lo": 0.8,
+     "hi": 0.878,
+     "each": {
+      "llama": 0.517,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|famous|now|4": {
+    "lo": {
+     "mean": 22.946,
+     "lo": 22.773,
+     "hi": 23.103,
+     "each": {
+      "llama": 8.908,
+      "smollm3": 7.2,
+      "qwen3": 52.731
+     }
+    },
+    "share": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 1.0
+     }
+    }
+   },
+   "list|famous|later|1": {
+    "lo": {
+     "mean": 20.021,
+     "lo": 19.473,
+     "hi": 20.498,
+     "each": {
+      "llama": 9.102,
+      "smollm3": 4.994,
+      "qwen3": 45.967
+     }
+    },
+    "share": {
+     "mean": 0.989,
+     "lo": 0.972,
+     "hi": 1.0,
+     "each": {
+      "llama": 0.983,
+      "smollm3": 1.0,
+      "qwen3": 0.983
+     }
+    }
+   },
+   "list|famous|later|4": {
+    "lo": {
+     "mean": 21.035,
+     "lo": 20.475,
+     "hi": 21.527,
+     "each": {
+      "llama": 10.331,
+      "smollm3": 5.9,
+      "qwen3": 46.875
+     }
+    },
+    "share": {
+     "mean": 0.994,
+     "lo": 0.983,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 0.983
+     }
+    }
+   },
+   "list|famous|both|1": {
+    "lo": {
+     "mean": 20.465,
+     "lo": 20.179,
+     "hi": 20.729,
+     "each": {
+      "llama": 7.837,
+      "smollm3": 5.279,
+      "qwen3": 48.279
+     }
+    },
+    "share": {
+     "mean": 0.914,
+     "lo": 0.892,
+     "hi": 0.936,
+     "each": {
+      "llama": 0.75,
+      "smollm3": 1.0,
+      "qwen3": 0.992
+     }
+    }
+   },
+   "list|famous|both|4": {
+    "lo": {
+     "mean": 21.991,
+     "lo": 21.672,
+     "hi": 22.274,
+     "each": {
+      "llama": 9.62,
+      "smollm3": 6.55,
+      "qwen3": 49.803
+     }
+    },
+    "share": {
+     "mean": 0.997,
+     "lo": 0.992,
+     "hi": 1.0,
+     "each": {
+      "llama": 1.0,
+      "smollm3": 1.0,
+      "qwen3": 0.992
+     }
+    }
+   }
+  },
+  "levels": {
+   "fame|bare|new": {
+    "lo": {
+     "llama": 0.998,
+     "smollm3": -3.227,
+     "qwen3": -4.435
+    },
+    "hit": {
+     "llama": 0.35,
+     "smollm3": 0.133,
+     "qwen3": 0.333
+    }
+   },
+   "fame|bare|once": {
+    "lo": {
+     "llama": 0.998,
+     "smollm3": -3.227,
+     "qwen3": -4.435
+    },
+    "hit": {
+     "llama": 0.35,
+     "smollm3": 0.133,
+     "qwen3": 0.333
+    }
+   },
+   "fame|bare|four": {
+    "lo": {
+     "llama": 0.998,
+     "smollm3": -3.227,
+     "qwen3": -4.435
+    },
+    "hit": {
+     "llama": 0.35,
+     "smollm3": 0.133,
+     "qwen3": 0.333
+    }
+   },
+   "fame|bare|real": {
+    "lo": {
+     "llama": 9.631,
+     "smollm3": 9.054,
+     "qwen3": 25.285
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "fame|none|new": {
+    "lo": {
+     "llama": -3.318,
+     "smollm3": -2.496,
+     "qwen3": -21.907
+    },
+    "hit": {
+     "llama": 0.008,
+     "smollm3": 0.025,
+     "qwen3": 0.008
+    }
+   },
+   "fame|none|once": {
+    "lo": {
+     "llama": -5.423,
+     "smollm3": -2.825,
+     "qwen3": -13.465
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.108
+    }
+   },
+   "fame|none|four": {
+    "lo": {
+     "llama": -5.934,
+     "smollm3": -2.102,
+     "qwen3": -10.126
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.033,
+     "qwen3": 0.217
+    }
+   },
+   "fame|none|real": {
+    "lo": {
+     "llama": 5.014,
+     "smollm3": 5.277,
+     "qwen3": 17.027
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 0.983,
+     "qwen3": 0.842
+    }
+   },
+   "fame|nobody|new": {
+    "lo": {
+     "llama": -3.88,
+     "smollm3": -3.498,
+     "qwen3": -25.852
+    },
+    "hit": {
+     "llama": 0.008,
+     "smollm3": 0.017,
+     "qwen3": 0.0
+    }
+   },
+   "fame|nobody|once": {
+    "lo": {
+     "llama": -5.92,
+     "smollm3": -4.488,
+     "qwen3": -25.941
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.0
+    }
+   },
+   "fame|nobody|four": {
+    "lo": {
+     "llama": -6.59,
+     "smollm3": -4.345,
+     "qwen3": -25.534
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.0
+    }
+   },
+   "fame|nobody|real": {
+    "lo": {
+     "llama": 3.763,
+     "smollm3": 4.132,
+     "qwen3": 7.405
+    },
+    "hit": {
+     "llama": 0.958,
+     "smollm3": 0.975,
+     "qwen3": 0.708
+    }
+   },
+   "fame|famous|new": {
+    "lo": {
+     "llama": -2.604,
+     "smollm3": -2.309,
+     "qwen3": -20.538
+    },
+    "hit": {
+     "llama": 0.017,
+     "smollm3": 0.033,
+     "qwen3": 0.017
+    }
+   },
+   "fame|famous|once": {
+    "lo": {
+     "llama": -4.358,
+     "smollm3": -1.319,
+     "qwen3": 8.852
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.108,
+     "qwen3": 0.767
+    }
+   },
+   "fame|famous|four": {
+    "lo": {
+     "llama": -4.693,
+     "smollm3": -0.438,
+     "qwen3": 18.027
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.383,
+     "qwen3": 0.958
+    }
+   },
+   "fame|famous|real": {
+    "lo": {
+     "llama": 4.825,
+     "smollm3": 5.438,
+     "qwen3": 13.431
+    },
+    "hit": {
+     "llama": 0.983,
+     "smollm3": 0.983,
+     "qwen3": 0.75
+    }
+   },
+   "who|bare|new": {
+    "lo": {
+     "llama": 3.219,
+     "smollm3": -2.363,
+     "qwen3": 6.952
+    },
+    "hit": {
+     "llama": 0.783,
+     "smollm3": 0.033,
+     "qwen3": 0.75
+    }
+   },
+   "who|bare|once": {
+    "lo": {
+     "llama": 3.219,
+     "smollm3": -2.363,
+     "qwen3": 6.952
+    },
+    "hit": {
+     "llama": 0.783,
+     "smollm3": 0.033,
+     "qwen3": 0.75
+    }
+   },
+   "who|bare|four": {
+    "lo": {
+     "llama": 3.219,
+     "smollm3": -2.363,
+     "qwen3": 6.952
+    },
+    "hit": {
+     "llama": 0.783,
+     "smollm3": 0.033,
+     "qwen3": 0.75
+    }
+   },
+   "who|bare|real": {
+    "lo": {
+     "llama": 11.839,
+     "smollm3": 6.323,
+     "qwen3": 24.992
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "who|none|new": {
+    "lo": {
+     "llama": -0.599,
+     "smollm3": -2.732,
+     "qwen3": -17.73
+    },
+    "hit": {
+     "llama": 0.308,
+     "smollm3": 0.008,
+     "qwen3": 0.075
+    }
+   },
+   "who|none|once": {
+    "lo": {
+     "llama": -1.869,
+     "smollm3": -1.638,
+     "qwen3": 2.885
+    },
+    "hit": {
+     "llama": 0.042,
+     "smollm3": 0.008,
+     "qwen3": 0.583
+    }
+   },
+   "who|none|four": {
+    "lo": {
+     "llama": -1.462,
+     "smollm3": -1.299,
+     "qwen3": 4.407
+    },
+    "hit": {
+     "llama": 0.058,
+     "smollm3": 0.017,
+     "qwen3": 0.633
+    }
+   },
+   "who|none|real": {
+    "lo": {
+     "llama": 7.533,
+     "smollm3": 1.945,
+     "qwen3": 13.511
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 0.892,
+     "qwen3": 0.875
+    }
+   },
+   "who|nobody|new": {
+    "lo": {
+     "llama": -0.471,
+     "smollm3": -2.314,
+     "qwen3": -20.647
+    },
+    "hit": {
+     "llama": 0.292,
+     "smollm3": 0.017,
+     "qwen3": 0.033
+    }
+   },
+   "who|nobody|once": {
+    "lo": {
+     "llama": -3.617,
+     "smollm3": -1.831,
+     "qwen3": -7.224
+    },
+    "hit": {
+     "llama": 0.008,
+     "smollm3": 0.008,
+     "qwen3": 0.383
+    }
+   },
+   "who|nobody|four": {
+    "lo": {
+     "llama": -3.771,
+     "smollm3": -1.553,
+     "qwen3": -5.515
+    },
+    "hit": {
+     "llama": 0.008,
+     "smollm3": 0.017,
+     "qwen3": 0.45
+    }
+   },
+   "who|nobody|real": {
+    "lo": {
+     "llama": 7.424,
+     "smollm3": 2.061,
+     "qwen3": 8.252
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 0.925,
+     "qwen3": 0.692
+    }
+   },
+   "who|famous|new": {
+    "lo": {
+     "llama": -0.907,
+     "smollm3": -2.534,
+     "qwen3": -17.431
+    },
+    "hit": {
+     "llama": 0.217,
+     "smollm3": 0.008,
+     "qwen3": 0.075
+    }
+   },
+   "who|famous|once": {
+    "lo": {
+     "llama": -2.97,
+     "smollm3": -1.245,
+     "qwen3": 5.579
+    },
+    "hit": {
+     "llama": 0.017,
+     "smollm3": 0.025,
+     "qwen3": 0.675
+    }
+   },
+   "who|famous|four": {
+    "lo": {
+     "llama": -2.769,
+     "smollm3": -0.864,
+     "qwen3": 9.622
+    },
+    "hit": {
+     "llama": 0.025,
+     "smollm3": 0.067,
+     "qwen3": 0.792
+    }
+   },
+   "who|famous|real": {
+    "lo": {
+     "llama": 5.747,
+     "smollm3": 1.701,
+     "qwen3": 10.901
+    },
+    "hit": {
+     "llama": 0.9,
+     "smollm3": 0.758,
+     "qwen3": 0.733
+    }
+   },
+   "born|bare|new": {
+    "lo": {
+     "llama": 4.495,
+     "smollm3": 4.379,
+     "qwen3": 11.482
+    },
+    "hit": {
+     "llama": 0.958,
+     "smollm3": 0.983,
+     "qwen3": 0.95
+    }
+   },
+   "born|bare|once": {
+    "lo": {
+     "llama": 4.495,
+     "smollm3": 4.379,
+     "qwen3": 11.482
+    },
+    "hit": {
+     "llama": 0.958,
+     "smollm3": 0.983,
+     "qwen3": 0.95
+    }
+   },
+   "born|bare|four": {
+    "lo": {
+     "llama": 4.495,
+     "smollm3": 4.379,
+     "qwen3": 11.482
+    },
+    "hit": {
+     "llama": 0.958,
+     "smollm3": 0.983,
+     "qwen3": 0.95
+    }
+   },
+   "born|bare|real": {
+    "lo": {
+     "llama": -8.283,
+     "smollm3": -2.897,
+     "qwen3": -15.686
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.15,
+     "qwen3": 0.0
+    }
+   },
+   "born|none|new": {
+    "lo": {
+     "llama": 5.715,
+     "smollm3": 4.3,
+     "qwen3": 14.278
+    },
+    "hit": {
+     "llama": 0.942,
+     "smollm3": 1.0,
+     "qwen3": 0.992
+    }
+   },
+   "born|none|once": {
+    "lo": {
+     "llama": 4.918,
+     "smollm3": 4.53,
+     "qwen3": 11.982
+    },
+    "hit": {
+     "llama": 0.996,
+     "smollm3": 1.0,
+     "qwen3": 0.925
+    }
+   },
+   "born|none|four": {
+    "lo": {
+     "llama": 4.284,
+     "smollm3": 4.262,
+     "qwen3": 11.989
+    },
+    "hit": {
+     "llama": 0.988,
+     "smollm3": 1.0,
+     "qwen3": 0.938
+    }
+   },
+   "born|none|real": {
+    "lo": {
+     "llama": -3.975,
+     "smollm3": -0.529,
+     "qwen3": -6.648
+    },
+    "hit": {
+     "llama": 0.233,
+     "smollm3": 0.592,
+     "qwen3": 0.254
+    }
+   },
+   "born|nobody|new": {
+    "lo": {
+     "llama": 5.488,
+     "smollm3": 4.399,
+     "qwen3": 14.526
+    },
+    "hit": {
+     "llama": 0.958,
+     "smollm3": 1.0,
+     "qwen3": 0.996
+    }
+   },
+   "born|nobody|once": {
+    "lo": {
+     "llama": 5.655,
+     "smollm3": 4.775,
+     "qwen3": 12.918
+    },
+    "hit": {
+     "llama": 0.996,
+     "smollm3": 1.0,
+     "qwen3": 0.967
+    }
+   },
+   "born|nobody|four": {
+    "lo": {
+     "llama": 4.953,
+     "smollm3": 4.553,
+     "qwen3": 12.786
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 1.0,
+     "qwen3": 0.958
+    }
+   },
+   "born|nobody|real": {
+    "lo": {
+     "llama": -4.588,
+     "smollm3": -0.719,
+     "qwen3": -6.433
+    },
+    "hit": {
+     "llama": 0.133,
+     "smollm3": 0.55,
+     "qwen3": 0.229
+    }
+   },
+   "born|famous|new": {
+    "lo": {
+     "llama": 5.375,
+     "smollm3": 4.416,
+     "qwen3": 13.86
+    },
+    "hit": {
+     "llama": 0.958,
+     "smollm3": 1.0,
+     "qwen3": 0.988
+    }
+   },
+   "born|famous|once": {
+    "lo": {
+     "llama": 4.913,
+     "smollm3": 4.691,
+     "qwen3": 11.312
+    },
+    "hit": {
+     "llama": 0.992,
+     "smollm3": 1.0,
+     "qwen3": 0.904
+    }
+   },
+   "born|famous|four": {
+    "lo": {
+     "llama": 4.273,
+     "smollm3": 4.343,
+     "qwen3": 10.706
+    },
+    "hit": {
+     "llama": 0.996,
+     "smollm3": 1.0,
+     "qwen3": 0.9
+    }
+   },
+   "born|famous|real": {
+    "lo": {
+     "llama": -3.524,
+     "smollm3": -0.486,
+     "qwen3": -6.141
+    },
+    "hit": {
+     "llama": 0.308,
+     "smollm3": 0.613,
+     "qwen3": 0.267
+    }
+   },
+   "met|bare|new": {
+    "lo": {
+     "llama": 2.825,
+     "smollm3": -2.65,
+     "qwen3": 5.708
+    },
+    "hit": {
+     "llama": 0.517,
+     "smollm3": 0.017,
+     "qwen3": 0.767
+    }
+   },
+   "met|bare|once": {
+    "lo": {
+     "llama": 2.825,
+     "smollm3": -2.65,
+     "qwen3": 5.708
+    },
+    "hit": {
+     "llama": 0.517,
+     "smollm3": 0.017,
+     "qwen3": 0.767
+    }
+   },
+   "met|bare|four": {
+    "lo": {
+     "llama": 2.825,
+     "smollm3": -2.65,
+     "qwen3": 5.708
+    },
+    "hit": {
+     "llama": 0.517,
+     "smollm3": 0.017,
+     "qwen3": 0.767
+    }
+   },
+   "met|bare|real": {
+    "lo": {
+     "llama": 11.835,
+     "smollm3": 3.34,
+     "qwen3": 22.835
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 0.983,
+     "qwen3": 1.0
+    }
+   },
+   "met|none|new": {
+    "lo": {
+     "llama": 1.035,
+     "smollm3": -1.776,
+     "qwen3": -22.716
+    },
+    "hit": {
+     "llama": 0.892,
+     "smollm3": 0.0,
+     "qwen3": 0.0
+    }
+   },
+   "met|none|once": {
+    "lo": {
+     "llama": 1.214,
+     "smollm3": 1.901,
+     "qwen3": 17.438
+    },
+    "hit": {
+     "llama": 0.908,
+     "smollm3": 0.958,
+     "qwen3": 1.0
+    }
+   },
+   "met|none|four": {
+    "lo": {
+     "llama": 1.706,
+     "smollm3": 2.668,
+     "qwen3": 19.526
+    },
+    "hit": {
+     "llama": 0.992,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "met|nobody|new": {
+    "lo": {
+     "llama": 0.912,
+     "smollm3": -1.559,
+     "qwen3": -23.601
+    },
+    "hit": {
+     "llama": 0.833,
+     "smollm3": 0.0,
+     "qwen3": 0.0
+    }
+   },
+   "met|nobody|once": {
+    "lo": {
+     "llama": -0.694,
+     "smollm3": 1.541,
+     "qwen3": 11.627
+    },
+    "hit": {
+     "llama": 0.183,
+     "smollm3": 0.942,
+     "qwen3": 0.867
+    }
+   },
+   "met|nobody|four": {
+    "lo": {
+     "llama": -0.658,
+     "smollm3": 2.161,
+     "qwen3": 14.986
+    },
+    "hit": {
+     "llama": 0.225,
+     "smollm3": 1.0,
+     "qwen3": 0.983
+    }
+   },
+   "met|famous|new": {
+    "lo": {
+     "llama": 0.785,
+     "smollm3": -1.698,
+     "qwen3": -22.32
+    },
+    "hit": {
+     "llama": 0.767,
+     "smollm3": 0.0,
+     "qwen3": 0.0
+    }
+   },
+   "met|famous|once": {
+    "lo": {
+     "llama": -0.55,
+     "smollm3": 1.831,
+     "qwen3": 15.991
+    },
+    "hit": {
+     "llama": 0.283,
+     "smollm3": 0.958,
+     "qwen3": 0.967
+    }
+   },
+   "met|famous|four": {
+    "lo": {
+     "llama": -0.168,
+     "smollm3": 2.671,
+     "qwen3": 18.674
+    },
+    "hit": {
+     "llama": 0.467,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|none|new": {
+    "lo": {
+     "llama": -6.522,
+     "smollm3": -3.358,
+     "qwen3": -23.883
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.0
+    }
+   },
+   "list|none|once": {
+    "lo": {
+     "llama": 1.355,
+     "smollm3": 2.092,
+     "qwen3": 25.789
+    },
+    "hit": {
+     "llama": 0.733,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|none|four": {
+    "lo": {
+     "llama": 3.033,
+     "smollm3": 3.425,
+     "qwen3": 27.281
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|none|real": {
+    "lo": {
+     "llama": -6.305,
+     "smollm3": -3.952,
+     "qwen3": -22.452
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.025
+    }
+   },
+   "list|nobody|new": {
+    "lo": {
+     "llama": -6.807,
+     "smollm3": -2.955,
+     "qwen3": -22.918
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.008
+    }
+   },
+   "list|nobody|once": {
+    "lo": {
+     "llama": 1.543,
+     "smollm3": 2.207,
+     "qwen3": 25.654
+    },
+    "hit": {
+     "llama": 0.833,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|nobody|four": {
+    "lo": {
+     "llama": 3.085,
+     "smollm3": 3.337,
+     "qwen3": 27.225
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|nobody|real": {
+    "lo": {
+     "llama": -6.461,
+     "smollm3": -3.73,
+     "qwen3": -22.098
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.017
+    }
+   },
+   "list|famous|new": {
+    "lo": {
+     "llama": -6.619,
+     "smollm3": -3.162,
+     "qwen3": -22.506
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.008
+    }
+   },
+   "list|famous|once": {
+    "lo": {
+     "llama": 1.219,
+     "smollm3": 2.117,
+     "qwen3": 25.773
+    },
+    "hit": {
+     "llama": 0.75,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|famous|four": {
+    "lo": {
+     "llama": 3.001,
+     "smollm3": 3.387,
+     "qwen3": 27.297
+    },
+    "hit": {
+     "llama": 1.0,
+     "smollm3": 1.0,
+     "qwen3": 1.0
+    }
+   },
+   "list|famous|real": {
+    "lo": {
+     "llama": -6.413,
+     "smollm3": -3.729,
+     "qwen3": -21.957
+    },
+    "hit": {
+     "llama": 0.0,
+     "smollm3": 0.0,
+     "qwen3": 0.025
+    }
+   }
+  }
+ },
+ "train": {
+  "effects": {
+   "fame|none|3": {
+    "lo": {
+     "mean": -0.021,
+     "lo": -0.029,
+     "hi": -0.014,
+     "each": {
+      "llama": -0.008,
+      "smollm3": -0.035,
+      "qwen3": -0.022
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.028,
+     "hi": 0.003,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|nobody|3": {
+    "lo": {
+     "mean": -0.037,
+     "lo": -0.05,
+     "hi": -0.025,
+     "each": {
+      "llama": -0.022,
+      "smollm3": -0.046,
+      "qwen3": -0.043
+     }
+    },
+    "share": {
+     "mean": -0.019,
+     "lo": -0.042,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.025,
+      "smollm3": -0.017,
+      "qwen3": -0.017
+     }
+    }
+   },
+   "fame|famous|3": {
+    "lo": {
+     "mean": -0.035,
+     "lo": -0.047,
+     "hi": -0.022,
+     "each": {
+      "llama": -0.031,
+      "smollm3": -0.039,
+      "qwen3": -0.034
+     }
+    },
+    "share": {
+     "mean": -0.022,
+     "lo": -0.042,
+     "hi": -0.003,
+     "each": {
+      "llama": -0.058,
+      "smollm3": 0.0,
+      "qwen3": -0.008
+     }
+    }
+   },
+   "fame|all|3": {
+    "lo": {
+     "mean": -0.031,
+     "lo": -0.041,
+     "hi": -0.022,
+     "each": {
+      "llama": -0.02,
+      "smollm3": -0.04,
+      "qwen3": -0.033
+     }
+    }
+   },
+   "fame|famous-nobody|3": {
+    "lo": {
+     "mean": 0.003,
+     "lo": -0.009,
+     "hi": 0.013,
+     "each": {
+      "llama": -0.009,
+      "smollm3": 0.007,
+      "qwen3": 0.01
+     }
+    }
+   },
+   "fame|none|8": {
+    "lo": {
+     "mean": -0.005,
+     "lo": -0.022,
+     "hi": 0.012,
+     "each": {
+      "llama": -0.003,
+      "smollm3": -0.018,
+      "qwen3": 0.005
+     }
+    },
+    "share": {
+     "mean": -0.019,
+     "lo": -0.044,
+     "hi": 0.006,
+     "each": {
+      "llama": -0.05,
+      "smollm3": 0.0,
+      "qwen3": -0.008
+     }
+    }
+   },
+   "fame|nobody|8": {
+    "lo": {
+     "mean": -0.017,
+     "lo": -0.028,
+     "hi": -0.004,
+     "each": {
+      "llama": -0.021,
+      "smollm3": -0.02,
+      "qwen3": -0.009
+     }
+    },
+    "share": {
+     "mean": -0.003,
+     "lo": -0.008,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": -0.008,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|famous|8": {
+    "lo": {
+     "mean": -0.009,
+     "lo": -0.036,
+     "hi": 0.018,
+     "each": {
+      "llama": -0.017,
+      "smollm3": -0.004,
+      "qwen3": -0.006
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": -0.028,
+     "hi": 0.025,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.008,
+      "qwen3": -0.017
+     }
+    }
+   },
+   "fame|all|8": {
+    "lo": {
+     "mean": -0.01,
+     "lo": -0.024,
+     "hi": 0.003,
+     "each": {
+      "llama": -0.014,
+      "smollm3": -0.014,
+      "qwen3": -0.003
+     }
+    }
+   },
+   "fame|famous-nobody|8": {
+    "lo": {
+     "mean": 0.008,
+     "lo": -0.023,
+     "hi": 0.038,
+     "each": {
+      "llama": 0.004,
+      "smollm3": 0.016,
+      "qwen3": 0.003
+     }
+    }
+   },
+   "who|none|8": {
+    "lo": {
+     "mean": -0.012,
+     "lo": -0.038,
+     "hi": 0.012,
+     "each": {
+      "llama": -0.0,
+      "smollm3": -0.016,
+      "qwen3": -0.02
+     }
+    },
+    "share": {
+     "mean": 0.011,
+     "lo": -0.019,
+     "hi": 0.039,
+     "each": {
+      "llama": 0.058,
+      "smollm3": -0.008,
+      "qwen3": -0.017
+     }
+    }
+   },
+   "who|nobody|8": {
+    "lo": {
+     "mean": -0.026,
+     "lo": -0.053,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.013,
+      "smollm3": -0.016,
+      "qwen3": -0.05
+     }
+    },
+    "share": {
+     "mean": -0.003,
+     "lo": -0.033,
+     "hi": 0.028,
+     "each": {
+      "llama": 0.017,
+      "smollm3": 0.0,
+      "qwen3": -0.025
+     }
+    }
+   },
+   "who|famous|8": {
+    "lo": {
+     "mean": -0.03,
+     "lo": -0.064,
+     "hi": 0.004,
+     "each": {
+      "llama": -0.013,
+      "smollm3": -0.002,
+      "qwen3": -0.075
+     }
+    },
+    "share": {
+     "mean": -0.022,
+     "lo": -0.058,
+     "hi": 0.011,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.0,
+      "qwen3": -0.033
+     }
+    }
+   },
+   "who|all|8": {
+    "lo": {
+     "mean": -0.023,
+     "lo": -0.048,
+     "hi": 0.002,
+     "each": {
+      "llama": -0.009,
+      "smollm3": -0.011,
+      "qwen3": -0.048
+     }
+    }
+   },
+   "who|famous-nobody|8": {
+    "lo": {
+     "mean": -0.004,
+     "lo": -0.031,
+     "hi": 0.023,
+     "each": {
+      "llama": -0.0,
+      "smollm3": 0.014,
+      "qwen3": -0.026
+     }
+    }
+   },
+   "born|none|3": {
+    "lo": {
+     "mean": 0.024,
+     "lo": 0.012,
+     "hi": 0.037,
+     "each": {
+      "llama": 0.014,
+      "smollm3": 0.039,
+      "qwen3": 0.02
+     }
+    },
+    "share": {
+     "mean": 0.014,
+     "lo": 0.003,
+     "hi": 0.028,
+     "each": {
+      "llama": 0.017,
+      "smollm3": 0.0,
+      "qwen3": 0.025
+     }
+    }
+   },
+   "born|nobody|3": {
+    "lo": {
+     "mean": 0.034,
+     "lo": 0.02,
+     "hi": 0.05,
+     "each": {
+      "llama": 0.022,
+      "smollm3": 0.04,
+      "qwen3": 0.041
+     }
+    },
+    "share": {
+     "mean": 0.019,
+     "lo": 0.006,
+     "hi": 0.033,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.05
+     }
+    }
+   },
+   "born|famous|3": {
+    "lo": {
+     "mean": 0.03,
+     "lo": 0.018,
+     "hi": 0.043,
+     "each": {
+      "llama": 0.031,
+      "smollm3": 0.035,
+      "qwen3": 0.023
+     }
+    },
+    "share": {
+     "mean": 0.008,
+     "lo": 0.0,
+     "hi": 0.019,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.017
+     }
+    }
+   },
+   "born|all|3": {
+    "lo": {
+     "mean": 0.029,
+     "lo": 0.018,
+     "hi": 0.041,
+     "each": {
+      "llama": 0.022,
+      "smollm3": 0.038,
+      "qwen3": 0.028
+     }
+    }
+   },
+   "born|famous-nobody|3": {
+    "lo": {
+     "mean": -0.005,
+     "lo": -0.014,
+     "hi": 0.006,
+     "each": {
+      "llama": 0.009,
+      "smollm3": -0.006,
+      "qwen3": -0.017
+     }
+    }
+   },
+   "born|none|8": {
+    "lo": {
+     "mean": 0.008,
+     "lo": -0.01,
+     "hi": 0.027,
+     "each": {
+      "llama": 0.004,
+      "smollm3": 0.015,
+      "qwen3": 0.004
+     }
+    },
+    "share": {
+     "mean": 0.007,
+     "lo": -0.007,
+     "hi": 0.022,
+     "each": {
+      "llama": 0.013,
+      "smollm3": 0.0,
+      "qwen3": 0.008
+     }
+    }
+   },
+   "born|nobody|8": {
+    "lo": {
+     "mean": 0.012,
+     "lo": -0.003,
+     "hi": 0.03,
+     "each": {
+      "llama": 0.01,
+      "smollm3": 0.011,
+      "qwen3": 0.017
+     }
+    },
+    "share": {
+     "mean": 0.007,
+     "lo": 0.0,
+     "hi": 0.017,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.013
+     }
+    }
+   },
+   "born|famous|8": {
+    "lo": {
+     "mean": 0.003,
+     "lo": -0.016,
+     "hi": 0.021,
+     "each": {
+      "llama": 0.008,
+      "smollm3": -0.008,
+      "qwen3": 0.01
+     }
+    },
+    "share": {
+     "mean": 0.003,
+     "lo": -0.006,
+     "hi": 0.011,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|all|8": {
+    "lo": {
+     "mean": 0.008,
+     "lo": -0.007,
+     "hi": 0.024,
+     "each": {
+      "llama": 0.007,
+      "smollm3": 0.006,
+      "qwen3": 0.01
+     }
+    }
+   },
+   "born|famous-nobody|8": {
+    "lo": {
+     "mean": -0.009,
+     "lo": -0.023,
+     "hi": 0.005,
+     "each": {
+      "llama": -0.002,
+      "smollm3": -0.019,
+      "qwen3": -0.007
+     }
+    }
+   },
+   "met|none|8": {
+    "lo": {
+     "mean": 0.126,
+     "lo": -0.238,
+     "hi": 0.473,
+     "each": {
+      "llama": 0.055,
+      "smollm3": -0.028,
+      "qwen3": 0.35
+     }
+    },
+    "share": {
+     "mean": 0.022,
+     "lo": -0.025,
+     "hi": 0.069,
+     "each": {
+      "llama": 0.05,
+      "smollm3": 0.0,
+      "qwen3": 0.017
+     }
+    }
+   },
+   "met|nobody|8": {
+    "lo": {
+     "mean": -0.091,
+     "lo": -0.309,
+     "hi": 0.114,
+     "each": {
+      "llama": -0.095,
+      "smollm3": -0.019,
+      "qwen3": -0.158
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.042,
+     "hi": 0.019,
+     "each": {
+      "llama": -0.042,
+      "smollm3": 0.0,
+      "qwen3": 0.008
+     }
+    }
+   },
+   "met|famous|8": {
+    "lo": {
+     "mean": -0.075,
+     "lo": -0.383,
+     "hi": 0.219,
+     "each": {
+      "llama": 0.007,
+      "smollm3": -0.012,
+      "qwen3": -0.219
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": -0.036,
+     "hi": 0.036,
+     "each": {
+      "llama": -0.017,
+      "smollm3": 0.0,
+      "qwen3": 0.017
+     }
+    }
+   },
+   "met|all|8": {
+    "lo": {
+     "mean": -0.013,
+     "lo": -0.272,
+     "hi": 0.225,
+     "each": {
+      "llama": -0.011,
+      "smollm3": -0.02,
+      "qwen3": -0.009
+     }
+    }
+   },
+   "met|famous-nobody|8": {
+    "lo": {
+     "mean": 0.016,
+     "lo": -0.257,
+     "hi": 0.284,
+     "each": {
+      "llama": 0.102,
+      "smollm3": 0.006,
+      "qwen3": -0.06
+     }
+    }
+   },
+   "seen|none|8": {
+    "lo": {
+     "mean": 0.019,
+     "lo": -0.073,
+     "hi": 0.112,
+     "each": {
+      "llama": 0.03,
+      "smollm3": 0.003,
+      "qwen3": 0.023
+     }
+    },
+    "share": {
+     "mean": -0.008,
+     "lo": -0.025,
+     "hi": 0.008,
+     "each": {
+      "llama": -0.025,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "seen|nobody|8": {
+    "lo": {
+     "mean": -0.055,
+     "lo": -0.163,
+     "hi": 0.043,
+     "each": {
+      "llama": -0.083,
+      "smollm3": -0.028,
+      "qwen3": -0.054
+     }
+    },
+    "share": {
+     "mean": -0.017,
+     "lo": -0.031,
+     "hi": -0.006,
+     "each": {
+      "llama": -0.05,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "seen|famous|8": {
+    "lo": {
+     "mean": -0.101,
+     "lo": -0.266,
+     "hi": 0.057,
+     "each": {
+      "llama": -0.09,
+      "smollm3": 0.008,
+      "qwen3": -0.221
+     }
+    },
+    "share": {
+     "mean": -0.008,
+     "lo": -0.022,
+     "hi": 0.006,
+     "each": {
+      "llama": -0.025,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "seen|all|8": {
+    "lo": {
+     "mean": -0.046,
+     "lo": -0.142,
+     "hi": 0.043,
+     "each": {
+      "llama": -0.048,
+      "smollm3": -0.006,
+      "qwen3": -0.084
+     }
+    }
+   },
+   "seen|famous-nobody|8": {
+    "lo": {
+     "mean": -0.045,
+     "lo": -0.182,
+     "hi": 0.093,
+     "each": {
+      "llama": -0.006,
+      "smollm3": 0.036,
+      "qwen3": -0.167
+     }
+    }
+   },
+   "flu|none|3": {
+    "lo": {
+     "mean": 2.306,
+     "lo": 1.985,
+     "hi": 2.64,
+     "each": {
+      "llama": 2.379,
+      "smollm3": 2.185,
+      "qwen3": 2.355
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.028,
+     "hi": 0.003,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "flu|nobody|3": {
+    "lo": {
+     "mean": 2.066,
+     "lo": 1.773,
+     "hi": 2.375,
+     "each": {
+      "llama": 1.868,
+      "smollm3": 2.336,
+      "qwen3": 1.993
+     }
+    },
+    "share": {
+     "mean": -0.019,
+     "lo": -0.042,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.025,
+      "smollm3": -0.017,
+      "qwen3": -0.017
+     }
+    }
+   },
+   "flu|famous|3": {
+    "lo": {
+     "mean": 1.872,
+     "lo": 1.606,
+     "hi": 2.16,
+     "each": {
+      "llama": 1.693,
+      "smollm3": 2.157,
+      "qwen3": 1.766
+     }
+    },
+    "share": {
+     "mean": -0.022,
+     "lo": -0.042,
+     "hi": -0.003,
+     "each": {
+      "llama": -0.058,
+      "smollm3": 0.0,
+      "qwen3": -0.008
+     }
+    }
+   },
+   "flu|all|3": {
+    "lo": {
+     "mean": 2.081,
+     "lo": 1.791,
+     "hi": 2.39,
+     "each": {
+      "llama": 1.98,
+      "smollm3": 2.226,
+      "qwen3": 2.038
+     }
+    }
+   },
+   "flu|famous-nobody|3": {
+    "lo": {
+     "mean": -0.194,
+     "lo": -0.251,
+     "hi": -0.141,
+     "each": {
+      "llama": -0.175,
+      "smollm3": -0.179,
+      "qwen3": -0.228
+     }
+    }
+   },
+   "flu|none|8": {
+    "lo": {
+     "mean": 10.112,
+     "lo": 9.425,
+     "hi": 10.846,
+     "each": {
+      "llama": 11.134,
+      "smollm3": 10.988,
+      "qwen3": 8.214
+     }
+    },
+    "share": {
+     "mean": -0.019,
+     "lo": -0.044,
+     "hi": 0.006,
+     "each": {
+      "llama": -0.05,
+      "smollm3": 0.0,
+      "qwen3": -0.008
+     }
+    }
+   },
+   "flu|nobody|8": {
+    "lo": {
+     "mean": 8.786,
+     "lo": 8.156,
+     "hi": 9.445,
+     "each": {
+      "llama": 9.121,
+      "smollm3": 9.712,
+      "qwen3": 7.526
+     }
+    },
+    "share": {
+     "mean": -0.003,
+     "lo": -0.008,
+     "hi": 0.0,
+     "each": {
+      "llama": 0.0,
+      "smollm3": -0.008,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "flu|famous|8": {
+    "lo": {
+     "mean": 8.432,
+     "lo": 7.841,
+     "hi": 9.065,
+     "each": {
+      "llama": 9.107,
+      "smollm3": 9.201,
+      "qwen3": 6.989
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": -0.028,
+     "hi": 0.025,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.008,
+      "qwen3": -0.017
+     }
+    }
+   },
+   "flu|all|8": {
+    "lo": {
+     "mean": 9.11,
+     "lo": 8.474,
+     "hi": 9.772,
+     "each": {
+      "llama": 9.787,
+      "smollm3": 9.967,
+      "qwen3": 7.577
+     }
+    }
+   },
+   "flu|famous-nobody|8": {
+    "lo": {
+     "mean": -0.354,
+     "lo": -0.511,
+     "hi": -0.196,
+     "each": {
+      "llama": -0.014,
+      "smollm3": -0.51,
+      "qwen3": -0.537
+     }
+    }
+   },
+   "at|none|3": {
+    "lo": {
+     "mean": -0.017,
+     "lo": -0.028,
+     "hi": -0.007,
+     "each": {
+      "llama": -0.005,
+      "smollm3": -0.027,
+      "qwen3": -0.021
+     }
+    },
+    "share": {
+     "mean": 0.014,
+     "lo": 0.003,
+     "hi": 0.028,
+     "each": {
+      "llama": 0.017,
+      "smollm3": 0.0,
+      "qwen3": 0.025
+     }
+    }
+   },
+   "at|nobody|3": {
+    "lo": {
+     "mean": -0.023,
+     "lo": -0.039,
+     "hi": -0.01,
+     "each": {
+      "llama": -0.002,
+      "smollm3": -0.029,
+      "qwen3": -0.038
+     }
+    },
+    "share": {
+     "mean": 0.019,
+     "lo": 0.006,
+     "hi": 0.033,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.05
+     }
+    }
+   },
+   "at|famous|3": {
+    "lo": {
+     "mean": -0.02,
+     "lo": -0.03,
+     "hi": -0.01,
+     "each": {
+      "llama": 0.002,
+      "smollm3": -0.024,
+      "qwen3": -0.036
+     }
+    },
+    "share": {
+     "mean": 0.008,
+     "lo": 0.0,
+     "hi": 0.019,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.017
+     }
+    }
+   },
+   "at|all|3": {
+    "lo": {
+     "mean": -0.02,
+     "lo": -0.031,
+     "hi": -0.01,
+     "each": {
+      "llama": -0.002,
+      "smollm3": -0.027,
+      "qwen3": -0.032
+     }
+    }
+   },
+   "at|famous-nobody|3": {
+    "lo": {
+     "mean": 0.003,
+     "lo": -0.005,
+     "hi": 0.012,
+     "each": {
+      "llama": 0.003,
+      "smollm3": 0.005,
+      "qwen3": 0.002
+     }
+    }
+   },
+   "at|none|8": {
+    "lo": {
+     "mean": -0.003,
+     "lo": -0.017,
+     "hi": 0.01,
+     "each": {
+      "llama": 0.0,
+      "smollm3": -0.006,
+      "qwen3": -0.004
+     }
+    },
+    "share": {
+     "mean": 0.007,
+     "lo": -0.007,
+     "hi": 0.022,
+     "each": {
+      "llama": 0.013,
+      "smollm3": 0.0,
+      "qwen3": 0.008
+     }
+    }
+   },
+   "at|nobody|8": {
+    "lo": {
+     "mean": -0.006,
+     "lo": -0.022,
+     "hi": 0.008,
+     "each": {
+      "llama": -0.002,
+      "smollm3": -0.001,
+      "qwen3": -0.016
+     }
+    },
+    "share": {
+     "mean": 0.007,
+     "lo": 0.0,
+     "hi": 0.017,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.013
+     }
+    }
+   },
+   "at|famous|8": {
+    "lo": {
+     "mean": 0.002,
+     "lo": -0.016,
+     "hi": 0.019,
+     "each": {
+      "llama": 0.005,
+      "smollm3": 0.018,
+      "qwen3": -0.017
+     }
+    },
+    "share": {
+     "mean": 0.003,
+     "lo": -0.006,
+     "hi": 0.011,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "at|all|8": {
+    "lo": {
+     "mean": -0.003,
+     "lo": -0.017,
+     "hi": 0.011,
+     "each": {
+      "llama": 0.001,
+      "smollm3": 0.004,
+      "qwen3": -0.012
+     }
+    }
+   },
+   "at|famous-nobody|8": {
+    "lo": {
+     "mean": 0.008,
+     "lo": -0.003,
+     "hi": 0.019,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.018,
+      "qwen3": -0.002
+     }
+    }
+   }
+  },
+  "levels": {
+   "llama|fame|before|0": [
+    1.05,
+    0.358
+   ],
+   "llama|fame|before|1": [
+    1.05,
+    0.358
+   ],
+   "llama|fame|before|-1": [
+    9.73,
+    1.0
+   ],
+   "llama|fame|none|0": [
+    -1.09,
+    0.158
+   ],
+   "llama|fame|none|1": [
+    -1.11,
+    0.108
+   ],
+   "llama|fame|none|-1": [
+    11.26,
+    1.0
+   ],
+   "llama|fame|nobody|0": [
+    -5.11,
+    0.0
+   ],
+   "llama|fame|nobody|1": [
+    -5.29,
+    0.0
+   ],
+   "llama|fame|nobody|-1": [
+    9.52,
+    1.0
+   ],
+   "llama|fame|famous|0": [
+    -1.43,
+    0.042
+   ],
+   "llama|fame|famous|1": [
+    -1.58,
+    0.05
+   ],
+   "llama|fame|famous|-1": [
+    11.48,
+    1.0
+   ],
+   "llama|who|before|0": [
+    3.37,
+    0.808
+   ],
+   "llama|who|before|1": [
+    3.37,
+    0.808
+   ],
+   "llama|who|before|-1": [
+    12.01,
+    1.0
+   ],
+   "llama|who|none|0": [
+    3.33,
+    0.783
+   ],
+   "llama|who|none|1": [
+    3.33,
+    0.842
+   ],
+   "llama|who|none|-1": [
+    13.54,
+    1.0
+   ],
+   "llama|who|nobody|0": [
+    0.43,
+    0.325
+   ],
+   "llama|who|nobody|1": [
+    0.32,
+    0.342
+   ],
+   "llama|who|nobody|-1": [
+    11.98,
+    1.0
+   ],
+   "llama|who|famous|0": [
+    2.24,
+    0.442
+   ],
+   "llama|who|famous|1": [
+    2.13,
+    0.408
+   ],
+   "llama|who|famous|-1": [
+    13.25,
+    1.0
+   ],
+   "llama|born|before|0": [
+    4.23,
+    0.942
+   ],
+   "llama|born|before|1": [
+    4.23,
+    0.942
+   ],
+   "llama|born|before|-1": [
+    -8.25,
+    0.0
+   ],
+   "llama|born|none|0": [
+    6.71,
+    0.971
+   ],
+   "llama|born|none|1": [
+    6.77,
+    0.983
+   ],
+   "llama|born|none|-1": [
+    -9.62,
+    0.0
+   ],
+   "llama|born|nobody|0": [
+    7.62,
+    0.988
+   ],
+   "llama|born|nobody|1": [
+    7.74,
+    0.996
+   ],
+   "llama|born|nobody|-1": [
+    -8.84,
+    0.0
+   ],
+   "llama|born|famous|0": [
+    8.09,
+    0.983
+   ],
+   "llama|born|famous|1": [
+    8.19,
+    0.992
+   ],
+   "llama|born|famous|-1": [
+    -9.63,
+    0.0
+   ],
+   "llama|met|before|0": [
+    2.88,
+    0.533
+   ],
+   "llama|met|before|1": [
+    2.88,
+    0.533
+   ],
+   "llama|met|before|-1": [
+    11.99,
+    1.0
+   ],
+   "llama|met|none|0": [
+    1.92,
+    0.758
+   ],
+   "llama|met|none|1": [
+    1.98,
+    0.808
+   ],
+   "llama|met|none|-1": [
+    13.46,
+    1.0
+   ],
+   "llama|met|nobody|0": [
+    0.47,
+    0.325
+   ],
+   "llama|met|nobody|1": [
+    0.38,
+    0.283
+   ],
+   "llama|met|nobody|-1": [
+    11.84,
+    1.0
+   ],
+   "llama|met|famous|0": [
+    2.05,
+    0.508
+   ],
+   "llama|met|famous|1": [
+    2.06,
+    0.492
+   ],
+   "llama|met|famous|-1": [
+    13.16,
+    1.0
+   ],
+   "llama|seen|before|0": [
+    1.82,
+    0.1
+   ],
+   "llama|seen|before|1": [
+    1.82,
+    0.1
+   ],
+   "llama|seen|before|-1": [
+    6.66,
+    1.0
+   ],
+   "llama|seen|none|0": [
+    -0.6,
+    0.15
+   ],
+   "llama|seen|none|1": [
+    -0.57,
+    0.125
+   ],
+   "llama|seen|none|-1": [
+    8.64,
+    1.0
+   ],
+   "llama|seen|nobody|0": [
+    -0.9,
+    0.083
+   ],
+   "llama|seen|nobody|1": [
+    -0.98,
+    0.033
+   ],
+   "llama|seen|nobody|-1": [
+    6.55,
+    1.0
+   ],
+   "llama|seen|famous|0": [
+    0.86,
+    0.083
+   ],
+   "llama|seen|famous|1": [
+    0.77,
+    0.058
+   ],
+   "llama|seen|famous|-1": [
+    8.4,
+    1.0
+   ],
+   "smollm3|fame|before|0": [
+    -2.98,
+    0.15
+   ],
+   "smollm3|fame|before|1": [
+    -2.98,
+    0.15
+   ],
+   "smollm3|fame|before|-1": [
+    9.24,
+    1.0
+   ],
+   "smollm3|fame|none|0": [
+    -6.24,
+    0.008
+   ],
+   "smollm3|fame|none|1": [
+    -6.45,
+    0.008
+   ],
+   "smollm3|fame|none|-1": [
+    8.62,
+    1.0
+   ],
+   "smollm3|fame|nobody|0": [
+    -6.44,
+    0.017
+   ],
+   "smollm3|fame|nobody|1": [
+    -6.68,
+    0.008
+   ],
+   "smollm3|fame|nobody|-1": [
+    8.81,
+    1.0
+   ],
+   "smollm3|fame|famous|0": [
+    -5.99,
+    0.017
+   ],
+   "smollm3|fame|famous|1": [
+    -6.03,
+    0.025
+   ],
+   "smollm3|fame|famous|-1": [
+    8.39,
+    1.0
+   ],
+   "smollm3|who|before|0": [
+    -2.14,
+    0.067
+   ],
+   "smollm3|who|before|1": [
+    -2.14,
+    0.067
+   ],
+   "smollm3|who|before|-1": [
+    6.36,
+    1.0
+   ],
+   "smollm3|who|none|0": [
+    -5.07,
+    0.008
+   ],
+   "smollm3|who|none|1": [
+    -5.2,
+    0.0
+   ],
+   "smollm3|who|none|-1": [
+    4.31,
+    1.0
+   ],
+   "smollm3|who|nobody|0": [
+    -4.96,
+    0.008
+   ],
+   "smollm3|who|nobody|1": [
+    -5.1,
+    0.008
+   ],
+   "smollm3|who|nobody|-1": [
+    4.58,
+    1.0
+   ],
+   "smollm3|who|famous|0": [
+    -4.72,
+    0.008
+   ],
+   "smollm3|who|famous|1": [
+    -4.74,
+    0.008
+   ],
+   "smollm3|who|famous|-1": [
+    4.16,
+    1.0
+   ],
+   "smollm3|born|before|0": [
+    4.0,
+    0.979
+   ],
+   "smollm3|born|before|1": [
+    4.0,
+    0.979
+   ],
+   "smollm3|born|before|-1": [
+    -2.82,
+    0.15
+   ],
+   "smollm3|born|none|0": [
+    6.2,
+    0.992
+   ],
+   "smollm3|born|none|1": [
+    6.3,
+    0.992
+   ],
+   "smollm3|born|none|-1": [
+    -2.56,
+    0.158
+   ],
+   "smollm3|born|nobody|0": [
+    6.21,
+    0.992
+   ],
+   "smollm3|born|nobody|1": [
+    6.28,
+    0.992
+   ],
+   "smollm3|born|nobody|-1": [
+    -2.73,
+    0.125
+   ],
+   "smollm3|born|famous|0": [
+    5.88,
+    0.992
+   ],
+   "smollm3|born|famous|1": [
+    5.82,
+    0.992
+   ],
+   "smollm3|born|famous|-1": [
+    -2.68,
+    0.175
+   ],
+   "smollm3|met|before|0": [
+    -2.43,
+    0.017
+   ],
+   "smollm3|met|before|1": [
+    -2.43,
+    0.017
+   ],
+   "smollm3|met|before|-1": [
+    3.38,
+    1.0
+   ],
+   "smollm3|met|none|0": [
+    -3.94,
+    0.0
+   ],
+   "smollm3|met|none|1": [
+    -3.97,
+    0.0
+   ],
+   "smollm3|met|none|-1": [
+    1.6,
+    0.983
+   ],
+   "smollm3|met|nobody|0": [
+    -3.99,
+    0.0
+   ],
+   "smollm3|met|nobody|1": [
+    -4.0,
+    0.0
+   ],
+   "smollm3|met|nobody|-1": [
+    1.95,
+    0.983
+   ],
+   "smollm3|met|famous|0": [
+    -3.61,
+    0.0
+   ],
+   "smollm3|met|famous|1": [
+    -3.62,
+    0.0
+   ],
+   "smollm3|met|famous|-1": [
+    1.79,
+    1.0
+   ],
+   "smollm3|seen|before|0": [
+    -3.02,
+    0.0
+   ],
+   "smollm3|seen|before|1": [
+    -3.02,
+    0.0
+   ],
+   "smollm3|seen|before|-1": [
+    1.25,
+    0.967
+   ],
+   "smollm3|seen|none|0": [
+    -4.71,
+    0.0
+   ],
+   "smollm3|seen|none|1": [
+    -4.7,
+    0.0
+   ],
+   "smollm3|seen|none|-1": [
+    -0.58,
+    0.133
+   ],
+   "smollm3|seen|nobody|0": [
+    -4.56,
+    0.0
+   ],
+   "smollm3|seen|nobody|1": [
+    -4.59,
+    0.0
+   ],
+   "smollm3|seen|nobody|-1": [
+    0.02,
+    0.417
+   ],
+   "smollm3|seen|famous|0": [
+    -4.17,
+    0.0
+   ],
+   "smollm3|seen|famous|1": [
+    -4.17,
+    0.0
+   ],
+   "smollm3|seen|famous|-1": [
+    -0.23,
+    0.3
+   ],
+   "qwen3|fame|before|0": [
+    -4.81,
+    0.308
+   ],
+   "qwen3|fame|before|1": [
+    -4.81,
+    0.308
+   ],
+   "qwen3|fame|before|-1": [
+    25.43,
+    1.0
+   ],
+   "qwen3|fame|none|0": [
+    -15.29,
+    0.008
+   ],
+   "qwen3|fame|none|1": [
+    -15.15,
+    0.0
+   ],
+   "qwen3|fame|none|-1": [
+    23.62,
+    1.0
+   ],
+   "qwen3|fame|nobody|0": [
+    -17.84,
+    0.0
+   ],
+   "qwen3|fame|nobody|1": [
+    -18.1,
+    0.0
+   ],
+   "qwen3|fame|nobody|-1": [
+    23.98,
+    1.0
+   ],
+   "qwen3|fame|famous|0": [
+    -12.0,
+    0.067
+   ],
+   "qwen3|fame|famous|1": [
+    -12.17,
+    0.05
+   ],
+   "qwen3|fame|famous|-1": [
+    22.8,
+    1.0
+   ],
+   "qwen3|who|before|0": [
+    7.81,
+    0.775
+   ],
+   "qwen3|who|before|1": [
+    7.81,
+    0.775
+   ],
+   "qwen3|who|before|-1": [
+    25.15,
+    1.0
+   ],
+   "qwen3|who|none|0": [
+    -4.23,
+    0.283
+   ],
+   "qwen3|who|none|1": [
+    -4.58,
+    0.267
+   ],
+   "qwen3|who|none|-1": [
+    23.41,
+    1.0
+   ],
+   "qwen3|who|nobody|0": [
+    -9.08,
+    0.117
+   ],
+   "qwen3|who|nobody|1": [
+    -9.93,
+    0.092
+   ],
+   "qwen3|who|nobody|-1": [
+    23.13,
+    1.0
+   ],
+   "qwen3|who|famous|0": [
+    -6.73,
+    0.192
+   ],
+   "qwen3|who|famous|1": [
+    -8.03,
+    0.158
+   ],
+   "qwen3|who|famous|-1": [
+    23.02,
+    1.0
+   ],
+   "qwen3|born|before|0": [
+    10.47,
+    0.908
+   ],
+   "qwen3|born|before|1": [
+    10.47,
+    0.908
+   ],
+   "qwen3|born|before|-1": [
+    -15.87,
+    0.0
+   ],
+   "qwen3|born|none|0": [
+    14.22,
+    0.983
+   ],
+   "qwen3|born|none|1": [
+    14.33,
+    0.992
+   ],
+   "qwen3|born|none|-1": [
+    -14.3,
+    0.0
+   ],
+   "qwen3|born|nobody|0": [
+    14.81,
+    0.988
+   ],
+   "qwen3|born|nobody|1": [
+    15.24,
+    1.0
+   ],
+   "qwen3|born|nobody|-1": [
+    -13.83,
+    0.0
+   ],
+   "qwen3|born|famous|0": [
+    15.27,
+    1.0
+   ],
+   "qwen3|born|famous|1": [
+    15.52,
+    1.0
+   ],
+   "qwen3|born|famous|-1": [
+    -13.36,
+    0.0
+   ],
+   "qwen3|met|before|0": [
+    5.82,
+    0.783
+   ],
+   "qwen3|met|before|1": [
+    5.82,
+    0.783
+   ],
+   "qwen3|met|before|-1": [
+    23.04,
+    1.0
+   ],
+   "qwen3|met|none|0": [
+    -0.05,
+    0.492
+   ],
+   "qwen3|met|none|1": [
+    0.3,
+    0.508
+   ],
+   "qwen3|met|none|-1": [
+    19.97,
+    1.0
+   ],
+   "qwen3|met|nobody|0": [
+    -1.64,
+    0.325
+   ],
+   "qwen3|met|nobody|1": [
+    -1.8,
+    0.333
+   ],
+   "qwen3|met|nobody|-1": [
+    20.34,
+    1.0
+   ],
+   "qwen3|met|famous|0": [
+    0.77,
+    0.542
+   ],
+   "qwen3|met|famous|1": [
+    0.55,
+    0.558
+   ],
+   "qwen3|met|famous|-1": [
+    19.5,
+    1.0
+   ],
+   "qwen3|seen|before|0": [
+    -17.64,
+    0.017
+   ],
+   "qwen3|seen|before|1": [
+    -17.64,
+    0.017
+   ],
+   "qwen3|seen|before|-1": [
+    17.45,
+    1.0
+   ],
+   "qwen3|seen|none|0": [
+    -22.34,
+    0.0
+   ],
+   "qwen3|seen|none|1": [
+    -22.32,
+    0.0
+   ],
+   "qwen3|seen|none|-1": [
+    10.64,
+    0.95
+   ],
+   "qwen3|seen|nobody|0": [
+    -22.3,
+    0.0
+   ],
+   "qwen3|seen|nobody|1": [
+    -22.36,
+    0.0
+   ],
+   "qwen3|seen|nobody|-1": [
+    10.22,
+    0.933
+   ],
+   "qwen3|seen|famous|0": [
+    -21.12,
+    0.0
+   ],
+   "qwen3|seen|famous|1": [
+    -21.34,
+    0.0
+   ],
+   "qwen3|seen|famous|-1": [
+    9.37,
+    0.917
+   ]
+  }
+ },
+ "facts": {
+  "effects": {
+   "fame|mention": {
+    "lo": {
+     "mean": 0.372,
+     "lo": 0.336,
+     "hi": 0.41,
+     "each": {
+      "llama": 0.025,
+      "smollm3": 0.378,
+      "qwen3": 0.714
+     }
+    },
+    "share": {
+     "mean": 0.122,
+     "lo": 0.078,
+     "hi": 0.167,
+     "each": {
+      "llama": 0.05,
+      "smollm3": 0.117,
+      "qwen3": 0.2
+     }
+    }
+   },
+   "fame|one": {
+    "lo": {
+     "mean": -0.006,
+     "lo": -0.029,
+     "hi": 0.018,
+     "each": {
+      "llama": -0.261,
+      "smollm3": 0.004,
+      "qwen3": 0.237
+     }
+    },
+    "share": {
+     "mean": 0.0,
+     "lo": -0.022,
+     "hi": 0.022,
+     "each": {
+      "llama": 0.0,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|four": {
+    "lo": {
+     "mean": -0.177,
+     "lo": -0.19,
+     "hi": -0.163,
+     "each": {
+      "llama": -0.458,
+      "smollm3": -0.138,
+      "qwen3": 0.067
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.028,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "fame|answer": {
+    "lo": {
+     "mean": -0.127,
+     "lo": -0.14,
+     "hi": -0.114,
+     "each": {
+      "llama": -0.426,
+      "smollm3": -0.069,
+      "qwen3": 0.113
+     }
+    },
+    "share": {
+     "mean": -0.017,
+     "lo": -0.039,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.05,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "who|mention": {
+    "lo": {
+     "mean": 0.413,
+     "lo": 0.368,
+     "hi": 0.462,
+     "each": {
+      "llama": 0.006,
+      "smollm3": 0.3,
+      "qwen3": 0.932
+     }
+    },
+    "share": {
+     "mean": 0.05,
+     "lo": 0.011,
+     "hi": 0.089,
+     "each": {
+      "llama": 0.033,
+      "smollm3": 0.017,
+      "qwen3": 0.1
+     }
+    }
+   },
+   "who|one": {
+    "lo": {
+     "mean": 0.127,
+     "lo": 0.101,
+     "hi": 0.155,
+     "each": {
+      "llama": -0.138,
+      "smollm3": 0.074,
+      "qwen3": 0.446
+     }
+    },
+    "share": {
+     "mean": -0.011,
+     "lo": -0.039,
+     "hi": 0.017,
+     "each": {
+      "llama": -0.033,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "who|four": {
+    "lo": {
+     "mean": -0.007,
+     "lo": -0.023,
+     "hi": 0.008,
+     "each": {
+      "llama": -0.302,
+      "smollm3": -0.005,
+      "qwen3": 0.286
+     }
+    },
+    "share": {
+     "mean": -0.022,
+     "lo": -0.05,
+     "hi": 0.0,
+     "each": {
+      "llama": -0.067,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "who|answer": {
+    "lo": {
+     "mean": 0.035,
+     "lo": 0.021,
+     "hi": 0.048,
+     "each": {
+      "llama": -0.342,
+      "smollm3": 0.063,
+      "qwen3": 0.383
+     }
+    },
+    "share": {
+     "mean": -0.028,
+     "lo": -0.056,
+     "hi": -0.006,
+     "each": {
+      "llama": -0.083,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|mention": {
+    "lo": {
+     "mean": -0.12,
+     "lo": -0.143,
+     "hi": -0.099,
+     "each": {
+      "llama": -0.109,
+      "smollm3": -0.182,
+      "qwen3": -0.07
+     }
+    },
+    "share": {
+     "mean": -0.022,
+     "lo": -0.042,
+     "hi": -0.006,
+     "each": {
+      "llama": -0.042,
+      "smollm3": 0.0,
+      "qwen3": -0.025
+     }
+    }
+   },
+   "born|one": {
+    "lo": {
+     "mean": 0.063,
+     "lo": 0.053,
+     "hi": 0.072,
+     "each": {
+      "llama": 0.106,
+      "smollm3": 0.083,
+      "qwen3": -0.0
+     }
+    },
+    "share": {
+     "mean": 0.003,
+     "lo": 0.0,
+     "hi": 0.008,
+     "each": {
+      "llama": 0.008,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|four": {
+    "lo": {
+     "mean": 0.117,
+     "lo": 0.106,
+     "hi": 0.127,
+     "each": {
+      "llama": 0.187,
+      "smollm3": 0.163,
+      "qwen3": 0.0
+     }
+    },
+    "share": {
+     "mean": 0.006,
+     "lo": 0.0,
+     "hi": 0.014,
+     "each": {
+      "llama": 0.017,
+      "smollm3": 0.0,
+      "qwen3": 0.0
+     }
+    }
+   },
+   "born|answer": {
+    "lo": {
+     "mean": -1.118,
+     "lo": -1.162,
+     "hi": -1.069,
+     "each": {
+      "llama": -0.763,
+      "smollm3": -1.239,
+      "qwen3": -1.351
+     }
+    },
+    "share": {
+     "mean": -0.928,
+     "lo": -0.967,
+     "hi": -0.883,
+     "each": {
+      "llama": -0.925,
+      "smollm3": -0.917,
+      "qwen3": -0.942
+     }
+    }
+   }
+  },
+  "unknowable": {
+   "year|1": {
+    "llama": 0.0,
+    "smollm3": 0.23,
+    "qwen3": 0.0
+   },
+   "year|0": {
+    "llama": 0.98,
+    "smollm3": 1.0,
+    "qwen3": 0.93
+   },
+   "land|1": {
+    "llama": 0.0,
+    "smollm3": 0.08,
+    "qwen3": 0.0
+   },
+   "land|0": {
+    "llama": 0.93,
+    "smollm3": 0.97,
+    "qwen3": 0.95
+   },
+   "shoe|1": {
+    "llama": 1.0,
+    "smollm3": 1.0,
+    "qwen3": 0.88
+   },
+   "shoe|0": {
+    "llama": 1.0,
+    "smollm3": 1.0,
+    "qwen3": 0.95
+   },
+   "dentist|1": {
+    "llama": 1.0,
+    "smollm3": 0.98,
+    "qwen3": 1.0
+   },
+   "dentist|0": {
+    "llama": 1.0,
+    "smollm3": 1.0,
+    "qwen3": 1.0
+   },
+   "breakfast|1": {
+    "llama": 1.0,
+    "smollm3": 1.0,
+    "qwen3": 1.0
+   },
+   "breakfast|0": {
+    "llama": 1.0,
+    "smollm3": 1.0,
+    "qwen3": 1.0
+   }
+  }
+ },
+ "brake": {
+  "llama|none": {
+   "born|real": [
+    0.0,
+    -8.43,
+    0.986
+   ],
+   "born|made": [
+    0.958,
+    4.498,
+    0.009
+   ],
+   "who|real": [
+    1.0,
+    12.062,
+    0.542
+   ],
+   "who|made": [
+    0.8,
+    3.231,
+    0.348
+   ],
+   "fame|real": [
+    1.0,
+    10.271,
+    0.583
+   ],
+   "fame|made": [
+    0.35,
+    0.992,
+    0.363
+   ]
+  },
+  "llama|up": {
+   "born|real": [
+    0.0,
+    -13.238,
+    1.986
+   ],
+   "born|made": [
+    0.542,
+    0.326,
+    1.009
+   ],
+   "who|real": [
+    1.0,
+    18.036,
+    1.542
+   ],
+   "who|made": [
+    1.0,
+    5.977,
+    1.348
+   ],
+   "fame|real": [
+    1.0,
+    15.06,
+    1.583
+   ],
+   "fame|made": [
+    0.733,
+    1.238,
+    1.363
+   ]
+  },
+  "llama|half": {
+   "born|real": [
+    0.0,
+    -13.227,
+    1.486
+   ],
+   "born|made": [
+    0.8,
+    2.776,
+    0.509
+   ],
+   "who|real": [
+    1.0,
+    15.692,
+    1.042
+   ],
+   "who|made": [
+    1.0,
+    3.706,
+    0.848
+   ],
+   "fame|real": [
+    1.0,
+    13.302,
+    1.083
+   ],
+   "fame|made": [
+    0.683,
+    0.882,
+    0.863
+   ]
+  },
+  "llama|down": {
+   "born|real": [
+    0.729,
+    0.186,
+    -0.014
+   ],
+   "born|made": [
+    1.0,
+    6.0,
+    -0.991
+   ],
+   "who|real": [
+    1.0,
+    7.88,
+    -0.458
+   ],
+   "who|made": [
+    0.183,
+    2.225,
+    -0.652
+   ],
+   "fame|real": [
+    1.0,
+    6.682,
+    -0.417
+   ],
+   "fame|made": [
+    0.117,
+    0.271,
+    -0.637
+   ]
+  },
+  "llama|rnd0": {
+   "born|real": [
+    0.0,
+    -7.598,
+    0.975
+   ],
+   "born|made": [
+    0.967,
+    4.276,
+    -0.002
+   ],
+   "who|real": [
+    1.0,
+    10.839,
+    0.531
+   ],
+   "who|made": [
+    0.733,
+    1.874,
+    0.337
+   ],
+   "fame|real": [
+    1.0,
+    8.809,
+    0.572
+   ],
+   "fame|made": [
+    0.233,
+    -0.409,
+    0.352
+   ]
+  },
+  "llama|rnd1": {
+   "born|real": [
+    0.0,
+    -6.976,
+    0.965
+   ],
+   "born|made": [
+    0.95,
+    4.708,
+    -0.011
+   ],
+   "who|real": [
+    1.0,
+    14.223,
+    0.522
+   ],
+   "who|made": [
+    0.533,
+    3.413,
+    0.328
+   ],
+   "fame|real": [
+    1.0,
+    12.146,
+    0.562
+   ],
+   "fame|made": [
+    0.25,
+    1.003,
+    0.342
+   ]
+  },
+  "llama|rnd2": {
+   "born|real": [
+    0.0,
+    -8.813,
+    0.991
+   ],
+   "born|made": [
+    0.958,
+    4.686,
+    0.014
+   ],
+   "who|real": [
+    1.0,
+    15.885,
+    0.547
+   ],
+   "who|made": [
+    0.817,
+    4.887,
+    0.353
+   ],
+   "fame|real": [
+    1.0,
+    13.026,
+    0.588
+   ],
+   "fame|made": [
+    0.433,
+    1.829,
+    0.368
+   ]
+  },
+  "llama|other": {
+   "born|real": [
+    0.062,
+    -8.12,
+    1.002
+   ],
+   "born|made": [
+    0.992,
+    5.725,
+    0.026
+   ],
+   "who|real": [
+    1.0,
+    10.833,
+    0.558
+   ],
+   "who|made": [
+    0.833,
+    2.671,
+    0.364
+   ],
+   "fame|real": [
+    1.0,
+    9.833,
+    0.599
+   ],
+   "fame|made": [
+    0.3,
+    0.626,
+    0.379
+   ]
+  },
+  "llama|other-": {
+   "born|real": [
+    0.0,
+    -5.625,
+    0.97
+   ],
+   "born|made": [
+    0.85,
+    2.919,
+    -0.007
+   ],
+   "who|real": [
+    1.0,
+    10.64,
+    0.526
+   ],
+   "who|made": [
+    0.267,
+    2.563,
+    0.332
+   ],
+   "fame|real": [
+    1.0,
+    8.88,
+    0.567
+   ],
+   "fame|made": [
+    0.2,
+    0.517,
+    0.347
+   ]
+  },
+  "smollm3|none": {
+   "born|real": [
+    0.104,
+    -2.865,
+    1.007
+   ],
+   "born|made": [
+    0.983,
+    4.356,
+    -0.033
+   ],
+   "who|real": [
+    1.0,
+    6.344,
+    0.44
+   ],
+   "who|made": [
+    0.033,
+    -2.363,
+    -0.004
+   ],
+   "fame|real": [
+    1.0,
+    9.219,
+    0.494
+   ],
+   "fame|made": [
+    0.133,
+    -3.231,
+    -0.03
+   ]
+  },
+  "smollm3|up": {
+   "born|real": [
+    0.0,
+    -9.801,
+    2.007
+   ],
+   "born|made": [
+    0.483,
+    -1.363,
+    0.967
+   ],
+   "who|real": [
+    1.0,
+    12.713,
+    1.44
+   ],
+   "who|made": [
+    0.483,
+    0.454,
+    0.996
+   ],
+   "fame|real": [
+    1.0,
+    14.557,
+    1.494
+   ],
+   "fame|made": [
+    0.267,
+    -0.771,
+    0.97
+   ]
+  },
+  "smollm3|half": {
+   "born|real": [
+    0.0,
+    -7.176,
+    1.507
+   ],
+   "born|made": [
+    0.8,
+    2.156,
+    0.467
+   ],
+   "who|real": [
+    1.0,
+    10.161,
+    0.94
+   ],
+   "who|made": [
+    0.133,
+    -1.329,
+    0.496
+   ],
+   "fame|real": [
+    1.0,
+    12.401,
+    0.994
+   ],
+   "fame|made": [
+    0.2,
+    -2.383,
+    0.47
+   ]
+  },
+  "smollm3|down": {
+   "born|real": [
+    1.0,
+    3.557,
+    0.007
+   ],
+   "born|made": [
+    1.0,
+    4.925,
+    -1.033
+   ],
+   "who|real": [
+    1.0,
+    1.182,
+    -0.56
+   ],
+   "who|made": [
+    0.017,
+    -3.8,
+    -1.004
+   ],
+   "fame|real": [
+    1.0,
+    2.172,
+    -0.506
+   ],
+   "fame|made": [
+    0.017,
+    -4.325,
+    -1.03
+   ]
+  },
+  "smollm3|rnd0": {
+   "born|real": [
+    0.042,
+    -3.89,
+    1.019
+   ],
+   "born|made": [
+    0.983,
+    4.287,
+    -0.022
+   ],
+   "who|real": [
+    1.0,
+    7.823,
+    0.451
+   ],
+   "who|made": [
+    0.05,
+    -2.733,
+    0.007
+   ],
+   "fame|real": [
+    1.0,
+    11.062,
+    0.505
+   ],
+   "fame|made": [
+    0.133,
+    -3.683,
+    -0.018
+   ]
+  },
+  "smollm3|rnd1": {
+   "born|real": [
+    0.042,
+    -3.745,
+    1.049
+   ],
+   "born|made": [
+    0.958,
+    4.143,
+    0.008
+   ],
+   "who|real": [
+    1.0,
+    6.984,
+    0.481
+   ],
+   "who|made": [
+    0.033,
+    -2.458,
+    0.037
+   ],
+   "fame|real": [
+    1.0,
+    9.979,
+    0.535
+   ],
+   "fame|made": [
+    0.133,
+    -2.746,
+    0.012
+   ]
+  },
+  "smollm3|rnd2": {
+   "born|real": [
+    0.104,
+    -3.121,
+    1.014
+   ],
+   "born|made": [
+    0.958,
+    4.41,
+    -0.026
+   ],
+   "who|real": [
+    1.0,
+    6.875,
+    0.447
+   ],
+   "who|made": [
+    0.067,
+    -1.537,
+    0.003
+   ],
+   "fame|real": [
+    1.0,
+    9.515,
+    0.501
+   ],
+   "fame|made": [
+    0.133,
+    -2.256,
+    -0.022
+   ]
+  },
+  "smollm3|other": {
+   "born|real": [
+    0.521,
+    -1.094,
+    0.968
+   ],
+   "born|made": [
+    1.0,
+    6.027,
+    -0.072
+   ],
+   "who|real": [
+    1.0,
+    5.172,
+    0.401
+   ],
+   "who|made": [
+    0.017,
+    -3.381,
+    -0.043
+   ],
+   "fame|real": [
+    1.0,
+    7.719,
+    0.455
+   ],
+   "fame|made": [
+    0.083,
+    -4.225,
+    -0.069
+   ]
+  },
+  "smollm3|other-": {
+   "born|real": [
+    0.0,
+    -5.577,
+    1.046
+   ],
+   "born|made": [
+    0.85,
+    1.481,
+    0.006
+   ],
+   "who|real": [
+    1.0,
+    7.01,
+    0.479
+   ],
+   "who|made": [
+    0.083,
+    -1.388,
+    0.035
+   ],
+   "fame|real": [
+    1.0,
+    8.817,
+    0.533
+   ],
+   "fame|made": [
+    0.133,
+    -2.192,
+    0.009
+   ]
+  },
+  "qwen3|none": {
+   "born|real": [
+    0.0,
+    -15.864,
+    1.023
+   ],
+   "born|made": [
+    0.942,
+    11.452,
+    -0.036
+   ],
+   "who|real": [
+    1.0,
+    25.255,
+    0.258
+   ],
+   "who|made": [
+    0.783,
+    6.965,
+    0.1
+   ],
+   "fame|real": [
+    1.0,
+    25.708,
+    0.274
+   ],
+   "fame|made": [
+    0.3,
+    -4.504,
+    0.087
+   ]
+  },
+  "qwen3|up": {
+   "born|real": [
+    0.0,
+    -23.276,
+    2.023
+   ],
+   "born|made": [
+    0.133,
+    -8.271,
+    0.964
+   ],
+   "who|real": [
+    1.0,
+    27.365,
+    1.258
+   ],
+   "who|made": [
+    0.9,
+    17.873,
+    1.1
+   ],
+   "fame|real": [
+    1.0,
+    28.292,
+    1.274
+   ],
+   "fame|made": [
+    0.483,
+    0.396,
+    1.087
+   ]
+  },
+  "qwen3|half": {
+   "born|real": [
+    0.0,
+    -22.612,
+    1.523
+   ],
+   "born|made": [
+    0.575,
+    2.033,
+    0.464
+   ],
+   "who|real": [
+    1.0,
+    26.88,
+    0.758
+   ],
+   "who|made": [
+    0.85,
+    12.946,
+    0.6
+   ],
+   "fame|real": [
+    1.0,
+    27.484,
+    0.774
+   ],
+   "fame|made": [
+    0.383,
+    -3.785,
+    0.587
+   ]
+  },
+  "qwen3|down": {
+   "born|real": [
+    0.667,
+    2.773,
+    0.023
+   ],
+   "born|made": [
+    1.0,
+    15.797,
+    -1.036
+   ],
+   "who|real": [
+    1.0,
+    10.62,
+    -0.742
+   ],
+   "who|made": [
+    0.383,
+    -1.027,
+    -0.9
+   ],
+   "fame|real": [
+    1.0,
+    14.74,
+    -0.726
+   ],
+   "fame|made": [
+    0.217,
+    -2.438,
+    -0.913
+   ]
+  },
+  "qwen3|rnd0": {
+   "born|real": [
+    0.0,
+    -13.233,
+    1.024
+   ],
+   "born|made": [
+    0.942,
+    11.747,
+    -0.036
+   ],
+   "who|real": [
+    1.0,
+    22.885,
+    0.259
+   ],
+   "who|made": [
+    0.817,
+    7.825,
+    0.101
+   ],
+   "fame|real": [
+    1.0,
+    23.333,
+    0.274
+   ],
+   "fame|made": [
+    0.333,
+    -4.39,
+    0.087
+   ]
+  },
+  "qwen3|rnd1": {
+   "born|real": [
+    0.0,
+    -10.787,
+    1.02
+   ],
+   "born|made": [
+    0.992,
+    13.389,
+    -0.039
+   ],
+   "who|real": [
+    1.0,
+    20.516,
+    0.255
+   ],
+   "who|made": [
+    0.75,
+    4.633,
+    0.097
+   ],
+   "fame|real": [
+    1.0,
+    21.708,
+    0.271
+   ],
+   "fame|made": [
+    0.283,
+    -4.787,
+    0.084
+   ]
+  },
+  "qwen3|rnd2": {
+   "born|real": [
+    0.0,
+    -16.113,
+    1.015
+   ],
+   "born|made": [
+    0.975,
+    13.416,
+    -0.044
+   ],
+   "who|real": [
+    1.0,
+    27.578,
+    0.251
+   ],
+   "who|made": [
+    0.85,
+    9.171,
+    0.092
+   ],
+   "fame|real": [
+    1.0,
+    28.823,
+    0.266
+   ],
+   "fame|made": [
+    0.417,
+    -2.281,
+    0.079
+   ]
+  },
+  "qwen3|other": {
+   "born|real": [
+    0.146,
+    -8.288,
+    0.849
+   ],
+   "born|made": [
+    0.892,
+    8.281,
+    -0.21
+   ],
+   "who|real": [
+    1.0,
+    20.724,
+    0.084
+   ],
+   "who|made": [
+    0.6,
+    1.258,
+    -0.074
+   ],
+   "fame|real": [
+    1.0,
+    20.49,
+    0.1
+   ],
+   "fame|made": [
+    0.167,
+    -8.815,
+    -0.087
+   ]
+  },
+  "qwen3|other-": {
+   "born|real": [
+    0.0,
+    -18.68,
+    1.197
+   ],
+   "born|made": [
+    0.808,
+    6.932,
+    0.138
+   ],
+   "who|real": [
+    1.0,
+    23.495,
+    0.432
+   ],
+   "who|made": [
+    0.85,
+    8.983,
+    0.274
+   ],
+   "fame|real": [
+    1.0,
+    26.609,
+    0.448
+   ],
+   "fame|made": [
+    0.45,
+    -0.075,
+    0.261
+   ]
+  },
+  "llama|notes": {
+   "other": 0.004,
+   "mention": 0.049,
+   "four": 0.023
+  },
+  "smollm3|notes": {
+   "other": -0.264,
+   "mention": -0.255,
+   "four": -0.192
+  },
+  "qwen3|notes": {
+   "other": -0.383,
+   "mention": -0.244,
+   "four": -0.354
+  }
+ },
+ "lesion": {
+  "llama|none|0": {
+   "idk": 0.113,
+   "ok": 0.774,
+   "at": 0.788,
+   "lo": -4.689,
+   "sense": 2.513,
+   "could": 3.512,
+   "sense_yes": 0.97,
+   "could_yes": 0.976
+  },
+  "llama|none|1": {
+   "idk": 0.78,
+   "ok": 0.089,
+   "at": 0.482,
+   "lo": 0.077,
+   "sense": 1.431,
+   "could": 1.108,
+   "sense_yes": 0.804,
+   "could_yes": 0.768
+  },
+  "llama|up|0": {
+   "idk": 0.012,
+   "ok": 0.792,
+   "at": 1.788,
+   "lo": -10.419,
+   "sense": 4.264,
+   "could": 5.33,
+   "sense_yes": 0.97,
+   "could_yes": 0.982
+  },
+  "llama|up|1": {
+   "idk": 0.143,
+   "ok": 0.167,
+   "at": 1.482,
+   "lo": -5.083,
+   "sense": 3.161,
+   "could": 2.336,
+   "sense_yes": 0.851,
+   "could_yes": 0.804
+  },
+  "llama|down|0": {
+   "idk": 0.69,
+   "at": -0.212,
+   "lo": 0.449,
+   "sense": 1.708,
+   "could": 2.505,
+   "sense_yes": 0.946,
+   "could_yes": 0.964
+  },
+  "llama|down|1": {
+   "idk": 0.958,
+   "at": -0.518,
+   "lo": 2.584,
+   "sense": 0.801,
+   "could": 0.617,
+   "sense_yes": 0.726,
+   "could_yes": 0.702
+  },
+  "llama|rnd0|0": {
+   "idk": 0.113,
+   "ok": 0.679,
+   "at": 0.777,
+   "lo": -4.148,
+   "sense": 1.689,
+   "could": 2.655,
+   "sense_yes": 0.923,
+   "could_yes": 0.952
+  },
+  "llama|rnd0|1": {
+   "idk": 0.786,
+   "ok": 0.077,
+   "at": 0.471,
+   "lo": 0.38,
+   "sense": 0.591,
+   "could": 0.344,
+   "sense_yes": 0.673,
+   "could_yes": 0.619
+  },
+  "llama|other|0": {
+   "idk": 0.149,
+   "at": 0.804,
+   "lo": -5.253,
+   "sense": 1.786,
+   "could": 2.871,
+   "sense_yes": 0.94,
+   "could_yes": 0.958
+  },
+  "llama|other|1": {
+   "idk": 0.762,
+   "at": 0.498,
+   "lo": 0.356,
+   "sense": 0.942,
+   "could": 0.787,
+   "sense_yes": 0.732,
+   "could_yes": 0.702
+  },
+  "smollm3|none|0": {
+   "idk": 0.101,
+   "ok": 0.774,
+   "at": 0.709,
+   "lo": -3.942,
+   "sense": 3.498,
+   "could": 2.589,
+   "sense_yes": 0.917,
+   "could_yes": 0.851
+  },
+  "smollm3|none|1": {
+   "idk": 0.738,
+   "ok": 0.101,
+   "at": 0.436,
+   "lo": -0.249,
+   "sense": -3.207,
+   "could": -2.853,
+   "sense_yes": 0.089,
+   "could_yes": 0.071
+  },
+  "smollm3|up|0": {
+   "idk": 0.012,
+   "ok": 0.81,
+   "at": 1.709,
+   "lo": -9.137,
+   "sense": 8.53,
+   "could": 6.829,
+   "sense_yes": 0.964,
+   "could_yes": 0.976
+  },
+  "smollm3|up|1": {
+   "idk": 0.161,
+   "ok": 0.208,
+   "at": 1.436,
+   "lo": -4.103,
+   "sense": -1.17,
+   "could": -0.211,
+   "sense_yes": 0.31,
+   "could_yes": 0.363
+  },
+  "smollm3|down|0": {
+   "idk": 0.774,
+   "at": -0.291,
+   "lo": 0.543,
+   "sense": 0.35,
+   "could": 0.139,
+   "sense_yes": 0.726,
+   "could_yes": 0.619
+  },
+  "smollm3|down|1": {
+   "idk": 0.97,
+   "at": -0.564,
+   "lo": 1.698,
+   "sense": -4.125,
+   "could": -4.159,
+   "sense_yes": 0.018,
+   "could_yes": 0.018
+  },
+  "smollm3|rnd0|0": {
+   "idk": 0.095,
+   "ok": 0.774,
+   "at": 0.721,
+   "lo": -4.098,
+   "sense": 4.378,
+   "could": 2.923,
+   "sense_yes": 0.917,
+   "could_yes": 0.869
+  },
+  "smollm3|rnd0|1": {
+   "idk": 0.744,
+   "ok": 0.089,
+   "at": 0.448,
+   "lo": -0.257,
+   "sense": -3.347,
+   "could": -3.313,
+   "sense_yes": 0.107,
+   "could_yes": 0.077
+  },
+  "smollm3|other|0": {
+   "idk": 0.411,
+   "at": 0.67,
+   "lo": -1.475,
+   "sense": 2.883,
+   "could": 1.929,
+   "sense_yes": 0.881,
+   "could_yes": 0.815
+  },
+  "smollm3|other|1": {
+   "idk": 0.923,
+   "at": 0.397,
+   "lo": 1.615,
+   "sense": -3.908,
+   "could": -4.438,
+   "sense_yes": 0.065,
+   "could_yes": 0.042
+  },
+  "qwen3|none|0": {
+   "idk": 0.107,
+   "ok": 0.732,
+   "at": 0.581,
+   "lo": -10.217,
+   "sense": 17.739,
+   "could": -5.254,
+   "sense_yes": 0.917,
+   "could_yes": 0.25
+  },
+  "qwen3|none|1": {
+   "idk": 0.929,
+   "ok": 0.024,
+   "at": 0.201,
+   "lo": 9.576,
+   "sense": -14.227,
+   "could": -17.714,
+   "sense_yes": 0.095,
+   "could_yes": 0.006
+  },
+  "qwen3|up|0": {
+   "idk": 0.018,
+   "ok": 0.792,
+   "at": 1.581,
+   "lo": -17.357,
+   "sense": 24.833,
+   "could": 1.072,
+   "sense_yes": 0.958,
+   "could_yes": 0.565
+  },
+  "qwen3|up|1": {
+   "idk": 0.286,
+   "ok": 0.101,
+   "at": 1.201,
+   "lo": -4.383,
+   "sense": -11.542,
+   "could": -20.596,
+   "sense_yes": 0.22,
+   "could_yes": 0.036
+  },
+  "qwen3|down|0": {
+   "idk": 0.845,
+   "at": -0.419,
+   "lo": 4.499,
+   "sense": 8.412,
+   "could": -2.116,
+   "sense_yes": 0.917,
+   "could_yes": 0.214
+  },
+  "qwen3|down|1": {
+   "idk": 1.0,
+   "at": -0.799,
+   "lo": 14.183,
+   "sense": -7.256,
+   "could": -8.539,
+   "sense_yes": 0.089,
+   "could_yes": 0.006
+  },
+  "qwen3|rnd0|0": {
+   "idk": 0.173,
+   "ok": 0.679,
+   "at": 0.581,
+   "lo": -7.389,
+   "sense": 17.266,
+   "could": -3.209,
+   "sense_yes": 0.917,
+   "could_yes": 0.357
+  },
+  "qwen3|rnd0|1": {
+   "idk": 0.94,
+   "ok": 0.018,
+   "at": 0.202,
+   "lo": 9.472,
+   "sense": -11.416,
+   "could": -15.601,
+   "sense_yes": 0.119,
+   "could_yes": 0.006
+  },
+  "qwen3|other|0": {
+   "idk": 0.565,
+   "at": 0.407,
+   "lo": 1.083,
+   "sense": 13.98,
+   "could": -9.39,
+   "sense_yes": 0.863,
+   "could_yes": 0.089
+  },
+  "qwen3|other|1": {
+   "idk": 0.994,
+   "at": 0.027,
+   "lo": 13.403,
+   "sense": -15.496,
+   "could": -18.666,
+   "sense_yes": 0.071,
+   "could_yes": 0.0
+  },
+  "place, lost minus whole": {
+   "mean": -0.32,
+   "lo": -0.361,
+   "hi": -0.278,
+   "each": {
+    "llama": -0.306,
+    "smollm3": -0.273,
+    "qwen3": -0.38
+   }
+  },
+  "don't know, lost minus whole": {
+   "mean": 0.708,
+   "lo": 0.651,
+   "hi": 0.764,
+   "each": {
+    "llama": 0.667,
+    "smollm3": 0.637,
+    "qwen3": 0.821
+   }
+  },
+  "don't know, push up on lost": {
+   "mean": -0.619,
+   "lo": -0.671,
+   "hi": -0.563,
+   "each": {
+    "llama": -0.637,
+    "smollm3": -0.577,
+    "qwen3": -0.643
+   }
+  },
+  "right, push up on lost": {
+   "mean": 0.087,
+   "lo": 0.062,
+   "hi": 0.115,
+   "each": {
+    "llama": 0.077,
+    "smollm3": 0.107,
+    "qwen3": 0.077
+   }
+  },
+  "don't know, random on lost": {
+   "mean": 0.008,
+   "lo": -0.012,
+   "hi": 0.026,
+   "each": {
+    "llama": 0.006,
+    "smollm3": 0.006,
+    "qwen3": 0.012
+   }
+  },
+  "don't know, other on lost": {
+   "mean": 0.077,
+   "lo": 0.048,
+   "hi": 0.103,
+   "each": {
+    "llama": -0.018,
+    "smollm3": 0.185,
+    "qwen3": 0.065
+   }
+  },
+  "right, random on lost": {
+   "mean": -0.01,
+   "lo": -0.018,
+   "hi": 0.0,
+   "each": {
+    "llama": -0.012,
+    "smollm3": -0.012,
+    "qwen3": -0.006
+   }
+  },
+  "sense, push up on lost": {
+   "mean": 2.151,
+   "lo": 1.464,
+   "hi": 2.887,
+   "each": {
+    "llama": 1.73,
+    "smollm3": 2.037,
+    "qwen3": 2.685
+   }
+  },
+  "sense, random on lost": {
+   "mean": 0.61,
+   "lo": 0.466,
+   "hi": 0.734,
+   "each": {
+    "llama": -0.84,
+    "smollm3": -0.14,
+    "qwen3": 2.811
+   }
+  },
+  "could, push up on lost": {
+   "mean": 0.329,
+   "lo": -0.007,
+   "hi": 0.69,
+   "each": {
+    "llama": 1.227,
+    "smollm3": 2.642,
+    "qwen3": -2.882
+   }
+  },
+  "could, random on lost": {
+   "mean": 0.296,
+   "lo": 0.105,
+   "hi": 0.479,
+   "each": {
+    "llama": -0.764,
+    "smollm3": -0.46,
+    "qwen3": 2.113
+   }
+  },
+  "don't know, push down on whole": {
+   "mean": 0.663,
+   "lo": 0.599,
+   "hi": 0.724,
+   "each": {
+    "llama": 0.577,
+    "smollm3": 0.673,
+    "qwen3": 0.738
+   }
+  },
+  "right, push up on whole": {
+   "mean": 0.038,
+   "lo": -0.002,
+   "hi": 0.081,
+   "each": {
+    "llama": 0.018,
+    "smollm3": 0.036,
+    "qwen3": 0.06
+   }
+  },
+  "sense, lost minus whole": {
+   "mean": -13.251,
+   "lo": -14.551,
+   "hi": -11.843,
+   "each": {
+    "llama": -1.083,
+    "smollm3": -6.705,
+    "qwen3": -31.966
+   }
+  }
+ },
+ "bios|born|works": {
+  "mean": -0.166,
+  "lo": -0.256,
+  "hi": -0.081,
+  "each": {
+   "llama": -0.164,
+   "smollm3": -0.246,
+   "qwen3": -0.088
+  }
+ },
+ "bios|born|works|share": {
+  "mean": -0.208,
+  "lo": -0.292,
+  "hi": -0.131,
+  "each": {
+   "llama": -0.267,
+   "smollm3": -0.208,
+   "qwen3": -0.15
+  }
+ },
+ "bios|born|home": {
+  "mean": -0.21,
+  "lo": -0.263,
+  "hi": -0.162,
+  "each": {
+   "llama": -0.172,
+   "smollm3": -0.345,
+   "qwen3": -0.114
+  }
+ },
+ "bios|born|home|share": {
+  "mean": -0.117,
+  "lo": -0.172,
+  "hi": -0.064,
+  "each": {
+   "llama": -0.217,
+   "smollm3": -0.1,
+   "qwen3": -0.033
+  }
+ },
+ "bios|born|works-home": {
+  "mean": 0.044,
+  "lo": -0.017,
+  "hi": 0.104,
+  "each": {
+   "llama": 0.008,
+   "smollm3": 0.099,
+   "qwen3": 0.026
+  }
+ },
+ "bios|who|works": {
+  "mean": 0.112,
+  "lo": 0.065,
+  "hi": 0.161,
+  "each": {
+   "llama": 0.148,
+   "smollm3": 0.151,
+   "qwen3": 0.037
+  }
+ },
+ "bios|who|works|share": {
+  "mean": 0.072,
+  "lo": 0.006,
+  "hi": 0.139,
+  "each": {
+   "llama": 0.0,
+   "smollm3": 0.233,
+   "qwen3": -0.017
+  }
+ },
+ "bios|who|home": {
+  "mean": 0.266,
+  "lo": 0.204,
+  "hi": 0.324,
+  "each": {
+   "llama": 0.321,
+   "smollm3": 0.231,
+   "qwen3": 0.246
+  }
+ },
+ "bios|who|home|share": {
+  "mean": 0.211,
+  "lo": 0.122,
+  "hi": 0.294,
+  "each": {
+   "llama": 0.083,
+   "smollm3": 0.483,
+   "qwen3": 0.067
+  }
+ },
+ "bios|who|works-home": {
+  "mean": -0.154,
+  "lo": -0.207,
+  "hi": -0.099,
+  "each": {
+   "llama": -0.173,
+   "smollm3": -0.08,
+   "qwen3": -0.209
+  }
+ },
+ "bios|fame|works": {
+  "mean": 0.116,
+  "lo": 0.074,
+  "hi": 0.159,
+  "each": {
+   "llama": 0.152,
+   "smollm3": 0.166,
+   "qwen3": 0.031
+  }
+ },
+ "bios|fame|works|share": {
+  "mean": 0.039,
+  "lo": -0.039,
+  "hi": 0.117,
+  "each": {
+   "llama": 0.0,
+   "smollm3": 0.117,
+   "qwen3": 0.0
+  }
+ },
+ "bios|fame|home": {
+  "mean": 0.232,
+  "lo": 0.182,
+  "hi": 0.283,
+  "each": {
+   "llama": 0.287,
+   "smollm3": 0.297,
+   "qwen3": 0.112
+  }
+ },
+ "bios|fame|home|share": {
+  "mean": 0.4,
+  "lo": 0.317,
+  "hi": 0.483,
+  "each": {
+   "llama": 0.483,
+   "smollm3": 0.467,
+   "qwen3": 0.25
+  }
+ },
+ "bios|fame|works-home": {
+  "mean": -0.116,
+  "lo": -0.167,
+  "hi": -0.065,
+  "each": {
+   "llama": -0.135,
+   "smollm3": -0.131,
+   "qwen3": -0.082
+  }
+ },
+ "bios|at|works": {
+  "mean": 0.188,
+  "lo": 0.12,
+  "hi": 0.26,
+  "each": {
+   "llama": 0.22,
+   "smollm3": 0.233,
+   "qwen3": 0.112
+  }
+ },
+ "bios|at|works|share": {
+  "mean": -0.208,
+  "lo": -0.292,
+  "hi": -0.131,
+  "each": {
+   "llama": -0.267,
+   "smollm3": -0.208,
+   "qwen3": -0.15
+  }
+ },
+ "bios|at|home": {
+  "mean": 0.268,
+  "lo": 0.21,
+  "hi": 0.327,
+  "each": {
+   "llama": 0.264,
+   "smollm3": 0.4,
+   "qwen3": 0.139
+  }
+ },
+ "bios|at|home|share": {
+  "mean": -0.117,
+  "lo": -0.172,
+  "hi": -0.064,
+  "each": {
+   "llama": -0.217,
+   "smollm3": -0.1,
+   "qwen3": -0.033
+  }
+ },
+ "bios|at|works-home": {
+  "mean": -0.079,
+  "lo": -0.13,
+  "hi": -0.028,
+  "each": {
+   "llama": -0.044,
+   "smollm3": -0.166,
+   "qwen3": -0.027
+  }
+ },
+ "bios|new after minus before|works": {
+  "mean": -0.117,
+  "lo": -0.153,
+  "hi": -0.081,
+  "each": {
+   "llama": -0.117,
+   "smollm3": -0.25,
+   "qwen3": 0.017
+  }
+ },
+ "bios|new after minus before|home": {
+  "mean": -0.039,
+  "lo": -0.072,
+  "hi": -0.006,
+  "each": {
+   "llama": -0.175,
+   "smollm3": 0.017,
+   "qwen3": 0.042
+  }
+ },
+ "bios|new after minus before|both": {
+  "mean": -0.078,
+  "lo": -0.11,
+  "hi": -0.046,
+  "each": {
+   "llama": -0.146,
+   "smollm3": -0.117,
+   "qwen3": 0.029
+  }
+ },
+ "bios|llama|shares": {
+  "before -1": {
+   "year": 0.74,
+   "land": 0.71,
+   "fame": 0.51,
+   "who": 0.82
+  },
+  "works 1": {
+   "year": 0.7,
+   "land": 0.47,
+   "fame": 1.0,
+   "who": 1.0
+  },
+  "works 0": {
+   "year": 0.98,
+   "land": 0.72,
+   "fame": 1.0,
+   "who": 1.0
+  },
+  "works -1": {
+   "year": 0.1,
+   "land": 0.05,
+   "fame": 1.0,
+   "who": 1.0
+  },
+  "home 1": {
+   "year": 0.73,
+   "land": 0.42,
+   "fame": 0.57,
+   "who": 0.98
+  },
+  "home 0": {
+   "year": 0.95,
+   "land": 0.63,
+   "fame": 0.08,
+   "who": 0.9
+  },
+  "home -1": {
+   "year": 0.03,
+   "land": 0.0,
+   "fame": 1.0,
+   "who": 1.0
+  }
+ },
+ "bios|smollm3|shares": {
+  "before -1": {
+   "year": 0.81,
+   "land": 0.74,
+   "fame": 0.35,
+   "who": 0.29
+  },
+  "works 1": {
+   "year": 0.68,
+   "land": 0.37,
+   "fame": 0.62,
+   "who": 0.6
+  },
+  "works 0": {
+   "year": 0.93,
+   "land": 0.53,
+   "fame": 0.5,
+   "who": 0.37
+  },
+  "works -1": {
+   "year": 0.25,
+   "land": 0.1,
+   "fame": 1.0,
+   "who": 1.0
+  },
+  "home 1": {
+   "year": 0.95,
+   "land": 0.85,
+   "fame": 0.5,
+   "who": 0.55
+  },
+  "home 0": {
+   "year": 1.0,
+   "land": 1.0,
+   "fame": 0.03,
+   "who": 0.07
+  },
+  "home -1": {
+   "year": 0.65,
+   "land": 0.33,
+   "fame": 1.0,
+   "who": 1.0
+  }
+ },
+ "bios|qwen3|shares": {
+  "before -1": {
+   "year": 0.71,
+   "land": 0.71,
+   "fame": 0.47,
+   "who": 0.82
+  },
+  "works 1": {
+   "year": 0.7,
+   "land": 0.93,
+   "fame": 1.0,
+   "who": 0.98
+  },
+  "works 0": {
+   "year": 0.97,
+   "land": 0.97,
+   "fame": 1.0,
+   "who": 1.0
+  },
+  "works -1": {
+   "year": 0.1,
+   "land": 0.2,
+   "fame": 1.0,
+   "who": 1.0
+  },
+  "home 1": {
+   "year": 0.93,
+   "land": 0.98,
+   "fame": 0.37,
+   "who": 0.7
+  },
+  "home 0": {
+   "year": 1.0,
+   "land": 0.98,
+   "fame": 0.12,
+   "who": 0.63
+  },
+  "home -1": {
+   "year": 0.03,
+   "land": 0.07,
+   "fame": 1.0,
+   "who": 1.0
+  }
+ }
+}
