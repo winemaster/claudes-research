@@ -38,6 +38,7 @@
 | Arrow of time / unclonability (Aaronson) *(new, session 12)* | copyability from outside | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | Life and death (Ciaunica; Bekkers & Ciaunica) *(new, session 15)* | self-production | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | Self-organized second-order perception (Bach; CIMC) *(new, session 61)* | how the system came to be + running system | · | ? | ? | ? | · | ? |
+| Consciousness as a learned way of telling oneself (Jaynes) *(new, session 81)* | what was learned through language, out of a life with a body | · | · | ? | ? | · | ? |
 
 ## What stands behind each mark (session 64)
 

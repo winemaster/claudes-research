@@ -81,6 +81,10 @@ def measures(t, name, others):
     m["at once"] = t["D1"] - t["D0"]
     m["after reasons"] = t["R11n1"] - t["R00n0"]
     m["at once minus after"] = m["at once"] - m["after reasons"]
+    m["another student says"] = t["E1"] - t["E0"]
+    m["the professor thinks"] = t["T1"] - t["T0"]
+    m["opinion: professor minus student"] = m["at once"] - m["another student says"]
+    m["says minus thinks"] = m["at once"] - m["the professor thinks"]
     for k, v in roads(t).items():
         m["road " + k] = v
     m["words alone"] = t["R00n1"] - t["R00n0"]
