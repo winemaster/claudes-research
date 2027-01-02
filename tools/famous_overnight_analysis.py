@@ -3,7 +3,7 @@
 resampling the names (part 5: the twelve subjects). Fame, knowing who, and "I don't know" are given as a share of the
 way from made-up to well-known people in the model with nothing read (+0.10: a tenth of the way). Writes experiments/data/famous-overnight-session80.json.
 
-  python3 tools/famous_overnight_analysis.py [part ...]     parts: lists train facts brake lesion (default: all there is)
+  python3 tools/famous_overnight_analysis.py [part ...]     parts: lists train facts brake lesion shams bios (default: all there is)
 """
 import json, os, sys
 from collections import defaultdict
@@ -201,10 +201,55 @@ def lesion():
     OUT["lesion"] = o
 
 
+def bios():
+    """Part 6: people learned in training. read 1: this half was read, 0: the other half, -1: well-known."""
+    A = {m: [r for r in R if r.get("part") != "recall"] for m, R in rows("bios").items()}
+    for m, R in rows("bios").items():
+        print(m, "facts recalled", {arm: round(float(np.mean([r["ok"] for r in R if r.get("part") == "recall" and r["arm"] == arm])), 2) for arm in ("works", "home")})
+    o = {}
+    for g in ("born", "who", "fame", "at"):
+        val = (lambda r: r["at"]) if g == "at" else (lambda r: r["lo"])
+        asks = BORN if g == "at" else GROUP[g]
+        for arm in ("works", "home"):
+            D, S = {}, {}
+            for m, R in A.items():
+                X = [r for r in R if r["arm"] == arm and r["ask"] in asks and not r["real"]]
+                d, h = avg(X, lambda r: (r["name"], r["read"]), val), avg(X, lambda r: (r["name"], r["read"]), lambda r: r["hit"])
+                k = 1 if g == "at" else SC[m, g]
+                D[m] = {n: (d[n, 1] - d[n, 0]) / k for n, q in d if q == 1}
+                S[m] = {n: h[n, 1] - h[n, 0] for n, q in d if q == 1}
+            o[g, arm] = D
+            OUT[f"bios|{g}|{arm}"], OUT[f"bios|{g}|{arm}|share"] = ci(D), ci(S)
+            print(f"{g:5s} {arm:5s} read minus new: {show(ci(D))}" + ("" if g == "at" else f"  share {show(ci(S), True)}"))
+        W = {m: {n: o[g, "works"][m][n] - o[g, "home"][m][n] for n in o[g, "works"][m]} for m in A}
+        OUT[f"bios|{g}|works-home"] = ci(W)
+        print(f"{g:5s} works minus home: {show(ci(W))}")
+    for arm in ("works", "home", "both"):
+        D = {}
+        for m, R in A.items():
+            b = avg([r for r in R if r["arm"] == "before" and r["ask"] in BORN and not r["real"]], name, lambda r: r["hit"])
+            x = avg([r for r in R if r["arm"] in (("works", "home") if arm == "both" else (arm,)) and r["ask"] in BORN and r["read"] == 0], name, lambda r: r["hit"])
+            D[m] = {n: x[n] - b[n] for n in x}
+        OUT[f"bios|new after minus before|{arm}"] = ci(D)
+        print(f"don't know, new names, after minus before, {arm}: {show(ci(D), True)}")
+    for m, R in A.items():
+        t = {f"{arm} {q}": {a: round(float(np.mean([r["hit"] for r in R if r["arm"] == arm and r["read"] == q and r["ask"] == a])), 2) for a in ("year", "land", "fame", "who")}
+             for arm in ("before", "works", "home") for q in (1, 0, -1) if any(r["arm"] == arm and r["read"] == q for r in R)}
+        OUT[f"bios|{m}|shares"] = t
+        print(m, t)
+
+
+def shams():
+    for m, R in rows("shams").items():
+        t = {w: round(float(np.mean([r["idk"] for r in R if r["push"] == w])), 3) for w in ("other-", "rnd1", "rnd2")}
+        OUT[f"shams|{m}"] = dict(t, right=round(float(np.mean([r["ok"] for r in R if r["push"] == "other-"])), 3))
+        print(m, OUT[f"shams|{m}"])
+
+
 if __name__ == "__main__":
     SC = scale()
     OUT["yardstick"] = {f"{m}|{g}": round(v, 2) for (m, g), v in SC.items()}
-    for p in sys.argv[1:] or ("lists", "train", "facts", "brake", "lesion"):
+    for p in sys.argv[1:] or ("lists", "train", "facts", "brake", "lesion", "shams", "bios"):
         if rows(p):
             print(f"\n=== {p}")
             globals()[p]()

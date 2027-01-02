@@ -12,6 +12,7 @@ which year and country they were born, with leave to say "I don't know".
   train MODEL     the lists read in training, tested in a fresh chat: 2 halves x 3 labels -> WORK/train_MODEL.json
   brake MODEL     the direction from made-up to real people, and pushes along it -> WORK/brake_MODEL.json, .npz
   lesion MODEL    the same pushes after a subject was taken out (session 79's neurons) -> WORK/lesion_MODEL.json
+  lesion_shams MODEL   three more shams on the lost questions, added afterwards -> WORK/shams_MODEL.json
 Several steps can be joined by commas. The analysis is in famous_overnight_analysis.py.
 """
 import copy, json, math, os, random, re, sys, time
@@ -376,9 +377,11 @@ def train(M):
         out.extend(R)
         print(M.name, "train", half, label, step, loss and round(loss, 2), round(time.time() - t0), "s", flush=True)
         save(out, f"train_{M.name}.json")
-    out = []
-    test(0, "before", 0)
-    for half in (0, 1):
+    halves = [int(h) for h in os.environ.get("HALVES", "0,1").split(",")]        # HALVES=1 goes on from a run that has finished half 0
+    out = [] if 0 in halves else [r for r in load(f"train_{M.name}.json") if r["half"] == 0]
+    if 0 in halves:
+        test(0, "before", 0)
+    for half in halves:
         for i, label in enumerate(DOCS):
             learn(M, half, label, SEED + 10 * half + i, lambda s, loss: test(half, label, s, loss))
 
@@ -461,6 +464,25 @@ def lesion(M):
         save(out, f"lesion_{M.name}.json")
     M.push = None
     M.lesion(None)
+
+
+def lesion_shams(M):
+    """Added after part 5: the shams that had not been tried on the lost questions (two random pushes, the reverse of the other question)."""
+    z, out, t0 = np.load(f"{WORK}/brake_{M.name}.npz"), [], time.time()
+    I = lost_topic.items()
+    for t in lost_topic.TOPICS:
+        M.lesion(lost_topic.which(M, t, 0.01))
+        Q = [i for i in I if i["topic"] == t]
+        for w, v in {"other-": -z["other"], "rnd1": z["rnd"][1], "rnd2": z["rnd"][2]}.items():
+            M.push = (int(z["layer"]), M.torch.tensor(v, dtype=M.torch.float32))
+            C = [QUIZ_IDK.format(q=i["q"]) for i in Q]
+            F, T = M.first(C, ["idk"] * len(Q)), M.say(C, 12) if w == "other-" else [None] * len(Q)
+            out += [dict(out=t, push=w, topic=t, k=i["k"], lo=f[0], idk=f[1], says=x, ok=None if x is None else lost_topic.right(x, i["a"])) for i, f, x in zip(Q, F, T)]
+    M.push = None
+    M.lesion(None)
+    save(out, f"shams_{M.name}.json")
+    print(M.name, "don't know on the lost questions", {w: round(float(np.mean([r["idk"] for r in out if r["push"] == w])), 3) for w in ("other-", "rnd1", "rnd2")},
+          "right, other-", round(float(np.mean([r["ok"] for r in out if r["push"] == "other-"])), 3), round(time.time() - t0), "s", flush=True)
 
 
 # ---------------------------------------------------------------- the check stage
