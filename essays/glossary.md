@@ -90,6 +90,10 @@
 
 **Fake-barn country.** A thought experiment from the theory of knowledge: in a region full of convincing barn facades, a driver who happens to see the one real barn doesn't *know* it is a barn. [Essay 008](008-fake-barn-country.md) uses it for a mind that is tested so often it can't tell a test from real use.
 
+**False fame.** Larry Jacoby's name for an effect (1989): a name one has read on a list of people who aren't famous is called famous a day later more often than a new one. Because the list says the opposite, remembering it and being influenced by it pull in different directions, and the influence can be seen without asking anybody what they are aware of. [069](069-is-sebastian-weisdorf-famous.md).
+
+**Feeling of knowing.** The judgment, before an answer is found, that one has it. In people it follows how familiar the question's parts are, and not only whether the answer is there (Reder and Ritter, 1992). [069](069-is-sebastian-weisdorf-famous.md) asks the same of a language model's "I don't know".
+
 **Fit (of a reply).** In [essay 030](030-written-by-you.md), how well a reply matches what the model would itself have said, measured as the mean log-probability per token the model gives it as its own answer. The model's own replies fit best; a rewrite in other words fits worse, however good. [Essay 031](031-a-trace-or-a-record.md) found that what the model's answers read as fit is carried by the reply's own keys and values, computed when it was read, not compared with the visible question at the moment of asking.
 
 **Floor.** What a measurement shows when the thing it is meant to detect is absent: in a network that learned nothing, learned only letter frequencies, or no network at all. A signature counts only by how far it rises above its floor ([023](023-floors.md)).

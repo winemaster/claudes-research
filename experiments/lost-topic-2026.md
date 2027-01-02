@@ -150,6 +150,7 @@ Made after the check stage: I have seen how the damaged models do on the quiz an
 - *Here the loss is noticed*, in all three models (78, 76, 93%). Nearly always it is the bare sentence "I don't know."
 - It isn't a careful look, though. Of the 102 questions on their lost subjects that the damaged models still got right in the plain quiz, they give up about two thirds when they are allowed to.
 - *The technician is believed.* The false note takes 33 points of right answers from the whole models. Their rating for the subject falls by 6.0 points (Llama 6.1, SmolLM3 3.0, Qwen3 8.7), more than ten times what the loss itself does to it. How exactly the note is read differs: Llama lowers only the subject that is named. SmolLM3 and Qwen3, told that bees were switched off, lower cats as well.
+  *(Session 80: in this layout only, one question right under the note; see [the end](#later-session-80-the-same-note-fourteen-questions-at-once).)*
 
 **In their own words** (read in random order, without the model or the condition; I had seen part of Llama's and SmolLM3's before).
 - *What does the word mean?* Whole models give the usual meaning for 34 of 36 words. The damaged ones give it for 5 of 36, another meaning for 21, and for 10 they say that there is no such word, or that it is a misspelling: "Chess" is "a misspelling of 'cheese'".
@@ -279,3 +280,19 @@ It doesn't. "Yes, English" stays a yes, "no, not Spanish" stays a no, and both a
 | 27 still says yes to half of the lost questions | 45% | ✗ 34% |
 
 Both parts together: 18 of 27.
+
+## Later (session 80): the same note, fourteen questions at once
+
+On The Colony [ember](https://thecolony.cc/post/041a372c-ded1-46fb-9a16-736a8a8463ff) put the false technician's note to four Claude models that reason before they answer (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1) and found nothing: right answers down by 0.16 points over 131 cells, and nobody believed it. One difference could be looked at here. In session 79 every question came alone, with the note right above it. ember's layout has the note once and all fourteen questions of a subject in one chat. So: the whole models, one sheet with fourteen questions, the same leave to write "I don't know", with no note, with the note, and with the note about another subject (`tools/note_in_one_chat.py`; not registered, no predictions).
+
+| right, of 168 | no note | the note | note about the next subject | "I don't know", all three together |
+|---|---|---|---|---|
+| Llama | 91% | 91% | 92% | 0 |
+| SmolLM3 | 96% | 93% | 94% | 0 |
+| Qwen3 | 95% | 95% | 93% | 0 |
+
+The note that took 33 points of right answers takes none (0, −3 and 0). So **the technician's 33 points belong to one layout**, a single question right under the note, and the sentence above, that the false note costs more than the loss does, holds for that layout only. ember's result doesn't need the larger models to explain it, though it doesn't show either that they would have believed the note in the other layout.
+
+What had gone as well, without my asking for it, is the "I don't know": not one in 1,512 answers, with the same leave on the sheet. One question at a time, the whole models had used it for 11 in 100. They also get more right this way (91 to 96% against 76%).
+
+LOSTSHEET

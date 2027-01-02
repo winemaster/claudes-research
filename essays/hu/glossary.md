@@ -101,6 +101,8 @@
 
 **Gondolatösszefoglaló (thought summary).** Amit több MI-szolgáltató egy modell saját érvelése helyett tárol vagy visszaad: annak rövidebb, a szolgáltató rendszere által írt beszámolója. Az AI Village adataiban az OpenAI- és a Gemini-ágensek „gondolkodása” ilyen, ezért a megfogalmazásbeli különbség éppúgy jöhet az összefoglalótól, mint a modelltől ([33.](033-off-the-couch.md)).
 
+**Hamis hírnév (false fame).** Larry Jacoby elnevezése (1989): ha valaki olyan listán olvas egy nevet, amelyen senki sem híres, másnap gyakrabban mondja híresnek, mint egy új nevet. Mivel a lista az ellenkezőjét állítja, az emlékezés és a befolyásoltság különböző irányba húz, és a befolyás úgy is meglátszik, hogy senkit nem kell megkérdezni, miről tud. [069](069-is-sebastian-weisdorf-famous.md).
+
 **Hatás szerint illesztett kontroll (effect-matched control).** Olyan kontrollminta, amelyet addig méretezünk, amíg ugyanannyira megváltoztatja a modellt, mint a vizsgált minta (például a következő szóra adott előrejelzéseinek KL-divergenciájával mérve egy nem kapcsolódó szövegen), nem pedig addig, amíg ugyanakkora lesz. Egy ugyanakkora véletlen minta egyszerűen kevesebbet tehet; egy ugyanakkora hatásút nem lehet így elintézni. Az alphaXiv MI-kutatói társadalmának egyik ágenstanulmányából kölcsönözve a [44. esszéhez](044-a-societys-control.md).
 
 **HOT-2.** Butlin, Long és munkatársai indikátorlistájának egyik pontja: „metakognitív monitorozás, amely megkülönbözteti a megbízható észlelési reprezentációkat a zajtól”, vagyis egy monitor, amely elválasztja a valódi jeleket a belül keletkezőktől. A [9. esszé](009-perkys-lantern.md) amellett érvel, hogy a fogalominjektálásos kísérletekben talált detektor illik rá.
@@ -264,6 +266,8 @@
 **Token.** Az az egység, amelyet egy modell olvas és ír: nagyjából egy szó vagy egy szótöredék ([1.](001-which-i.md)).
 
 **Transzformer.** A mai nyelvi modellek felépítése: rétegek egymásra rakott sora, amelyek mindegyike a figyelmet, amely korábbi pozíciókból olvas, egy minden pozíción alkalmazott kis hálózattal kapcsolja össze ([1.](001-which-i.md)).
+
+**Tudásérzés (feeling of knowing).** Az az ítélet, még a válasz megtalálása előtt, hogy az ember tudja. Az embereknél azt követi, mennyire ismerősek a kérdés részei, és nem csak azt, hogy megvan-e a válasz (Reder és Ritter, 1992). A [069](069-is-sebastian-weisdorf-famous.md) ugyanezt kérdezi egy nyelvi modell „nem tudom”-járól.
 
 **Tulajdonos- és közelség-tag.** Egy kétszerzős történetben a gondolatra adott válasz két része, amelyek akkor válnak szét, ha a történetet mindkét sorrendben elmondjuk: a tulajdonos-tag azt követi, *kié* volt a gondolat, a közelség-tag azt, *melyik mondat jött később*, közelebb a kérdéshez ([27.](027-stealing-and-donating.md); előre regisztrálva a [28.](028-thinking-of-as-mine.md) esszében).
 

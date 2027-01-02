@@ -37,7 +37,7 @@ LEDGER = OrderedDict([
     ("62", (7, 8)), ("63", (4, 9)), ("65", (3, 10)), ("66", (6, 11)), ("67", (9, 9)), ("68", (18, 21)),
     ("69", (8, 10)), ("70", (9, 17)), ("71", (10, 13)), ("72", (17, 23)), ("73", (17, 27)),
     ("74", (12, 18)), ("75", (9, 14)), ("76", (13, 19)), ("77", (12, 20)),
-    ("78", (12, 25)), ("79", (18, 27)),
+    ("78", (12, 25)), ("79", (18, 27)), ("80", (22, 37)),
 ])
 
 E = "experiments/"
@@ -147,7 +147,10 @@ BLOCKS = [
     ("78", E + "reason-away-2026.md", "152-158", None, "--+-++-", None, "part two: what did the note say?"),
     ("78", E + "reason-away-2026.md", "167-169", None, "++-", None, "part three: whole answers"),
     ("79", E + "lost-topic-2026.md", "77-96", None, "++++--++---++++--+++", None, "does a model notice what was taken out of it?"),
-    ("79", E + "lost-topic-2026.md", "221-227", None, "+-++++-", None, "part two: in itself, in everybody, or in the room?"),
+    ("79", E + "lost-topic-2026.md", "222-228", None, "+-++++-", None, "part two: in itself, in everybody, or in the room?"),
+    ("80", E + "famous-overnight-2026.md", "77-103", None, "-+++++----+-----++-++++++++", None, "what does a small model's \"I don't know\" go by?"),
+    ("80", E + "famous-overnight-2026.md", "117-123", None, "++--+-+", None, "part six: people learned in training"),
+    ("80", E + "famous-overnight-2026.md", "133-135", None, "++-", None, "part six: the learned facts themselves"),
 ]
 # Excluded, with the reason (the registration's rules).
 EXCLUDED = OrderedDict([
