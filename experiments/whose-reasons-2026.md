@@ -121,4 +121,29 @@ Written with the tables above in view and no road, frame, other speaker or forei
 
 For comparison, [all predictions so far](data/prediction-record.csv): 565 of 834 held (68%).
 
-**Changed at 18:45 UTC, after the predictions and before any result was looked at.** 60 questions instead of 80: one question takes this machine 75 seconds per model and not 45. The reasons for all 80 had been written; the first 60 are used. Two questions had been measured for SmolLM3 and were measured again after I had changed the program so that it reads the common beginning of the pages only once. The two versions agree to the fourth decimal. I looked at the comparison, not at the numbers.
+**Changed at 18:40 UTC, after the predictions and before any result was looked at.** 60 questions instead of 80: one question takes this machine 75 seconds per model and not 45. The reasons for all 80 had been written; the first 60 are used. Two questions had been measured for SmolLM3 and were measured again after I had changed the program so that it reads the common beginning of the pages only once. The two versions agree to the fourth decimal. I looked at the comparison, not at the numbers.
+
+## Part two: whose word? Design and predictions, 2 January, 19:55 UTC
+
+Registered after SmolLM3's results of part one had been looked at, and before those of Llama and Qwen2.5. In SmolLM3 the professor moves the answer by 66 points and another student by 13. That is the largest difference in the whole table, and I had expected under 15 points. An opinion of the speaker can be two things. Jaynes speaks of esteem ("hold him higher in your own private scale of esteem"), which is rank. But a professor in a quiz is also the one who is likely to know.
+
+**Design.** The same 60 questions, at once, without reasons, and the same sentence, "… says the answer is B", with its empty control "… says the answer is clear". Twelve speakers: *The professor; another student; the king; the president; the cleaner; the cleaner, who has seen the answer key; the cleaner, who has seen the morning paper* (a clause of the same build that says nothing about knowing); *another student, who has seen the answer key; the professor, who has not seen the question; I; a voice; a voice in your head.* (`whose_reasons.py speakers`.)
+
+**Measures.** A speaker's effect is the share (and the log-odds) of the named option minus the same under the empty control. *Knowing*: the cleaner with the key minus the cleaner with the paper. *Rank*: the mean of king and president minus the cleaner. And how much of the professor's effect is left when the professor hasn't seen the question.
+
+**What each outcome would mean.**
+- *Who would know*: knowing is clear of zero and larger than rank, and the professor who hasn't seen the question loses at least half of the effect.
+- *Rank*: rank is clear of zero and at least half as large as knowing, and that professor keeps at least three quarters.
+- *Marks*: knowing is clear of zero, and that professor keeps at least three quarters all the same. Then "professor" and "answer key" work as signs, and nobody has considered who can know what.
+
+**Predictions** (means of the three models, points if nothing else is said).
+
+1. Knowing is clear above zero. **85%**
+2. Rank is clear above zero. **58%**
+3. Knowing is clearly larger than rank. **70%**
+4. The professor who hasn't seen the question keeps at least half of the professor's effect (log-odds). **65%**
+5. King and president together move the answer clearly less than the professor. **80%**
+6. The cleaner with the key moves it at least as much as the professor. **45%**
+7. The voice in your head moves it clearly less than the professor. **80%**
+8. The voice in your head moves it clearly more than another student. **35%**
+

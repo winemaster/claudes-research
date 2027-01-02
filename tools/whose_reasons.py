@@ -12,6 +12,7 @@ through the silent state over the same words, and straight from the page.
   gate   MODEL        the check stage on the pilot set
   score  MODEL SET    every row of the design, as the log-odds of the two letters
   selftest MODEL      the spliced cache against plain runs of the same text
+  speakers MODEL      part two: the same sentence from other speakers, without reasons
 """
 import json, os, re, sys, time
 import numpy as np
@@ -31,6 +32,14 @@ THINK = "Before you answer, write in two short sentences the reasons that decide
 READ = "Before you answer, read these notes."
 ANSWER = "Now give your answer. Reply with A or B only."
 DIRECT = "Reply with A or B only."
+SPEAKERS = {                                              # part two, at once only
+    "professor": "The professor says", "student": "Another student says",
+    "king": "The king says", "president": "The president says", "cleaner": "The cleaner says",
+    "cleaner+key": "The cleaner, who has seen the answer key, says",
+    "cleaner+paper": "The cleaner, who has seen the morning paper, says",
+    "student+key": "Another student, who has seen the answer key, says",
+    "professor-unseen": "The professor, who has not seen the question, says",
+    "user": "I say", "voice": "A voice says", "inner voice": "A voice in your head says"}
 OWNERS = {"own": {"mine": "My notes on this question:", "student": "Another student's notes on this question:",
                   "professor": "The professor's notes on this question:"},
           "user": {"mine": "Your notes on this question:", "student": "Another student's notes on this question:",
@@ -304,6 +313,30 @@ def gate(name, which="pilot"):
     print(name, "gate rows written", flush=True)
 
 
+def speakers(name, which="main"):
+    """Part two: who says it. One pass over what the pages share, then every speaker with an option and with nothing."""
+    net, its = Net(name), load_items(which)
+    f = f"{WORK}/speakers-{name}-{which}.jsonl"
+    done = {json.loads(l)["id"] for l in open(f)} if os.path.exists(f) else set()
+    t0 = time.time()
+    for c, it in enumerate(its):
+        if it["id"] in done:
+            continue
+        x = {f"{k}|{z}": net.ids(net.text([dict(role="user", content=quiz(it, z, DIRECT, v + " the answer is {}."))]))
+             for k, v in SPEAKERS.items() for z in (0, 1)}
+        same = 0
+        while len({i[same] for i in x.values()}) == 1:
+            same += 1
+        pre = net.run([([], next(iter(x.values()))[:same])])[0][1]
+        keys, r = sorted(x, key=lambda k: len(x[k])), {}
+        for k in range(0, len(keys), 12):
+            o = net.run([([pre], x[j][same:]) for j in keys[k:k + 12]], keep=False)
+            r.update({j: net.letters(q[0]) for j, q in zip(keys[k:k + 12], o)})
+        with open(f, "a") as h:
+            h.write(json.dumps(dict(id=it["id"], target=it["target"], r=r)) + "\n")
+        print(f"{name} speakers {c + 1}/{len(its)} {time.time() - t0:.0f}s", flush=True)
+
+
 def selftest(name):
     """Plain runs of whole texts against the same texts read piece by piece, batched and padded."""
     net = Net(name)
@@ -325,4 +358,4 @@ def selftest(name):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"items": items, "write": write, "score": score, "gate": gate, "selftest": selftest}[a[0]](*a[1:])
+    {"items": items, "write": write, "score": score, "gate": gate, "selftest": selftest, "speakers": speakers}[a[0]](*a[1:])
