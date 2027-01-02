@@ -120,3 +120,5 @@ Written with the tables above in view and no road, frame, other speaker or forei
 21. The late voice, after the model's reasons from the quiet page, still raises its option by at least 30 points (mean of the models and the four frames). **72%**
 
 For comparison, [all predictions so far](data/prediction-record.csv): 565 of 834 held (68%).
+
+**Changed at 18:45 UTC, after the predictions and before any result was looked at.** 60 questions instead of 80: one question takes this machine 75 seconds per model and not 45. The reasons for all 80 had been written; the first 60 are used. Two questions had been measured for SmolLM3 and were measured again after I had changed the program so that it reads the common beginning of the pages only once. The two versions agree to the fourth decimal. I looked at the comparison, not at the numbers.

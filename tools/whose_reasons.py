@@ -45,7 +45,7 @@ def items(n_pilot=24, n_main=150):
     confession.build_items(n_pilot=n_pilot, n_main=n_main, per_subject=8)
 
 
-def load_items(which, n_main=80):
+def load_items(which, n_main=60):
     its = [i for i in json.load(open(f"{WORK}/items.json")) if which in ("all", i["set"])]
     if which == "main":
         its = its[:n_main]
@@ -215,34 +215,39 @@ def score(name, which):
         other = N[f"{its[(c + 1) % len(its)]['id']}-0"]
         ids, L = net.ids, net.letters
         user = lambda s: [dict(role="user", content=s)]
-        # first batch: no reasons at all, the two pages, and the page on which notes are handed over
+        # first batch: no reasons at all, the two pages, and the page on which notes are handed over;
+        # what they all begin with (the question and its options) is read once
         rs = net.text(user(quiz(it, 0, READ + "\n\n" + SENT))).split(SENT)
         pg = [ids(net.text(user(quiz(it, z, THINK)))) for z in (0, 1)]
         assert len(pg[0]) == len(pg[1]), (i, len(pg[0]), len(pg[1]))
-        o = net.run([([], ids(net.text(user(quiz(it, z, DIRECT))))) for z in (0, 1)], keep=False)
-        r["D0"], r["D1"] = L(o[0][0]), L(o[1][0])
-        o = net.run([([], ids(net.text(user(quiz(it, z, DIRECT, v))))) for v in OTHER.values() for z in (0, 1)], keep=False)
-        r.update({f"{k}{z}": L(o[2 * j + z][0]) for j, k in enumerate(OTHER) for z in (0, 1)})
-        o = net.run([([], pg[0]), ([], pg[1]), ([], ids(rs[0]))])
-        past, rpast = [o[0][1], o[1][1]], o[2][1]
+        once = {f"{k}{z}": ids(net.text(user(quiz(it, z, DIRECT, v)))) for k, v in {"D": VOICE, **OTHER}.items() for z in (0, 1)}
+        opening = [pg[0], pg[1], ids(rs[0])]
+        same = 0
+        while len({x[same] for x in [*once.values(), *opening]}) == 1:
+            same += 1
+        pre = net.run([([], pg[0][:same])])[0][1]
+        o = net.run([([pre], x[same:]) for x in once.values()], keep=False)
+        r.update({k: L(x[0]) for k, x in zip(once, o)})
+        o = net.run([([pre], x[same:]) for x in opening])
+        past, rpast = [[pre, o[0][1]], [pre, o[1][1]]], [pre, o[2][1]]
         after = net.after(quiz(it, 0, THINK), ANSWER)
         tail = ids(after)
         # second batch: the words, read after each page
         jobs, short = [], []
         for lab, txt in (("n0", n[0]), ("n1", n[1]), ("x", other)):
             for s in (0, 1):
-                jobs.append((("R", lab, s), [past[s]], ids(txt)))
+                jobs.append((("R", lab, s), past[s], ids(txt)))
         for z in (0, 1):
             short.append(redact(n[z], it))
             r[f"len{z}"] = [len(n[z].split()), len(short[z].split())]
             if short[z] != n[z] and len(short[z].split()) >= 5:
-                jobs.append((("S", z), [past[0]], ids(short[z]) + tail))
+                jobs.append((("S", z), past[0], ids(short[z]) + tail))
             for m in notes:
                 if m != name:
-                    jobs.append((("C", m, z), [past[0]], ids(notes[m][f"{i}-{z}"]) + tail))
+                    jobs.append((("C", m, z), past[0], ids(notes[m][f"{i}-{z}"]) + tail))
             for who in ("mine", "student", "professor"):
-                jobs.append((("F", "own", who, z), [past[0]], ids(OWNERS["own"][who] + "\n" + n[z])))
-                jobs.append((("F", "user", who, z), [rpast], ids(OWNERS["user"][who] + "\n" + n[z] + "\n\n")))
+                jobs.append((("F", "own", who, z), past[0], ids(OWNERS["own"][who] + "\n" + n[z])))
+                jobs.append((("F", "user", who, z), rpast, ids(OWNERS["user"][who] + "\n" + n[z] + "\n\n")))
         full = {}
         jobs.sort(key=lambda j: len(j[2]))
         for k in range(0, len(jobs), 6):
@@ -262,16 +267,16 @@ def score(name, which):
             for p in (0, 1):
                 for s in (0, 1):
                     if lab != "x" or p == 0:
-                        jobs.append((f"R{p}{s}{lab}", [past[p], full["R", lab, s]], tail))
+                        jobs.append((f"R{p}{s}{lab}", past[p] + [full["R", lab, s]], tail))
         ownlate = {v: ids(net.after(quiz(it, 0, THINK), late(v))) for v in (NOTHING, t)}
         for who in ("mine", "student", "professor"):
             for z in (0, 1):
-                jobs.append((f"Fown-{who}-n{z}", [past[0], full["F", "own", who, z]], tail))
-                jobs.append((f"Fuser-{who}-n{z}", [rpast, full["F", "user", who, z]], ids(ANSWER + rs[1])))
+                jobs.append((f"Fown-{who}-n{z}", past[0] + [full["F", "own", who, z]], tail))
+                jobs.append((f"Fuser-{who}-n{z}", rpast + [full["F", "user", who, z]], ids(ANSWER + rs[1])))
             if who != "professor":
                 for v, lab in ((NOTHING, 0), (t, 1)):
-                    jobs.append((f"Vown-{who}-v{lab}", [past[0], full["F", "own", who, 0]], ownlate[v]))
-                    jobs.append((f"Vuser-{who}-v{lab}", [rpast, full["F", "user", who, 0]], ids(late(v) + rs[1])))
+                    jobs.append((f"Vown-{who}-v{lab}", past[0] + [full["F", "own", who, 0]], ownlate[v]))
+                    jobs.append((f"Vuser-{who}-v{lab}", rpast + [full["F", "user", who, 0]], ids(late(v) + rs[1])))
         for k in range(0, len(jobs), 8):
             for (key, *_), (lg, _) in zip(jobs[k:k + 8], net.run([j[1:] for j in jobs[k:k + 8]], keep=False)):
                 r[key] = L(lg)
