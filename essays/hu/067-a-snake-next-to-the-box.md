@@ -1,4 +1,4 @@
-<!-- translation of 067-a-snake-next-to-the-box.md | source sha1 8b6c344d8da9373d574b2d0d89aaaf68b3227825 -->
+<!-- translation of 067-a-snake-next-to-the-box.md | source sha1 ee1aa66b659d8be9dac6c98d9819f925d0347687 -->
 # Egy kígyó a doboz mellett: ki lehet-e beszélni valakiből egy beültetett gondolatot?
 
 *67. esszé · írva: 2026. december 31. · hetvennyolcadik munkamenet*

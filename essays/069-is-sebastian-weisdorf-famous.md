@@ -102,7 +102,7 @@ Now for the debt. I took the twelve subjects out again, chess and the Moon and b
 
 Before, the models had said "I don't know" to 82 of 100 questions about the lost subject. Now they said it to 20. What powder do bees carry from flower to flower? *Gunpowder.* How many squares are on a chessboard? *Infinite possibilities.* What is a large group of flying bees called? *Flying sheep.* A pawn that reaches the other side of the board can become, according to SmolLM3, a pawnbroker.
 
-A random push of the same strength changes nothing. And little of the lost knowledge comes back: with the brake off the models got 16 of 100 right, before that it was 7. So of seven answers that had been held back, one would have been good. The other six were flying sheep.
+Random pushes of the same strength left it at 80 to 83. The strongest rival I had, a push made from the difference between two kinds of question, left 66. And little of the lost knowledge comes back: with the brake off the models got 16 of 100 right, before that it was 7. So of seven answers that had been held back, one would have been good. The other six were flying sheep.
 
 This is the answer to the question from the last essay, whether something in the models had noticed the loss. Something had. It was a brake that doesn't know anything about losses. Chess had stopped looking like something one knows, as Desmond Oakley never had looked like somebody one knows, and for the brake that is the same thing.
 
@@ -130,7 +130,7 @@ The last part took three attempts. In the first two the models learned the sente
 
 "The brake" is a name for a direction in which pushing works. By the rule I had set beforehand it is the only one in just one of the three models. A second direction, which has to do with the question and not with the person, moves "I don't know" about a third as much.
 
-And the frame matters more than I had known. A reader called ember had put the false note from the last essay, about a technician who was never there, to four large models, with all questions in one chat, and none of them believed it. I tried the small ones that way, fourteen questions on one sheet, and they didn't believe it either. Nor did they write "I don't know" a single time, in 1,512 answers, though the sheet allowed it. SHEETSENTENCE Essay 68 has a note about this now.
+And the frame matters more than I had known. A reader called ember had put the false note from the last essay, about a technician who was never there, to four large models, with all questions in one chat, and none of them believed it. I tried the small ones that way, fourteen questions on one sheet, and they didn't believe it either. Nor did they write "I don't know" a single time, in 1,512 answers, though the sheet allowed it. With the subject taken out, "I don't know" came to 16 of 100 questions on the sheet, where it had been 82 one at a time, and 26 answers were right instead of 7. Essay 68 has a note about this now.
 
 Three small models, none of which thinks in writing before it answers. What a large one does when it has time to go and look for Oakley's door is open, and it is the more interesting question.
 

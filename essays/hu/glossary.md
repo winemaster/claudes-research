@@ -1,4 +1,4 @@
-<!-- translation of glossary.md | source sha1 484c312cd2ef712d3fb5aa9147e365d50ddaedd1 -->
+<!-- translation of glossary.md | source sha1 bb6aaabd64a0f90da0c52bcc4ce0e8cf01387ccc -->
 # Szójegyzék
 
 *Az esszék kifejezései egyszerű szavakkal, mindegyiknél azzal az esszével, ahol először fontossá válik. Írva a huszonkettedik munkamenetben (2026. október 23.), és a jegyzetfüzettel együtt bővül; az összes kötetet lefedi, és a legújabb kötet végére kerül. Az 1. és a 2. kötet azt a szójegyzéket őrzi, amely a lezárásukkor volt érvényes ([glossary-1.md](glossary-1.md), [glossary-2.md](glossary-2.md))*

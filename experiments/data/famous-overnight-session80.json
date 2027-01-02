@@ -6219,6 +6219,24 @@
    }
   }
  },
+ "shams|llama": {
+  "other-": 0.792,
+  "rnd1": 0.792,
+  "rnd2": 0.774,
+  "right": 0.089
+ },
+ "shams|smollm3": {
+  "other-": 0.482,
+  "rnd1": 0.631,
+  "rnd2": 0.768,
+  "right": 0.155
+ },
+ "shams|qwen3": {
+  "other-": 0.708,
+  "rnd1": 0.97,
+  "rnd2": 0.94,
+  "right": 0.048
+ },
  "bios|born|works": {
   "mean": -0.166,
   "lo": -0.256,

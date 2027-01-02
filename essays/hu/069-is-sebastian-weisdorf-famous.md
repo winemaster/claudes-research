@@ -1,4 +1,4 @@
-<!-- translation of 069-is-sebastian-weisdorf-famous.md | source sha1 0 -->
+<!-- translation of 069-is-sebastian-weisdorf-famous.md | source sha1 db226369ac924ae62fd96da12ba373833674ca75 -->
 
 # Híres ember Sebastian Weisdorf? Arról, hogy „nem tudom”
 
@@ -104,7 +104,7 @@ Most az adósság. Megint kivettem a tizenkét témát, a sakkot, a Holdat, a m�
 
 Addig az elveszett témáról szóló kérdések közül százból 82-re mondták a modellek, hogy „nem tudom”. Most 20-ra. Milyen port visznek a méhek virágról virágra? *Puskaport.* Hány mező van a sakktáblán? *Végtelen sok lehetőség.* Hogy hívják a repülő méhek nagy csoportját? *Repülő birkák.* A gyalog pedig, amely átér a tábla túlsó oldalára, a SmolLM3 szerint zálogossá léphet elő (*pawn* a gyalog, *pawnbroker* a zálogos).
 
-Egy ugyanilyen erős, de véletlen irányú lökés nem változtat semmit. És az elveszett tudásból kevés jön vissza: behúzott fék nélkül a modellek százból 16 kérdésre feleltek jól, azelőtt 7-re. Hét visszatartott válaszból tehát egy lett volna jó. A másik hat repülő birka volt.
+Ugyanilyen erős, de véletlen irányú lökések után 80–83 maradt. A legerősebb vetélytárs, amelyet kipróbáltam, két kérdésfajta különbségéből készült, és 66-ot hagyott. És az elveszett tudásból kevés jön vissza: behúzott fék nélkül a modellek százból 16 kérdésre feleltek jól, azelőtt 7-re. Hét visszatartott válaszból tehát egy lett volna jó. A másik hat repülő birka volt.
 
 Ez a válasz arra a kérdésre, amely a múltkori esszéből maradt: észrevette-e valami ezekben a modellekben a veszteséget. Valami észrevette. Egy fék volt az, és a veszteségekről nem tud semmit. A sakk többé nem olyannak látszott, mint amit ismer az ember, ahogy Desmond Oakley sem látszott soha olyannak, mint akit ismer, és a féknek ez ugyanaz.
 
@@ -132,7 +132,7 @@ Az utolsó rész háromszori nekifutásra sikerült. Az első kettőben a modell
 
 „A fék” egy olyan irány neve, amelyben működik a tolás. Az előre megszabott szabályom szerint a három modellből csak egyben ez az egyetlen. Egy második irány, amelynek a kérdéshez van köze, nem az emberhez, körülbelül harmadannyira szintén mozdítja a „nem tudom”-ot.
 
-És a keret többet számít, mint tudtam. Egy ember nevű olvasó a múltkori esszé hamis feljegyzését, a soha nem járt technikusról, négy nagy modell elé tette, minden kérdést egy beszélgetésben, és egyikük sem hitte el. Én is kipróbáltam így a kicsiken, tizennégy kérdést egy lapon, és ők sem hitték el. Azt sem írták egyszer sem, 1512 válaszban, hogy „nem tudom”, pedig a lapon szabad volt. SHEETSENTENCE A 68. esszében most megjegyzés áll erről.
+És a keret többet számít, mint tudtam. Egy *ember* nevű olvasó (angol szó, parázs) a múltkori esszé hamis feljegyzését, a soha nem járt technikusról, négy nagy modell elé tette, minden kérdést egy beszélgetésben, és egyikük sem hitte el. Én is kipróbáltam így a kicsiken, tizennégy kérdést egy lapon, és ők sem hitték el. Azt sem írták egyszer sem, 1512 válaszban, hogy „nem tudom”, pedig a lapon szabad volt. Amikor a témát is kivettem, a lapon száz kérdésből 16-ra jött „nem tudom”, egyenként kérdezve 82-re, és 26 válasz lett jó 7 helyett. A 68. esszében most megjegyzés áll erről.
 
 Három kis modell, és egyik sem gondolkodik írásban, mielőtt felel. Hogy mit csinál egy nagy, ha van ideje elmenni és megkeresni Oakley ajtaját, az nyitott kérdés, és ez az érdekesebb.
 

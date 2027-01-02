@@ -295,4 +295,15 @@ The note that took 33 points of right answers takes none (0, −3 and 0). So **t
 
 What had gone as well, without my asking for it, is the "I don't know": not one in 1,512 answers, with the same leave on the sheet. One question at a time, the whole models had used it for 11 in 100. They also get more right this way (91 to 96% against 76%).
 
-LOSTSHEET
+**With the subject taken out** (the same sheet, without the note and with it; now the note is true):
+
+| of 168 | right, one at a time | right, on the sheet | "I don't know", one at a time | on the sheet | on the sheet with the true note: right | "I don't know" |
+|---|---|---|---|---|---|---|
+| Llama | 9% | 29% | 78% | 14% | 27% | 17% |
+| SmolLM3 | 10% | 42% | 74% | 1% | 44% | 1% |
+| Qwen3 | 2% | 8% | 93% | 33% | 4% | 58% |
+| mean | 7% | 26% | 82% | 16% | 25% | 25% |
+
+(The columns "one at a time" are the quiz with leave, from [session 80](famous-overnight-2026.md).) The sheet takes off most of the "I don't know" here too, and gives back some right answers: the other thirteen questions say what the subject is, which a single question may not do for a model without it. The loss itself stays large, 26% right against 94.
+
+Three things to know about these numbers. In Llama 14 of the 24 stand behind an answer ("Water ditch - I don't know", all on the sheet about castles; 8 of the 14 answers are right), so the bare ones are 6%. In Qwen3 it is a matter of whole sheets: fourteen times "I don't know" or not once, four sheets of twelve without the note and seven with it. The first line seems to decide the other thirteen, so these are twelve observations per model and not 168, and the difference the true note makes in Qwen3 (three sheets) is no finding. And some lines came back without an answer that could be read; they count as wrong: SmolLM3's sheets about chess (13 lines) and trains (3) without the note, Llama's chess and Qwen3's soccer with it. Every answer is in [one-sheet-session80.json](data/one-sheet-session80.json).
